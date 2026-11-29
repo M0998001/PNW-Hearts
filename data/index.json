@@ -1,5 +1,28 @@
 {
   "about": "Master list of data files the game loads. Add a character or dialogue file here or the game won't see it.",
-  "characters": ["ivy", "bree", "jules", "vivienne", "rox", "wren", "hannah", "remy"],
-  "dialogue": ["_generic", "_story", "ivy", "bree", "jules", "vivienne", "rox", "wren", "hannah", "remy"]
+  "characters": [
+    "ivy",
+    "bree",
+    "jules",
+    "vivienne",
+    "rox",
+    "wren",
+    "hannah",
+    "remy"
+  ],
+  "dialogue": [
+    "_generic",
+    "_story",
+    "ivy",
+    "ivy_romance",
+    "ivy_dark",
+    "ivy_mending",
+    "bree",
+    "jules",
+    "vivienne",
+    "rox",
+    "wren",
+    "hannah",
+    "remy"
+  ]
 }

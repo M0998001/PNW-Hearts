@@ -138,6 +138,8 @@ p { margin: 6px 0; }
 .dlg-bg, .dlg-cg { position: absolute; inset: 0; background-size: cover; background-position: center; }
 .dlg-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.1), rgba(0,0,0,.45)); }
 .dlg-cg { z-index: 1; }
+.dlg-cg[data-label]::after { content: 'CG · ' attr(data-label); position: absolute; top: calc(env(safe-area-inset-top) + 16px); left: 16px; font-size: 11px; color: rgba(255,255,255,.35); }
+.dlg.has-cg .dlg-stage { display: none; }
 .dlg-stage { position: absolute; left: 0; right: 0; bottom: 30%; top: calc(env(safe-area-inset-top) + 20px); display: flex; justify-content: center; align-items: flex-end; z-index: 2; pointer-events: none; }
 .dlg-portrait { display: flex; justify-content: center; align-items: flex-end; height: 100%; }
 .dlg-portrait.enter { animation: slideup .25s ease-out; }
@@ -151,6 +153,19 @@ p { margin: 6px 0; }
 .choice { text-align: left; padding: 13px 14px; border-radius: var(--radius-sm); background: rgba(255,255,255,.08); border: 1px solid var(--panel-border); font-size: 15px; }
 .choice:active { background: color-mix(in srgb, var(--accent) 30%, transparent); }
 .choice.locked { opacity: .5; } .choice .lock { display: block; font-size: 11px; color: var(--warn); margin-top: 2px; }
+
+/* text messages inside dialogue */
+.dlg-text.sms { background: rgba(124,198,184,.12); border: 1px solid rgba(124,198,184,.35); border-radius: 16px 16px 16px 4px; padding: 10px 12px; font-size: 16px; }
+.dlg-text.sms::before { content: "📱 "; }
+
+/* ---------- endings ---------- */
+.ending { position: absolute; inset: 0; z-index: 60; display: grid; place-items: center; padding: 24px; background: radial-gradient(circle at 50% 30%, #2a3b35, #070a09); animation: fadein .8s; }
+.ending.bad { background: radial-gradient(circle at 50% 30%, #3a1420, #070405); }
+.ending-card { max-width: 380px; text-align: center; }
+.ending-kind { letter-spacing: 4px; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+.ending.bad .ending-kind { color: var(--bad); }
+.ending h1 { font-size: 34px; margin-bottom: 14px; }
+.ending p { color: #cfd8d4; line-height: 1.6; }
 
 /* ---------- toasts ---------- */
 .toasts { position: fixed; z-index: 50; top: calc(env(safe-area-inset-top) + 64px); left: 12px; right: 12px; display: grid; gap: 6px; pointer-events: none; }

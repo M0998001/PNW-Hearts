@@ -15,7 +15,9 @@
       "art/characters/ivy/obsessive.png",
       "art/characters/ivy/crying.png",
       "art/characters/ivy/menacing.png",
-      "art/characters/ivy/gardening.png"
+      "art/characters/ivy/gardening.png",
+      "art/characters/ivy/journal.png",
+      "art/characters/ivy/calm.png"
     ],
     "bree": [
       "art/characters/bree/neutral.png",
@@ -136,6 +138,11 @@
       "art/npcs/walt/happy.png",
       "art/npcs/walt/annoyed.png",
       "art/npcs/walt/suspicious.png"
+    ],
+    "lorraine": [
+      "art/npcs/lorraine/neutral.png",
+      "art/npcs/lorraine/happy.png",
+      "art/npcs/lorraine/worried.png"
     ],
     "danny": [
       "art/npcs/danny/neutral.png",
@@ -327,5 +334,17 @@
     "art/ui/logo.png",
     "art/ui/title_bg.jpg",
     "art/ui/app_icon.png"
+  ],
+  "cg": [
+    "art/cg/ivy_greenhouse_kiss.jpg",
+    "art/cg/ivy_shrine.jpg",
+    "art/cg/ivy_lighthouse_crisis.jpg",
+    "art/cg/ivy_end_keeper.jpg",
+    "art/cg/ivy_end_pressed.jpg",
+    "art/cg/ivy_end_garden.jpg",
+    "art/cg/ivy_lighthouse_truth.jpg",
+    "art/cg/ivy_journal_fire.jpg",
+    "art/cg/ivy_end_perennial.jpg",
+    "art/cg/ivy_end_meadow.jpg"
   ]
 }

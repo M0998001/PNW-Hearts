@@ -37,8 +37,8 @@ export function playScene(scene, ctx = {}) {
       onVisual: v => {
         if (v.bg) setBg(bgEl, v.bg, isNight());
         if (v.cg !== undefined) {
-          if (v.cg) { cgEl.style.backgroundImage = `url("${ART.cg(v.cg)}")`; cgEl.classList.remove('hidden'); }
-          else cgEl.classList.add('hidden');
+          if (v.cg) { cgEl.style.backgroundImage = `url("${ART.cg(v.cg)}"), linear-gradient(160deg, #2a1f2b, #0d0a0e)`; delete cgEl.dataset.label; const probe = new Image(); probe.onerror = () => { cgEl.dataset.label = v.cg; }; probe.src = ART.cg(v.cg); cgEl.classList.remove('hidden'); ov.classList.add('has-cg'); }
+          else { cgEl.classList.add('hidden'); ov.classList.remove('has-cg'); }
         }
         if (v.show !== undefined) showPortrait(v.show, v.pose || 'neutral');
       },
@@ -65,7 +65,7 @@ export function playScene(scene, ctx = {}) {
         nameEl.textContent = name || '';
         nameEl.classList.toggle('hidden', !name);
         nameEl.style.setProperty('--c', isChar ? who(speaker)?.color || '#fff' : 'var(--accent)');
-        textEl.className = 'dlg-text ' + (speaker === 'narr' ? 'narr' : speaker === 'mc' ? 'mc' : '');
+        textEl.className = 'dlg-text ' + (speaker === 'narr' ? 'narr' : speaker === 'mc' ? 'mc' : '') + (r.style === 'text' ? ' sms' : '');
         textEl.innerHTML = esc(r.text);
         textEl.classList.remove('fade'); void textEl.offsetWidth; textEl.classList.add('fade');
         nextEl.classList.remove('hidden');

@@ -50,8 +50,8 @@ export async function loadData(base = 'data/') {
 
   const dlg = await Promise.all(index.dialogue.map(f => getJSON(`${base}dialogue/${f}.json`)));
   dlg.forEach(file => {
-    const owner = file.character;
     for (const sc of file.scenes || []) {
+      const owner = sc.for || file.character;
       sc.owner = owner;
       if (D.scenes[sc.id]) console.warn('Duplicate scene id', sc.id);
       D.scenes[sc.id] = sc;

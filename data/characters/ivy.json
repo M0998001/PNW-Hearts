@@ -13,51 +13,314 @@
   "background": "Ivy's father walked out when she was seven. Her mother, Rose, spiraled and died when Ivy was sixteen; officially an accident. Ivy moved in with her aunt Lorraine, who owns Thornbury Florals, and has worked there ever since. Lorraine is getting older and leaves Ivy alone with the shop more and more. Ivy keeps a pressed-flower journal for everyone she cares about. She has started one for you.",
   "arc": "Four stages. BLOOM (sweet and devoted), ROOT (she knows things she shouldn't: your schedule, your coworkers' names, what you ate), THORN (rivals get hurt: sabotage, threats, 'accidents'), and then one of two paths. WILT: the dark endings, including captivity and violence. MENDING: the player gets her to confront her mother's death and get real help (Wren is the key ally here). A rare, fragile, hard-earned happy ending.",
   "facts": [
-    { "tier": "stranger", "text": "Works at Thornbury Florals, her aunt's shop on Main Street." },
-    { "tier": "acquaintance", "text": "Knows the meaning of every flower. Assigns one to everyone she meets." },
-    { "tier": "friend", "text": "Her mother passed away when she was sixteen. She visits the grave every Saturday." },
-    { "tier": "close", "text": "Keeps a pressed-flower journal about the people she loves. You're in it." },
-    { "tier": "crush", "text": "Her locket holds a photo. She won't say whose." },
-    { "tier": "devoted", "text": "She knows your schedule better than you do." }
+    {
+      "tier": "stranger",
+      "text": "Works at Thornbury Florals, her aunt's shop on Main Street."
+    },
+    {
+      "tier": "acquaintance",
+      "text": "Knows the meaning of every flower. Assigns one to everyone she meets."
+    },
+    {
+      "tier": "friend",
+      "text": "Her mother passed away when she was sixteen. She visits the grave every Saturday."
+    },
+    {
+      "tier": "close",
+      "text": "Keeps a pressed-flower journal about the people she loves. You're in it."
+    },
+    {
+      "tier": "crush",
+      "text": "Her locket holds a photo. She won't say whose."
+    },
+    {
+      "tier": "devoted",
+      "text": "She knows your schedule better than you do."
+    },
+    {
+      "tier": "soulmate",
+      "text": "The photo in her locket is of you, taken the day you arrived in Echo Bay."
+    }
   ],
   "poses": [
-    { "id": "neutral", "desc": "Hands folded in front, soft polite smile." },
-    { "id": "happy", "desc": "Bright closed-eye smile, hands clasped near her cheek." },
-    { "id": "laugh", "desc": "Giggling behind her fingertips." },
-    { "id": "blush", "desc": "Pink cheeks, eyes averted, fiddling with her locket." },
-    { "id": "flirty", "desc": "Head tilted, looking up through her lashes, finger tracing her lip." },
-    { "id": "sad", "desc": "Glassy eyes, lip trembling, hugging herself." },
-    { "id": "angry", "desc": "Still smiling, but her eyes are cold; knuckles white around her shears." },
-    { "id": "surprised", "desc": "Wide eyes, hand to her mouth." },
-    { "id": "thinking", "desc": "Finger on her chin, gazing aside thoughtfully." },
-    { "id": "embarrassed", "desc": "Covering her face with both hands, peeking through fingers." },
-    { "id": "yandere", "desc": "Eyes dark and unfocused, pupils pinpricks, wide sweet smile, head tilted. The signature look. Faint shadow over the top half of her face." },
-    { "id": "obsessive", "desc": "Clutching a photo (or the pressed-flower journal) to her chest, flushed, breathing hard, eyes shining." },
-    { "id": "crying", "desc": "Tears streaming, mascara running, reaching out toward the viewer." },
-    { "id": "menacing", "desc": "Holding pruning shears loosely at her side, smiling, a few petals (or drops of something red) on her apron." },
-    { "id": "gardening", "desc": "Kneeling with an armful of flowers, looking up warmly. Good for shop scenes." }
+    {
+      "id": "neutral",
+      "desc": "Hands folded in front, soft polite smile."
+    },
+    {
+      "id": "happy",
+      "desc": "Bright closed-eye smile, hands clasped near her cheek."
+    },
+    {
+      "id": "laugh",
+      "desc": "Giggling behind her fingertips."
+    },
+    {
+      "id": "blush",
+      "desc": "Pink cheeks, eyes averted, fiddling with her locket."
+    },
+    {
+      "id": "flirty",
+      "desc": "Head tilted, looking up through her lashes, finger tracing her lip."
+    },
+    {
+      "id": "sad",
+      "desc": "Glassy eyes, lip trembling, hugging herself."
+    },
+    {
+      "id": "angry",
+      "desc": "Still smiling, but her eyes are cold; knuckles white around her shears."
+    },
+    {
+      "id": "surprised",
+      "desc": "Wide eyes, hand to her mouth."
+    },
+    {
+      "id": "thinking",
+      "desc": "Finger on her chin, gazing aside thoughtfully."
+    },
+    {
+      "id": "embarrassed",
+      "desc": "Covering her face with both hands, peeking through fingers."
+    },
+    {
+      "id": "yandere",
+      "desc": "Eyes dark and unfocused, pupils pinpricks, wide sweet smile, head tilted. The signature look. Faint shadow over the top half of her face."
+    },
+    {
+      "id": "obsessive",
+      "desc": "Clutching a photo (or the pressed-flower journal) to her chest, flushed, breathing hard, eyes shining."
+    },
+    {
+      "id": "crying",
+      "desc": "Tears streaming, mascara running, reaching out toward the viewer."
+    },
+    {
+      "id": "menacing",
+      "desc": "Holding pruning shears loosely at her side, smiling, a few petals (or drops of something red) on her apron."
+    },
+    {
+      "id": "gardening",
+      "desc": "Kneeling with an armful of flowers, looking up warmly. Good for shop scenes."
+    },
+    {
+      "id": "journal",
+      "desc": "Holding her pressed-flower journal open toward the viewer, a pressed sweet pea on the page, shy hopeful smile."
+    },
+    {
+      "id": "calm",
+      "desc": "Mending-era Ivy: hair loose with no flower crown, oversized sweater, a small tired but genuine smile, eyes clear."
+    }
   ],
   "schedule": {
-    "weekday": ["florist", "florist", "mainstreet", null],
-    "weekend": ["market", "cemetery", "lighthouse", null],
+    "weekday": [
+      "florist",
+      "florist",
+      "mainstreet",
+      null
+    ],
+    "weekend": [
+      "market",
+      "cemetery",
+      "lighthouse",
+      null
+    ],
     "notes": "Saturday afternoons she tends her mother's grave. At ROOT stage and beyond she starts appearing wherever the player is (follows), especially at night outside Driftwood."
   },
-  "follows": { "flag": "ivy.stage_root", "chance": 0.25 },
+  "follows": [
+    {
+      "when": {
+        "flag": "ivy.stage_root",
+        "notFlag": [
+          "ivy.mending",
+          "ivy.gone"
+        ]
+      },
+      "chance": 0.2
+    },
+    {
+      "when": {
+        "flag": "ivy.stage_thorn",
+        "notFlag": [
+          "ivy.mending",
+          "ivy.gone"
+        ]
+      },
+      "chance": 0.4
+    },
+    {
+      "when": {
+        "flag": "ivy.spurned",
+        "notFlag": [
+          "ivy.mending",
+          "ivy.gone"
+        ]
+      },
+      "chance": 0.5
+    }
+  ],
   "gifts": {
-    "loves": ["romantic", "flowers"],
-    "likes": ["sweet", "cute", "cozy", "book"],
-    "dislikes": ["alcohol", "junk", "edgy"],
+    "loves": [
+      "romantic",
+      "flowers"
+    ],
+    "likes": [
+      "sweet",
+      "cute",
+      "cozy",
+      "book"
+    ],
+    "dislikes": [
+      "alcohol",
+      "junk",
+      "edgy"
+    ],
     "hates": [],
-    "itemLoves": ["roses", "succulent"],
-    "itemHates": ["perfume", "black_dahlias"],
+    "itemLoves": [
+      "roses",
+      "succulent"
+    ],
+    "itemHates": [
+      "perfume",
+      "black_dahlias"
+    ],
     "notes": "Hates perfume (it smells like another woman). Black dahlias mean betrayal in her flower language; giving them is a disaster."
   },
-  "dates": { "loves": ["lighthouse", "home"], "likes": ["beach", "cafe", "cemetery"], "dislikes": ["bar", "boardwalk"] },
-  "statAppeal": ["charm", "creativity"],
+  "dates": {
+    "loves": [
+      "lighthouse",
+      "home"
+    ],
+    "likes": [
+      "beach",
+      "cafe",
+      "cemetery"
+    ],
+    "dislikes": [
+      "bar",
+      "boardwalk"
+    ]
+  },
+  "statAppeal": [
+    "charm",
+    "creativity"
+  ],
   "poly": {
     "difficulty": 95,
     "summary": "Hardest in the game. Ivy can only accept a polycule if she comes to see the others as hers too: the 'Garden' path. It is deeply unsettling unless the MENDING arc is complete. Every rival she dislikes raises the danger.",
     "notes": "Discovery while secret is catastrophic: jealousy spikes double and advances her yandere stage. If she discovers a partner she rates as a threat (Hannah, Vivienne, Rox), that partner gets targeted."
   },
-  "jealousyMultiplier": 2.0
+  "jealousyMultiplier": 2.0,
+  "onWitness": [
+    {
+      "when": {
+        "flag": "ivy.mending"
+      },
+      "fx": {
+        "jealousy": 2
+      }
+    },
+    {
+      "when": {
+        "tierMin": "friend"
+      },
+      "fx": {
+        "add": {
+          "ivy.obsession": 4
+        },
+        "jealousy": 6
+      },
+      "queue": "witness",
+      "note": "The back of your neck prickles. Someone is watching you and {other}."
+    }
+  ],
+  "daily": [
+    {
+      "when": {
+        "status": "dating",
+        "notFlag": [
+          "ivy.mending",
+          "ivy.gone"
+        ]
+      },
+      "fx": {
+        "add": {
+          "ivy.obsession": 1
+        }
+      }
+    },
+    {
+      "when": {
+        "tierMin": "close",
+        "unseenDays": 3,
+        "notFlag": [
+          "ivy.mending",
+          "ivy.gone"
+        ]
+      },
+      "fx": {
+        "add": {
+          "ivy.obsession": 3
+        }
+      }
+    },
+    {
+      "when": {
+        "status": "dating",
+        "partnersMin": 2,
+        "notFlag": [
+          "ivy.mending",
+          "ivy.gone"
+        ]
+      },
+      "fx": {
+        "add": {
+          "ivy.obsession": 2
+        }
+      }
+    },
+    {
+      "when": {
+        "flag": "ivy.spurned",
+        "notFlag": [
+          "ivy.mending",
+          "ivy.gone"
+        ]
+      },
+      "fx": {
+        "add": {
+          "ivy.obsession": 3
+        }
+      }
+    },
+    {
+      "when": {
+        "flag": "ivy.mending"
+      },
+      "fx": {
+        "add": {
+          "ivy.obsession": -2,
+          "ivy.stability": 1
+        }
+      }
+    }
+  ],
+  "meters": [
+    {
+      "var": "ivy.obsession",
+      "label": "Obsession",
+      "color": "#c2185b",
+      "hiddenUntil": {
+        "flag": "ivy.stage_root"
+      }
+    },
+    {
+      "var": "ivy.stability",
+      "label": "Healing",
+      "color": "#8fd694",
+      "hiddenUntil": {
+        "flag": "ivy.journal_found"
+      }
+    }
+  ]
 }

@@ -41,9 +41,10 @@ async function after() {
   busy = true;
   try {
     showNotes();
-    let sc;
-    while ((sc = pendingStoryScene())) { markStoryPlayed(sc); await playScene(sc, {}); }
+    let p;
+    while (!G.s.pendingEnding && (p = pendingStoryScene())) { markStoryPlayed(p.sc); await playScene(p.sc, p.ctx); }
   } finally { busy = false; }
+  if (G.s.pendingEnding) return showEnding(G.s.pendingEnding);
   saveGame('auto'); // autosave after every action: iOS can kill background tabs at any time
   render();
 }
@@ -54,6 +55,36 @@ async function run(fn) {
   try { await fn(); } catch (e) { console.error(e); toast('Something went wrong: ' + e.message, 'bad'); }
   finally { busy = false; }
   after();
+}
+
+// ---------- endings ----------
+const ENDKEY = 'pnwh.endings';
+export function endingsFound() { try { return JSON.parse(localStorage.getItem(ENDKEY)) || {}; } catch { return {}; } }
+
+function showEnding(e) {
+  const found = endingsFound();
+  found[e.id] = { title: e.title, kind: e.kind, char: e.char, at: Date.now() };
+  try { localStorage.setItem(ENDKEY, JSON.stringify(found)); } catch {}
+  const bad = e.kind === 'bad';
+  const ov = el(`<div class="ending ${esc(e.kind)}">
+    <div class="ending-card">
+      <div class="ending-kind">${bad ? 'BAD ENDING' : e.kind === 'good' ? 'ENDING' : 'ENDING'}</div>
+      <h1>${esc(e.title)}</h1>
+      <p>${esc(e.text || '')}</p>
+      <p class="tiny muted">Endings found: ${Object.keys(found).length}</p>
+      ${bad
+        ? '<button class="btn wide" data-e="load">Load last autosave</button><button class="btn wide ghost" data-e="title">Title screen</button>'
+        : '<button class="btn wide" data-e="continue">Keep living in Echo Bay</button><button class="btn wide ghost" data-e="title">Title screen</button>'}
+    </div></div>`);
+  document.getElementById('app').appendChild(ov);
+  ov.addEventListener('click', ev => {
+    const a = ev.target.closest('[data-e]')?.dataset.e;
+    if (!a) return;
+    ov.remove();
+    if (a === 'title') { if (!bad) { G.s.pendingEnding = null; saveGame('auto'); } return onQuit(); }
+    if (a === 'load') { loadGame('auto'); G.s.pendingEnding = null; tab = 'here'; return after(); }
+    G.s.pendingEnding = null; saveGame('auto'); render();
+  });
 }
 
 // ---------- rendering ----------
@@ -264,6 +295,7 @@ function phSaves() {
     return `<div class="save-row"><div><b>${label}</b><div class="tiny muted">${m ? `${esc(m.name)} · Day ${m.day} · $${m.money} · ${new Date(m.at).toLocaleString()}` : 'Empty'}</div></div>
       <div class="row gap">${slot !== 'auto' ? `<button class="btn small" data-act="save" data-id="${slot}">Save</button>` : ''}${m ? `<button class="btn small ghost" data-act="load" data-id="${slot}">Load</button>` : ''}</div></div>`;
   }).join('')}<p class="tiny muted">The game autosaves after everything you do. Saves live in this browser on this device. Add the game to your Home Screen for the best experience.</p></section>
+  <section class="card"><h3>Endings found</h3>${Object.values(endingsFound()).map(e => `<div class="kv"><span>${esc(e.title)}</span><b class="${e.kind === 'bad' ? 'warn' : 'good'}">${e.kind === 'bad' ? 'Bad' : 'Ending'}</b></div>`).join('') || '<p class="muted tiny">None yet.</p>'}</section>
   <section class="card"><button class="btn wide ghost" data-act="quitgame">Quit to title</button></section>`;
 }
 
@@ -366,8 +398,8 @@ function openCharMenu(id) {
 function interact(id, o) {
   const ctx = { char: id };
   switch (o) {
-    case 'talk': return run(async () => { R.doTalk(id); await playScene(pickScene(id, 'talk', ctx), ctx); });
-    case 'flirt': return run(async () => { const r = R.doFlirt(id); await playScene(pickScene(id, 'flirt_' + r, ctx), ctx); });
+    case 'talk': return run(async () => { R.doTalk(id); await playScene(pickScene(id, 'talk', ctx), ctx); R.witness(id); });
+    case 'flirt': return run(async () => { const r = R.doFlirt(id); await playScene(pickScene(id, 'flirt_' + r, ctx), ctx); R.witness(id); });
     case 'gift': return openGiftPicker(id);
     case 'date': return openDatePicker(id);
     case 'askout': return run(async () => { const r = R.doAskOut(id); await playScene(pickScene(id, 'askout_' + r, ctx), ctx); });
@@ -407,6 +439,7 @@ function openDatePicker(id) {
       if (!r.ok) return toast(r.why, 'warn');
       const ctx = { char: id, venue: v, result: r.result, vars: { venue: v } };
       await playScene(pickScene(id, 'date', ctx), ctx);
+      R.witness(id);
     });
   });
 }
@@ -420,5 +453,6 @@ function openProfile(id) {
     <p><i>${esc(ch.tagline)}</i></p>
     <h3>What you know</h3><ul class="facts">${facts}</ul>
     <div class="kv"><span>Right now</span><b>${where ? esc(D.loc[where].name) : 'Unknown'}</b></div>
+    ${(ch.meters || []).filter(m => L.check(m.hiddenUntil, { char: id })).map(m => `<div class="stat"><div class="stat-top"><span>${esc(m.label)}</span><b>${Math.round(L.getVar(m.var))}</b></div><div class="bar"><div class="bar-fill" style="width:${L.getVar(m.var)}%;background:${m.color}"></div></div></div>`).join('')}
     ${c.status === 'dating' ? `<div class="kv"><span>Poly</span><b>${c.polyOK ? 'Open 💞' : 'Not discussed'}</b></div><div class="kv"><span>Jealousy</span><b>${Math.round(c.jealousy)}</b></div>` : ''}`);
 }

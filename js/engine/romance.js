@@ -1,7 +1,7 @@
 // Affection, dating, gifts, dates, jealousy, secret-discovery and polyamory.
 import { D, pairKey } from './data.js';
 import { G } from './state.js';
-import { clamp, rand, note, statVal, comfort, furnitureBonus, check, tierOf, tierIdx, addEnergy, itemCount, addItem, advance } from './logic.js';
+import { clamp, rand, note, statVal, comfort, furnitureBonus, check, tierOf, tierIdx, addEnergy, itemCount, addItem, advance, apply, charsAt } from './logic.js';
 
 const cfg = () => D.config;
 const C = id => G.s.chars[id];
@@ -206,6 +206,23 @@ export function doExclusive(id) {
   note(`You and ${D.chars[id].short} are exclusive.`, 'great');
 }
 
+// ---------- witnesses ----------
+/** Someone present at your location sees you being close with `target`. Data: "onWitness": { when, fx, queue }. */
+export function witness(target) {
+  const s = G.s;
+  for (const y of charsAt(s.location)) {
+    if (y === target || !C(y).met || C(y).daily.witnessed) continue;
+    const ctx = { char: y, vars: { other: target } };
+    const rule = [].concat(D.chars[y].onWitness || []).find(r => check(r.when, ctx));
+    if (C(y).status === 'dating' && C(target).status === 'dating' && !C(y).polyOK && !C(y).knows.includes(target)) { C(y).daily.witnessed = true; discover(y, target); continue; }
+    if (!rule) continue;
+    C(y).daily.witnessed = true;
+    apply(rule.fx, ctx);
+    if (rule.queue) s.queue.push({ char: y, scene: rule.queue, vars: { other: target } });
+    if (rule.note) note(rule.note.replace('{other}', D.chars[target].short), 'warn');
+  }
+}
+
 // ---------- discovery & jealousy ----------
 /** Being seen on a public date with `id` can tip off secret partners. */
 function publicSighting(id, p) {
@@ -238,6 +255,15 @@ export function dailyRomanceTick() {
       c.jealousy = clamp(c.jealousy + growth * (D.chars[id].jealousyMultiplier ?? 1) - r.jealousyDecayPerDay, 0, 100);
       if (c.jealousy >= 70 && !s.queue.some(q => q.char === id && q.scene === 'jealous')) s.queue.push({ char: id, scene: 'jealous' });
     } else c.jealousy = Math.max(0, c.jealousy - r.jealousyDecayPerDay);
+  }
+  // per-character daily rules (data: "daily": [{ when, fx, queue }])
+  for (const id of D.romanceIds) {
+    if (!C(id).met) continue;
+    for (const rule of D.chars[id].daily || []) {
+      if (!check(rule.when, { char: id })) continue;
+      apply(rule.fx, { char: id });
+      if (rule.queue && !s.queue.some(q => q.char === id && q.scene === rule.queue)) s.queue.push({ char: id, scene: rule.queue });
+    }
   }
   // background chance of secrets coming out
   for (const [p, q] of secretPairs()) if (rand() < r.secretDiscoveryBase) discover(p, q);

@@ -153,15 +153,21 @@ export function charLocation(id, day = G.s.day, slot = G.s.slot) {
   const c = D.chars[id];
   if (!c) return null;
   const s = G.s;
-  // stalker-style followers (e.g. Ivy at ROOT stage)
-  if (c.follows && check(c.follows.flag ? { flag: c.follows.flag } : {}, { char: id }) &&
-      s.location !== 'home' && hash01('follow', id, day, slot) < c.follows.chance) return s.location;
+  if (isAway(id, day)) return null;
+  // stalker-style followers (e.g. Ivy at ROOT stage): highest matching chance wins
+  if (c.follows && s.location !== 'home' && day === s.day && slot === s.slot) {
+    const chance = Math.max(0, ...[].concat(c.follows).filter(f => check(f.when, { char: id })).map(f => f.chance));
+    if (chance && hash01('follow', id, day, slot, s.location) < chance) return s.location;
+  }
   const sched = c.schedule || {};
   const row = sched[weekdayName(day)] || (isWeekend(day) ? sched.weekend : sched.weekday) || [];
   let v = row[slot] ?? null;
   if (Array.isArray(v)) v = v[Math.floor(hash01(id, day, slot) * v.length)];
   return v;
 }
+
+export function isAway(id, day = G.s.day) { return (G.s.away[id] || 0) > day; }
+export const getVar = k => G.s.vars[k] || 0;
 
 export function charsAt(locId) {
   return D.romanceIds.filter(id => charLocation(id) === locId);
@@ -331,6 +337,11 @@ export function check(c, ctx = {}) {
       case 'result': if (!toArr(v).includes(ctx.result)) return false; break;
       case 'harmonyMin': for (const [pk, n] of Object.entries(v)) { const [a, b] = pk.split('|'); if (R.affinity(a, b) < n) return false; } break;
       case 'chance': if (rand() >= v) return false; break;
+      case 'giftItem': if (!toArr(v).includes(ctx.vars?.item)) return false; break;
+      case 'var': for (const [vk, n] of Object.entries(v)) if (getVar(vk) < n) return false; break;
+      case 'varMax': for (const [vk, n] of Object.entries(v)) if (getVar(vk) > n) return false; break;
+      case 'unseenDays': if (s.day - (cs?.lastSeen ?? 0) < v) return false; break;
+      case 'away': if (toArr(v).some(x => !isAway(x)) ) return false; break;
       default: console.warn('Unknown condition key', k);
     }
   }
@@ -380,12 +391,19 @@ export function apply(fx, ctx = {}) {
       case 'polyOK': if (ctx.char) { s.chars[ctx.char].polyOK = !!v; if (v) s.chars[ctx.char].knows = R.partners().filter(p => p !== ctx.char); } break;
       case 'forget': if (ctx.char) { const c = s.chars[ctx.char]; c.knows = c.knows.filter(x => x !== resolveId(v, ctx)); } break;
       case 'exclusive': s.exclusive = v ? ctx.char : null; break;
-      case 'queue': toArr(v).forEach(q => s.queue.push(typeof q === 'string' ? { char: ctx.char, scene: q } : q)); break;
+      case 'queue': toArr(v).forEach(q => {
+        const item = typeof q === 'string' ? { char: ctx.char, scene: q } : q;
+        if (!s.queue.some(x => x.char === item.char && x.scene === item.scene)) s.queue.push(item);
+      }); break;
       case 'move': s.location = v; break;
       case 'time': advance(v); break;
       case 'perf': for (const [j, n] of Object.entries(v)) if (s.jobs[j]) s.jobs[j].perf = clamp(s.jobs[j].perf + n, 0, 100); break;
       case 'chance': if (rand() < v.p) apply(v.fx, ctx); break;
       case 'note': note(v); break;
+      case 'add': for (const [vk, n] of Object.entries(v)) s.vars[vk] = clamp((s.vars[vk] || 0) + n, 0, 100); break;
+      case 'set': for (const [vk, n] of Object.entries(v)) s.vars[vk] = n; break;
+      case 'away': for (const [id, n] of Object.entries(v)) s.away[resolveId(id, ctx)] = s.day + n; break;
+      case 'ending': s.pendingEnding = v; break;
       default: console.warn('Unknown effect key', k);
     }
   }

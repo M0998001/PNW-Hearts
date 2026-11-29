@@ -1,0 +1,289 @@
+{
+  "character": "ivy",
+  "about": "Ivy Marlowe: the MENDING path. Allies (Lorraine, Wren, Hannah), the truth about Gull Point, therapy, making amends to the people she hurt, and the good endings: Perennial (monogamous), Wildflower Meadow (polyamorous), Evergreen (friendship). Scenes with \"for\" belong to another character's event pool.",
+  "scenes": [
+    {"id": "ivy_m_lorraine", "pool": "event", "priority": 6, "once": true, "when": {"flag": "ivy.journal_found", "notFlag": ["ivy.mending", "ivy.gone"]}, "script": [
+      {"bg": "florist"},
+      {"say": "Ivy isn't at the counter. Instead, an older woman with a silver bob and gardening gloves tucked in her apron waves you into the back room.", "who": "narr"},
+      {"show": "lorraine", "pose": "worried"},
+      {"say": "You're {player}. I'm Lorraine. Her aunt. She told me you saw the... room. That you didn't run.", "who": "lorraine", "pose": "worried"},
+      {"say": "Her mother, my sister Rose, was sick for a long time. The kind of sick nobody in this town talked about. Highs and lows. More lows, near the end.", "who": "lorraine", "pose": "neutral"},
+      {"say": "Ivy was the one who took care of her. From eleven years old. Then Rose went up to Gull Point one night, and Ivy followed her, and only Ivy came home.", "who": "lorraine", "pose": "worried"},
+      {"say": "I should have gotten that girl help seven years ago. I told myself she was fine because she smiled. She always smiles.", "who": "lorraine", "pose": "neutral"},
+      { "choice": [
+        {"text": "It's not too late.", "fx": {"add": {"ivy.stability": 6}}},
+        {"text": "Why didn't you?", "fx": {"add": {"ivy.stability": 4}}}
+      ] },
+      {"say": "Because I was afraid of what I'd find. Don't make my mistake. Don't look away from her.", "who": "lorraine", "pose": "worried", "fx": {"flag": "ivy.lorraine_talk"}},
+      {"show": null}
+    ]},
+
+    {"id": "ivy_m_wren", "for": "wren", "pool": "event", "priority": 6, "once": true, "when": [{"met": true, "tierMin": "acquaintance"}, {"flag": "ivy.journal_found", "notFlag": ["ivy.wren_ally", "ivy.mending", "ivy.gone"]}], "script": [
+      {"say": "Wren is waiting for you outside Hollow Moon, smoking a clove cigarette she isn't really smoking.", "who": "narr"},
+      {"say": "You're the one the florist's obsessed with. Don't look so surprised. It's a small town and I read graveyards for fun.", "pose": "deadpan"},
+      {"say": "Every Saturday for seven years she's brought peonies to her mother's grave. I'm there every Saturday too. My brother's stone faces the same cliff.", "pose": "thinking"},
+      {"say": "They both went off Gull Point. Different years. Same rocks. I've never said a word to her. I always figured she'd rather be left alone.", "pose": "sad"},
+      { "choice": [
+        {"text": "I don't think being left alone has ever helped her.", "fx": {"aff": 2, "add": {"ivy.stability": 8}}, "go": "help"},
+        {"text": "Would you talk to her?", "fx": {"aff": 1, "add": {"ivy.stability": 6}}, "go": "help"}
+      ] },
+      {"label": "help"},
+      {"say": "...Yeah. Okay. Bring her to the cemetery. Saturday, afternoon. I'll be the one in black.", "pose": "smirk"},
+      {"say": "That's everyone in the cemetery, Wren.", "who": "mc"},
+      {"say": "Then I'll be the one who isn't dead.", "pose": "deadpan", "fx": {"flag": "ivy.wren_ally"}}
+    ]},
+
+    {"id": "ivy_m_cemetery", "pool": "event", "priority": 7, "once": true, "when": {"flag": "ivy.wren_ally", "notFlag": ["ivy.opened_up", "ivy.gone"], "location": "cemetery"}, "script": [
+      {"bg": "cemetery"},
+      {"say": "Ivy is kneeling at her mother's grave, tending the peonies. Two rows over, Wren is sitting cross-legged in front of a stone that faces the sea.", "who": "narr"},
+      {"say": "Ivy sees her. Wren lifts a hand. For a long moment neither of them moves.", "who": "narr"},
+      {"show": "wren", "pose": "neutral"},
+      {"say": "Felix Castellano. My twin. Fifteen. Gull Point.", "who": "wren", "pose": "sad"},
+      {"say": "I've seen you here every Saturday. I always wanted to ask if you blame yourself too. I figured it was rude.", "who": "wren", "pose": "deadpan"},
+      {"show": null},
+      {"say": "Ivy's shears slip out of her hand into the grass.", "who": "narr"},
+      {"say": "Every day. Every single day.", "pose": "crying"},
+      {"show": "wren", "pose": "sad"},
+      {"say": "Yeah. Me too. It's exhausting, right?", "who": "wren", "pose": "sad"},
+      {"show": null},
+      {"say": "Ivy laughs, wet and startled, and then she's crying, and Wren is sitting beside her, not touching her, just there.", "who": "narr"},
+      {"say": "You give them space. When you come back an hour later, they're sharing Wren's thermos and arguing about whether dahlias are tacky.", "who": "narr", "fx": {"flag": "ivy.opened_up", "add": {"ivy.stability": 15}, "harmony": {"ivy|wren": 20}}}
+    ]},
+
+    {"id": "ivy_m_opened_alt", "pool": "event", "priority": 6, "once": true, "when": [{"flag": "ivy.lorraine_talk", "notFlag": ["ivy.opened_up", "ivy.gone"]}, {"var": {"ivy.stability": 45}}], "script": [
+      {"say": "Ivy closes the shop early and sits with you on the back step, watching rain fill the watering cans.", "who": "narr"},
+      {"say": "Aunt Lorraine told you about Mom. I know she did. She looks guilty every time she sees you.", "pose": "sad"},
+      {"say": "I've never told anyone what happened. Not the police, not Lorraine. I want to tell you. But not here.", "pose": "neutral"},
+      {"say": "Meet me at Gull Point. When you're ready. I'll know.", "pose": "sad", "fx": {"flag": "ivy.opened_up", "add": {"ivy.stability": 8}}}
+    ]},
+
+    {"id": "ivy_m_truth", "pool": "event", "priority": 7, "once": true, "when": {"flag": "ivy.opened_up", "notFlag": ["ivy.truth", "ivy.gone"], "location": "lighthouse"}, "script": [
+      {"bg": "lighthouse"},
+      {"say": "Ivy is waiting at the foot of the lighthouse. She takes your hand, and you climb the spiral stairs together to the gallery.", "who": "narr"},
+      {"cg": "ivy_lighthouse_truth"},
+      {"say": "Mom stopped taking her medicine that winter. She said it made the colors go away. She said she wanted to see the light up close.", "pose": "sad"},
+      {"say": "I woke up and she was gone, and I just knew. I ran all the way here in my nightgown. Barefoot. She was standing right there, on the wrong side of the railing.", "pose": "sad"},
+      {"say": "I grabbed her sleeve. I had her. I had her. And she looked at me and she said, 'Let go, baby.'", "pose": "crying"},
+      {"say": "And I don't know. I don't know if I let go or if the fabric tore or if she pulled. I've been trying to remember for seven years.", "pose": "crying"},
+      {"say": "So I decided I'd never let go of anything ever again.", "pose": "crying"},
+      { "choice": [
+        {"text": "You were sixteen. It wasn't your fault.", "fx": {"aff": 4, "add": {"ivy.stability": 12}}},
+        {"text": "Hold her, and say nothing at all.", "fx": {"aff": 5, "add": {"ivy.stability": 10}}},
+        {"text": "Holding on so tight is hurting you, and the people around you.", "fx": {"aff": 2, "add": {"ivy.stability": 15}}}
+      ] },
+      {"cg": null},
+      {"say": "The light turns above you. Ivy cries until she's empty. Then she wipes her face on her sleeve, the way a kid would.", "who": "narr"},
+      {"say": "I want to get better. Not for you. Well, a little for you. Mostly for the girl on the stairs in the nightgown.", "pose": "sad", "fx": {"flag": "ivy.truth"}}
+    ]},
+
+    {"id": "ivy_m_therapy", "pool": "event", "priority": 8, "once": true, "when": {"flag": "ivy.truth", "notFlag": ["ivy.mending", "ivy.gone"]}, "script": [
+      {"bg": "florist"},
+      {"say": "Ivy is waiting with a cardboard box. Her pressed-flower journal is on top.", "who": "narr"},
+      {"if": {"char": "hannah", "met": true}, "go": "hannah"},
+      {"say": "Aunt Lorraine found a therapist in Coos Bay. Dr. Adeyemi. She specializes in grief, and in... the other stuff. Attachment. The holding-on.", "pose": "calm"},
+      {"go": "box"},
+      {"label": "hannah"},
+      {"say": "Hannah helped me find a therapist. Through her nursing program. Can you believe that? After everything I... she just helped. She said that's what neighbors do.", "pose": "sad", "fx": {"harmony": {"ivy|hannah": 15}}},
+      {"say": "Dr. Adeyemi, in Coos Bay. Grief, and the other stuff. Attachment. The holding-on.", "pose": "calm"},
+      {"label": "box"},
+      {"say": "Dr. Adeyemi says I should decide what to do with the journal. And the room. I decided. Will you help me?", "pose": "journal"},
+      {"bg": "beach"},
+      {"cg": "ivy_journal_fire"},
+      {"say": "That night you build a fire on Echo Bay Beach. Ivy feeds the journal in a page at a time: the photos, the receipts, the schedules. The pressed flowers flare up bright and then they're gone.", "who": "narr"},
+      {"say": "She keeps one page. Her mother's peony. She puts it in her pocket.", "who": "narr"},
+      {"say": "It's okay if this one stays. Remembering isn't the same as keeping.", "pose": "calm"},
+      {"cg": null},
+      {"if": {"status": "dating"}, "go": "dating"},
+      {"say": "I don't know what we are. I don't think I should figure that out right now. Can we just be... us, while I learn how to be me?", "pose": "calm"},
+      {"go": "end"},
+      {"label": "dating"},
+      {"say": "I want to stay with you. But I want it to be a choice you make every day, not a promise I squeeze out of you. Okay?", "pose": "calm"},
+      {"label": "end"},
+      { "choice": [
+        {"text": "Okay. I'm proud of you, Ivy.", "fx": {"aff": 4}},
+        {"text": "Take her hand and watch the fire die down.", "fx": {"aff": 4}}
+      ] },
+      {"say": "From now on, Ivy is in therapy every Thursday. Some days are good. Some days are very bad. But she's trying, and she isn't trying alone.", "who": "narr", "fx": {"flag": "ivy.mending", "unflag": ["ivy.spurned", "ivy.garden"], "add": {"ivy.obsession": -20, "ivy.stability": 10}, "jealousy": -50}}
+    ]},
+
+    {"id": "ivy_m_relapse", "pool": "event", "priority": 5, "once": true, "when": [{"flag": "ivy.mending"}, {"varMax": {"ivy.stability": 70}}, {"dayMin": 1}], "script": [
+      {"say": "Ivy won't look at you. Her hands are shaking around a mug of tea she isn't drinking.", "who": "narr"},
+      {"say": "I did something. Last night. I walked past your building four times. I didn't go in. I didn't text. But I stood there for an hour.", "pose": "sad"},
+      {"say": "I'm telling you because Dr. Adeyemi says secrets are where the bad part grows. So. That's the secret. I'm so sorry.", "pose": "crying"},
+      { "choice": [
+        {"text": "Thank you for telling me. One bad night doesn't erase the work.", "fx": {"aff": 3, "add": {"ivy.stability": 8}}},
+        {"text": "Ivy, that scares me. But I'm glad you told me.", "fx": {"aff": 1, "add": {"ivy.stability": 6}}},
+        {"text": "I thought you were getting better.", "fx": {"aff": -2, "add": {"ivy.stability": -4, "ivy.obsession": 4}}}
+      ] },
+      {"say": "Healing isn't a straight line, she says she's been told. It's more like a vine. It goes sideways sometimes. But it keeps climbing.", "who": "narr"}
+    ]},
+
+    {"id": "ivy_m_amends", "pool": "event", "priority": 5, "once": true, "when": [{"flag": "ivy.mending"}, {"var": {"ivy.stability": 55}}, {"any": [{"flag": "ivy.hurt_hannah"}, {"flag": "ivy.hurt_vivienne"}, {"flag": "ivy.hurt_rox"}, {"flag": "ivy.hurt_bree"}, {"flag": "ivy.hurt_jules"}, {"flag": "ivy.hurt_remy"}, {"flag": "ivy.hurt_wren"}]}], "script": [
+      {"say": "Ivy has a list. It's written on plain notebook paper, not pressed between flowers.", "who": "narr"},
+      {"say": "Amends. Dr. Adeyemi says I can't make anyone forgive me. But I can tell the truth and offer to make it right. Will you come with me? You don't have to talk.", "pose": "calm"},
+      {"if": {"flag": "ivy.hurt_hannah"}, "go": "h"},
+      {"label": "h_done"},
+      {"if": {"flag": "ivy.hurt_vivienne"}, "go": "v"},
+      {"label": "v_done"},
+      {"if": {"flag": "ivy.hurt_rox"}, "go": "r"},
+      {"label": "r_done"},
+      {"if": {"flag": "ivy.hurt_bree"}, "go": "b"},
+      {"label": "b_done"},
+      {"if": {"flag": "ivy.hurt_jules"}, "go": "j"},
+      {"label": "j_done"},
+      {"if": {"flag": "ivy.hurt_remy"}, "go": "re"},
+      {"label": "re_done"},
+      {"go": "fin"},
+      {"label": "h"},
+      {"show": "hannah", "pose": "worried"},
+      {"say": "Ivy confesses to Hannah, about the lilies and the stairs. Hannah's hand goes to the wrist that's still a little stiff.", "who": "narr"},
+      {"say": "...I'm going to need a while. But I know what it's like to watch someone you love get sick and not be able to stop it. I'm not going to pretend I don't get it a little.", "who": "hannah", "pose": "sad", "fx": {"harmony": {"ivy|hannah": 15}}},
+      {"show": null},
+      {"go": "h_done"},
+      {"label": "v"},
+      {"show": "vivienne", "pose": "angry"},
+      {"say": "You poisoned me. At my own gala. In front of my father's investors.", "who": "vivienne", "pose": "angry"},
+      {"say": "...I'll admit the arrangements were exquisite. I'm not pressing charges because my father would enjoy it too much. Don't ever do my flowers again.", "who": "vivienne", "pose": "disgusted", "fx": {"harmony": {"ivy|vivienne": 10}}},
+      {"show": null},
+      {"go": "v_done"},
+      {"label": "r"},
+      {"show": "rox", "pose": "threatening"},
+      {"say": "You got me locked up. You know what that does to someone with my record?", "who": "rox", "pose": "threatening"},
+      {"say": "Ivy doesn't flinch. She hands Rox an envelope: a signed statement to Sheriff Tate, recanting the tip and admitting she made it out of jealousy.", "who": "narr"},
+      {"say": "...Huh. That's actually useful. Doesn't mean I like you, Petals.", "who": "rox", "pose": "smirk", "fx": {"harmony": {"ivy|rox": 15}}},
+      {"show": null},
+      {"go": "r_done"},
+      {"label": "b"},
+      {"show": "bree", "pose": "with_pancake"},
+      {"say": "Pancake growls the second he sees Ivy. Ivy kneels anyway, a respectful distance away, and apologizes to the dog first.", "who": "narr"},
+      {"say": "Oh my gosh, you said sorry to Pancake first. That's so... okay. Okay. I forgive you. Pancake's still thinking about it.", "who": "bree", "pose": "sad", "fx": {"harmony": {"ivy|bree": 20}}},
+      {"show": null},
+      {"go": "b_done"},
+      {"label": "j"},
+      {"show": "jules", "pose": "neutral"},
+      {"say": "Ivy hands Jules a hard drive. She spent a month's pay at a data recovery place in Portland. Eighty percent of 'Driftwood' is on it.", "who": "narr"},
+      {"say": "...I'm still never letting you in my house. But I'll put you in the credits. As 'Plant Lady.'", "who": "jules", "pose": "smirk", "fx": {"harmony": {"ivy|jules": 15}}},
+      {"show": null},
+      {"go": "j_done"},
+      {"label": "re"},
+      {"show": "remy", "pose": "angry"},
+      {"say": "Ivy offers to help Remy rebuild the gown, bead by bead, every night after closing. It takes three weeks.", "who": "narr"},
+      {"say": "Ugh. Your beading is perfect. I hate that your beading is perfect. Fine. You're forgiven. Partially. Seventy percent.", "who": "remy", "pose": "pouty", "fx": {"harmony": {"ivy|remy": 15}}},
+      {"show": null},
+      {"go": "re_done"},
+      {"label": "fin"},
+      {"say": "On the walk home, Ivy is quiet. But it's a different kind of quiet: lighter.", "who": "narr"},
+      {"say": "I thought saying sorry would feel like losing. It felt like putting something down.", "pose": "calm", "fx": {"add": {"ivy.stability": 10}, "aff": 3}}
+    ]},
+
+    {"id": "ivy_m_hannah_forgive", "for": "hannah", "pool": "event", "priority": 4, "once": true, "when": [{"met": true}, {"flag": ["ivy.mending", "ivy.hurt_hannah"], "seen": "ivy_m_amends"}], "script": [
+      {"say": "Hannah catches you in the hallway with a plate of cookies.", "who": "narr"},
+      {"say": "Ivy and I got coffee. On purpose. It was weird. Then it was less weird.", "pose": "thinking"},
+      {"say": "She told me she used to stand outside your building. I told her I used to stand outside my mom's bedroom door at night and listen to make sure she was still breathing.", "pose": "sad"},
+      {"say": "I think we're both just people who got really scared really young. I'm not saying we're friends. I'm saying I get it.", "pose": "neutral", "fx": {"aff": 3, "harmony": {"ivy|hannah": 10}}}
+    ]},
+
+    {"id": "ivy_m_shop", "pool": "event", "priority": 4, "once": true, "when": [{"flag": "ivy.mending"}, {"var": {"ivy.stability": 70}}, {"tierMin": "close"}], "script": [
+      {"bg": "florist"},
+      {"show": "lorraine", "pose": "happy"},
+      {"say": "I'm retiring. Arizona. My knees have earned it. And I'm leaving the shop to this one.", "who": "lorraine", "pose": "happy"},
+      {"show": null},
+      {"say": "Ivy holds up a hand-painted sign. Green letters on a white board.", "who": "narr"},
+      {"if": {"flag": "ivy.named_perennial"}, "go": "yours"},
+      {"say": "PERENNIAL. Because they come back. Every year. No matter how cold the winter gets.", "pose": "happy"},
+      {"go": "after"},
+      {"label": "yours"},
+      {"say": "PERENNIAL. You picked it, remember? Months ago. I kept it. Not in a scary way! In a 'that was a really good name' way.", "pose": "laugh", "fx": {"aff": 3}},
+      {"label": "after"},
+      {"if": {"status": "dating"}, "go": "done"},
+      {"say": "She sets the sign down and looks at you, a little shy.", "who": "narr"},
+      {"say": "Can I ask what we are? I'm okay with any answer. I mean it. I practiced.", "pose": "calm"},
+      { "choice": [
+        {"text": "I'd like to be more than friends, when you're ready.", "fx": {"aff": 3, "flag": "ivy.wants_more"}, "go": "more"},
+        {"text": "You're one of my best friends, Ivy. I hope that's enough.", "fx": {"aff": 2, "flag": "ivy.friend_path"}, "go": "friend"}
+      ] },
+      {"label": "more"},
+      {"say": "She goes pink to the ears. Then she breathes, slow, the way she's been taught.", "who": "narr"},
+      {"say": "Ask me properly sometime. I'd like to be asked.", "pose": "blush"},
+      {"go": "done"},
+      {"label": "friend"},
+      {"say": "It's more than enough. It's a lot, actually. I've never had a best friend who knew everything and stayed.", "pose": "happy"},
+      {"label": "done"}
+    ]},
+
+    {"id": "ivy_end_perennial", "pool": "event", "priority": 10, "once": true, "when": [{"flag": "ivy.mending", "status": "dating", "tierMin": "soulmate", "partnersMax": 1, "seen": "ivy_m_shop"}, {"var": {"ivy.stability": 80}}], "script": [
+      {"bg": "florist"},
+      {"cg": "ivy_end_perennial"},
+      {"say": "Spring comes to Echo Bay. The fog burns off by ten, and the new sign over the shop on Main Street catches the sun: PERENNIAL.", "who": "narr"},
+      {"say": "Ivy is in the window arranging peonies. Her hair is down. She sees you across the street and waves with her whole arm, like a kid. She doesn't run out to meet you. She lets you come to her.", "who": "narr"},
+      {"say": "I have a present for you. Close your eyes.", "pose": "happy"},
+      {"say": "She puts something small in your palm. A seed packet. Sweet peas.", "who": "narr"},
+      {"say": "Not pressed. Not kept. Planted. They'll grow wherever you put them. Even if that's somewhere I'm not.", "pose": "calm"},
+      { "choice": [
+        {"text": "Let's plant them together.", "fx": {"aff": 5}},
+        {"text": "Then I'll put them right here.", "fx": {"aff": 5}}
+      ] },
+      {"say": "You plant them in the window box over the shop door. By June they're climbing the trellis, and by July they've reached the sign.", "who": "narr"},
+      {"say": "I used to think love meant holding on so tight nothing could leave. Now I think it's this: you could go anywhere, and you keep choosing here.", "pose": "happy", "fx": {"flag": "ivy.ending_good", "ending": {"id": "ivy_perennial", "char": "ivy", "kind": "good", "title": "Perennial", "text": "Ivy faced the night at Gull Point and the seven years that followed it, and she learned to love with open hands. The shop is hers now. So is a life she chose, and so is the person who kept choosing her back."}}}
+    ]},
+
+    {"id": "ivy_end_meadow", "pool": "event", "priority": 10, "once": true, "when": [{"flag": "ivy.mending", "status": "dating", "polyOK": true, "partnersMin": 2, "tierMin": "devoted", "seen": "ivy_m_shop"}, {"var": {"ivy.stability": 80}}], "script": [
+      {"bg": "lighthouse"},
+      {"cg": "ivy_end_meadow"},
+      {"say": "Ivy organizes a picnic in the meadow below Gull Point. The lighthouse doesn't frighten her anymore. She says it's just a light now. A light that says 'still here.'", "who": "narr"},
+      {"say": "She brought a bouquet for everyone. Different flowers for each of you. She explains every one.", "who": "narr"},
+      {"if": {"dating": "hannah"}, "go": "hannah"},
+      {"label": "hannah_done"},
+      {"if": {"dating": "wren"}, "go": "wren"},
+      {"label": "wren_done"},
+      {"if": {"dating": "bree"}, "go": "bree"},
+      {"label": "bree_done"},
+      {"if": {"dating": "rox"}, "go": "rox"},
+      {"label": "rox_done"},
+      {"if": {"dating": "remy"}, "go": "remy"},
+      {"label": "remy_done"},
+      {"if": {"dating": "jules"}, "go": "jules"},
+      {"label": "jules_done"},
+      {"if": {"dating": "vivienne"}, "go": "viv"},
+      {"label": "viv_done"},
+      {"go": "fin"},
+      {"label": "hannah"},
+      {"say": "Hannah, chamomile. 'Energy in adversity.' She tucks it into Hannah's ponytail, and Hannah laughs and lets her.", "who": "narr"},
+      {"go": "hannah_done"},
+      {"label": "wren"},
+      {"say": "Wren, black hollyhock and forget-me-nots, for Felix. Wren pretends she has something in her eye.", "who": "narr"},
+      {"go": "wren_done"},
+      {"label": "bree"},
+      {"say": "Bree, sunflowers, obviously. And a daisy chain for Pancake, who accepts it with great dignity and no growling.", "who": "narr"},
+      {"go": "bree_done"},
+      {"label": "rox"},
+      {"say": "Rox, a single red snapdragon. 'Strength. Also it bites.' Rox snorts, but she keeps it behind her ear all afternoon.", "who": "narr"},
+      {"go": "rox_done"},
+      {"label": "remy"},
+      {"say": "Remy, lilac. 'First love,' and it matches his hair. He gasps and makes Ivy promise to help with his next collection.", "who": "narr"},
+      {"go": "remy_done"},
+      {"label": "jules"},
+      {"say": "Jules, a cactus. 'You don't have to water it every day.' Jules says it's the most romantic thing anyone's ever done for her.", "who": "narr"},
+      {"go": "jules_done"},
+      {"label": "viv"},
+      {"say": "Vivienne, white camellias. 'Adoration.' Vivienne says 'acceptable' in a voice that means she's going to keep them forever.", "who": "narr"},
+      {"go": "viv_done"},
+      {"label": "fin"},
+      {"say": "Ivy saves the last bouquet for you: wildflowers. Lupine, poppies, a sprig of ivy, all tangled together, none of them in charge.", "who": "narr"},
+      {"say": "I used to want a garden where I decided everything. A meadow's better. Nobody plants it. It just grows, all together, and it's beautiful because nobody's holding on.", "pose": "happy", "fx": {"flag": "ivy.ending_good", "ending": {"id": "ivy_wildflower_meadow", "char": "ivy", "kind": "good", "title": "Wildflower Meadow", "text": "The girl who once couldn't share a single glance now shares Sunday picnics, inside jokes, and a very full group chat. Ivy learned that love doesn't run out when you stop rationing it."}}}
+    ]},
+
+    {"id": "ivy_end_evergreen", "pool": "event", "priority": 9, "once": true, "when": [{"flag": ["ivy.mending", "ivy.friend_path"], "statusNot": "dating", "tierMin": "close", "seen": "ivy_m_shop"}, {"var": {"ivy.stability": 85}}], "script": [
+      {"bg": "florist"},
+      {"say": "Ivy hands you a small potted fir tree across the counter at Perennial.", "who": "narr"},
+      {"say": "An evergreen. For your apartment. It doesn't do anything dramatic. It doesn't bloom or wilt. It just stays green all year, no matter what.", "pose": "calm"},
+      {"say": "I used to think if you didn't love me back the way I wanted, you'd be gone. Turns out you can just be my friend. That's a whole thing. That's allowed.", "pose": "happy"},
+      {"if": {"flag": "ivy.wren_ally"}, "go": "wren"},
+      {"go": "fin"},
+      {"label": "wren"},
+      {"say": "Wren's coming by later. We're going to make the worst bouquet in the history of Oregon. On purpose. For fun. I do things for fun now.", "pose": "laugh"},
+      {"label": "fin"},
+      {"say": "Thank you for not looking away from me. Not once.", "pose": "calm", "fx": {"aff": 5, "flag": "ivy.ending_friend", "ending": {"id": "ivy_evergreen", "char": "ivy", "kind": "good", "title": "Evergreen", "text": "Not every love story is a romance. Ivy got her life back, a best friend in black lace, a shop called Perennial, and a friend who stayed. Sometimes she still sends thirty texts in a row. They're all pictures of Gerald the snail."}}}
+    ]}
+  ]
+}
