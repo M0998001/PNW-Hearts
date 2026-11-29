@@ -38,7 +38,7 @@ python3 -m http.server 8000
 | Secret relationships, discovery, confrontations, jealousy | ✅ |
 | Data-driven dialogue engine: branching, stat checks, locked choices, flags | ✅ |
 | Saves: 3 slots + continuous autosave | ✅ |
-| Character routes (tons of dialogue per character) | 🚧 one character at a time, next |
+| Character routes | Ivy ✅ (≈130 scenes, 9 endings) · others 🚧 next |
 | Art | 🚧 placeholders shown until files land; see `docs/ART_MANIFEST.md` |
 
 ---

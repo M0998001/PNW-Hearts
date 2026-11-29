@@ -1,0 +1,441 @@
+{
+  "character": "ivy",
+  "about": "Ivy Marlowe: the dark path. ROOT (she knows too much) → THORN (rivals get hurt) → crisis. Covers stalking, sabotage of each rival (with poly/rival consequences), the spurned path, and the bad and neutral endings. Mature content: obsession, stalking, poisoning, captivity. Violence stays off-screen.",
+  "scenes": [
+    {"id": "ivy_ev_journal_glimpse", "pool": "event", "priority": 2, "once": true, "when": {"tierMin": "friend", "notFlag": "ivy.mending"}, "script": [
+      {"say": "Ivy has stepped into the back for a delivery. Her pressed-flower journal lies open on the counter.", "who": "narr"},
+      {"say": "On the open page, a pressed sweet pea. Beneath it, in tiny careful handwriting: your name. Your height. The date you arrived. 'Takes coffee with oat milk. Laughs with his whole face. Mine.'", "who": "narr"},
+      { "choice": [
+        {"text": "Close the journal before she comes back.", "fx": {"add": {"ivy.obsession": 2}, "flag": "ivy.saw_journal_page"}, "go": "close"},
+        {"text": "Mention it when she returns.", "fx": {"add": {"ivy.stability": 4}, "flag": "ivy.saw_journal_page"}, "go": "mention"}
+      ] },
+      {"label": "close"},
+      {"say": "You flip it shut just as she comes back carrying a box of tulips. She glances at the journal. Then at you. Then she smiles.", "who": "narr"},
+      {"say": "Tulips! Red ones mean 'declaration of love.' Just so you know.", "pose": "happy"},
+      {"end": true},
+      {"label": "mention"},
+      {"say": "You read my journal.", "pose": "surprised"},
+      {"say": "It was open. Ivy... 'mine'?", "who": "mc"},
+      {"say": "It's a figure of speech! Like 'my friend.' My person. My favorite customer.", "pose": "embarrassed"},
+      {"say": "...I'm sorry if it's weird. I write everything down. It's how I keep things.", "pose": "sad"}
+    ]},
+
+    {"id": "ivy_ev_root", "pool": "event", "priority": 3, "once": true, "when": [{"tierMin": "close", "notFlag": ["ivy.stage_root", "ivy.mending"]}, {"var": {"ivy.obsession": 15}}], "script": [
+      {"say": "Ivy greets you with a bouquet already wrapped and waiting. Freesia, eucalyptus, and a single sprig of rosemary.", "who": "narr"},
+      {"say": "Rosemary is for remembrance. Because you forgot to call your mom back on Tuesday. You should call her. She sounded worried.", "pose": "happy"},
+      {"say": "You never told Ivy you had a voicemail from your mom.", "who": "mc"},
+      {"say": "And your landlord is going to raise the rent next year, so I'm saving up. For us. In case.", "pose": "thinking"},
+      { "choice": [
+        {"text": "Ivy. How do you know about my voicemail?", "fx": {"add": {"ivy.stability": 4}}, "go": "how"},
+        {"text": "You're looking out for me. That's sweet.", "fx": {"aff": 3, "add": {"ivy.obsession": 6}}, "go": "sweet"},
+        {"text": "Laugh it off.", "fx": {"add": {"ivy.obsession": 3}}, "go": "laugh"}
+      ] },
+      {"label": "how"},
+      {"say": "You left your phone on the counter. The screen lit up. I didn't listen to it! I just... saw the transcript. And the time stamp. And the length.", "pose": "embarrassed"},
+      {"say": "I don't want to miss anything about you. Is that so terrible?", "pose": "crying"},
+      {"go": "end"},
+      {"label": "sweet"},
+      {"say": "Somebody has to. I'm so glad it's me.", "pose": "obsessive"},
+      {"go": "end"},
+      {"label": "laugh"},
+      {"say": "She laughs with you, exactly a beat after you start. Her eyes never leave your face.", "who": "narr"},
+      {"label": "end"},
+      {"say": "From now on, you see her everywhere. On Main Street. At the beach. Across the harbor. Always smiling. Always waving.", "who": "narr", "fx": {"flag": "ivy.stage_root"}}
+    ]},
+
+    {"id": "ivy_ev_journal_open", "pool": "event", "priority": 4, "once": true, "when": [{"flag": "ivy.stage_root", "notFlag": ["ivy.journal_found", "ivy.mending"]}, {"var": {"ivy.stability": 30}}], "script": [
+      {"say": "Ivy is waiting at the counter with her journal in both hands. She looks like she hasn't slept.", "who": "narr"},
+      {"say": "You keep asking me how I know things. And you keep asking kindly. Nobody ever asks kindly.", "pose": "sad"},
+      {"say": "So I want you to see. All of it. And then you can decide if you want to run.", "pose": "journal"},
+      {"say": "The journal is full of you. Pressed petals from every bouquet she ever gave you. Times. Places. Receipts. A strand of hair taped to a page. Your schedule, written out in her neat script.", "who": "narr"},
+      {"say": "Further back, there are other names. Her father, with a pressed dandelion. Her mother: forty pages, then nothing.", "who": "narr"},
+      { "choice": [
+        {"text": "Ivy, this scares me. But I'm not running. Let's figure this out together.", "fx": {"aff": 3, "add": {"ivy.stability": 12}, "flag": "ivy.journal_found"}, "go": "stay"},
+        {"text": "I need to go.", "fx": {"aff": -10, "add": {"ivy.obsession": 15}}, "go": "go"}
+      ] },
+      {"label": "stay"},
+      {"say": "She makes a sound like something cracking open.", "who": "narr"},
+      {"say": "Okay. Okay. I don't know how to be different. But I want to want to. Is that enough to start with?", "pose": "crying"},
+      {"end": true},
+      {"label": "go"},
+      {"say": "She nods slowly. She closes the journal. She doesn't cry.", "who": "narr"},
+      {"say": "Everyone goes. I just thought you'd be the one who asked before you did.", "pose": "yandere"}
+    ]},
+
+    {"id": "ivy_ev_thorn", "pool": "event", "priority": 3, "once": true, "when": [{"flag": "ivy.stage_root", "notFlag": ["ivy.stage_thorn", "ivy.mending"]}, {"var": {"ivy.obsession": 45}}], "script": [
+      {"say": "The shop smells like cut stems and bleach. Ivy is scrubbing a dark stain out of the floorboards behind the counter. She stands up too fast when she sees you.", "who": "narr"},
+      {"say": "Spilled some dye. Red dye. For carnations. It gets everywhere.", "pose": "embarrassed"},
+      {"say": "{player}... do you know what I'd do for you? Anything. Anything at all.", "pose": "obsessive"},
+      {"say": "If someone was getting in the way of us, I'd make them go away. You wouldn't even have to ask. You wouldn't even have to know.", "pose": "yandere"},
+      { "choice": [
+        {"text": "Ivy, you're scaring me.", "fx": {"add": {"ivy.stability": 4}}, "go": "scared"},
+        {"text": "Nobody's getting in the way of us.", "fx": {"aff": 2, "add": {"ivy.obsession": 5}}, "go": "nobody"},
+        {"text": "Promise me you won't hurt anyone.", "fx": {"add": {"ivy.stability": 3}}, "go": "promise"}
+      ] },
+      {"label": "scared"},
+      {"say": "Scared? Of me? I'm the gentlest person you know. I cry when I prune roses.", "pose": "crying"},
+      {"go": "end"},
+      {"label": "nobody"},
+      {"say": "No. Nobody is. I'll make sure.", "pose": "menacing"},
+      {"go": "end"},
+      {"label": "promise"},
+      {"say": "I promise I'll never hurt anyone who doesn't deserve it.", "pose": "happy"},
+      {"say": "That isn't the promise you asked for.", "who": "mc"},
+      {"label": "end"},
+      {"say": "Her mother's shears sit on the counter between you, freshly polished.", "who": "narr", "fx": {"flag": "ivy.stage_thorn"}}
+    ]},
+
+    {"id": "ivy_ev_shrine", "pool": "event", "priority": 4, "once": true, "when": [{"flag": "ivy.stage_thorn", "notFlag": ["ivy.journal_found", "ivy.mending"]}, {"var": {"ivy.obsession": 55}}, {"slot": ["Evening", "Night"]}], "script": [
+      {"say": "Ivy invites you up to her apartment above the shop for the first time. She steps out to get tea. 'Make yourself at home!'", "who": "narr"},
+      {"say": "There's a door at the end of the hall. It's not quite closed. Candlelight flickers behind it.", "who": "narr"},
+      { "choice": [
+        {"text": "Look inside.", "go": "look"},
+        {"text": "Leave it alone.", "fx": {"add": {"ivy.obsession": 3}}, "go": "leave"}
+      ] },
+      {"label": "leave"},
+      {"say": "You sit on her couch and drink her tea and tell yourself that every room has a closed door. She watches you drink every drop.", "who": "narr"},
+      {"end": true},
+      {"label": "look"},
+      {"cg": "ivy_shrine"},
+      {"say": "The walls are covered in you. Hundreds of photos: you at work, you asleep in your apartment, taken through your window, you with Hannah, you with everyone, their faces scratched out with something sharp.", "who": "narr"},
+      {"say": "Pressed flowers frame each one. A lock of your hair is under glass. Your lost sweatshirt is folded on a small altar beside a framed photo of her mother.", "who": "narr"},
+      {"say": "Do you like it?", "pose": "obsessive"},
+      {"say": "She's in the doorway, holding two cups of tea. She doesn't seem upset that you found it. She seems proud.", "who": "narr"},
+      {"say": "It's my favorite room. It's where I keep everything that matters, so it can't leave.", "pose": "yandere"},
+      {"cg": null},
+      { "choice": [
+        {"text": "Ivy. Sit down with me. I'm not leaving, but we need to talk about this. You need help.", "fx": {"add": {"ivy.stability": 15}, "flag": "ivy.journal_found"}, "go": "help"},
+        {"text": "Back away slowly. \"This is too much, Ivy.\"", "fx": {"add": {"ivy.obsession": 10}}, "go": "run"},
+        {"text": "It's... beautiful.", "fx": {"aff": 4, "add": {"ivy.obsession": 12}, "flag": "ivy.praised_shrine"}, "go": "praise"}
+      ] },
+      {"label": "help"},
+      {"say": "She puts the tea down very carefully. Her hands are shaking.", "who": "narr"},
+      {"say": "Help. You think I'm sick.", "pose": "angry"},
+      {"say": "I think you're hurting, and I think you've been alone with it since you were sixteen.", "who": "mc"},
+      {"say": "She slides down the doorframe and sits on the floor among the candles. She cries the way children cry: completely.", "who": "narr"},
+      {"say": "I don't know how to stop. I don't know how to stop.", "pose": "crying"},
+      {"end": true},
+      {"label": "run"},
+      {"say": "Too much. Too much love. Is that a thing? Can you love someone too much?", "pose": "crying"},
+      {"say": "You're at the bottom of the stairs before she finishes the sentence. You hear the tea cups shatter.", "who": "narr"},
+      {"if": {"status": "dating"}, "go": "spurn"},
+      {"end": true},
+      {"label": "spurn"},
+      {"fx": {"breakup": "$char", "flag": "ivy.spurned", "add": {"ivy.obsession": 10}}},
+      {"end": true},
+      {"label": "praise"},
+      {"say": "She sets down the tea and takes your face in her hands.", "who": "narr"},
+      {"say": "I knew you'd understand. I knew it. You're the only one who's ever understood.", "pose": "obsessive"},
+      {"say": "She pins a new photo to the wall: you, right now, standing in this room. She took it while you were looking.", "who": "narr"}
+    ]},
+
+    {"id": "ivy_auto_door_flowers", "pool": "auto", "once": true, "when": {"flag": "ivy.stage_root", "notFlag": "ivy.mending", "location": "home", "slot": "Morning"}, "script": [
+      {"say": "There's a bouquet outside your apartment door. Freesia, white roses, forget-me-nots. No card. You don't need one.", "who": "narr"},
+      {"say": "Hannah's door across the hall has something on its mat too. A single dead lily, its petals carefully pulled off.", "who": "narr"}
+    ]},
+
+    {"id": "ivy_auto_texts", "pool": "auto", "repeat": true, "when": {"tierMin": "close", "unseenDays": 3, "notFlag": ["ivy.mending", "ivy.gone"], "slot": "Night", "chance": 0.6}, "script": [
+      {"say": "hey!! haven't seen you in a while 🌸", "who": "ivy", "pose": "happy", "style": "text"},
+      {"say": "are you busy? you must be busy", "who": "ivy", "pose": "neutral", "style": "text"},
+      {"say": "i walked past your building. your light was on. i didn't come up!! i just wanted to see the light", "who": "ivy", "pose": "sad", "style": "text"},
+      {"say": "please come to the shop tomorrow. please. i made you something", "who": "ivy", "pose": "obsessive", "style": "text"},
+      {"say": "🌸🌸🌸🌸🌸🌸🌸🌸🌸🌸🌸🌸🌸🌸🌸", "who": "ivy", "pose": "yandere", "style": "text"}
+    ]},
+
+    {"id": "ivy_auto_spurned_note", "pool": "auto", "repeat": true, "when": {"flag": "ivy.spurned", "notFlag": ["ivy.mending", "ivy.gone"], "location": "home", "slot": "Morning", "chance": 0.5}, "script": [
+      {"say": "A pressed flower has been slipped under your door. Taped to it, in Ivy's careful script: 'Still here. Still here. Still here.'", "who": "narr", "fx": {"add": {"ivy.obsession": 2}}}
+    ]},
+
+    {"id": "ivy_auto_spurned_window", "pool": "auto", "once": true, "when": [{"flag": "ivy.spurned", "notFlag": ["ivy.mending", "ivy.gone"], "slot": "Night"}, {"var": {"ivy.obsession": 60}}], "script": [
+      {"say": "Something makes you look out the window. Across the street, under the streetlight, Ivy stands perfectly still in a white sundress, looking up at you.", "who": "narr"},
+      {"say": "She waves. She smiles. She doesn't leave.", "who": "narr"},
+      {"say": "When you look again ten minutes later, she's gone. In the morning, there are rose petals on your windowsill. Your window is on the second floor.", "who": "narr"}
+    ]},
+
+    {"id": "ivy_auto_key", "pool": "auto", "once": true, "when": [{"flag": "ivy.stage_thorn", "notFlag": ["ivy.mending", "ivy.gone"], "location": "home"}, {"var": {"ivy.obsession": 50}}], "script": [
+      {"say": "Your apartment is clean. Spotless, actually. The dishes are done. The bed is made with hospital corners. A vase of fresh peonies sits on the table.", "who": "narr"},
+      {"say": "You didn't do any of that.", "who": "mc"},
+      {"say": "Your phone buzzes.", "who": "narr"},
+      {"say": "surprise!! 💕 you work so hard, you deserve to come home to something nice", "who": "ivy", "pose": "happy", "style": "text"},
+      {"say": "(walt gave me the spare. i told him i was your girlfriend. was that okay?)", "who": "ivy", "pose": "blush", "style": "text", "fx": {"flag": "ivy.has_key"}},
+      { "choice": [
+        {"text": "Text back: \"Please don't come in without asking, Ivy.\"", "fx": {"add": {"ivy.stability": 3, "ivy.obsession": 2}}, "go": "boundary"},
+        {"text": "Text back: \"Thank you ❤️\"", "fx": {"aff": 2, "add": {"ivy.obsession": 4}}, "go": "thanks"},
+        {"text": "Change the locks. (-$80)", "req": {"moneyMin": 80}, "fx": {"money": -80, "add": {"ivy.obsession": 6, "ivy.stability": 2}, "flag": "ivy.locks_changed"}, "go": "locks"}
+      ] },
+      {"label": "boundary"},
+      {"say": "of course!! sorry!! i just wanted to help", "who": "ivy", "pose": "sad", "style": "text"},
+      {"say": "(i'll knock next time)", "who": "ivy", "pose": "yandere", "style": "text"},
+      {"end": true},
+      {"label": "thanks"},
+      {"say": "i'll do it every day 💕💕💕", "who": "ivy", "pose": "obsessive", "style": "text"},
+      {"end": true},
+      {"label": "locks"},
+      {"say": "Walt grumbles but does it. That night you get one text.", "who": "narr"},
+      {"say": "why", "who": "ivy", "pose": "yandere", "style": "text"}
+    ]},
+
+    {"id": "ivy_sab_hannah_1", "pool": "auto", "once": true, "when": [{"flag": "ivy.stage_thorn", "notFlag": ["ivy.mending", "ivy.gone"]}, {"var": {"ivy.obsession": 55}}, {"char": "hannah", "tierMin": "close"}], "script": [
+      {"bg": "driftwood"},
+      {"say": "Hannah's door is open. She's standing in the hallway, white as paper, staring at her doormat.", "who": "narr"},
+      {"show": "hannah", "pose": "worried"},
+      {"say": "Someone left these. Again. Every morning this week.", "who": "hannah", "pose": "worried"},
+      {"say": "A bundle of dead white lilies. A card in elegant handwriting: 'Lilies mean return to innocence. Return to what you were before you met him.'", "who": "narr"},
+      {"say": "Who would do this? I don't have enemies. I'm the most boring person in Echo Bay.", "who": "hannah", "pose": "sad"},
+      { "choice": [
+        {"text": "I think I know who it is. I'll handle it.", "fx": {"aff": {"hannah": 2}}},
+        {"text": "Say nothing about Ivy.", "fx": {"add": {"ivy.obsession": 2}}}
+      ] },
+      {"say": "That night, a text.", "who": "narr"},
+      {"say": "did hannah like her flowers? lilies are so pretty. she should be careful on those old stairs though 🌸", "who": "ivy", "pose": "yandere", "style": "text", "fx": {"queue": {"char": "ivy", "scene": "ivy_sabotage_talk", "vars": {"other": "hannah"}}}}
+    ]},
+
+    {"id": "ivy_sab_hannah_2", "pool": "auto", "once": true, "when": [{"flag": "ivy.stage_thorn", "notFlag": ["ivy.mending", "ivy.gone"], "seen": "ivy_sab_hannah_1"}, {"var": {"ivy.obsession": 75}}, {"char": "hannah", "tierMin": "close"}], "script": [
+      {"bg": "driftwood"},
+      {"say": "Sirens wake you. Paramedics are carrying Hannah down the stairwell on a stretcher. Walt is gray-faced at the bottom of the stairs.", "who": "narr"},
+      {"show": "walt", "pose": "annoyed"},
+      {"say": "Top step gave out. Thirty years and that step never moved.", "who": "walt", "pose": "annoyed"},
+      {"say": "He holds up a rusty screw. Then another. Then a third.", "who": "narr"},
+      {"say": "Somebody took these out. Somebody took these out on purpose.", "who": "walt", "pose": "suspicious"},
+      {"show": null},
+      {"say": "Hannah has a broken wrist and a concussion. She'll be in Coos Bay General for a while.", "who": "narr", "fx": {"away": {"hannah": 6}, "flag": "ivy.hurt_hannah", "aff": {"hannah": -3}}},
+      {"say": "On your door, a single peony. Ivy's favorite. Her mother's favorite.", "who": "narr", "fx": {"queue": {"char": "ivy", "scene": "ivy_sabotage_talk", "vars": {"other": "hannah"}}}}
+    ]},
+
+    {"id": "ivy_sab_vivienne", "pool": "auto", "once": true, "when": [{"flag": "ivy.stage_thorn", "notFlag": ["ivy.mending", "ivy.gone"]}, {"var": {"ivy.obsession": 60}}, {"char": "vivienne", "tierMin": "close"}], "script": [
+      {"bg": "mainstreet"},
+      {"say": "The Echo Bay Courier has a headline on every porch: ASHCROFT HEIRESS HOSPITALIZED AFTER GALA.", "who": "narr"},
+      {"say": "Vivienne collapsed at the Ashcroft Shores fundraiser with a racing, stuttering heart. Doctors suspect digitalis poisoning. The centerpieces were foxglove and white roses, provided by Thornbury Florals.", "who": "narr"},
+      {"say": "She'll survive. Barely.", "who": "narr", "fx": {"away": {"vivienne": 5}, "flag": "ivy.hurt_vivienne"}},
+      {"say": "did you see the gala photos?? my arrangements looked SO good 🌸", "who": "ivy", "pose": "happy", "style": "text"},
+      {"say": "foxglove is so pretty. people should really know better than to touch things that aren't theirs", "who": "ivy", "pose": "yandere", "style": "text", "fx": {"queue": {"char": "ivy", "scene": "ivy_sabotage_talk", "vars": {"other": "vivienne"}}}}
+    ]},
+
+    {"id": "ivy_sab_rox", "pool": "auto", "once": true, "when": [{"flag": "ivy.stage_thorn", "notFlag": ["ivy.mending", "ivy.gone"]}, {"var": {"ivy.obsession": 55}}, {"char": "rox", "tierMin": "close"}], "script": [
+      {"bg": "harbor"},
+      {"say": "Police lights at the harbor. Two deputies are walking Rox out of Delgado's Garage in handcuffs.", "who": "narr"},
+      {"show": "tate", "pose": "neutral"},
+      {"say": "Anonymous tip. Very detailed. Times, plates, the works. Whoever called it in knew exactly when Delgado would be holding.", "who": "tate", "pose": "suspicious"},
+      {"say": "Sweet voice on the phone. Real polite. Said she was 'just worried about the community.'", "who": "tate", "pose": "neutral"},
+      {"show": "rox", "pose": "wounded"},
+      {"say": "As they put her in the cruiser, Rox looks straight at you.", "who": "narr"},
+      {"say": "It was your florist. I've seen her car outside this garage every night for a week. I told you she wasn't right.", "who": "rox", "pose": "angry"},
+      {"show": null},
+      {"say": "Rox will be held for a while before she makes bail.", "who": "narr", "fx": {"away": {"rox": 7}, "flag": "ivy.hurt_rox", "aff": {"rox": -4}, "queue": {"char": "ivy", "scene": "ivy_sabotage_talk", "vars": {"other": "rox"}}}}
+    ]},
+
+    {"id": "ivy_sab_bree", "pool": "auto", "once": true, "when": [{"flag": "ivy.stage_thorn", "notFlag": ["ivy.mending", "ivy.gone"]}, {"var": {"ivy.obsession": 55}}, {"char": "bree", "tierMin": "close"}], "script": [
+      {"bg": "beach"},
+      {"say": "Bree is sitting in the sand outside the closed smoothie shack, hugging her knees.", "who": "narr"},
+      {"show": "bree", "pose": "sad"},
+      {"say": "Pancake's at the vet. Someone left a gift basket on our porch. 'For Pancake!' with a little bow. Dark chocolate dog treats.", "who": "bree", "pose": "sad"},
+      {"say": "Who MAKES those? The vet said he ate enough to... he's gonna be okay. He's gonna be okay. I keep saying it so it stays true.", "who": "bree", "pose": "sad"},
+      {"say": "The basket was wrapped in a florist's ribbon. Sage green.", "who": "narr", "fx": {"flag": "ivy.hurt_bree", "aff": {"bree": 2}, "queue": {"char": "ivy", "scene": "ivy_sabotage_talk", "vars": {"other": "bree"}}}},
+      {"show": null},
+      {"say": "Pancake recovers. But from that day on, he growls whenever Ivy walks by.", "who": "narr"}
+    ]},
+
+    {"id": "ivy_sab_jules", "pool": "auto", "once": true, "when": [{"flag": "ivy.stage_thorn", "notFlag": ["ivy.mending", "ivy.gone"]}, {"var": {"ivy.obsession": 55}}, {"char": "jules", "tierMin": "close"}], "script": [
+      {"bg": "boardwalk"},
+      {"show": "jules", "pose": "angry"},
+      {"say": "Someone broke into the cottage. Took nothing. Didn't touch Bree's stuff. They just poured a vase of water into my laptop. Petals and everything.", "who": "jules", "pose": "angry"},
+      {"say": "'Driftwood.' Three years of work. My backups were on the same drive because I'm an idiot.", "who": "jules", "pose": "vulnerable"},
+      {"say": "And dude. There's something else. I swept your place for you after I heard. I found this in your smoke detector.", "who": "jules", "pose": "neutral"},
+      {"say": "She holds out a tiny camera, no bigger than a fingernail.", "who": "narr", "fx": {"flag": ["ivy.hurt_jules", "ivy.camera_found"], "aff": {"jules": 3}}},
+      {"say": "Bad vibes, man. I told you. Bad vibes from day one.", "who": "jules", "pose": "vulnerable", "fx": {"queue": {"char": "ivy", "scene": "ivy_sabotage_talk", "vars": {"other": "jules"}}}},
+      {"show": null}
+    ]},
+
+    {"id": "ivy_sab_remy", "pool": "auto", "once": true, "when": [{"flag": "ivy.stage_thorn", "notFlag": ["ivy.mending", "ivy.gone"]}, {"var": {"ivy.obsession": 55}}, {"char": "remy", "tierMin": "close"}], "script": [
+      {"bg": "cafe"},
+      {"show": "remy", "pose": "sad"},
+      {"say": "My show piece. For the boardwalk pop-up. Six weeks of hand-beading.", "who": "remy", "pose": "sad"},
+      {"say": "He holds up a gown, slashed from collar to hem in long, neat cuts. Someone stuffed rose petals into every slash.", "who": "narr"},
+      {"say": "Clean cuts. Really sharp scissors. Or shears. Who hates me this much? I'm delightful.", "who": "remy", "pose": "angry", "fx": {"flag": "ivy.hurt_remy", "aff": {"remy": 2}, "queue": {"char": "ivy", "scene": "ivy_sabotage_talk", "vars": {"other": "remy"}}}},
+      {"show": null}
+    ]},
+
+    {"id": "ivy_sab_wren", "pool": "auto", "once": true, "when": [{"flag": "ivy.stage_thorn", "notFlag": ["ivy.mending", "ivy.gone"]}, {"var": {"ivy.obsession": 55}}, {"char": "wren", "tierMin": "close"}], "script": [
+      {"bg": "cemetery"},
+      {"show": "wren", "pose": "thinking"},
+      {"say": "Someone's been leaving forget-me-nots on Felix's memorial. Pressed ones. Perfect. Every day.", "who": "wren", "pose": "thinking"},
+      {"say": "Yesterday there was a note. 'I know what it's like to watch someone fall. Stay away from what's mine and I'll keep him company for you.'", "who": "wren", "pose": "deadpan"},
+      {"say": "It's the florist, isn't it. It's a threat. But it's also the saddest thing I've ever read.", "who": "wren", "pose": "sad", "fx": {"flag": ["ivy.hurt_wren", "wren.curious_about_ivy"], "add": {"ivy.stability": 3}}},
+      {"show": null}
+    ]},
+
+    {"id": "ivy_sabotage_talk", "pool": "sabotage", "script": [
+      {"say": "Did you hear about {other}? Isn't it awful?", "pose": "sad"},
+      {"say": "Ivy is arranging white chrysanthemums. Funeral flowers. She's humming.", "who": "narr"},
+      { "choice": [
+        {"text": "I know it was you, Ivy.", "go": "accuse"},
+        {"text": "Yeah. Awful.", "fx": {"add": {"ivy.obsession": 4}}, "go": "quiet"},
+        {"text": "[Charm] Ask her, gently, what she's so afraid of.", "req": {"stat": {"charm": 30}}, "go": "gentle"}
+      ] },
+      {"label": "quiet"},
+      {"say": "Awful. Some people just attract bad luck. It's a good thing you have me.", "pose": "yandere"},
+      {"end": true},
+      {"label": "accuse"},
+      {"say": "Me? I was here all day. Ask Aunt Lorraine. Ask anyone.", "pose": "surprised"},
+      {"say": "She tilts her head, then leans close and whispers.", "who": "narr"},
+      {"say": "And even if it was, who would you tell? Who would believe you over me?", "pose": "menacing", "fx": {"add": {"ivy.obsession": 3, "ivy.stability": 2}}},
+      { "choice": [
+        {"text": "If anyone else gets hurt, I'm going to the sheriff.", "fx": {"add": {"ivy.stability": 4, "ivy.obsession": 3}, "flag": "ivy.warned_sheriff"}},
+        {"text": "Walk out.", "fx": {"add": {"ivy.obsession": 3}}}
+      ] },
+      {"end": true},
+      {"label": "gentle"},
+      {"say": "She stops cutting. For a long time she doesn't say anything.", "who": "narr"},
+      {"say": "That you'll look at {other} the way you look at me, and I'll be on the outside of the window again. Seven years old. Waiting.", "pose": "crying", "fx": {"add": {"ivy.stability": 8}}},
+      {"say": "I didn't mean— I don't know what I meant. I don't know what I do sometimes.", "pose": "sad"}
+    ]},
+
+    {"id": "ivy_crisis", "pool": "auto", "once": true, "priority": 10, "when": [{"flag": "ivy.stage_thorn", "notFlag": ["ivy.mending", "ivy.gone", "ivy.spurned"], "slot": "Night"}, {"var": {"ivy.obsession": 85}}, {"varMax": {"ivy.stability": 39}}], "script": [
+      {"say": "Your phone lights up at 11:48 pm.", "who": "narr"},
+      {"say": "come to the lighthouse", "who": "ivy", "pose": "neutral", "style": "text"},
+      {"say": "please", "who": "ivy", "pose": "crying", "style": "text"},
+      {"say": "or i'll come to you. and then i'll go see everyone you love. one by one. and tell them goodbye for you 🌸", "who": "ivy", "pose": "yandere", "style": "text"},
+      { "choice": [
+        {"text": "Go to the lighthouse alone.", "go": "go"},
+        {"text": "Call Wren and ask her to come with you.", "if": {"char": "wren", "met": true}, "go": "wren"},
+        {"text": "Call Sheriff Tate.", "go": "sheriff"}
+      ] },
+      {"label": "go"},
+      {"bg": "lighthouse"},
+      {"say": "The wind at Gull Point is screaming. The lighthouse door is open. You climb the spiral stairs toward the turning light.", "who": "narr"},
+      {"cg": "ivy_lighthouse_crisis"},
+      {"say": "Ivy is on the gallery outside the lamp room, the iron railing at her back, the sea a hundred feet below. She's in white. She's holding a thermos.", "who": "narr"},
+      {"say": "You came. You came. Everyone else in my whole life, I had to go get. But you came.", "pose": "crying"},
+      {"say": "I made tea. Let's drink it together and watch the light. Then we never have to be apart. Not ever. Like the keeper and his wife.", "pose": "obsessive"},
+      { "choice": [
+        {"text": "Drink the tea.", "go": "drink"},
+        {"text": "Talk to her about her mother.", "if": {"flag": "ivy.heard_dream"}, "go": "talk_mom"},
+        {"text": "\"Ivy, put the thermos down. Please. Talk to me.\"", "go": "talk"},
+        {"text": "Lunge for the thermos.", "go": "lunge"}
+      ] },
+      {"label": "talk_mom"},
+      {"say": "This is where it happened, isn't it? Your dream. Someone reaching. Someone falling.", "who": "mc"},
+      {"say": "She goes absolutely still.", "who": "narr", "fx": {"add": {"ivy.stability": 15}}},
+      {"go": "talk"},
+      {"label": "talk"},
+      {"if": {"var": {"ivy.stability": 35}}, "go": "saved"},
+      {"check": {"stats": ["charm", "confidence"], "dc": 50}, "pass": "saved", "fail": "keeper"},
+      {"label": "lunge"},
+      {"check": {"stat": "fitness", "dc": 40}, "pass": "lunge_ok", "fail": "keeper"},
+      {"label": "lunge_ok"},
+      {"say": "You knock the thermos out of her hands. It spins away over the railing, a silver glint, into the dark water.", "who": "narr"},
+      {"say": "She doesn't fight you. She just folds, right there on the iron grating, and sobs.", "who": "narr"},
+      {"go": "saved"},
+      {"label": "drink"},
+      {"say": "It's sweet. Then it's bitter. The light sweeps over you once, twice, and then the stars tilt sideways.", "who": "narr"},
+      {"label": "keeper"},
+      {"say": "You don't remember falling. You remember her voice, close to your ear, humming the lullaby.", "who": "narr"},
+      {"cg": "ivy_end_keeper"},
+      {"say": "You wake up in the lamp room. The door is locked from outside. The great lens turns and turns, throwing your shadow around the walls.", "who": "narr"},
+      {"say": "Every evening Ivy climbs the stairs with a basket. She sits outside the glass and tells you about her day, and about the flowers, and about how happy she is.", "who": "narr"},
+      {"say": "I read that the keeper's wife never once tried to leave after the first year. She just watched the sunsets. Isn't that romantic?", "pose": "happy", "fx": {"ending": {"id": "ivy_the_keeper", "char": "ivy", "kind": "bad", "title": "The Keeper's Wife", "text": "The old ghost story of Gull Point has a new chapter. People in town swear the light turns a little differently now, as if someone is up there watching. Someone is."}}},
+      {"end": true},
+      {"label": "wren"},
+      {"show": "wren", "pose": "neutral"},
+      {"say": "I'm putting my boots on. Don't go up there without me. I know that cliff better than anyone alive.", "who": "wren", "pose": "deadpan"},
+      {"show": null},
+      {"bg": "lighthouse"},
+      {"say": "Ivy is on the gallery in a white dress, holding a thermos. When she sees Wren behind you, her face crumples.", "who": "narr"},
+      {"say": "You brought HER? You brought someone?", "pose": "angry"},
+      {"show": "wren", "pose": "sad"},
+      {"say": "My brother died off these rocks. I was standing right down there. I reached for him and I couldn't reach.", "who": "wren", "pose": "sad"},
+      {"say": "I've seen the peonies on your mom's grave every Saturday for seven years. I think you were standing right here. I think you reached too.", "who": "wren", "pose": "sad"},
+      {"show": null},
+      {"say": "Ivy makes a sound like nothing you've ever heard. The thermos falls from her hands and rolls away.", "who": "narr", "fx": {"add": {"ivy.stability": 25}, "flag": ["ivy.wren_ally", "ivy.opened_up"]}},
+      {"label": "saved"},
+      {"say": "She's sitting on the iron grating now, knees to her chest, the light sweeping over all of you.", "who": "narr"},
+      {"say": "I couldn't hold on to her. She went over the railing and I had her sleeve and I couldn't hold on. I was sixteen. I couldn't hold on.", "pose": "crying"},
+      {"say": "So I hold on to everything now. Everything. Too tight. I know it's too tight. I can't stop.", "pose": "crying"},
+      {"say": "You sit with her until the sky goes gray. In the morning, she lets you drive her to the hospital in Coos Bay. At the door, she asks you to come back.", "who": "narr", "fx": {"flag": ["ivy.journal_found", "ivy.truth", "ivy.crisis_survived"], "add": {"ivy.stability": 15, "ivy.obsession": -25}, "away": {"ivy": 5}}},
+      {"end": true},
+      {"label": "sheriff"},
+      {"say": "Sheriff Tate picks up on the second ring like she was expecting it.", "who": "narr"},
+      {"show": "tate", "pose": "neutral"},
+      {"say": "Gull Point. Stay where you are, kid. You did the right thing.", "who": "tate", "pose": "approving"},
+      {"show": null},
+      {"bg": "lighthouse"},
+      {"say": "By the time you get there, the cliff is lit up red and blue. Ivy is sitting in the back of a cruiser in a white dress, a thermos of tea in her lap, perfectly calm.", "who": "narr"},
+      {"say": "She watches you through the window and mouths something. You think it's 'still here.'", "who": "narr"},
+      {"say": "In the following weeks there's a hearing, a restraining order, and an involuntary hold at a psychiatric hospital in Portland. Lorraine closes the shop for a month.", "who": "narr", "fx": {"breakup": "$char", "flag": "ivy.gone", "away": {"ivy": 9999}, "ending": {"id": "ivy_restraining_order", "char": "ivy", "kind": "neutral", "title": "Restraining Order", "text": "You chose your own safety, and the safety of everyone she might have hurt. Ivy is gone from Echo Bay, getting the help she needed long ago. Some nights you still find yourself glancing at the window."}}}
+    ]},
+
+    {"id": "ivy_spurned_climax", "pool": "auto", "once": true, "priority": 10, "when": [{"flag": "ivy.spurned", "notFlag": ["ivy.mending", "ivy.gone"], "location": "home", "slot": ["Evening", "Night"]}, {"var": {"ivy.obsession": 90}}], "script": [
+      {"bg": "home"},
+      {"say": "Your apartment is dark. The lamp clicks on.", "who": "narr"},
+      {"say": "Ivy is sitting on your futon in a white dress. She has a thermos of tea and two cups. Her mother's shears lie across her lap.", "who": "narr"},
+      {"say": "Welcome home. I made tea. Chamomile and valerian, and a little something special. So we can both sleep.", "pose": "yandere"},
+      {"say": "I've thought about it a lot. If you won't stay with me, then I'll make it so you can't leave. Pressed flat. Perfect. Forever.", "pose": "obsessive"},
+      { "choice": [
+        {"text": "Back toward the door and call Sheriff Tate.", "go": "sheriff"},
+        {"text": "Sit down across from her. Talk.", "go": "talk"},
+        {"text": "Drink the tea.", "go": "drink"}
+      ] },
+      {"label": "drink"},
+      {"say": "It tastes like honey and something bitter underneath. The room goes soft at the edges. She catches your head before it hits the table.", "who": "narr"},
+      {"say": "Shh. Shh. I've got you. I'll always have you.", "pose": "happy"},
+      {"go": "pressed"},
+      {"label": "talk"},
+      {"if": {"var": {"ivy.stability": 30}}, "go": "talk_ok"},
+      {"check": {"stats": ["charm", "confidence"], "dc": 55}, "pass": "talk_ok", "fail": "talk_bad"},
+      {"label": "talk_ok"},
+      {"say": "You tell her about the window. About her father. About her mother. You tell her you can see the seven-year-old in her, still waiting, and that it isn't her fault.", "who": "narr"},
+      {"say": "The shears slide off her lap and clatter onto the floor. She doesn't pick them up.", "who": "narr"},
+      {"say": "I'm so tired. I'm so tired of holding on.", "pose": "crying"},
+      {"say": "Then let me help you get help. Real help. Will you let me drive you to the hospital?", "who": "mc"},
+      {"say": "...Will you visit?", "pose": "sad"},
+      {"say": "You drive her to Coos Bay General at two in the morning. She holds the locket the whole way and doesn't say a word. At the door she lets go of your hand by herself.", "who": "narr"},
+      {"say": "She checks herself into a treatment program in Portland. Lorraine thanks you with tears in her eyes. The shop smells like roses again.", "who": "narr", "fx": {"flag": ["ivy.mending", "ivy.treatment"], "unflag": "ivy.spurned", "set": {"ivy.obsession": 30, "ivy.stability": 55}, "away": {"ivy": 21}, "ending": {"id": "ivy_seasons_change", "char": "ivy", "kind": "neutral", "title": "Seasons Change", "text": "You talked her down from the edge of something terrible. Ivy is in treatment, and for the first time she's the one who chose to go. In three weeks she'll be back in Echo Bay, a little more herself. What happens then is up to both of you."}}},
+      {"end": true},
+      {"label": "talk_bad"},
+      {"say": "You try. The words come out wrong. She smiles sadly, like you're a child who doesn't understand.", "who": "narr"},
+      {"say": "You're just saying that so you can leave. Everyone says something nice right before they leave.", "pose": "crying"},
+      {"say": "You don't see her move. You only feel the needle-sharp sting of something in your neck, and then the floor rushing up.", "who": "narr"},
+      {"label": "pressed"},
+      {"bg": "florist"},
+      {"cg": "ivy_end_pressed"},
+      {"say": "You wake in the greenhouse behind Thornbury Florals. The glass is papered over. There's a chain around your ankle, long enough to reach the cot and the little sink and the window that doesn't open.", "who": "narr"},
+      {"say": "Every morning she brings you breakfast and fresh flowers. Every night she reads you the meanings. She's never been happier. She tells you so, every single day.", "who": "narr"},
+      {"say": "Good morning, my love. Look: the peonies came in.", "pose": "happy", "fx": {"ending": {"id": "ivy_pressed_flowers", "char": "ivy", "kind": "bad", "title": "Pressed Flowers", "text": "Ivy finally has what she always wanted: someone who can never leave. In town they say you moved back east. Nobody thinks to look in the greenhouse."}}},
+      {"end": true},
+      {"label": "sheriff"},
+      {"say": "You get the door open and your phone to your ear before she can stand. She doesn't chase you. She just sits there, pouring two cups of tea, while the sirens get closer.", "who": "narr"},
+      {"say": "You'll miss me. You'll see. Everyone misses me when I'm gone.", "pose": "yandere"},
+      {"say": "Sheriff Tate takes her away in the back of a cruiser. A judge signs a restraining order. Ivy is committed to a hospital in Portland. Thornbury Florals goes dark.", "who": "narr", "fx": {"breakup": "$char", "flag": "ivy.gone", "away": {"ivy": 9999}, "ending": {"id": "ivy_restraining_order", "char": "ivy", "kind": "neutral", "title": "Restraining Order", "text": "You chose your own safety, and the safety of everyone she might have hurt. Ivy is gone from Echo Bay, getting the help she needed long ago. Some nights you still find yourself glancing at the window."}}}
+    ]},
+
+    {"id": "ivy_end_foxglove_hannah", "pool": "auto", "once": true, "priority": 9, "when": [{"flag": ["ivy.stage_thorn", "ivy.hurt_hannah"], "notFlag": ["ivy.mending", "ivy.gone"]}, {"var": {"ivy.obsession": 92}}, {"char": "hannah", "tierMin": "crush"}], "script": [
+      {"bg": "driftwood"},
+      {"say": "It's quiet across the hall. Too quiet. No radio, no baking smells, no Hannah humming to her flashcards.", "who": "narr"},
+      {"say": "Walt is standing in her doorway with his cap in his hands. There's a paramedic, and then there's a sheet.", "who": "narr"},
+      {"show": "walt", "pose": "neutral"},
+      {"say": "Her heart. Twenty-two years old and her heart just stopped. They found a tin of tea by her bed. Somebody left it as a gift.", "who": "walt", "pose": "neutral"},
+      {"show": null},
+      {"say": "When you get back to your door, Ivy is waiting with a bouquet of foxglove and forget-me-nots. She's wearing white.", "who": "narr"},
+      {"say": "It's so sad about Hannah. Hearts are so fragile.", "pose": "sad"},
+      {"say": "But now there's nothing in our way. Nothing at all. Isn't that wonderful?", "pose": "yandere", "fx": {"ending": {"id": "ivy_foxglove", "char": "ivy", "kind": "bad", "title": "Foxglove", "text": "Ivy pulled the weed out by the root, exactly like she said she would. No one could ever prove a thing. And now there is no one left in Echo Bay who would dare to come between you."}}}
+    ]},
+
+    {"id": "ivy_end_foxglove_vivienne", "pool": "auto", "once": true, "priority": 9, "when": [{"flag": ["ivy.stage_thorn", "ivy.hurt_vivienne"], "notFlag": ["ivy.mending", "ivy.gone"]}, {"var": {"ivy.obsession": 92}}, {"char": "vivienne", "tierMin": "crush"}], "script": [
+      {"bg": "cliffside"},
+      {"say": "The flags at Cliffside Estates are at half-mast. The Courier runs a black border: VIVIENNE ASHCROFT, 23. A second, fatal cardiac event at home. The Ashcroft family requests privacy.", "who": "narr"},
+      {"say": "The funeral flowers, every arrangement, are from Thornbury Florals. Edmund Ashcroft insisted. 'Vivienne always said they were the best.'", "who": "narr"},
+      {"say": "Ivy stands at the back of the service in a black dress and catches your eye. She doesn't cry. She mouths two words: 'All mine.'", "who": "narr"},
+      {"say": "She looked so beautiful surrounded by flowers. I made sure.", "pose": "yandere", "fx": {"ending": {"id": "ivy_foxglove", "char": "ivy", "kind": "bad", "title": "Foxglove", "text": "Ivy pulled the weed out by the root, exactly like she said she would. No one could ever prove a thing. And now there is no one left in Echo Bay who would dare to come between you."}}}
+    ]},
+
+    {"id": "ivy_end_garden", "pool": "auto", "once": true, "priority": 8, "when": [{"flag": "ivy.garden", "notFlag": ["ivy.mending", "ivy.gone"], "status": "dating", "partnersMin": 2}, {"var": {"ivy.obsession": 85}}], "script": [
+      {"bg": "florist"},
+      {"cg": "ivy_end_garden"},
+      {"say": "Sunday dinner above the shop has become a tradition. Ivy insists. Everyone comes. Everyone always comes.", "who": "narr"},
+      {"say": "She knows everyone's schedules, passwords, and fears. She chooses their clothes and cooks their meals. She tells each of them what the others said about them, and she's always right.", "who": "narr"},
+      {"say": "Nobody fights anymore. Nobody leaves early. Nobody really talks, either, unless Ivy's listening, and Ivy is always listening.", "who": "narr"},
+      {"say": "Isn't this perfect? My whole garden, all in one place. Every flower exactly where I planted it.", "pose": "obsessive"},
+      {"say": "In her journal there's a new page for each of you, each with a pressed flower. The flowers never change. The flowers never wilt.", "who": "narr", "fx": {"ending": {"id": "ivy_the_garden", "char": "ivy", "kind": "bad", "title": "The Garden", "text": "You asked for a bigger love and she gave it to you: a garden of people who can't leave, tended by a gardener who never sleeps. From the outside it looks like the happiest family in Echo Bay."}}}
+    ]}
+  ]
+}

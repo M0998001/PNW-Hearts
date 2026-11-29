@@ -1,0 +1,448 @@
+{
+  "character": "ivy",
+  "about": "Ivy Marlowe: romance beats. Her confession, first kiss, ask-out, dates at every venue, exclusivity, jealousy, discovery/confrontation, the poly talk (healthy after MENDING, or the dark 'Garden' offer before it), witness reactions, breakup.",
+  "scenes": [
+    {"id": "ivy_ev_confess", "pool": "event", "priority": 5, "once": true, "when": {"tierMin": "crush", "status": "none", "notFlag": ["ivy.spurned", "ivy.mending"]}, "script": [
+      {"bg": "florist"},
+      {"say": "The shop is closed. The CLOSED sign is turned, but the door was unlocked, like she was waiting. Every surface is covered in sweet peas.", "who": "narr"},
+      {"say": "I have to tell you something, and if I don't say it right now I think I'll burst.", "pose": "blush"},
+      {"say": "I love you. I've loved you since the bell rang the first time you walked in. I know it's fast. I know it's too much. I don't care.", "pose": "crying"},
+      {"say": "Every sweet pea in this shop is for you. Every single one. Please say something.", "pose": "obsessive"},
+      { "choice": [
+        {"text": "I feel the same way, Ivy.", "fx": {"status": "dating", "aff": 8, "add": {"ivy.obsession": 8}, "flag": "ivy.confessed"}, "go": "yes"},
+        {"text": "I like you a lot. Can we slow down a little?", "fx": {"aff": -3, "add": {"ivy.obsession": 10, "ivy.stability": 3}, "flag": ["ivy.confessed", "ivy.asked_slow"]}, "go": "slow"},
+        {"text": "I'm sorry, Ivy. I don't feel that way.", "fx": {"aff": -15, "add": {"ivy.obsession": 20}, "flag": ["ivy.confessed", "ivy.spurned"]}, "go": "no"}
+      ] },
+      {"label": "yes"},
+      {"say": "She throws her arms around your neck so hard you both stumble back into a bucket of sweet peas.", "who": "narr"},
+      {"say": "You're mine. You're really mine. I'm never letting go. Never ever.", "pose": "happy"},
+      {"say": "She's laughing and crying at the same time. A petal is stuck in her hair. She has never looked happier, or held you tighter.", "who": "narr"},
+      {"end": true},
+      {"label": "slow"},
+      {"say": "Slow. Slow is fine. Slow is good! Flowers grow slow.", "pose": "happy"},
+      {"say": "But they always bloom eventually. Always. If you take care of them.", "pose": "yandere"},
+      {"end": true},
+      {"label": "no"},
+      {"say": "For a long moment she doesn't move. Then she smiles. It's her customer smile. It doesn't reach anything.", "who": "narr"},
+      {"say": "Of course. I understand. I'm so silly. Forget I said anything.", "pose": "neutral"},
+      {"say": "You'll change your mind. People do. I'll wait.", "pose": "yandere"},
+      {"say": "When you look back from the door, she's sweeping up the sweet peas, one by one, and putting each of them in her journal.", "who": "narr"}
+    ]},
+
+    {"id": "ivy_askout_yes", "pool": "askout_accept", "script": [
+      {"say": "You ask Ivy if she'd like to be with you. Officially.", "who": "narr"},
+      {"say": "You asked ME. You asked me first. I had a whole speech. I had sweet peas!", "pose": "crying"},
+      {"say": "Yes. Yes yes yes. Forever yes.", "pose": "happy", "fx": {"flag": "ivy.confessed", "add": {"ivy.obsession": 8}}}
+    ]},
+
+    {"id": "ivy_askout_yes_m", "pool": "askout_accept", "when": {"flag": "ivy.mending"}, "priority": 1, "script": [
+      {"say": "You ask Ivy if she'd like to try again. A real try, with the help she's getting.", "who": "narr"},
+      {"say": "I want to say yes so fast it scares me. So I'm going to breathe first.", "pose": "calm"},
+      {"say": "...Okay. Breathed. Yes. Slowly. Honestly. Yes.", "pose": "calm_happy"}
+    ]},
+
+    {"id": "ivy_askout_no", "pool": "askout_reject", "script": [
+      {"say": "Not yet. Not like this. I want it to be perfect, and I'm not... I'm not ready to be perfect for you yet.", "pose": "sad"},
+      {"say": "Ask me again? Please ask me again.", "pose": "obsessive"}
+    ]},
+
+    {"id": "ivy_askout_no_m", "pool": "askout_reject", "when": {"flag": "ivy.mending"}, "priority": 1, "script": [
+      {"say": "I want to. I really do. But Dr. Adeyemi and I agreed I'd go slow. For both of us.", "pose": "calm"},
+      {"say": "Ask me again in a little while? I'm not going anywhere. In the good way.", "pose": "calm_happy"}
+    ]},
+
+    {"id": "ivy_ev_first_kiss", "pool": "event", "priority": 4, "when": {"status": "dating", "slot": ["Evening", "Night"], "notFlag": ["ivy.first_kiss", "ivy.kiss_waited"]}, "script": [
+      {"bg": "florist"},
+      {"say": "Ivy takes your hand and leads you through the back of the shop, past the coolers and out into her aunt's greenhouse.", "who": "narr"},
+      {"say": "Fairy lights are strung across the glass ceiling. Rain ticks overhead. Everything smells green and alive.", "who": "narr"},
+      {"if": {"flag": "ivy.mending"}, "go": "m_open"},
+      {"say": "I've imagined this exact moment four hundred and twelve times. I counted.", "pose": "blush"},
+      {"go": "ask"},
+      {"label": "m_open"},
+      {"say": "I used to plan moments like this down to the second. I'm trying not to plan this one. It's terrifying.", "pose": "calm_blush"},
+      {"label": "ask"},
+      { "choice": [
+        {"text": "Kiss her.", "fx": {"aff": 5, "add": {"ivy.obsession": 3}, "flag": "ivy.first_kiss"}, "go": "kiss"},
+        {"text": "Let her kiss you.", "fx": {"aff": 5, "add": {"ivy.obsession": 3}, "flag": "ivy.first_kiss"}, "go": "kiss"},
+        {"text": "\"Not yet. Can we just stay like this for a while?\"", "fx": {"aff": 2, "flag": "ivy.kiss_waited"}, "go": "wait"}
+      ] },
+      {"label": "wait"},
+      {"if": {"flag": "ivy.mending"}, "go": "m_wait"},
+      {"say": "For half a second something flickers across her face. Then she leans her head on your shoulder.", "who": "narr"},
+      {"say": "Okay. Okay. Staying is good. Staying is the best part, actually.", "pose": "happy", "fx": {"add": {"ivy.obsession": 1}}},
+      {"say": "You stand together under the lights and listen to the rain. She doesn't let go of your hand, but she doesn't ask for more.", "who": "narr"},
+      {"end": true},
+      {"label": "m_wait"},
+      {"say": "Yeah. I'd like that too. No countdown.", "pose": "calm_happy", "fx": {"add": {"ivy.stability": 2}}},
+      {"say": "You stand together under the lights and listen to the rain. It's enough. It's actually enough.", "who": "narr"},
+      {"end": true},
+      {"label": "kiss"},
+      {"cg": "ivy_greenhouse_kiss"},
+      {"say": "She tastes like rose hip tea. Her hands are cold on your face and they're shaking.", "who": "narr"},
+      {"cg": null},
+      {"if": {"flag": "ivy.mending"}, "go": "mend"},
+      {"say": "Four hundred and thirteen. That one was better than all of them.", "pose": "happy"},
+      {"say": "Now you can't ever kiss anyone else. That's the rule. I just made it.", "pose": "yandere"},
+      {"end": true},
+      {"label": "mend"},
+      {"say": "I'm not going to make any rules about it. I'm just going to remember it. That's allowed.", "pose": "calm_happy"}
+    ]},
+
+    {"id": "ivy_exclusive", "pool": "exclusive", "script": [
+      {"say": "You tell Ivy you want it to be just the two of you. Officially.", "who": "narr"},
+      {"if": {"flag": "ivy.mending"}, "go": "mend"},
+      {"say": "Just us. Only us. Nobody else ever again.", "pose": "obsessive"},
+      {"say": "She takes her mother's locket off and puts it around your neck.", "who": "narr"},
+      {"say": "Now I'll always be with you. Wherever you go.", "pose": "happy", "fx": {"flag": "ivy.exclusive", "add": {"ivy.obsession": 6}}},
+      {"say": "The locket is warm. It's heavier than it looks.", "who": "mc"},
+      {"end": true},
+      {"label": "mend"},
+      {"say": "Just us. I'd love that. And if it ever stops being what you want, you'll tell me, and I'll survive it. I really will.", "pose": "calm", "fx": {"flag": "ivy.exclusive", "add": {"ivy.stability": 4}}}
+    ]},
+
+    {"id": "ivy_breakup", "pool": "breakup", "script": [
+      {"say": "You tell Ivy it's over.", "who": "narr"},
+      {"if": {"flag": "ivy.mending"}, "go": "mend"},
+      {"if": {"any": [{"var": {"ivy.obsession": 50}}, {"flag": "ivy.stage_thorn"}]}, "go": "dark"},
+      {"say": "Over. Okay. I— okay.", "pose": "crying"},
+      {"say": "Can I still see you? At the shop? Just to say hi? Just to look?", "pose": "obsessive"},
+      { "choice": [
+        {"text": "Of course. We can be friends.", "fx": {"add": {"ivy.obsession": 8}}},
+        {"text": "I think we need some distance, Ivy.", "fx": {"add": {"ivy.obsession": 12, "ivy.stability": 2}, "flag": "ivy.spurned"}}
+      ] },
+      {"say": "She nods too many times.", "who": "narr"},
+      {"end": true},
+      {"label": "dark"},
+      {"say": "She doesn't cry. She doesn't say anything at all. She just keeps arranging the bouquet in front of her.", "who": "narr"},
+      {"say": "You don't mean that. You're confused. Someone has been putting ideas in your head.", "pose": "yandere"},
+      {"say": "I'll find out who. And then everything will go back to how it was.", "pose": "menacing", "fx": {"flag": "ivy.spurned", "add": {"ivy.obsession": 20}}},
+      {"end": true},
+      {"label": "mend"},
+      {"say": "She takes a long breath, the way her therapist taught her.", "who": "narr"},
+      {"say": "That hurts. It really, really hurts. But I'm not going to make it your job to fix it.", "pose": "calm"},
+      {"say": "Thank you for telling me. To my face. That's all I ever asked for.", "pose": "calm_sad", "fx": {"add": {"ivy.stability": 5}}}
+    ]},
+
+    {"id": "ivy_jealous", "pool": "jealous", "script": [
+      {"say": "Ivy is waiting outside your door. You don't know how long she's been there. Her flower crown has wilted.", "who": "narr"},
+      {"say": "Where were you? I texted. I texted and texted and you didn't answer and I thought you were dead. Or worse. With someone.", "pose": "crying"},
+      { "choice": [
+        {"text": "Hold her and promise you're here.", "fx": {"jealousy": -40, "aff": 2, "add": {"ivy.obsession": 4}}, "go": "hold"},
+        {"text": "Ivy, you can't wait outside my door like this.", "fx": {"jealousy": -10, "add": {"ivy.stability": 4}}, "go": "boundary"},
+        {"text": "[Charm] Sit down with her and talk about what's really scaring her.", "req": {"stat": {"charm": 35}}, "fx": {"jealousy": -50, "add": {"ivy.stability": 6}}, "go": "talk"}
+      ] },
+      {"label": "hold"},
+      {"say": "She clings to you, shaking. Over your shoulder you notice she's left a fresh bouquet at Hannah's door too. Lilies. Funeral flowers.", "who": "narr"},
+      {"end": true},
+      {"label": "boundary"},
+      {"say": "I know. I know I can't. I just can't stop.", "pose": "sad"},
+      {"end": true},
+      {"label": "talk"},
+      {"say": "You talk on the hallway floor for an hour. She tells you about the window, about waiting for her father, about how every unanswered text is that window again.", "who": "narr"},
+      {"say": "Nobody's ever asked me why. They just ask me to stop.", "pose": "crying"}
+    ]},
+
+    {"id": "ivy_confront", "pool": "confront", "script": [
+      {"say": "Ivy is waiting for you. She doesn't say hello. She just holds up her phone: a photo of you and {other}, taken from across the street, perfectly framed.", "who": "narr"},
+      {"say": "How long?", "pose": "yandere"},
+      {"say": "Don't answer that. I already know how long. I know which days. I know what you ordered.", "pose": "menacing", "fx": {"flag": "ivy.stage_thorn", "add": {"ivy.obsession": 15}}},
+      {"if": {"flag": "ivy.mending"}, "go": "mending"},
+      { "choice": [
+        {"text": "I'll end it with {other}.", "go": "end_other"},
+        {"text": "I care about both of you. I should have told you.", "go": "both"},
+        {"text": "It's not what it looks like.", "go": "lie"},
+        {"text": "You've been following me?", "go": "how"}
+      ] },
+      {"label": "how"},
+      {"say": "Following. Watching. Keeping. Words are so ugly.", "pose": "neutral"},
+      {"say": "She holds up a key on a ribbon. It's your apartment key. A copy.", "who": "narr"},
+      {"say": "You gave me your heart. A key is so much smaller.", "pose": "yandere", "fx": {"flag": "ivy.has_key"}},
+      { "choice": [
+        {"text": "I'll end it with {other}.", "go": "end_other"},
+        {"text": "I care about both of you.", "go": "both"},
+        {"text": "Get out, Ivy.", "go": "out"}
+      ] },
+      {"label": "end_other"},
+      {"say": "She smiles. It's the most terrifying thing you've ever seen.", "who": "narr"},
+      {"say": "Good. Pull it out by the root. I'll help you water what's left.", "pose": "happy", "fx": {"breakup": "$other", "jealousy": -30, "add": {"ivy.obsession": 5}}},
+      {"end": true},
+      {"label": "both"},
+      {"if": {"var": {"ivy.obsession": 50}}, "go": "garden"},
+      {"check": {"poly": true, "penalty": 25}, "pass": "both_yes", "fail": "choose"},
+      {"label": "both_yes"},
+      {"say": "...Both. Okay. I'll try. I'll try for you. But I'll be watching. Always.", "pose": "sad", "fx": {"jealousy": -10}},
+      {"end": true},
+      {"label": "garden"},
+      {"say": "Both. Hm.", "pose": "thinking"},
+      {"say": "You know, a garden can have more than one flower. As long as there's a gardener. As long as the gardener decides what grows and what gets cut.", "pose": "yandere"},
+      {"say": "{other} can stay. In my garden. Under my care. You'll both be mine to look after. Doesn't that sound nice?", "pose": "obsessive"},
+      { "choice": [
+        {"text": "...Okay. Your garden.", "fx": {"polyOK": true, "flag": "ivy.garden", "add": {"ivy.obsession": 10}, "jealousy": -30}, "go": "garden_yes"},
+        {"text": "That's not what I meant, Ivy.", "go": "choose"}
+      ] },
+      {"label": "garden_yes"},
+      {"say": "She claps her hands once, delighted, and tucks the photo into her journal next to a pressed sweet pea.", "who": "narr"},
+      {"say": "I'll bring {other} flowers tomorrow. We're going to be such good friends. I'll know everything about them.", "pose": "happy"},
+      {"end": true},
+      {"label": "choose"},
+      {"say": "No. You don't get both. Choose. Right now. Me, or {other}.", "pose": "angry"},
+      { "choice": [
+        {"text": "You. I choose you.", "fx": {"breakup": "$other", "add": {"ivy.obsession": 8}}, "go": "end_other"},
+        {"text": "Then I choose {other}.", "go": "out"}
+      ] },
+      {"label": "lie"},
+      {"check": {"stats": ["charm", "confidence"], "dc": 55}, "pass": "lie_ok", "fail": "lie_bad"},
+      {"label": "lie_ok"},
+      {"say": "...You're right. I'm being paranoid. Dr.— I mean. Aunt Lorraine always says I'm paranoid.", "pose": "sad", "fx": {"forget": "$other", "add": {"ivy.obsession": 6}}},
+      {"say": "She leaves. She takes the photo with her. She doesn't give back the key.", "who": "narr"},
+      {"end": true},
+      {"label": "lie_bad"},
+      {"say": "She laughs. Really laughs, like you told a wonderful joke.", "who": "narr"},
+      {"say": "I watched you kiss them. Tuesday. 8:14 pm. By the harbor lamp post with the broken bulb.", "pose": "yandere", "fx": {"aff": -10, "add": {"ivy.obsession": 10}}},
+      {"go": "choose"},
+      {"label": "out"},
+      {"say": "She stands, smooths her dress, and walks to the door. She stops with her hand on the knob.", "who": "narr"},
+      {"say": "This isn't over. Nothing I love is ever over.", "pose": "menacing", "fx": {"breakup": "$char", "flag": "ivy.spurned", "add": {"ivy.obsession": 20}}},
+      {"end": true},
+      {"label": "mending"},
+      {"say": "She stops. Takes a breath. Uncurls her fists one finger at a time.", "who": "narr"},
+      {"say": "No. I'm sorry. I took that photo. I followed you. That's not okay. I'm going to delete it, right now, and we're going to talk like people.", "pose": "calm", "fx": {"add": {"ivy.obsession": -10}}},
+      {"say": "Do you love {other}?", "pose": "calm_sad"},
+      { "choice": [
+        {"text": "Yes. And I love you. I should have told you.", "go": "m_ask"},
+        {"text": "It's over with {other}. I'm sorry.", "fx": {"breakup": "$other"}, "go": "m_end"}
+      ] },
+      {"label": "m_ask"},
+      {"check": {"poly": true, "penalty": 15}, "pass": "m_yes", "fail": "m_no"},
+      {"label": "m_yes"},
+      {"say": "Okay. That's... a lot. But hiding it was the worst part. Not {other}. I think I can make room. Honestly make room, not garden room.", "pose": "calm", "fx": {"add": {"ivy.stability": 5}}},
+      {"end": true},
+      {"label": "m_no"},
+      {"say": "I can't. Not yet. It's too close to the bad part of me. I need you to pick, and I'm going to survive whatever you pick.", "pose": "calm_sad"},
+      { "choice": [
+        {"text": "I pick you.", "fx": {"breakup": "$other"}, "go": "m_end"},
+        {"text": "I pick {other}. I'm sorry.", "fx": {"breakup": "$char", "add": {"ivy.stability": 3}}, "go": "m_bye"}
+      ] },
+      {"label": "m_end"},
+      {"say": "Thank you. Let's go slow. Let's go honest.", "pose": "calm"},
+      {"end": true},
+      {"label": "m_bye"},
+      {"say": "She nods. She cries. She deletes the photo in front of you, and she walks away without looking back. You realize she's doing it on purpose: for you, and for her.", "who": "narr"}
+    ]},
+
+    {"id": "ivy_poly_talk", "pool": "poly_talk", "script": [
+      {"say": "You bring it up as gently as you can: whether there could be room in her life for you to love more than one person, openly.", "who": "narr"},
+      {"if": {"flag": "ivy.mending"}, "go": "mend"},
+      {"if": {"var": {"ivy.obsession": 50}}, "go": "garden"},
+      {"say": "For a moment she just looks at you. Then she laughs, bright and brittle.", "who": "narr"},
+      {"say": "Share you? Like a... like a bouquet you split up and hand out? No. No no no.", "pose": "yandere"},
+      {"check": {"poly": true}, "pass": "miracle", "fail": "refuse"},
+      {"label": "miracle"},
+      {"say": "...But you asked. You didn't hide it. You asked me. Nobody ever asks me anything.", "pose": "crying"},
+      {"say": "If it's honest. If I always know. Then... maybe. Maybe I can.", "pose": "sad"},
+      {"end": true},
+      {"label": "refuse"},
+      {"say": "Who is it? Is there someone? Tell me who.", "pose": "menacing", "fx": {"add": {"ivy.obsession": 6}, "jealousy": 15}},
+      {"say": "It's just a question, Ivy.", "who": "mc"},
+      {"say": "Questions are how it starts. Then it's lunches. Then it's you looking at your phone and smiling at someone who isn't me.", "pose": "crying"},
+      {"end": true},
+      {"label": "garden"},
+      {"say": "She tilts her head and considers you for a long time. Then she smiles.", "who": "narr"},
+      {"say": "You want a bigger garden. I understand. Gardens need tending. Someone has to decide what grows where. Someone has to prune.", "pose": "yandere"},
+      {"say": "They can come into my garden. But they'll be mine to look after, the same way you are. I'll know everything. I'll take care of everything. That's the only way.", "pose": "obsessive"},
+      { "choice": [
+        {"text": "...Okay.", "fx": {"polyOK": true, "flag": "ivy.garden", "add": {"ivy.obsession": 10}}, "go": "garden_yes"},
+        {"text": "That's not what I want for anyone.", "fx": {"add": {"ivy.stability": 3, "poly": 3}}, "go": "garden_no"}
+      ] },
+      {"label": "garden_yes"},
+      {"say": "She takes out her journal and a fresh page. At the top, in careful script: 'My Garden.'", "who": "narr"},
+      {"end": true},
+      {"label": "garden_no"},
+      {"say": "Then it's just us. That was always the best answer anyway.", "pose": "happy"},
+      {"end": true},
+      {"label": "mend"},
+      {"say": "She doesn't panic. You watch her almost panic and then decide not to.", "who": "narr"},
+      {"say": "Okay. Can I ask questions? Real ones? And can I have time to feel things about it without you having to fix my feelings?", "pose": "calm"},
+      {"say": "You talk for a long time. She asks about schedules and honesty and what happens on her bad days.", "who": "narr"},
+      {"check": {"poly": true}, "pass": "m_yes", "fail": "m_no"},
+      {"label": "m_yes"},
+      {"say": "I think... yes. Not a garden. A meadow. Wildflowers don't need a gardener. They just grow next to each other.", "pose": "calm_happy", "fx": {"add": {"ivy.stability": 5}, "flag": "ivy.meadow"}},
+      {"end": true},
+      {"label": "m_no"},
+      {"say": "Not yet. I'm not saying never. I'm saying the scared part of me is still too loud. Ask me again when I'm stronger?", "pose": "calm", "fx": {"add": {"ivy.stability": 2}}}
+    ]},
+
+    {"id": "ivy_witness_1", "pool": "witness", "when": {"notFlag": "ivy.stage_root"}, "script": [
+      {"say": "I saw you with {other} the other day! You looked so happy. You laughed a lot.", "pose": "happy"},
+      {"say": "Are you two close? You must be close. You were standing very close.", "pose": "thinking", "fx": {"add": {"ivy.obsession": 2}}},
+      { "choice": [
+        {"text": "We're friends.", "fx": {"aff": 1}},
+        {"text": "Were you watching us?", "fx": {"add": {"ivy.stability": 2}}, "go": "watch"}
+      ] },
+      {"end": true},
+      {"label": "watch"},
+      {"say": "I was walking by! It's a small town. I walk by everything.", "pose": "laugh"}
+    ]},
+
+    {"id": "ivy_witness_2", "pool": "witness", "when": {"flag": "ivy.stage_root", "notFlag": "ivy.stage_thorn"}, "script": [
+      {"say": "You touched {other}'s arm. Twice. Once when they made a joke that wasn't funny.", "pose": "neutral"},
+      {"say": "You've only touched my arm once this week. I counted.", "pose": "sad", "fx": {"add": {"ivy.obsession": 3}}},
+      { "choice": [
+        {"text": "Ivy, counting isn't healthy.", "fx": {"add": {"ivy.stability": 3}}},
+        {"text": "Take her hand.", "fx": {"aff": 2, "jealousy": -10}}
+      ] }
+    ]},
+
+    {"id": "ivy_witness_3", "pool": "witness", "when": {"flag": "ivy.stage_thorn"}, "script": [
+      {"say": "{other} has such pretty eyes. It would be a shame if something happened to them.", "pose": "menacing"},
+      {"say": "...Allergies! Pollen season is terrible this year. You should tell {other} to be careful. Very careful.", "pose": "yandere", "fx": {"add": {"ivy.obsession": 4}}}
+    ]},
+
+    {"id": "ivy_date_lighthouse", "pool": "date", "when": {"venue": "lighthouse"}, "script": [
+      {"bg": "lighthouse"},
+      {"say": "You spread a blanket on the cliff below Gull Point Lighthouse. Ivy packed lavender lemonade, tiny sandwiches, and a jar of violets.", "who": "narr"},
+      {"say": "The light sweeps overhead. Ivy watches it with an expression you can't read.", "who": "narr"},
+      {"say": "My mom used to bring me here. We'd count the rotations. She said the light was the lighthouse saying 'I'm still here, I'm still here.'", "pose": "sad"},
+      { "choice": [
+        {"text": "\"I'm still here.\"", "fx": {"aff": 3, "add": {"ivy.obsession": 2}}},
+        {"text": "Do you want to tell me more about her?", "fx": {"aff": 2, "add": {"ivy.stability": 3}}}
+      ] },
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "The wind picks up and blows the violets off the cliff. Ivy watches them fall for a long, long time.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "She curls into your side and you watch the light turn until the stars come out.", "who": "narr"},
+      {"say": "This is the best day of my life. I'm going to press it.", "pose": "happy"}
+    ]},
+
+    {"id": "ivy_date_home", "pool": "date", "when": {"venue": "home"}, "script": [
+      {"bg": "home"},
+      {"say": "You cook dinner for Ivy at your place. She arrives with an armful of flowers and immediately starts rearranging your apartment.", "who": "narr"},
+      {"say": "Your fern is thirsty. Your lamp is in the wrong spot. And your futon faces the door. Bad energy. You should always be able to see who's coming.", "pose": "thinking"},
+      {"if": {"comfortMin": 6}, "go": "cozy"},
+      {"say": "It's... cozy! In a damp way. I'll bring you some plants. Lots of plants. I'll come by every day to water them.", "pose": "happy", "fx": {"add": {"ivy.obsession": 2}}},
+      {"go": "end"},
+      {"label": "cozy"},
+      {"say": "You made it so nice in here. Fairy lights and everything. Did you do this for me?", "pose": "blush", "fx": {"aff": 2}},
+      {"label": "end"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "Dinner is a little burnt. She eats every bite and says it's perfect, staring at you the whole time.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "You end up on the futon, her head in your lap, listening to the rain. She falls asleep holding your sleeve.", "who": "narr"},
+      {"say": "When she leaves, you realize she left her cardigan. On purpose, you suspect. So she has a reason to come back.", "who": "mc"}
+    ]},
+
+    {"id": "ivy_date_beach", "pool": "date", "when": {"venue": "beach"}, "script": [
+      {"bg": "beach"},
+      {"say": "You walk Echo Bay Beach at low tide. Ivy holds your hand in both of hers and crouches at every tide pool.", "who": "narr"},
+      {"say": "Sea anemones close up when you touch them. They hold on so tight. I relate to sea anemones.", "pose": "laugh"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "Bree waves from the surf shack. Ivy waves back, smiling, and doesn't let go of your hand for the rest of the walk. Her nails leave marks.", "who": "narr", "fx": {"add": {"ivy.obsession": 2}}},
+      {"end": true},
+      {"label": "good"},
+      {"say": "She writes your initials and hers in the sand with a stick and draws a heart around them. Then she draws another heart around that. And another.", "who": "narr"},
+      {"say": "The tide's going to wash it away.", "who": "mc"},
+      {"say": "Then I'll write it again tomorrow. And the day after. That's the whole trick.", "pose": "happy"}
+    ]},
+
+    {"id": "ivy_date_cafe", "pool": "date", "when": {"venue": "cafe"}, "script": [
+      {"bg": "cafe"},
+      {"say": "You get coffee at The Foggy Bean. Ivy orders the same thing as you, down to the last pump of syrup.", "who": "narr"},
+      {"if": {"char": "remy", "met": true}, "go": "remy"},
+      {"go": "res"},
+      {"label": "remy"},
+      {"say": "Remy writes your name on the cup with a little heart. Ivy watches him do it.", "who": "narr"},
+      {"say": "He does that for everyone, right? Right?", "pose": "yandere", "fx": {"add": {"ivy.obsession": 2}}},
+      {"label": "res"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "It's a little stiff. She keeps glancing at everyone who glances at you.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "She tells you the meaning of every flower in the café's tiny bud vases, and makes up fake meanings when you stop being able to tell the difference.", "who": "narr"},
+      {"say": "Daisies mean 'this boy has foam on his nose.' It's very Victorian.", "pose": "laugh"}
+    ]},
+
+    {"id": "ivy_date_cemetery", "pool": "date", "when": {"venue": "cemetery"}, "script": [
+      {"bg": "cemetery"},
+      {"say": "Ivy brings you to her mother's grave. ROSE MARLOWE, BELOVED. Peonies grow thick around the stone.", "who": "narr"},
+      {"say": "Mom, this is {player}. I told you about them. Every Saturday. Remember?", "pose": "happy"},
+      {"say": "She talks to the gravestone like it's a person at a dinner party.", "who": "narr"},
+      { "choice": [
+        {"text": "\"Nice to meet you, Mrs. Marlowe.\"", "fx": {"aff": 4}},
+        {"text": "Kneel beside Ivy and stay quiet.", "fx": {"aff": 2, "add": {"ivy.stability": 3}}}
+      ] },
+      {"if": {"char": "wren", "met": true}, "go": "wren"},
+      {"go": "end"},
+      {"label": "wren"},
+      {"say": "Across the rows, you spot Wren photographing a memorial stone that faces the sea. She sees Ivy. Ivy sees her. Something passes between them.", "who": "narr", "fx": {"flag": "ivy.saw_wren_cemetery"}},
+      {"label": "end"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "On the walk back she's quiet and won't let go of your wrist.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "She seems lighter on the walk back. She even skips a little.", "who": "narr"},
+      {"say": "Mom would've liked you. She liked people who stayed.", "pose": "happy"}
+    ]},
+
+    {"id": "ivy_date_bistro", "pool": "date", "when": {"venue": "bistro"}, "script": [
+      {"bg": "bistro"},
+      {"say": "Tidewater Bistro. White tablecloths, candlelight. Ivy has pinned a single rosebud to her cardigan and woven fresh baby's breath into her crown for the occasion.", "who": "narr"},
+      {"say": "This is so fancy. Is this what you do on dates? With other people?", "pose": "thinking"},
+      { "choice": [
+        {"text": "Only with you.", "fx": {"aff": 2, "add": {"ivy.obsession": 2}}},
+        {"text": "Only on special occasions.", "fx": {"aff": 1}}
+      ] },
+      {"if": {"char": "vivienne", "met": true}, "go": "viv"},
+      {"go": "res"},
+      {"label": "viv"},
+      {"say": "Vivienne Ashcroft is at the next table. She glances at Ivy's dress, then at Ivy, and smirks.", "who": "narr"},
+      {"say": "Ivy smiles back at her very sweetly for the rest of the meal.", "who": "narr", "fx": {"add": {"ivy.obsession": 2}}},
+      {"label": "res"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "She barely eats. She's too busy watching the door.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "She steals the rosebud off the dessert plate and tucks it behind your ear.", "who": "narr"},
+      {"say": "There. Now you're the prettiest thing in the room. I'm the second prettiest.", "pose": "flirty"}
+    ]},
+
+    {"id": "ivy_date_trail", "pool": "date", "when": {"venue": "trail"}, "script": [
+      {"bg": "trail"},
+      {"say": "You hike the redwoods. Ivy knows every fern, mushroom, and wildflower on the path, and which ones you shouldn't touch.", "who": "narr"},
+      {"say": "That's death cap. That's water hemlock. Pretty, right? The prettiest ones always are.", "pose": "gardening"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "She picks a few things you aren't sure about and tucks them in her bag. 'For pressing,' she says.", "who": "narr", "fx": {"add": {"ivy.obsession": 1}}},
+      {"end": true},
+      {"label": "good"},
+      {"say": "In a hollow redwood big enough for both of you, she kisses you in the green light.", "who": "narr"},
+      {"say": "Trees live two thousand years. I want to be with you longer than that.", "pose": "blush"}
+    ]},
+
+    {"id": "ivy_date_boardwalk", "pool": "date", "when": {"venue": "boardwalk"}, "script": [
+      {"bg": "boardwalk"},
+      {"say": "The boardwalk is loud and bright. Ivy flinches at the arcade noise and holds your arm in both hands.", "who": "narr"},
+      {"say": "So many people. They all keep looking at you.", "pose": "sad"},
+      { "choice": [
+        {"text": "Win her a prize at skee-ball.", "fx": {"aff": 2}, "go": "prize"},
+        {"text": "Let's go somewhere quieter.", "fx": {"aff": 2, "add": {"ivy.stability": 1}}, "go": "quiet"}
+      ] },
+      {"label": "prize"},
+      {"say": "You win a stuffed sea otter. She names it after you and refuses to let anyone else hold it.", "who": "narr"},
+      {"end": true},
+      {"label": "quiet"},
+      {"say": "You end up under the pier, out of the neon, listening to the waves. She relaxes. Finally.", "who": "narr"}
+    ]},
+
+    {"id": "ivy_date_bar", "pool": "date", "when": {"venue": "bar"}, "script": [
+      {"bg": "bar"},
+      {"say": "The Salty Anchor is loud, sticky, and full of fishermen. Ivy orders a Shirley Temple and holds it with both hands like a shield.", "who": "narr"},
+      {"say": "Everyone here smells like beer and bad decisions.", "pose": "thinking"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "A woman at the bar smiles at you. Ivy stares at her until she leaves. It takes eleven minutes. Ivy doesn't blink much.", "who": "narr", "fx": {"add": {"ivy.obsession": 3}}},
+      {"end": true},
+      {"label": "good"},
+      {"say": "Somehow you get her to sing along to a sea shanty. She knows all the words. 'Funeral flowers, wedding flowers, sailors die a lot,' she explains.", "who": "narr"}
+    ]}
+  ]
+}

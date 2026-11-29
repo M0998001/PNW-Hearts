@@ -37,6 +37,9 @@ export function newState(name) {
     seen: {},          // sceneId -> times seen
     exclusive: null,   // character id if player committed to monogamy
     queue: [],         // pending scenes: { char, scene, vars }
+    vars: {},          // story counters, e.g. 'ivy.obsession'
+    away: {},          // charId -> day they come back (hospital, jail, out of town…)
+    pendingEnding: null,
     log: [],
     totals: { earned: 0, shifts: 0, dates: 0 },
   };

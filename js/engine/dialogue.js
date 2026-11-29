@@ -42,9 +42,16 @@ export function resolveScene(ref, owner, ctx) {
 
 /** Global story scenes that should auto-play right now (pool "auto" in _story.json). */
 export function pendingStoryScene() {
-  const list = (D.pools._story?.auto || []).filter(sc => !storyPlayed(sc) && check(sc.when, {}));
+  const list = [];
+  for (const [owner, pools] of Object.entries(D.pools)) {
+    for (const sc of pools.auto || []) {
+      const ctx = owner.startsWith('_') ? {} : { char: owner };
+      if (!owner.startsWith('_') && !G.s.chars[owner]?.met && !sc.anytime) continue;
+      if (!storyPlayed(sc) && check(sc.when, ctx)) list.push({ sc, ctx });
+    }
+  }
   if (!list.length) return null;
-  list.sort((a, b) => (b.priority ?? 0) - (a.priority ?? 0));
+  list.sort((a, b) => (b.sc.priority ?? 0) - (a.sc.priority ?? 0));
   return list[0];
 }
 
@@ -86,8 +93,8 @@ export class Runner {
   }
 
   jump(label) {
-    if (label === 'end' || label === undefined) { this.i = this.steps.length; return; }
     const at = this.labels[label];
+    if (at === undefined && (label === 'end' || label === undefined)) { this.i = this.steps.length; return; }
     if (at === undefined) { console.warn(`Missing label "${label}" in ${this.scene.id}`); this.i = this.steps.length; return; }
     this.i = at + 1;
   }
@@ -110,7 +117,7 @@ export class Runner {
         const w = this.speaker(st);
         if (st.pose) this.poses[w] = st.pose;
         if (st.fx) apply(st.fx, this.ctx);
-        return { type: 'say', who: w, pose: this.poses[w] || 'neutral', text: interpolate(st.say, this.ctx) };
+        return { type: 'say', who: w, pose: this.poses[w] || 'neutral', text: interpolate(st.say, this.ctx), style: st.style };
       }
       if (st.choice) {
         const options = st.choice.map((o, index) => {

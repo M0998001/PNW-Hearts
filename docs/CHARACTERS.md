@@ -148,8 +148,9 @@ Affinity from -50 (enemies) to +50 (inseparable). Low affinity between partners 
 - *close:* Keeps a pressed-flower journal about the people she loves. You're in it.
 - *crush:* Her locket holds a photo. She won't say whose.
 - *devoted:* She knows your schedule better than you do.
+- *soulmate:* The photo in her locket is of you, taken the day you arrived in Echo Bay.
 
-**Poses (15).** `neutral`, `happy`, `laugh`, `blush`, `flirty`, `sad`, `angry`, `surprised`, `thinking`, `embarrassed`, `yandere`, `obsessive`, `crying`, `menacing`, `gardening`
+**Poses (21).** `neutral`, `happy`, `laugh`, `blush`, `flirty`, `sad`, `angry`, `surprised`, `thinking`, `embarrassed`, `yandere`, `obsessive`, `crying`, `menacing`, `gardening`, `journal`, `calm`, `calm_happy`, `calm_laugh`, `calm_blush`, `calm_sad`
 
 ---
 
@@ -401,6 +402,8 @@ Affinity from -50 (enemies) to +50 (inseparable). Low affinity between partners 
 ## Side characters
 
 **Walt Hendricks** (Landlord, Driftwood Apartments). Gruff, nosy, secretly sentimental. Knows every tenant's business. Collects rent in person, every Monday, no exceptions. *Look:* 70s, barrel-chested retired crab fisherman. White beard, knit watch cap, suspenders over a flannel shirt, reading glasses on a cord. Missing the tip of one finger.
+
+**Lorraine Thornbury** (Owner, Thornbury Florals; Ivy's aunt). Gentle, worn down, guilt-ridden. She took Ivy in at sixteen and has been looking the other way ever since, because looking straight at it is too frightening. *Look:* 60s, silver bob, gardening gloves always tucked in her apron, kind tired eyes behind cat-eye glasses, cardigan with a brooch shaped like a bee.
 
 **Danny Cho** (Your college best friend). Hype man, terrible life advice, great heart. He grew up in Echo Bay, talked you into moving here, then took a job in Portland the week you arrived. He's your guide over text. *Look:* Mid-20s, lanky, round glasses, a perpetual 'I have a plan' grin, Oregon State hoodie. Usually seen on video calls.
 

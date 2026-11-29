@@ -39,10 +39,16 @@ Among eligible scenes the game prefers **unseen** ones, so write lots of `talk` 
 | `askout_accept` / `askout_reject` | "Ask to be together" | |
 | `poly_talk` | "Talk about seeing others" (must contain a `{"check":{"poly":true}}` step) | |
 | `confront` | They discovered a secret partner | `{other}`, `$other` |
+| `witness` | Queued by the character's `onWitness` hook when they see you with someone | `{other}` |
+| any custom pool | Played via `queue` (e.g. Ivy's `sabotage`) | whatever `vars` the queue passed |
 | `jealous` | Jealousy hit 70 | |
 | `exclusive` / `breakup` | Those menu options | |
 | `hired` / `promotion` (in `_generic`) | Jobs | `{job} {employer} {title} {pay}`, `$boss` |
 | `auto` (in `_story`) | Plays by itself when `when` is true | |
+
+A character's scenes can be split across several files (e.g. `ivy.json`, `ivy_romance.json`, `ivy_dark.json`); every file just says `"character": "ivy"` and is listed in `data/index.json`. A scene can belong to **another** character's pools with `"for": "wren"`. Use this for crossover scenes that live with the route that needs them; the speaker then defaults to that character.
+
+`auto` scenes can live in any character file (not just `_story`). They play by themselves once the character has been met and `when` is true. Add `"repeat": true` to allow once per day.
 
 Anything a character file doesn't provide falls back to `_generic.json`. The goal is for every character to eventually override every pool in their own voice.
 
@@ -70,8 +76,11 @@ Anything a character file doesn't provide falls back to `_generic.json`. The goa
 { "show": "pancake", "pose": "happy" }               // put someone on stage; {"show": null} clears
 { "bg": "lighthouse" }                               // change background (location id)
 { "cg": "ivy_shrine" }                               // full-screen CG image (art/cg/<id>.jpg); {"cg": null} hides
+{ "say": "hey!! 🌸", "who": "ivy", "style": "text" }    // shown as a text message
 { "end": true }
 ```
+
+Labels can be any name, including `"end"`: if a label exists, `go` jumps to it. `"go": "end"` only finishes the scene when there's no label called `end`.
 
 A choice without `go` continues to the step after the choice block. Remember to `{"end": true}` (or `go`) before the next label, or the scene falls through into it.
 
@@ -97,7 +106,13 @@ All keys must be true. They check the scene's character unless `"char": "<id>"` 
 | `partnersMin`, `partnersMax`, `dating`, `notDating` | `"dating": ["bree","jules"]` |
 | `harmonyMin` | `{ "vivienne\|hannah": 20 }` |
 | `venue`, `result` | date scenes only |
+| `var`, `varMax` | `{ "ivy.obsession": 50 }`: story counters |
+| `unseenDays` | `3`: you haven't interacted with them for 3+ days |
+| `away` | `"hannah"`: they're away (hospital, jail…) |
+| `giftItem` | `"roses"`: in gift scenes, which item was given |
 | `any`, `not`, `chance` | `"any": [{...},{...}]` · `"chance": 0.3` |
+
+A `when` can also be a **list** of condition objects that must all be true. Use this to mix characters: `[{ "tierMin": "crush" }, { "char": "hannah", "tierMin": "close" }]`.
 
 ## Effects (`fx`)
 
@@ -111,7 +126,22 @@ All keys must be true. They check the scene's character unless `"char": "<id>"` 
 | `breakup` | `"$char"` or `"$other"` |
 | `polyOK`, `forget`, `exclusive` | special relationship toggles |
 | `queue` | `"scene_id"` or `{ "char": "rox", "scene": "rox_heist_1" }`: plays next time you meet them |
+| `add`, `set` | `{ "ivy.obsession": 5 }` adds to a counter (clamped 0 to 100) · `set` assigns it |
+| `away` | `{ "hannah": 6 }`: character unavailable for 6 days |
+| `ending` | `{ "id": "ivy_perennial", "char": "ivy", "kind": "good\|neutral\|bad", "title": "…", "text": "…" }`: shows the ending screen after the scene. Bad endings send the player back to their autosave. |
 | `perf`, `time`, `move`, `chance`, `note` | `{ "barista": 5 }` · `1` · `"beach"` · `{ "p": 0.5, "fx": {...} }` · `"Text toast"` |
+
+## Character data hooks (in `data/characters/<id>.json`)
+
+| Hook | What it does |
+|---|---|
+| `daily: [{ when, fx, queue }]` | Applied every morning while the rule's `when` is true |
+| `onWitness: [{ when, fx, queue, note }]` | Fires when this character is at your location while you talk to, flirt with, or date someone else. The first matching rule wins. Secret partners are discovered automatically. |
+| `follows: [{ when, chance }]` | Chance they show up wherever you are (the highest matching chance is used) |
+| `meters: [{ var, label, color, hiddenUntil }]` | Shows a counter in their Contacts profile once `hiddenUntil` is true |
+| `approach: { stat, message }` | Stats required before you can talk to them at all |
+
+Full-screen CGs (`{"cg": "id"}`) need a description in `data/cg.json`. The checker fails if one is missing.
 
 ## Conventions
 

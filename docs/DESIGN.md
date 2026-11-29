@@ -94,9 +94,22 @@ If you date someone without your other partner's acceptance, that's a **secret p
 - **queue:** confrontations and other scheduled scenes wait in `state.queue` until you next meet that character
 - **_story › auto:** town-wide scenes that play by themselves as soon as their `when` is true (prologue, Danny's texts, rent notes)
 
+## Story counters, absences & endings
+
+- **Counters** (`state.vars`, 0 to 100) track route-specific meters like Ivy's Obsession and Healing.
+- **Away:** characters can be removed for a number of days (hospital, jail, treatment). They don't appear anywhere until they're back.
+- **Endings:** a scene can trigger an ending screen. **Bad** endings offer "Load last autosave". **Good/neutral** endings let you keep playing. Every ending you find is recorded per device and listed in Phone → System.
+
+## Character routes
+
+| Character | Status | Route doc |
+|---|---|---|
+| Ivy | ✅ complete: 9 endings | [routes/IVY.md](routes/IVY.md) |
+| Others | starter scenes only | — |
+
 ## Roadmap
 
-1. **Character routes, one at a time:** full dialogue (dozens of talk scenes per tier, events at each milestone, date scenes per venue, gift lines, endings), plus route-specific systems (Ivy's yandere stages, Rox's heists, Jules's game, etc.)
+1. **Character routes, one at a time** (Ivy done): full dialogue (dozens of talk scenes per tier, events at each milestone, date scenes per venue, gift lines, endings), plus route-specific systems (Ivy's yandere stages, Rox's heists, Jules's game, etc.)
 2. Group hangouts for polycules (raise harmony, unlock multi-partner scenes)
 3. Random town events, holidays and seasons (fall chanterelles, winter storms)
 4. Phone texting between partners
