@@ -1,0 +1,8 @@
+[
+  { "id": "charm", "name": "Charm", "icon": "💬", "desc": "How easily you talk to people and make them smile." },
+  { "id": "fitness", "name": "Fitness", "icon": "💪", "desc": "Strength and stamina. Physical jobs and outdoorsy dates love it." },
+  { "id": "smarts", "name": "Smarts", "icon": "📚", "desc": "Book smarts and problem solving. Office and tech careers need it." },
+  { "id": "creativity", "name": "Creativity", "icon": "🎨", "desc": "Art, music, and thinking sideways." },
+  { "id": "style", "name": "Style", "icon": "🧥", "desc": "How put-together you look. Your equipped outfit adds to it." },
+  { "id": "confidence", "name": "Confidence", "icon": "🔥", "desc": "Nerve. Helps you flirt, ask for promotions, and survive awkward silences." }
+]

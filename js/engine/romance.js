@@ -1,0 +1,244 @@
+// Affection, dating, gifts, dates, jealousy, secret-discovery and polyamory.
+import { D, pairKey } from './data.js';
+import { G } from './state.js';
+import { clamp, rand, note, statVal, comfort, furnitureBonus, check, tierOf, tierIdx, addEnergy, itemCount, addItem, advance } from './logic.js';
+
+const cfg = () => D.config;
+const C = id => G.s.chars[id];
+
+// ---------- basics ----------
+export function partners() { return D.romanceIds.filter(id => C(id).status === 'dating'); }
+export const isRomance = id => !!D.chars[id]?.romance;
+
+export function addAff(id, n) {
+  const c = C(id);
+  if (!c || !n) return;
+  const a = cfg().affection;
+  const cap = c.status === 'dating' ? a.max : a.capUntilDating;
+  const before = c.aff;
+  if (n > 0 && before >= cap) { return; }
+  c.aff = clamp(before + n, 0, n > 0 ? cap : a.max);
+  const oldT = tierOf(before), newT = tierOf(c.aff);
+  if (newT.id !== oldT.id && c.aff > before) note(`${D.chars[id].short} now sees you as: ${newT.name} 💗`, 'great');
+}
+
+export function affinity(a, b) {
+  const base = D.pairs[pairKey(a, b)]?.affinity ?? 0;
+  return clamp(base + (G.s.pairs[pairKey(a, b)] || 0), -50, 50);
+}
+
+export function setStatus(id, status) {
+  const c = C(id);
+  if (!c) return;
+  c.status = status;
+  if (status === 'dating') {
+    c.knows = [];
+    if (G.s.exclusive && G.s.exclusive !== id) G.s.flags.cheated_on_exclusive = true;
+  }
+}
+
+export function breakUp(id, { quiet = false } = {}) {
+  const c = C(id);
+  if (!c || c.status !== 'dating') return;
+  c.status = 'ex'; c.polyOK = false; c.jealousy = 0; c.knows = [];
+  c.aff = clamp(Math.min(c.aff, 40) - 15, 0, 100);
+  if (G.s.exclusive === id) G.s.exclusive = null;
+  for (const other of D.romanceIds) C(other).knows = C(other).knows.filter(x => x !== id);
+  if (!quiet) note(`You and ${D.chars[id].short} broke up. 💔`, 'bad');
+}
+
+/** Pairs (p, q) where p is dating you and doesn't know or accept that you're dating q. */
+export function secretPairs() {
+  const ps = partners(), out = [];
+  for (const p of ps) {
+    if (C(p).polyOK) continue;
+    for (const q of ps) if (q !== p && !C(p).knows.includes(q)) out.push([p, q]);
+  }
+  return out;
+}
+
+// ---------- polyamory ----------
+/** The score a character's acceptance roll is compared against their difficulty. Never capped below difficulty. */
+export function polyScore(id, penalty = 0) {
+  const c = C(id);
+  const others = partners().filter(p => p !== id);
+  const harm = others.length ? others.reduce((t, o) => t + affinity(id, o), 0) / others.length : 0;
+  return Math.round(c.poly + c.aff * 0.5 + harm * 0.5 - penalty);
+}
+export const polyDifficulty = id => D.chars[id].poly?.difficulty ?? 50;
+
+export function canAskPoly(id) {
+  const c = C(id);
+  if (c.status !== 'dating') return { ok: false };
+  if (c.polyOK) return { ok: false };
+  if (c.polyCooldown > G.s.day) return { ok: false, why: `Give it ${c.polyCooldown - G.s.day} more day(s)` };
+  return { ok: true };
+}
+
+/** Attempt to get a partner to accept a polyamorous relationship. */
+export function attemptPoly(id, penalty = 0) {
+  const c = C(id);
+  const pass = polyScore(id, penalty) >= polyDifficulty(id);
+  if (pass) {
+    c.polyOK = true;
+    c.knows = partners().filter(p => p !== id);
+    note(`${D.chars[id].short} is open to polyamory. 💞`, 'great');
+  } else {
+    c.poly = clamp(c.poly + cfg().romance.polyFailGain, 0, 100); // persistence always moves the needle
+    c.polyCooldown = G.s.day + cfg().romance.polyAttemptCooldownDays;
+    addAff(id, -2);
+  }
+  return pass;
+}
+
+// ---------- interactions ----------
+export function interactions(id) {
+  const c = C(id), ch = D.chars[id], s = G.s, r = cfg().romance, e = cfg().energyCosts;
+  const t = tierIdx(tierOf(c.aff).id);
+  const opts = [];
+  opts.push({ id: 'talk', label: 'Talk', ok: s.energy >= e.talk, why: 'Too tired' });
+  if (t >= tierIdx(r.flirtMinTier)) opts.push({ id: 'flirt', label: 'Flirt', ok: s.energy >= e.flirt && !c.daily.flirted, why: c.daily.flirted ? 'Already flirted today' : 'Too tired' });
+  opts.push({ id: 'gift', label: 'Give a gift', ok: !c.daily.gifted && giftables().length > 0, why: c.daily.gifted ? 'Already gave a gift today' : 'No giftable items' });
+  if (t >= tierIdx(r.dateMinTier)) opts.push({ id: 'date', label: 'Ask on a date', ok: !c.daily.dated && s.energy >= e.date && s.slot < 3, why: c.daily.dated ? 'Already had a date today' : s.slot >= 3 ? 'Too late' : 'Too tired' });
+  if (c.status !== 'dating' && c.aff >= r.askOutMinAffection) opts.push({ id: 'askout', label: c.status === 'ex' ? 'Ask for another chance' : 'Ask to be together 💗', ok: c.askCooldown <= s.day, why: 'Give it some time' });
+  if (c.status === 'dating') {
+    const others = partners().filter(p => p !== id);
+    if (!c.polyOK) { const a = canAskPoly(id); opts.push({ id: 'poly', label: 'Talk about seeing others', ok: a.ok, why: a.why }); }
+    if (!others.length && s.exclusive !== id && tierIdx(tierOf(c.aff).id) >= tierIdx('crush')) opts.push({ id: 'exclusive', label: 'Ask to be exclusive', ok: true });
+    opts.push({ id: 'breakup', label: 'Break up', ok: true, danger: true });
+  }
+  return opts;
+}
+
+export function markInteract(id) { const c = C(id); c.met = true; c.lastSeen = G.s.day; }
+
+/** Talking: affection only from the first talk each day. */
+export function doTalk(id) {
+  const c = C(id);
+  addEnergy(-cfg().energyCosts.talk);
+  markInteract(id);
+  if (!c.daily.talked) { c.daily.talked = true; addAff(id, cfg().affection.talkGainFirstDaily); }
+}
+
+/** Flirting: a roll based on charm, confidence, the character's favorite stats, and affection. */
+export function doFlirt(id) {
+  const c = C(id), ch = D.chars[id];
+  addEnergy(-cfg().energyCosts.flirt);
+  markInteract(id); c.daily.flirted = true;
+  const appeal = (ch.statAppeal || []).reduce((t, st) => t + statVal(st), 0) / Math.max(1, (ch.statAppeal || []).length);
+  const p = clamp(0.3 + (statVal('charm') + statVal('confidence')) / 250 + appeal / 250 + tierIdx(tierOf(c.aff).id) * 0.06 + (c.status === 'dating' ? 0.2 : 0), 0.1, 0.95);
+  const ok = rand() < p;
+  addAff(id, ok ? 4 : -1);
+  if (G.s.exclusive && G.s.exclusive !== id) G.s.flags.flirted_while_exclusive = true;
+  return ok ? 'success' : 'fail';
+}
+
+export function giftables() {
+  return Object.keys(G.s.inventory).filter(i => ['gift', 'consumable', 'ingredient'].includes(D.item[i]?.type) && itemCount(i) > 0);
+}
+
+export function giftReaction(id, itemId) {
+  const g = D.chars[id].gifts || {}, it = D.item[itemId], tags = it.tags || [];
+  if (g.itemHates?.includes(itemId)) return 'hate';
+  if (g.itemLoves?.includes(itemId)) return 'love';
+  if (tags.some(t => g.hates?.includes(t))) return 'hate';
+  if (tags.some(t => g.loves?.includes(t))) return 'love';
+  if (tags.some(t => g.dislikes?.includes(t))) return 'dislike';
+  if (tags.some(t => g.likes?.includes(t))) return 'like';
+  return 'neutral';
+}
+const GIFT_AFF = { love: 8, like: 4, neutral: 1, dislike: -2, hate: -6 };
+
+export function doGift(id, itemId) {
+  const c = C(id);
+  addEnergy(-cfg().energyCosts.gift);
+  markInteract(id); c.daily.gifted = true;
+  addItem(itemId, -1);
+  const r = giftReaction(id, itemId);
+  addAff(id, GIFT_AFF[r] + (r === 'love' && D.item[itemId].price >= 100 ? 4 : 0));
+  return r;
+}
+
+export function dateVenues() {
+  return D.locations.filter(l => l.date && (!l.open || l.open.includes(G.s.slot)));
+}
+export function venuePref(id, venue) {
+  const d = D.chars[id].dates || {};
+  if (d.loves?.includes(venue)) return 'love';
+  if (d.likes?.includes(venue)) return 'like';
+  if (d.dislikes?.includes(venue)) return 'dislike';
+  return 'neutral';
+}
+
+/** Go on a date. Returns { ok, result: great|good|meh|bad, venue } */
+export function doDate(id, venueId) {
+  const s = G.s, c = C(id), ch = D.chars[id], v = D.loc[venueId];
+  if (s.money < v.date.cost) return { ok: false, why: "You can't afford it." };
+  s.money -= v.date.cost;
+  addEnergy(-cfg().energyCosts.date);
+  markInteract(id); c.daily.dated = true; c.dates++; s.totals.dates++;
+  const prefScore = { love: 3, like: 1.5, neutral: 0, dislike: -2.5 }[venuePref(id, venueId)];
+  const appeal = (ch.statAppeal || []).reduce((t, st) => t + statVal(st), 0) / Math.max(1, (ch.statAppeal || []).length);
+  let score = prefScore + appeal / 25 + statVal('style') / 30 + (rand() * 2 - 1);
+  if (venueId === 'home') score += comfort() / 3 + furnitureBonus('romance') - 1;
+  const result = score >= 4 ? 'great' : score >= 1.5 ? 'good' : score >= 0 ? 'meh' : 'bad';
+  addAff(id, { great: 8, good: 5, meh: 2, bad: -3 }[result]);
+  s.location = venueId;
+  if (v.public) publicSighting(id, cfg().romance.secretDiscoveryPerPublicDate);
+  advance(1);
+  return { ok: true, result, venue: venueId };
+}
+
+/** Ask someone to be your partner. Returns 'accept' | 'reject'. */
+export function doAskOut(id) {
+  const c = C(id), ch = D.chars[id];
+  markInteract(id);
+  const need = (ch.askOutAffection ?? 60) + (c.status === 'ex' ? 10 : 0);
+  const bonus = (statVal('confidence') + statVal('charm')) / 20;
+  if (c.aff + bonus >= need) { setStatus(id, 'dating'); note(`You're dating ${ch.short}! 💗`, 'great'); return 'accept'; }
+  c.askCooldown = G.s.day + 3; addAff(id, -3);
+  return 'reject';
+}
+
+export function doExclusive(id) {
+  G.s.exclusive = id;
+  addAff(id, cfg().romance.exclusiveAffectionBonus);
+  note(`You and ${D.chars[id].short} are exclusive.`, 'great');
+}
+
+// ---------- discovery & jealousy ----------
+/** Being seen on a public date with `id` can tip off secret partners. */
+function publicSighting(id, p) {
+  for (const [pp, q] of secretPairs()) if (q === id && rand() < p) discover(pp, q);
+}
+
+export function discover(p, q) {
+  const c = C(p), mult = D.chars[p].jealousyMultiplier ?? 1;
+  if (c.knows.includes(q)) return;
+  c.knows.push(q);
+  c.jealousy = clamp(c.jealousy + 30 * mult, 0, 100);
+  addAff(p, -Math.round(10 * mult));
+  G.s.queue.push({ char: p, scene: 'confront', vars: { other: q } });
+  note(`${D.chars[p].short} found out about you and ${D.chars[q].short}...`, 'bad');
+}
+
+export function dailyRomanceTick() {
+  const s = G.s, a = cfg().affection, r = cfg().romance;
+  for (const id of D.romanceIds) {
+    const c = C(id);
+    c.daily = {};
+    // neglect
+    if (c.status === 'dating' && s.day - c.lastSeen > a.neglectDaysBeforeDecay) addAff(id, -a.neglectDecayPerDay);
+    // jealousy: partners who know about others and clash with them get jealous; everyone cools off over time
+    if (c.status === 'dating') {
+      const others = partners().filter(o => o !== id && c.knows.includes(o));
+      let growth = 0;
+      for (const o of others) growth += Math.max(0, -affinity(id, o)) / 10;
+      if (s.exclusive && s.exclusive !== id) growth += 0;
+      c.jealousy = clamp(c.jealousy + growth * (D.chars[id].jealousyMultiplier ?? 1) - r.jealousyDecayPerDay, 0, 100);
+      if (c.jealousy >= 70 && !s.queue.some(q => q.char === id && q.scene === 'jealous')) s.queue.push({ char: id, scene: 'jealous' });
+    } else c.jealousy = Math.max(0, c.jealousy - r.jealousyDecayPerDay);
+  }
+  // background chance of secrets coming out
+  for (const [p, q] of secretPairs()) if (rand() < r.secretDiscoveryBase) discover(p, q);
+}

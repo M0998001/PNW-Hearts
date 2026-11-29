@@ -1,0 +1,103 @@
+# Game Design
+
+All numbers live in `data/config.json` and the other data files, so tuning never requires code changes.
+
+## Core loop
+
+Each day has four time slots: **Morning, Afternoon, Evening, Night**. Most actions (a work shift, an activity, a date) use one slot and some energy. Talking, flirting, and giving gifts cost energy but no time. Traveling around town is free.
+
+**Sleeping** (at home, any time) starts the next morning. Energy is restored by `baseSleepEnergy` (70) plus your bed's bonus, and never drops below 60% after a real night's sleep. If you take an action that pushes past Night, you pass out: you wake up at home with only half the usual energy back.
+
+Day 1 is a Monday. Weekends (Sat/Sun) change everyone's schedules.
+
+## Stats
+
+Charm, Fitness, Smarts, Creativity, Style, Confidence, each 0 to 100. Gains above 60 are reduced to 60% (minimum +1). **Style** = base stat + equipped outfit (+2 with a wardrobe).
+
+Stats gate:
+- **Jobs:** hiring and promotions
+- **Dialogue choices:** locked choices show a 🔒 with the requirement
+- **Flirting and dates:** each character has `statAppeal`, the stats they find attractive
+- **Approaching some people:** Vivienne won't talk to you until Style 10
+
+## Money
+
+You start with $800. **Rent is $325, collected every Monday.** If you can't pay, the rent plus a $40 late fee comes out anyway and you go into debt (negative money). You can't buy anything while you're in debt. Walt lets you know.
+
+## Jobs
+
+7 careers × 4 levels (`data/jobs.json`). You can hold up to **2 jobs** at once. Each shift:
+- pays `pay` (bartenders also get tips scaled by Charm)
+- costs energy and gives small stat gains
+- raises **Performance** by `4 + avg(perfStats)/12 + random(0–3)` (+ desk bonus for remote work)
+
+**Promotion** happens automatically at the end of a shift once every requirement for the next level is met: shifts worked at the current level, performance, and stat minimums. Your boss gets a short scene. Performance resets to 25 after a promotion.
+
+## Apartment
+
+14 furniture slots, one item active per slot. You can own several items per slot and swap between them in Phone → Home. Furniture bonuses:
+- `sleep`: extra energy when sleeping
+- `comfort`: improves home dates; will be used by future home scenes
+- `study` / `workout` / `art`: extra stat gain for the matching home activity
+- `cooking`: extra energy from home-cooked meals
+- `unlock`: enables home activities (workout, paint, video games, movie night)
+- `outfitStyle`: wardrobe boosts outfit Style
+- `romance`: fairy lights help home dates
+- `workPerf`: standing desk boosts remote-job performance
+
+## Relationships
+
+### Affection & tiers
+Affection runs 0 to 100. Tiers: Stranger 0 · Acquaintance 10 · Friend 25 · Close Friend 45 · Crush 60 · Devoted 80 · Soulmate 95. **Affection caps at 70 until you're dating.**
+
+| Action | Requirement | Effect |
+|---|---|---|
+| Talk | — | first talk each day: +2, plus dialogue choices |
+| Flirt | Friend+ · once/day | chance = 30% + (Charm+Confidence)/250 + appeal/250 + 6%/tier (+20% if dating). Success +4 / fail −1 |
+| Gift | once/day | love +8 (+4 more if the gift costs $100+) · like +4 · neutral +1 · dislike −2 · hate −6 |
+| Date | Friend+ · once/day · uses a slot | venue preference + appeal + Style + luck → great +8 / good +5 / meh +2 / bad −3 |
+| Ask out | affection ≥ 55 | accepted if affection + (Confidence+Charm)/20 ≥ 60 (70 for an ex). On a no: −3 and a 3-day cooldown |
+
+Gift reactions check, in order: specific hated item → specific loved item → hated tag → loved tag → disliked tag → liked tag → neutral.
+
+Partners you neglect for 6+ days lose 1 affection per day.
+
+### Monogamy
+With exactly one partner at Crush+ you can **ask to be exclusive** (+5 affection). Flirting with or dating someone else while exclusive sets the flags `flirted_while_exclusive` / `cheated_on_exclusive` for routes to react to.
+
+### Polyamory
+Each character has a **difficulty** (Bree 15, Remy 20, Jules 30, Wren 40, Rox 50, Hannah 75, Vivienne 85, Ivy 95). When you bring it up ("Talk about seeing others") or ask during a confrontation:
+
+```
+score = poly + affection × 0.5 + (average affinity with your other partners) × 0.5 − penalty
+accepted if score ≥ difficulty
+```
+
+- `poly` (0 to 100) is each character's personal openness. Dialogue choices raise it with `"fx": {"poly": n}`. **Every failed attempt also adds +4**, so persistence always pays off. Poly is never impossible, only very hard for some.
+- Affinity comes from `data/relationships.json` plus any harmony earned in play (`"harmony": {"ivy|hannah": 5}`).
+- Being caught first costs a penalty of 15 (5 for Rox if you're honest when confronted).
+- After a refusal you have to wait 3 days before asking again.
+
+Once a partner accepts (`polyOK`), they know about everyone and won't "discover" anything.
+
+### Secrets, discovery & jealousy
+If you date someone without your other partner's acceptance, that's a **secret pair**.
+- **Every night:** each secret pair has a 6% chance of coming out.
+- **Public dates:** being seen on a date (public venues) gives each secret partner a 12% chance of finding out.
+- **Discovery:** jealousy +30×multiplier, affection −10×multiplier, and a **confrontation** scene waits for the next time you meet them (a red **!** on their portrait). In it you can end the other relationship, ask them to accept poly (with a penalty), lie (Charm+Confidence check), or end things.
+- **Jealousy** (0 to 100) grows nightly for partners who know about metamours they dislike (negative affinity), scaled by their `jealousyMultiplier`. It cools by 3 per day. At 70+ a "jealous" scene triggers.
+
+## Scenes & events
+
+- **intro:** plays the first time you tap a character
+- **event:** checked every time you tap someone, before their menu. Use `once` + `when` + `priority` for milestone scenes (affection thresholds, flags, days)
+- **queue:** confrontations and other scheduled scenes wait in `state.queue` until you next meet that character
+- **_story › auto:** town-wide scenes that play by themselves as soon as their `when` is true (prologue, Danny's texts, rent notes)
+
+## Roadmap
+
+1. **Character routes, one at a time:** full dialogue (dozens of talk scenes per tier, events at each milestone, date scenes per venue, gift lines, endings), plus route-specific systems (Ivy's yandere stages, Rox's heists, Jules's game, etc.)
+2. Group hangouts for polycules (raise harmony, unlock multi-partner scenes)
+3. Random town events, holidays and seasons (fall chanterelles, winter storms)
+4. Phone texting between partners
+5. Sound & music

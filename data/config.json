@@ -1,0 +1,42 @@
+{
+  "title": "PNW Hearts",
+  "town": "Echo Bay, Oregon",
+  "saveVersion": 1,
+  "startMoney": 800,
+  "startLocation": "home",
+  "maxEnergy": 100,
+  "baseSleepEnergy": 70,
+  "slots": ["Morning", "Afternoon", "Evening", "Night"],
+  "weekdays": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+  "rent": { "amount": 325, "dueWeekday": 0, "lateFee": 40, "landlord": "walt" },
+  "statMax": 100,
+  "maxJobs": 2,
+  "affection": {
+    "max": 100,
+    "capUntilDating": 70,
+    "talkGainFirstDaily": 2,
+    "neglectDaysBeforeDecay": 6,
+    "neglectDecayPerDay": 1
+  },
+  "energyCosts": { "talk": 4, "flirt": 6, "gift": 2, "date": 20 },
+  "tiers": [
+    { "id": "stranger", "name": "Stranger", "min": 0 },
+    { "id": "acquaintance", "name": "Acquaintance", "min": 10 },
+    { "id": "friend", "name": "Friend", "min": 25 },
+    { "id": "close", "name": "Close Friend", "min": 45 },
+    { "id": "crush", "name": "Crush", "min": 60 },
+    { "id": "devoted", "name": "Devoted", "min": 80 },
+    { "id": "soulmate", "name": "Soulmate", "min": 95 }
+  ],
+  "romance": {
+    "askOutMinAffection": 55,
+    "flirtMinTier": "friend",
+    "dateMinTier": "friend",
+    "secretDiscoveryBase": 0.06,
+    "secretDiscoveryPerPublicDate": 0.12,
+    "jealousyDecayPerDay": 3,
+    "polyAttemptCooldownDays": 3,
+    "polyFailGain": 4,
+    "exclusiveAffectionBonus": 5
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "character": "wren",
+  "about": "Wren Castellano — Goth. Starter scenes only; full route to be written.",
+  "scenes": [
+    { "id": "wren_intro", "pool": "intro", "script": [
+      { "say": "Hollow Moon Curios smells like sage, dust, and something you can't place. A girl in black lace sits behind the counter, writing in a notebook. She doesn't look up.", "who": "narr" },
+      { "say": "If you touch the taxidermy raccoon, you've bought the taxidermy raccoon.", "pose": "deadpan" },
+      { "choice": [
+        { "text": "Wasn't planning on it.", "fx": { "aff": 1 }, "go": "a" },
+        { "text": "What's his name?", "fx": { "aff": 3 }, "go": "b" },
+        { "text": "Cool shop. Very... dead.", "fx": { "aff": 2 }, "go": "c" }
+      ]},
+      { "label": "a" },
+      { "say": "Everyone says that. Then they touch the raccoon.", "pose": "deadpan" },
+      { "go": "end" },
+      { "label": "b" },
+      { "say": "She finally looks up. Her eyes don't match: one gray, one green.", "who": "narr" },
+      { "say": "...Bartholomew. Nobody's ever asked.", "pose": "surprised" },
+      { "go": "end" },
+      { "label": "c" },
+      { "say": "Thank you. That's the vibe. My grandmother says we're 'curating the threshold.' I say we sell candles to tourists.", "pose": "smirk" },
+      { "label": "end" },
+      { "say": "Wren. I'm here most afternoons, and in the cemetery most nights. Don't make it weird.", "pose": "neutral" },
+      { "say": "That's where you'd find me if you wanted to. Which you don't. Probably.", "pose": "deadpan" }
+    ]},
+
+    { "id": "wren_talk_death", "pool": "talk", "when": { "tierMax": "friend" }, "script": [
+      { "say": "Did you know the oldest grave in Pioneer Cemetery is a sea captain who 'drowned in a bathtub'? 1854. Nobody believes it.", "pose": "thinking" },
+      { "choice": [
+        { "text": "Murder?", "fx": { "aff": 2 }, "go": "m" },
+        { "text": "That's horrifying.", "fx": { "aff": 1 }, "go": "h" },
+        { "text": "[Creativity] Or the ghost of a jealous mermaid.", "req": { "stat": { "creativity": 15 } }, "fx": { "aff": 4 }, "go": "g" }
+      ]},
+      { "label": "m" },
+      { "say": "Obviously murder. His first mate married his widow a month later. Small towns.", "pose": "smirk" },
+      { "end": true },
+      { "label": "h" },
+      { "say": "Yeah. That's what makes it interesting.", "pose": "deadpan" },
+      { "end": true },
+      { "label": "g" },
+      { "say": "...", "pose": "surprised" },
+      { "say": "Okay. That's going in a poem. You don't get credit.", "pose": "happy" }
+    ]},
+
+    { "id": "wren_talk_felix", "pool": "talk", "when": { "tierMin": "close" }, "once": true, "script": [
+      { "say": "You find Wren staring out toward Gull Point, camera forgotten in her lap.", "who": "narr" },
+      { "say": "I had a twin. Felix. He was the funny one. Can you imagine? A funnier version of me.", "pose": "sad" },
+      { "choice": [
+        { "text": "Sit beside her quietly.", "fx": { "aff": 4 } },
+        { "text": "What happened to him?", "fx": { "aff": 2 } }
+      ]},
+      { "say": "The water happened. We were fifteen. I was on the beach.", "pose": "sad" },
+      { "say": "...Thanks for not saying 'everything happens for a reason.' Everyone says that.", "pose": "neutral" }
+    ]}
+  ]
+}

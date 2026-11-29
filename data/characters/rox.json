@@ -1,0 +1,61 @@
+{
+  "id": "rox",
+  "name": "Roxanne \"Rox\" Delgado",
+  "short": "Rox",
+  "romance": true,
+  "trope": "Criminal",
+  "age": 25,
+  "pronouns": "she/her",
+  "color": "#d9534f",
+  "tagline": "Fixes cars by day. Steals them by night. Will break your nose if you hurt her cousin.",
+  "look": "5'10\", strong and athletic. Warm brown skin. Undercut with a thick mane of dark curls on top, often tied back with a bandana. A thin scar through her left eyebrow, gold hoop earrings, a full tattoo sleeve of koi fish and roses on her right arm. A grease-stained white tank top with mechanic's coveralls tied at the waist, steel-toe boots, and a worn black leather jacket when she goes out. Usually has a wrench, a cigarette, or both.",
+  "personality": "Blunt, sardonic, quick-tempered, and fiercely loyal. She distrusts cops, rich people, and anyone who says 'trust me.' She has a soft spot for strays (animal and human) and for her little cousin Hannah. She treats flirting like a fight, and she's winning.",
+  "background": "Her dad Manny ran Delgado's Garage at the harbor until he died three years ago, owing $80,000 to Silas Crane, a loan shark with ties to the Ashcroft family. Rox did eighteen months in county at nineteen for grand theft auto (she was taking the fall for someone). Now she runs the garage legitimately by day and boosts cars and runs jobs for Crane's crew at night, paying down her father's debt one heist at a time.",
+  "arc": "Getting out of the life, or going deeper. The player can help her go straight (legal route: get dirt on Crane and Ashcroft) or join her on jobs (crime route: money, danger, Sheriff Tate's attention). Her route crosses Vivienne's in a big way: Crane is Edmund Ashcroft's bagman, and Rox once stole Vivienne's Porsche.",
+  "facts": [
+    { "tier": "stranger", "text": "Runs Delgado's Garage at the harbor." },
+    { "tier": "acquaintance", "text": "Hannah's older cousin. Very protective." },
+    { "tier": "friend", "text": "Did time in county jail at nineteen. Won't say for what." },
+    { "tier": "close", "text": "Her dad died owing a lot of money to the wrong people." },
+    { "tier": "crush", "text": "Steals cars at night to pay off the debt. You're one of maybe three people who know." },
+    { "tier": "devoted", "text": "Took the fall for her ex at nineteen. Never told anyone the truth." }
+  ],
+  "poses": [
+    { "id": "neutral", "desc": "Leaning on a car, arms crossed, sizing you up." },
+    { "id": "happy", "desc": "Rare open grin, head thrown back a little." },
+    { "id": "laugh", "desc": "Loud barking laugh, slapping her knee or a car hood." },
+    { "id": "blush", "desc": "Scowling hard at nothing, red-faced, rubbing the back of her neck with a greasy hand." },
+    { "id": "flirty", "desc": "Leaning in close, smirk, tugging the viewer's collar." },
+    { "id": "sad", "desc": "Sitting on the garage floor against a tire, staring at a photo of her dad." },
+    { "id": "angry", "desc": "Fist clenched, jaw set, eyes blazing, wrench in hand." },
+    { "id": "surprised", "desc": "Eyebrows up, cigarette dangling, caught off guard." },
+    { "id": "thinking", "desc": "Under the hood of a car, glancing up sideways." },
+    { "id": "embarrassed", "desc": "Turned away, arms crossed tight, glaring at the floor." },
+    { "id": "smirk", "desc": "Cocky one-sided smirk, cigarette in her mouth. Her signature." },
+    { "id": "threatening", "desc": "Looming forward, knuckles cracked, low dangerous stare." },
+    { "id": "wounded", "desc": "Split lip, bruised cheek, holding her side, still defiant." },
+    { "id": "heist", "desc": "Black hoodie and gloves, bandana over her lower face, crouched with a slim jim." }
+  ],
+  "schedule": {
+    "weekday": ["harbor", "harbor", "bar", "harbor"],
+    "weekend": ["harbor", null, "bar", "cemetery"],
+    "notes": "Weeknights at the harbor = shady deals. Sunday nights she visits her dad's grave at the cemetery."
+  },
+  "gifts": {
+    "loves": ["tools", "edgy", "junk"],
+    "likes": ["alcohol", "music", "pets", "food"],
+    "dislikes": ["flowers", "cute", "fashion", "romantic"],
+    "hates": ["luxury"],
+    "itemLoves": ["lockpick_set", "craft_beer"],
+    "itemHates": ["designer_bag", "perfume", "roses"],
+    "notes": "Roses get a scoff. But keep them around, and one day she'll quietly admit nobody's ever bought her flowers."
+  },
+  "dates": { "loves": ["bar", "boardwalk"], "likes": ["beach", "cemetery", "home", "trail"], "dislikes": ["bistro", "cafe"] },
+  "statAppeal": ["fitness", "confidence"],
+  "poly": {
+    "difficulty": 50,
+    "summary": "Moderate. 'I don't do rules. Guess that includes this one.' What she cares about is honesty: lying to her is worse than whatever the lie was about.",
+    "notes": "Discovering a secret partner doubles the affection hit (she hates being lied to more than anything). She vetoes Ivy hard. Hannah is family: as metamours they're fine, but Rox becomes extra protective. Vivienne starts as enemy number one."
+  },
+  "jealousyMultiplier": 1.0
+}

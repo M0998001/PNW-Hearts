@@ -1,0 +1,50 @@
+{
+  "character": "hannah",
+  "about": "Hannah Brooks — Girl Next Door. Starter scenes only; full route to be written.",
+  "scenes": [
+    { "id": "hannah_intro", "pool": "intro", "script": [
+      { "say": "The door across the hall opens just as you're stepping out. A girl in navy scrubs and an oversized cardigan nearly walks into you, juggling a textbook, a travel mug, and a plate covered in foil.", "who": "narr" },
+      { "say": "Oh! Oh gosh, sorry! Hi! You must be 2B!", "pose": "surprised" },
+      { "say": "I'm Hannah. 2C. I, um, made you cookies? Welcome cookies. Is that weird? Walt said you were moving in, and I bake when I'm stressed, and I have an anatomy exam, so...", "pose": "shy" },
+      { "choice": [
+        { "text": "That's not weird at all. Thank you.", "fx": { "aff": 3 }, "go": "a" },
+        { "text": "Cookies? Marry me.", "req": { "stat": { "charm": 10 } }, "fx": { "aff": 4 }, "go": "b" },
+        { "text": "I'm {player}. Good luck on the exam.", "fx": { "aff": 2 }, "go": "c" }
+      ]},
+      { "label": "a" },
+      { "say": "Oh good. Okay. Phew. They're oatmeal chocolate chip. My grandma's recipe. Kind of.", "pose": "happy" },
+      { "go": "end" },
+      { "label": "b" },
+      { "say": "She turns bright red and nearly drops her mug.", "who": "narr" },
+      { "say": "Ha! Wow! Okay! At least try them first. They might be terrible!", "pose": "embarrassed" },
+      { "go": "end" },
+      { "label": "c" },
+      { "say": "Thank you! I'm going to need it. The brachial plexus is my nemesis.", "pose": "worried" },
+      { "label": "end" },
+      { "fx": { "item": { "homemade_cookies": 1 } } },
+      { "say": "If you need anything — sugar, a band-aid, someone to tell you which neighbors to avoid — just knock. I'm always home. That's kind of my whole problem.", "pose": "laugh" }
+    ]},
+
+    { "id": "hannah_talk_tired", "pool": "talk", "when": { "tierMax": "friend" }, "script": [
+      { "say": "Hannah is sitting on the courtyard steps with flashcards, looking exhausted.", "who": "narr" },
+      { "say": "Hey, {player}. Sorry, I'm a zombie. Twelve-hour clinical, then a shift at the market.", "pose": "worried" },
+      { "choice": [
+        { "text": "Want me to quiz you?", "fx": { "aff": 3, "stat": { "smarts": 1 } }, "go": "quiz" },
+        { "text": "You need to take a break.", "fx": { "aff": 2 }, "go": "break" }
+      ]},
+      { "label": "quiz" },
+      { "say": "Would you? Oh my gosh. Okay. Don't laugh when I get them wrong.", "pose": "happy" },
+      { "say": "She gets every single one right. She seems shocked.", "who": "narr" },
+      { "end": true },
+      { "label": "break" },
+      { "say": "Ha. A break. I've heard of those.", "pose": "laugh" },
+      { "say": "...Thanks, though. Nobody really says that to me.", "pose": "blush" }
+    ]},
+
+    { "id": "hannah_talk_rox", "pool": "talk", "when": { "tierMin": "acquaintance", "met": true }, "once": true, "script": [
+      { "say": "Have you met my cousin Rox yet? She runs the garage at the harbor.", "pose": "neutral" },
+      { "say": "If she threatened you, that means she likes you. If she didn't threaten you... run.", "pose": "laugh" },
+      { "say": "She's been through a lot. She's the best person I know. Don't tell her I said that.", "pose": "happy" }
+    ]}
+  ]
+}

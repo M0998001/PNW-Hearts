@@ -1,0 +1,59 @@
+{
+  "character": "ivy",
+  "about": "Ivy Marlowe — Yandere. Starter scenes only; full route to be written. Stage flags: ivy.stage_root, ivy.stage_thorn, ivy.stage_wilt / ivy.mending.",
+  "scenes": [
+    { "id": "ivy_intro", "pool": "intro", "script": [
+      { "say": "A bell jingles as you step into Thornbury Florals. The air is thick with roses and wet earth. A girl behind the counter looks up from a bouquet, and her whole face lights up.", "who": "narr" },
+      { "say": "Oh! Hi! Welcome in! You're new. I'd remember you.", "pose": "happy" },
+      { "say": "I'm Ivy. I'd shake your hand, but I'm covered in pollen. Ha.", "pose": "laugh" },
+      { "choice": [
+        { "text": "I'm {player}. Just moved here.", "fx": { "aff": 2 }, "go": "a" },
+        { "text": "Pollen's a good look on you.", "req": { "stat": { "charm": 10 } }, "fx": { "aff": 4, "flag": "ivy.flirted_first_meeting" }, "go": "b" },
+        { "text": "Just browsing.", "fx": { "aff": 1 }, "go": "c" }
+      ]},
+      { "label": "a" },
+      { "say": "{player}. {player}. I like that. It sounds like... a sweet pea. Delicate, but it climbs.", "pose": "thinking" },
+      { "go": "d" },
+      { "label": "b" },
+      { "say": "Oh! You can't just— ha. Okay. Okay.", "pose": "blush" },
+      { "say": "She fiddles with the silver locket at her throat and stares at you a little too long.", "who": "narr" },
+      { "go": "d" },
+      { "label": "c" },
+      { "say": "Take your time. Everyone ends up finding the flower that's meant for them.", "pose": "neutral" },
+      { "label": "d" },
+      { "say": "Every flower means something, you know. I'll figure out yours.", "pose": "happy" },
+      { "say": "Come back soon, okay? I'll be here. I'm always here.", "pose": "neutral" },
+      { "say": "As the door closes behind you, you could swear you hear her whisper your name again, like she's trying it out.", "who": "narr" }
+    ]},
+
+    { "id": "ivy_talk_flowers", "pool": "talk", "when": { "tierMax": "friend" }, "script": [
+      { "say": "{player}! Look: the ranunculus came in. Do you know what they mean?", "pose": "gardening" },
+      { "choice": [
+        { "text": "No idea. Tell me.", "fx": { "aff": 2 }, "go": "tell" },
+        { "text": "\"You're radiant with charm\"?", "req": { "stat": { "smarts": 20 } }, "fx": { "aff": 4 }, "go": "smart" }
+      ]},
+      { "label": "tell" },
+      { "say": "'I am dazzled by your charms.' People used to send them when they couldn't say it out loud.", "pose": "blush" },
+      { "end": true },
+      { "label": "smart" },
+      { "say": "...You looked it up. You looked it up for me?", "pose": "obsessive" },
+      { "say": "That's— nobody's ever— I'm going to remember this forever.", "pose": "happy" }
+    ]},
+
+    { "id": "ivy_talk_mom", "pool": "talk", "when": { "tierMin": "friend" }, "once": true, "script": [
+      { "say": "Can I tell you something? My mom loved peonies. She grew them all along our fence.", "pose": "sad" },
+      { "say": "When she... after she was gone, I dug them up and replanted them at the cemetery. They bloom every June now. Right over her.", "pose": "neutral" },
+      { "choice": [
+        { "text": "That's beautiful, Ivy.", "fx": { "aff": 3 } },
+        { "text": "I'm so sorry.", "fx": { "aff": 2 } },
+        { "text": "How did she die?", "fx": { "aff": -1, "flag": "ivy.asked_about_mom" }, "go": "asked" }
+      ]},
+      { "say": "Thank you. You're a good listener. I'll remember that.", "pose": "happy" },
+      { "end": true },
+      { "label": "asked" },
+      { "say": "For a split second her face goes completely blank, like a doll's.", "who": "narr" },
+      { "say": "An accident. She fell.", "pose": "yandere" },
+      { "say": "...Anyway! Do you want a free carnation? You look like a carnation today.", "pose": "happy" }
+    ]}
+  ]
+}

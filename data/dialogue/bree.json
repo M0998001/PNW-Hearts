@@ -1,0 +1,58 @@
+{
+  "character": "bree",
+  "about": "Bree Kowalski — Airhead. Starter scenes only; full route to be written.",
+  "scenes": [
+    { "id": "bree_intro", "pool": "intro", "script": [
+      { "say": "A golden retriever with a tennis ball barrels across the sand and crashes into your shins.", "who": "narr" },
+      { "show": "pancake", "pose": "happy" },
+      { "say": "PANCAKE! No! Bad— okay, good boy, but BAD!", "pose": "surprised" },
+      { "show": null },
+      { "say": "A sun-bleached blonde in a half-zipped wetsuit jogs over, surfboard under one arm, and grins at you like you're old friends.", "who": "narr" },
+      { "say": "Sorry! He thinks everyone's his best friend. He's like, a really good judge of character though, so... congrats?", "pose": "happy" },
+      { "say": "I'm Bree! I teach surf lessons and run the smoothie shack. Oh my gosh, are you a Scorpio? You have Scorpio eyes.", "pose": "excited" },
+      { "choice": [
+        { "text": "I'm actually a Leo.", "fx": { "aff": 2 }, "go": "leo" },
+        { "text": "What are Scorpio eyes?", "fx": { "aff": 2 }, "go": "eyes" },
+        { "text": "I'm {player}. I just moved here.", "fx": { "aff": 2 }, "go": "name" }
+      ]},
+      { "label": "leo" },
+      { "say": "A LEO! That makes so much sense. Your hair is very mane-y. Is mane-y a word? It is now.", "pose": "laugh" },
+      { "go": "end" },
+      { "label": "eyes" },
+      { "say": "Like... intense. Like you're thinking about the ocean, but in a sad way. In a hot way! Not hot. I mean— okay.", "pose": "embarrassed" },
+      { "go": "end" },
+      { "label": "name" },
+      { "say": "{player}! Welcome to Echo Bay! The water's like, forty-nine degrees, but you get used to it. You don't. But you could!", "pose": "happy" },
+      { "label": "end" },
+      { "say": "You should totally take a lesson sometime! First one's free for people Pancake tackles.", "pose": "flirty" }
+    ]},
+
+    { "id": "bree_talk_moon", "pool": "talk", "when": { "tierMax": "friend" }, "script": [
+      { "say": "Okay so I've been thinking. If the moon controls the tides... does it control, like, bathwater? Is my bathtub a tiny ocean?", "pose": "thinking" },
+      { "choice": [
+        { "text": "Technically... yes, a tiny bit.", "req": { "stat": { "smarts": 15 } }, "fx": { "aff": 3 }, "go": "yes" },
+        { "text": "That's the best question I've heard all week.", "fx": { "aff": 2 }, "go": "best" },
+        { "text": "No, Bree.", "fx": { "aff": -1 }, "go": "no" }
+      ]},
+      { "label": "yes" },
+      { "say": "WAIT. I was RIGHT? Nobody ever tells me I'm right!! I'm calling my mom.", "pose": "excited" },
+      { "end": true },
+      { "label": "best" },
+      { "say": "Right?? People always laugh but like, nobody actually answers.", "pose": "happy" },
+      { "end": true },
+      { "label": "no" },
+      { "say": "...Yeah. Dumb question. Sorry.", "pose": "sad" },
+      { "say": "She laughs it off, but it doesn't quite reach her eyes.", "who": "narr" }
+    ]},
+
+    { "id": "bree_talk_jules", "pool": "talk", "when": { "tierMin": "acquaintance" }, "once": true, "script": [
+      { "say": "Have you met Jules yet? She's my roommate! She's like a cat. She sleeps all day and then judges you.", "pose": "happy" },
+      { "say": "She's really smart, though. Like, scary smart. She just doesn't let anybody see it.", "pose": "thinking" },
+      { "say": "Kinda like how I'm scary dumb and let everybody see it! Ha!", "pose": "laugh" },
+      { "choice": [
+        { "text": "You're not dumb, Bree.", "fx": { "aff": 4, "flag": "bree.told_not_dumb" } },
+        { "text": "Ha. Yeah.", "fx": { "aff": -2 } }
+      ]}
+    ]}
+  ]
+}

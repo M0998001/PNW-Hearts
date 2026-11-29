@@ -1,0 +1,48 @@
+{
+  "character": "vivienne",
+  "about": "Vivienne Ashcroft — Conceited Rich Girl. Starter scenes only; full route to be written. Requires Style 10 to approach (see 'approach' in her character file).",
+  "scenes": [
+    { "id": "vivienne_intro", "pool": "intro", "script": [
+      { "say": "A woman in a cream cashmere coat stands in the middle of the room like she paid for it. She probably did. She lowers her sunglasses and looks you over, slowly, head to toe.", "who": "narr" },
+      { "say": "Hm. You're not from here. Locals don't stand up that straight.", "pose": "neutral" },
+      { "choice": [
+        { "text": "And you are...?", "fx": { "aff": 1 }, "go": "who" },
+        { "text": "Thanks. You don't seem from here either.", "fx": { "aff": 3 }, "go": "notfrom" },
+        { "text": "[Confidence] Are you always this rude, or is it a special occasion?", "req": { "stat": { "confidence": 15 } }, "fx": { "aff": 5, "flag": "vivienne.talked_back" }, "go": "rude" }
+      ]},
+      { "label": "who" },
+      { "say": "You don't know? How refreshing. And a little insulting.", "pose": "smug" },
+      { "say": "Vivienne Ashcroft. As in Ashcroft Timber. As in the hospital wing, the library, the hill you can see from anywhere in town.", "pose": "neutral" },
+      { "go": "end" },
+      { "label": "notfrom" },
+      { "say": "Clever. I'm from here in the way a lighthouse is from the rocks. Above them.", "pose": "smug" },
+      { "say": "Vivienne Ashcroft. You may have heard the name.", "pose": "neutral" },
+      { "go": "end" },
+      { "label": "rude" },
+      { "say": "For a long second she just stares at you. Then, unexpectedly, the corner of her mouth twitches.", "who": "narr" },
+      { "say": "...Nobody talks to me like that.", "pose": "surprised" },
+      { "say": "Vivienne Ashcroft. Remember it. You'll be hearing it again.", "pose": "flirty" },
+      { "label": "end" },
+      { "say": "Now if you'll excuse me, I have a fitting, a board call, and an existential crisis to schedule. Ciao.", "pose": "smug" }
+    ]},
+
+    { "id": "vivienne_talk_town", "pool": "talk", "when": { "tierMax": "friend" }, "script": [
+      { "say": "Do you know what this town needs? Ambition. And a decent sushi place.", "pose": "thinking" },
+      { "choice": [
+        { "text": "I like it how it is.", "fx": { "aff": 1 }, "go": "like" },
+        { "text": "Agreed on the sushi.", "fx": { "aff": 2 }, "go": "sushi" }
+      ]},
+      { "label": "like" },
+      { "say": "Of course you do. You haven't been here long enough to see it rot.", "pose": "neutral" },
+      { "say": "...That came out darker than I meant.", "pose": "embarrassed" },
+      { "end": true },
+      { "label": "sushi" },
+      { "say": "Finally, someone with taste. Maybe I'll let you buy me a coffee sometime. Maybe.", "pose": "smug" }
+    ]},
+
+    { "id": "vivienne_talk_hoodie", "pool": "talk", "when": { "outfitTag": "casual", "tierMax": "acquaintance" }, "script": [
+      { "say": "Is that a college hoodie? In public? On purpose?", "pose": "disgusted" },
+      { "say": "I'm not judging. I'm observing. Loudly.", "pose": "smug" }
+    ]}
+  ]
+}
