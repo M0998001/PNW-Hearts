@@ -1,0 +1,73 @@
+{
+  "character": "_story",
+  "about": "Town-wide story scenes. Scenes in pool 'auto' play on their own as soon as their 'when' conditions are true (each plays once).",
+  "scenes": [
+    { "id": "prologue", "pool": "auto", "priority": 100, "when": { "dayMax": 1 }, "script": [
+      { "bg": "mainstreet" },
+      { "say": "Highway 101 bends one last time and the trees open up. There's the ocean, iron-gray and enormous, with a little town tucked between the redwoods and the surf.", "who": "narr" },
+      { "say": "ECHO BAY, OREGON. POP. 3,412. The sign has a bullet hole in the O.", "who": "narr" },
+      { "say": "Four years of college, a diploma in a tube, and everything you own in the back of a hatchback. This is it. A fresh start.", "who": "mc" },
+      { "show": "danny", "pose": "happy" },
+      { "say": "DUDE. Are you there yet?? Send pics. Did you see the sea lions?", "who": "danny", "pose": "happy" },
+      { "choice": [
+        { "text": "Just rolled in. It's beautiful, man.", "go": "a" },
+        { "text": "You mean the town you talked me into and then LEFT?", "go": "b" }
+      ]},
+      { "label": "a" },
+      { "say": "Told you!! Best decision you've ever made. Second best was being my friend.", "who": "danny", "pose": "smug" },
+      { "go": "c" },
+      { "label": "b" },
+      { "say": "Okay, the Portland job came out of NOWHERE. I'll visit. Probably. Love you, bro.", "who": "danny", "pose": "facepalm" },
+      { "label": "c" },
+      { "say": "Real talk: you've got about $800 and rent's due every Monday. Find a job ASAP. My phone tips are in your Phone app.", "who": "danny", "pose": "neutral" },
+      { "say": "Also, this town has some SERIOUSLY cute people. Just saying. Go be charming. 😎", "who": "danny", "pose": "smug" },
+      { "show": null },
+      { "bg": "driftwood" },
+      { "say": "Driftwood Apartments is three stories of gray cedar shingles and moss. An older man in a knit cap is waiting at the door, arms crossed.", "who": "narr" },
+      { "show": "walt", "pose": "suspicious" },
+      { "say": "You {player}? You're late. Said noon.", "who": "walt", "pose": "suspicious" },
+      { "choice": [
+        { "text": "Sorry. Traffic on 101.", "go": "w1" },
+        { "text": "It's 12:04.", "fx": { "stat": { "confidence": 1 } }, "go": "w2" }
+      ]},
+      { "label": "w1" },
+      { "say": "Hmph. Logging trucks. Fair enough.", "who": "walt", "pose": "neutral" },
+      { "go": "w3" },
+      { "label": "w2" },
+      { "say": "...Got a mouth on you. Good. You'll need it in this town.", "who": "walt", "pose": "happy" },
+      { "label": "w3" },
+      { "say": "Walt Hendricks. I own the place. Unit 2B. Rent's $325, due every Monday, cash or check, in person. I don't do apps.", "who": "walt", "pose": "neutral" },
+      { "say": "Radiator clanks. Don't hit it. Futon came with the place. You want real furniture, Earl's place downtown.", "who": "walt", "pose": "neutral" },
+      { "say": "Hannah's across the hall in 2C. Nice girl. Nursing student. You make noise past ten, she'll knock, and then I'll knock harder.", "who": "walt", "pose": "suspicious" },
+      { "say": "Welcome to Echo Bay, kid.", "who": "walt", "pose": "happy" },
+      { "show": null },
+      { "bg": "home" },
+      { "say": "Unit 2B: one room, a kitchenette, a lumpy futon, and a window with a sliver of ocean view if you lean.", "who": "narr" },
+      { "say": "It's small. It's damp. It's yours.", "who": "mc" },
+      { "say": "TIP: Tap 'Town' to travel, 'Here' to see what you can do, and 'Phone' for stats, contacts, jobs, your bag and saves. Each day has four time slots, and most activities use one.", "who": "narr" }
+    ]},
+
+    { "id": "danny_jobs", "pool": "auto", "when": { "dayMin": 2, "dayMax": 4 }, "script": [
+      { "show": "danny", "pose": "neutral" },
+      { "say": "Morning! Job hunt status? Open your Phone → Jobs. The Foggy Bean and Tidepool Books will hire anybody. Fishing pays great but you gotta be fit.", "who": "danny", "pose": "neutral" },
+      { "say": "And remember: a talk a day keeps the friend zone... closer? I dunno. Talk to people! Gifts help. Find out what they like.", "who": "danny", "pose": "smug" }
+    ]},
+
+    { "id": "danny_romance_tips", "pool": "auto", "when": { "dayMin": 5, "dayMax": 10 }, "script": [
+      { "show": "danny", "pose": "happy" },
+      { "say": "Dating tip from your guru: once you're tight with someone, you can ask them out. Dates at places they love go WAY better.", "who": "danny", "pose": "happy" },
+      { "say": "And if you end up seeing more than one person? Be upfront about it. Small towns. People talk. Secrets come out.", "who": "danny", "pose": "neutral" }
+    ]},
+
+    { "id": "rent_reminder", "pool": "auto", "when": { "weekday": "Sun", "slot": ["Evening", "Night"], "dayMin": 6 }, "repeat": true, "script": [
+      { "show": "walt", "pose": "neutral" },
+      { "say": "A note slides under your door in Walt's blocky handwriting: 'RENT. TOMORROW. $325.'", "who": "narr" }
+    ]},
+
+    { "id": "rent_late_warning", "pool": "auto", "when": { "flag": "rent_late" }, "script": [
+      { "show": "walt", "pose": "annoyed" },
+      { "say": "You're short, kid. I added the late fee. I like you, but I like my mortgage more. Get it together.", "who": "walt", "pose": "annoyed" },
+      { "fx": { "unflag": "rent_late" } }
+    ]}
+  ]
+}

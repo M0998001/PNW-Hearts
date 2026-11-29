@@ -1,0 +1,61 @@
+{
+  "id": "bree",
+  "name": "Brianna \"Bree\" Kowalski",
+  "short": "Bree",
+  "romance": true,
+  "trope": "Airhead",
+  "age": 22,
+  "pronouns": "she/her",
+  "color": "#ffcf5c",
+  "tagline": "Sunshine in a wetsuit. Thinks the moon is 'probably like two miles up.'",
+  "look": "5'6\", athletic surfer build, sun-kissed tan. Messy sun-bleached blonde beach waves with a few tiny braids and a shell clip. Huge sky-blue eyes, freckles across her nose, a gap-toothed grin. Usually a bright bikini top under an oversized pastel hoodie and board shorts; a puka-shell necklace and a dozen friendship bracelets. Often with her golden retriever, Pancake.",
+  "personality": "Bubbly, impulsive, endlessly enthusiastic, and hopeless with words: malapropisms, horoscopes, conspiracy theories about dolphins. People write her off as dumb, but she reads people better than anyone in town and says the profound thing at the exact right moment. Deep down she's afraid everyone just tolerates her.",
+  "background": "Grew up in a trailer park outside Coos Bay, struggled through school, and never got the help she needed. Came to Echo Bay at nineteen for the waves and never left. She teaches surf lessons, runs Bree's Smoothie Shack on the beach, and shares a beach cottage with her best friend Jules.",
+  "arc": "Bree finds out she has undiagnosed dyslexia, and that she isn't stupid at all. The player can encourage her to take a business course and turn the Smoothie Shack into a real café. Her dad resurfaces wanting money. Her route is the most purely joyful in the game, with real stakes about self-worth.",
+  "facts": [
+    { "tier": "stranger", "text": "Teaches surf lessons and runs the smoothie shack at Echo Bay Beach." },
+    { "tier": "acquaintance", "text": "Her dog Pancake is a 'golden retriever-slash-genius.'" },
+    { "tier": "friend", "text": "Roommates with Jules in a cottage by the beach." },
+    { "tier": "close", "text": "Struggled in school. Hates reading out loud." },
+    { "tier": "crush", "text": "Keeps every note anyone has ever written her in a shoebox." },
+    { "tier": "devoted", "text": "Dreams of turning the Smoothie Shack into a real café." }
+  ],
+  "poses": [
+    { "id": "neutral", "desc": "Hands on hips, easy smile." },
+    { "id": "happy", "desc": "Huge grin, one fist pumped up." },
+    { "id": "laugh", "desc": "Doubled over laughing, holding her stomach." },
+    { "id": "blush", "desc": "Rubbing the back of her neck, pink-cheeked, sheepish grin." },
+    { "id": "flirty", "desc": "Leaning forward with a wink, finger guns." },
+    { "id": "sad", "desc": "Pouting with watery puppy eyes, shoulders slumped." },
+    { "id": "angry", "desc": "Puffed-out cheeks, arms crossed, stomping. More cute than scary." },
+    { "id": "surprised", "desc": "Jaw dropped, hands on her head." },
+    { "id": "thinking", "desc": "Tongue poking out, eyes crossed upward, finger on her temple. Thinking HARD." },
+    { "id": "embarrassed", "desc": "Hiding behind her hoodie sleeves." },
+    { "id": "confused", "desc": "Head tilted way over, question-mark energy, blinking." },
+    { "id": "excited", "desc": "Mid-jump, arms flung out, hair flying." },
+    { "id": "surfboard", "desc": "Holding her surfboard under one arm, in a wetsuit pulled down to her waist over a bikini top." },
+    { "id": "with_pancake", "desc": "Kneeling and hugging Pancake, her golden retriever." }
+  ],
+  "schedule": {
+    "weekday": ["beach", "beach", "boardwalk", null],
+    "weekend": ["beach", "boardwalk", "bar", "beach"],
+    "notes": "Weekend nights she runs a bonfire at the beach."
+  },
+  "gifts": {
+    "loves": ["cute", "sweet", "pets"],
+    "likes": ["healthy", "cheerful", "occult", "nature", "food"],
+    "dislikes": ["luxury", "formal"],
+    "hates": [],
+    "itemLoves": ["plushie", "dog_treats", "crystal"],
+    "itemHates": ["mystery_novel"],
+    "notes": "Books stress her out unless they're graphic novels (she likes those)."
+  },
+  "dates": { "loves": ["beach", "boardwalk"], "likes": ["cafe", "trail", "bar", "home"], "dislikes": ["bistro"] },
+  "statAppeal": ["fitness", "charm"],
+  "poly": {
+    "difficulty": 15,
+    "summary": "Easiest in the game. 'Wait, you're allowed to love more than one person? ...Duh, I love like a hundred people.' She mostly needs to know nobody's getting hurt.",
+    "notes": "She gets jealous only if she feels left out of plans. Great glue for a polycule; she raises harmony with everyone she's paired with."
+  },
+  "jealousyMultiplier": 0.5
+}

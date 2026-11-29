@@ -1,0 +1,215 @@
+#!/usr/bin/env node
+// Validates all game data and regenerates the art manifest.
+//   node tools/check.mjs          → validate + write docs/ART_MANIFEST.md and art/manifest.json
+// Exit code 1 if there are errors.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const rd = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
+const errors = [], warnings = [];
+const err = m => errors.push(m), warn = m => warnings.push(m);
+
+const index = rd('data/index.json');
+const config = rd('data/config.json');
+const stats = rd('data/stats.json').map(s => s.id);
+const locations = rd('data/locations.json');
+const loc = Object.fromEntries(locations.map(l => [l.id, l]));
+const activities = rd('data/activities.json');
+const act = Object.fromEntries(activities.map(a => [a.id, a]));
+const jobs = rd('data/jobs.json');
+const itemsFile = rd('data/items.json');
+const item = Object.fromEntries(itemsFile.items.map(i => [i.id, i]));
+const npcs = rd('data/npcs.json');
+const rel = rd('data/relationships.json');
+const chars = Object.fromEntries(index.characters.map(id => [id, rd(`data/characters/${id}.json`)]));
+const tiers = config.tiers.map(t => t.id);
+
+const posesOf = {};
+for (const c of Object.values(chars)) posesOf[c.id] = new Set(c.poses.map(p => p.id));
+for (const n of npcs) posesOf[n.id] = new Set(n.poses);
+const anyone = new Set([...Object.keys(chars), ...npcs.map(n => n.id)]);
+
+// ---- files listed in index exist and vice versa ----
+for (const dir of ['characters', 'dialogue']) {
+  const onDisk = fs.readdirSync(path.join(ROOT, 'data', dir)).filter(f => f.endsWith('.json')).map(f => f.replace('.json', ''));
+  for (const f of onDisk) if (!index[dir].includes(f)) err(`data/${dir}/${f}.json exists but isn't listed in data/index.json`);
+}
+
+// ---- locations / activities / shops ----
+for (const l of locations) {
+  for (const a of l.activities || []) if (!act[a]) err(`Location ${l.id}: unknown activity ${a}`);
+  if (Array.isArray(l.shop)) for (const i of l.shop) if (!item[i]) err(`Location ${l.id}: shop sells unknown item ${i}`);
+}
+for (const a of activities) for (const st of Object.keys(a.fx?.stat || {})) if (!stats.includes(st)) err(`Activity ${a.id}: unknown stat ${st}`);
+for (const j of jobs) {
+  if (!loc[j.location]) err(`Job ${j.id}: unknown location ${j.location}`);
+  if (!anyone.has(j.boss)) err(`Job ${j.id}: unknown boss ${j.boss}`);
+  j.levels.forEach((lv, i) => {
+    for (const st of Object.keys(lv.req?.stats || {})) if (!stats.includes(st)) err(`Job ${j.id} L${i}: unknown stat ${st}`);
+    for (const st of Object.keys(lv.gain || {})) if (!stats.includes(st)) err(`Job ${j.id} L${i}: unknown stat ${st}`);
+  });
+}
+const slots = new Set(itemsFile.furnitureSlots.map(s => s.id));
+for (const i of itemsFile.items) if (i.type === 'furniture' && !slots.has(i.slot)) err(`Item ${i.id}: unknown furniture slot ${i.slot}`);
+
+// ---- characters ----
+for (const c of Object.values(chars)) {
+  for (const key of ['weekday', 'weekend']) {
+    const row = c.schedule?.[key];
+    if (!row || row.length !== 4) err(`${c.id}: schedule.${key} must have 4 entries`);
+    for (const v of row || []) for (const x of [].concat(v ?? [])) if (x && !loc[x]) err(`${c.id}: schedule uses unknown location ${x}`);
+  }
+  for (const k of ['loves', 'likes', 'dislikes']) for (const v of c.dates?.[k] || []) if (!loc[v]?.date) err(`${c.id}: dates.${k} '${v}' is not a date venue`);
+  for (const k of ['itemLoves', 'itemHates']) for (const v of c.gifts?.[k] || []) if (!item[v]) err(`${c.id}: gifts.${k} unknown item ${v}`);
+  for (const f of c.facts || []) if (!tiers.includes(f.tier)) err(`${c.id}: fact tier ${f.tier} unknown`);
+  if (!posesOf[c.id].has('neutral')) err(`${c.id}: needs a 'neutral' pose`);
+}
+const ids = Object.keys(chars);
+for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
+  const k1 = `${ids[i]}|${ids[j]}`, k2 = `${ids[j]}|${ids[i]}`;
+  if (!rel.pairs[k1] && !rel.pairs[k2]) err(`relationships.json: missing pair ${k1}`);
+}
+
+// ---- dialogue ----
+const COND = new Set(['char', 'any', 'not', 'met', 'tierMin', 'tierMax', 'affMin', 'affMax', 'status', 'statusNot', 'jealousyMin', 'polyMin', 'polyOK', 'exclusive', 'knows', 'flag', 'notFlag', 'stat', 'statMax', 'moneyMin', 'slot', 'weekday', 'weekend', 'location', 'dayMin', 'dayMax', 'item', 'outfitTag', 'unlock', 'comfortMin', 'job', 'jobLevel', 'partnersMin', 'partnersMax', 'dating', 'notDating', 'seen', 'notSeen', 'venue', 'result', 'harmonyMin', 'chance']);
+const FX = new Set(['aff', 'jealousy', 'poly', 'harmony', 'stat', 'money', 'energy', 'flag', 'unflag', 'item', 'met', 'status', 'breakup', 'polyOK', 'forget', 'exclusive', 'queue', 'move', 'time', 'perf', 'chance', 'note']);
+const POOLS = new Set(['intro', 'talk', 'event', 'flirt_success', 'flirt_fail', 'gift_love', 'gift_like', 'gift_neutral', 'gift_dislike', 'gift_hate', 'date', 'askout_accept', 'askout_reject', 'poly_talk', 'confront', 'jealous', 'exclusive', 'breakup', 'hired', 'promotion', 'auto', 'none']);
+const sceneIds = new Set();
+const posesUsed = {}; // id -> Set
+
+function checkCond(c, where) {
+  if (!c) return;
+  if (Array.isArray(c)) return c.forEach(x => checkCond(x, where));
+  for (const [k, v] of Object.entries(c)) {
+    if (!COND.has(k)) err(`${where}: unknown condition '${k}'`);
+    if ((k === 'tierMin' || k === 'tierMax') && !tiers.includes(v)) err(`${where}: unknown tier '${v}'`);
+    if (k === 'stat' || k === 'statMax') for (const st of Object.keys(v)) if (!stats.includes(st)) err(`${where}: unknown stat '${st}'`);
+    if (k === 'item') for (const i of [].concat(v)) if (!item[i]) err(`${where}: unknown item '${i}'`);
+    if (k === 'location' || k === 'venue') for (const l of [].concat(v)) if (!loc[l]) err(`${where}: unknown location '${l}'`);
+    if (k === 'any') v.forEach(x => checkCond(x, where));
+    if (k === 'not') checkCond(v, where);
+  }
+}
+function checkFx(fx, where) {
+  if (!fx) return;
+  for (const [k, v] of Object.entries(fx)) {
+    if (!FX.has(k)) err(`${where}: unknown effect '${k}'`);
+    if (k === 'stat') for (const st of Object.keys(v)) if (!stats.includes(st)) err(`${where}: unknown stat '${st}'`);
+    if (k === 'item') for (const i of Object.keys(v)) if (!item[i]) err(`${where}: unknown item '${i}'`);
+    if (k === 'chance') checkFx(v.fx, where);
+  }
+}
+const usePose = (id, pose, where) => {
+  if (!id || id === 'narr' || id === 'mc' || id.startsWith('$')) return;
+  if (!anyone.has(id)) return err(`${where}: unknown speaker '${id}'`);
+  if (!posesOf[id].has(pose)) err(`${where}: ${id} has no pose '${pose}' (add it to their pose list or fix the typo)`);
+  (posesUsed[id] ??= new Set()).add(pose);
+};
+
+for (const f of index.dialogue) {
+  const file = rd(`data/dialogue/${f}.json`);
+  const owner = file.character;
+  if (owner !== f) err(`data/dialogue/${f}.json: "character" should be "${f}"`);
+  for (const sc of file.scenes || []) {
+    const where = `${f}.json › ${sc.id}`;
+    if (!sc.id) { err(`${f}.json: scene without id`); continue; }
+    if (sceneIds.has(sc.id)) err(`${where}: duplicate scene id`);
+    sceneIds.add(sc.id);
+    for (const p of [].concat(sc.pool || 'none')) if (!POOLS.has(p)) warn(`${where}: custom pool '${p}' (fine if code uses it)`);
+    checkCond(sc.when, where); checkFx(sc.fx, where);
+    const labels = new Set((sc.script || []).filter(s => s && s.label).map(s => s.label));
+    const jumpOk = (l, w) => { if (l && l !== 'end' && !labels.has(l)) err(`${w}: jumps to missing label '${l}'`); };
+    (sc.script || []).forEach((st, i) => {
+      const w = `${where} step ${i + 1}`;
+      if (typeof st === 'string') return;
+      const known = ['say', 'who', 'pose', 'fx', 'choice', 'label', 'go', 'if', 'else', 'end', 'check', 'pass', 'fail', 'show', 'bg', 'cg'];
+      for (const k of Object.keys(st)) if (!known.includes(k)) err(`${w}: unknown step key '${k}'`);
+      if (st.say !== undefined) {
+        const who = st.who ?? (owner.startsWith('_') ? '$char' : owner);
+        if (st.pose) usePose(who, st.pose, w);
+        checkFx(st.fx, w);
+      }
+      if (st.show && st.pose) usePose(st.show, st.pose, w);
+      if (st.bg && !loc[st.bg]) err(`${w}: unknown background location '${st.bg}'`);
+      if (st.if !== undefined) { checkCond(st.if, w); jumpOk(st.go, w); jumpOk(st.else, w); }
+      else if (st.go !== undefined) jumpOk(st.go, w);
+      if (st.check) { jumpOk(st.pass, w); jumpOk(st.fail, w); }
+      if (st.fx && st.say === undefined) checkFx(st.fx, w);
+      if (st.choice) st.choice.forEach((o, j) => { const cw = `${w} choice ${j + 1}`; checkCond(o.if, cw); checkCond(o.req, cw); checkFx(o.fx, cw); jumpOk(o.go, cw); if (!o.text) err(`${cw}: missing text`); });
+    });
+  }
+}
+for (const id of Object.keys(chars)) {
+  const file = rd(`data/dialogue/${id}.json`);
+  if (!file.scenes.some(s => [].concat(s.pool).includes('intro'))) warn(`${id}: no intro scene (generic one will be used)`);
+}
+
+// ---- art manifest ----
+const exists = p => fs.existsSync(path.join(ROOT, p));
+const tick = p => (exists(p) ? '✅' : '⬜');
+const manifest = { characters: {}, npcs: {}, backgrounds: [], items: [], ui: [] };
+let md = `# Art Manifest\n\n_Auto-generated by \`node tools/check.mjs\`. Don't edit by hand; edit the data files and re-run._\n\nSee **docs/ART_STYLE.md** for sizes, formats and style rules. ✅ = file exists in the repo, ⬜ = still needed.\n\n`;
+let have = 0, total = 0;
+const count = p => { total++; if (exists(p)) have++; return tick(p); };
+
+md += `## Romanceable characters\n\nPortraits: \`art/characters/<id>/<pose>.png\`: transparent PNG, 1024×1536, same framing for every pose.\n\n`;
+for (const c of Object.values(chars)) {
+  manifest.characters[c.id] = c.poses.map(p => `art/characters/${c.id}/${p.id}.png`);
+  md += `### ${c.name} (\`${c.id}\`): ${c.trope}\n\n**Look:** ${c.look}\n\n| Pose | File | Description |\n|---|---|---|\n`;
+  for (const p of c.poses) { const f = `art/characters/${c.id}/${p.id}.png`; md += `| ${count(f)} ${p.id} | \`${f}\` | ${p.desc} |\n`; }
+  md += '\n';
+}
+md += `## Side characters (NPCs)\n\nPortraits: \`art/npcs/<id>/<pose>.png\`: same specs as main characters.\n\n`;
+for (const n of npcs) {
+  manifest.npcs[n.id] = n.poses.map(p => `art/npcs/${n.id}/${p}.png`);
+  md += `### ${n.name} (\`${n.id}\`): ${n.role}\n\n**Look:** ${n.look}\n\n${n.poses.map(p => { const f = `art/npcs/${n.id}/${p}.png`; return `- ${count(f)} \`${f}\``; }).join('\n')}\n\n`;
+}
+md += `## Backgrounds\n\n\`art/backgrounds/<location>_<day|night>.jpg\`: 1290×2796 portrait JPG (iPhone Pro Max size; it is cropped to fit smaller phones). Keep the important stuff in the middle 70%. "Night" is used for Evening and Night time slots.\n\n| Location | Day | Night | Description |\n|---|---|---|---|\n`;
+for (const l of locations) {
+  const d = `art/backgrounds/${l.id}_day.jpg`, n = `art/backgrounds/${l.id}_night.jpg`;
+  manifest.backgrounds.push(d, n);
+  md += `| **${l.name}** (\`${l.id}\`) | ${count(d)} \`${d}\` | ${count(n)} \`${n}\` | ${l.desc} |\n`;
+}
+md += `\n## Items\n\n\`art/items/<id>.png\`: 256×256 transparent PNG icon.\n\n| Item | File | Type | Description |\n|---|---|---|---|\n`;
+for (const i of itemsFile.items) { const f = `art/items/${i.id}.png`; manifest.items.push(f); md += `| ${count(f)} ${i.name} | \`${f}\` | ${i.type} | ${i.desc} |\n`; }
+const ui = [['art/ui/logo.png', 'Game logo "PNW Hearts", transparent PNG, ~1200×600'], ['art/ui/title_bg.jpg', 'Title screen background, 1290×2796 portrait: Echo Bay at dusk, redwoods, sea stacks, lighthouse'], ['art/ui/app_icon.png', 'iOS home-screen icon, 1024×1024, no transparency, no rounded corners (iOS rounds them)']];
+md += `\n## UI\n\n${ui.map(([f, d]) => { manifest.ui.push(f); return `- ${count(f)} \`${f}\`: ${d}`; }).join('\n')}\n`;
+md += `\n## CG event images (optional, later)\n\n\`art/cg/<scene-or-event-id>.jpg\`: full-screen 1290×2796 illustrations for big story moments. These will be requested per character route as it's written.\n`;
+md = md.replace('✅ = file exists', `**Progress: ${have}/${total} files.** ✅ = file exists`);
+fs.writeFileSync(path.join(ROOT, 'docs/ART_MANIFEST.md'), md);
+fs.writeFileSync(path.join(ROOT, 'art/manifest.json'), JSON.stringify(manifest, null, 2));
+
+// ---- character bible (generated) ----
+{
+  const pk = (a, b) => rel.pairs[`${a}|${b}`] || rel.pairs[`${b}|${a}`];
+  let b = `# Character Bible\n\n_Auto-generated from \`data/characters/*.json\`, \`data/npcs.json\` and \`data/relationships.json\` by \`node tools/check.mjs\`. Edit those files, not this one._\n\n`;
+  b += `## Romanceable cast at a glance\n\n| | Trope | Age | Poly difficulty | Jealousy | Where to find them |\n|---|---|---|---|---|---|\n`;
+  for (const c of Object.values(chars)) b += `| **${c.short}** | ${c.trope} | ${c.age} | ${c.poly.difficulty}/100 | ×${c.jealousyMultiplier ?? 1} | ${c.schedule.notes || ''} |\n`;
+  b += `\n## Polyamory compatibility matrix\n\nAffinity from -50 (enemies) to +50 (inseparable). Low affinity between partners makes poly acceptance harder and jealousy grow faster. Players can raise it through group scenes (the \`harmony\` effect).\n\n| | ${ids.map(i => chars[i].short).join(' | ')} |\n|---|${ids.map(() => '---').join('|')}|\n`;
+  for (const a of ids) b += `| **${chars[a].short}** | ${ids.map(x => (x === a ? '—' : (v => (v > 0 ? '+' : '') + v)(pk(a, x).affinity))).join(' | ')} |\n`;
+  b += `\n### Every pairing\n\n`;
+  for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
+    const p = pk(ids[i], ids[j]);
+    b += `**${chars[ids[i]].short} × ${chars[ids[j]].short}** (${p.affinity > 0 ? '+' : ''}${p.affinity}): ${p.summary}\n*As a polycule:* ${p.polyNote}\n\n`;
+  }
+  for (const c of Object.values(chars)) {
+    b += `---\n\n## ${c.name}: ${c.trope}\n\n*${c.tagline}*\n\n- **Age / pronouns:** ${c.age}, ${c.pronouns}\n- **Theme color:** \`${c.color}\`\n\n**Look.** ${c.look}\n\n**Personality.** ${c.personality}\n\n**Background.** ${c.background}\n\n**Story arc.** ${c.arc}\n\n`;
+    b += `**Polyamory (difficulty ${c.poly.difficulty}).** ${c.poly.summary} ${c.poly.notes}\n\n`;
+    b += `**Gifts.** Loves: ${c.gifts.loves.join(', ')}${c.gifts.itemLoves?.length ? ' + ' + c.gifts.itemLoves.map(i => item[i].name).join(', ') : ''}. Likes: ${c.gifts.likes.join(', ')}. Dislikes: ${c.gifts.dislikes.join(', ') || '—'}. Hates: ${[...c.gifts.hates, ...(c.gifts.itemHates || []).map(i => item[i].name)].join(', ') || '—'}. ${c.gifts.notes || ''}\n\n`;
+    b += `**Dates.** Loves ${c.dates.loves.map(v => loc[v].name).join(', ')}; likes ${c.dates.likes.map(v => loc[v].name).join(', ')}; dislikes ${c.dates.dislikes.map(v => loc[v].name).join(', ') || '—'}.\n\n`;
+    b += `**Schedule.** Weekdays: ${c.schedule.weekday.map((v, i) => `${config.slots[i]} ${v ? loc[v].name : '—'}`).join(' · ')}. Weekends: ${c.schedule.weekend.map((v, i) => `${config.slots[i]} ${v ? loc[v].name : '—'}`).join(' · ')}.\n\n`;
+    b += `**Unlockable facts.**\n${c.facts.map(f => `- *${f.tier}:* ${f.text}`).join('\n')}\n\n**Poses (${c.poses.length}).** ${c.poses.map(p => `\`${p.id}\``).join(', ')}\n\n`;
+  }
+  b += `---\n\n## Side characters\n\n${npcs.map(n => `**${n.name}** (${n.role}). ${n.personality} *Look:* ${n.look}`).join('\n\n')}\n`;
+  fs.writeFileSync(path.join(ROOT, 'docs/CHARACTERS.md'), b);
+}
+
+// ---- report ----
+for (const [id, set] of Object.entries(posesUsed)) for (const p of posesOf[id]) if (!set.has(p)) {/* unused poses are fine */}
+console.log(`Scenes: ${sceneIds.size} · Art: ${have}/${total} files present`);
+warnings.forEach(w => console.log('⚠️  ' + w));
+errors.forEach(e => console.log('❌ ' + e));
+console.log(errors.length ? `\n${errors.length} error(s).` : '\nAll data valid ✓');
+process.exit(errors.length ? 1 : 0);

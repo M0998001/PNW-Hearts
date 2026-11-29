@@ -1,0 +1,30 @@
+/*
+  THEME — colors, fonts, radii. Restyle the whole game from here.
+  (ChatGPT / art team: this file is yours. main.css only uses these variables.)
+*/
+:root {
+  --bg: #16201c;            /* deep evergreen night */
+  --bg-2: #1f2c27;
+  --panel: rgba(20, 30, 27, 0.86);
+  --panel-solid: #1c2924;
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --text: #eef2ee;
+  --muted: #9fb0a8;
+  --accent: #f28c6b;        /* sunset coral */
+  --accent-2: #7cc6b8;      /* sea glass */
+  --love: #ff7aa8;
+  --good: #8fd694;
+  --warn: #f2c46b;
+  --bad: #ef6b6b;
+  --energy: #ffd166;
+
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --font-display: "Georgia", "Times New Roman", serif;
+
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+
+  --dlg-box: rgba(14, 20, 18, 0.92);
+  --tab-h: 64px;
+}

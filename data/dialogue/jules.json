@@ -1,0 +1,62 @@
+{
+  "character": "jules",
+  "about": "Jules Ortega — Slacker. Starter scenes only; full route to be written.",
+  "scenes": [
+    { "id": "jules_intro", "pool": "intro", "script": [
+      { "say": "Low Tide Records & Arcade is all neon and dust. Behind the counter, a girl in a beanie is asleep sitting up, a lollipop stick in her mouth.", "who": "narr" },
+      { "choice": [
+        { "text": "Clear your throat.", "go": "a" },
+        { "text": "Ding the little bell.", "go": "b" },
+        { "text": "Wait patiently.", "fx": { "aff": 2 }, "go": "c" }
+      ]},
+      { "label": "a" },
+      { "say": "Mm. No. We're closed.", "pose": "sleepy" },
+      { "say": "The sign says open.", "who": "mc" },
+      { "say": "The sign is a liar. ...Fine. What.", "pose": "neutral" },
+      { "go": "d" },
+      { "label": "b" },
+      { "say": "She jolts upright. The lollipop falls out of her mouth.", "who": "narr" },
+      { "say": "Dude. Who rings the bell. Nobody rings the bell. That bell is decorative.", "pose": "surprised" },
+      { "go": "d" },
+      { "label": "c" },
+      { "say": "After a full minute she cracks one eye open.", "who": "narr" },
+      { "say": "...Huh. You didn't ring the bell. Respect.", "pose": "smirk" },
+      { "label": "d" },
+      { "say": "I'm Jules. I 'work' here. Tokens are a buck, records are whatever the sticker says, and the claw machine is rigged.", "pose": "neutral" },
+      { "choice": [
+        { "text": "Rigged? Says who?", "fx": { "aff": 2 }, "go": "rig" },
+        { "text": "Got any good records?", "fx": { "aff": 1 }, "go": "rec" }
+      ]},
+      { "label": "rig" },
+      { "say": "Says me. I reprogrammed it. Owner wanted it 'more profitable.' I made it impossible, out of spite.", "pose": "smirk" },
+      { "end": true },
+      { "label": "rec" },
+      { "say": "Bottom crate on the left. Stuff nobody wants. Best stuff in the store.", "pose": "happy" }
+    ]},
+
+    { "id": "jules_talk_effort", "pool": "talk", "when": { "tierMax": "friend" }, "script": [
+      { "say": "You ever just... want to lie on the floor? Not sad. Just horizontal.", "pose": "sleepy" },
+      { "choice": [
+        { "text": "Every day of my life.", "fx": { "aff": 3 }, "go": "same" },
+        { "text": "You should get more sleep.", "fx": { "aff": -1 }, "go": "mom" }
+      ]},
+      { "label": "same" },
+      { "say": "See, you get it. Floor buddies. That's a sacred bond.", "pose": "smirk" },
+      { "end": true },
+      { "label": "mom" },
+      { "say": "Okay, Hannah. Thanks, Hannah.", "pose": "neutral" }
+    ]},
+
+    { "id": "jules_talk_code", "pool": "talk", "when": { "tierMin": "friend" }, "once": true, "script": [
+      { "say": "You find Jules staring at an old laptop covered in stickers. A pixel-art beach scene glows on the screen.", "who": "narr" },
+      { "say": "Don't look at that.", "pose": "embarrassed" },
+      { "choice": [
+        { "text": "Did you make this? It's beautiful.", "fx": { "aff": 4, "flag": "jules.saw_driftwood" } },
+        { "text": "[Smarts] Is that a custom engine?", "req": { "stat": { "smarts": 30 } }, "fx": { "aff": 6, "flag": "jules.saw_driftwood" } },
+        { "text": "Sorry. Didn't mean to snoop.", "fx": { "aff": 1 } }
+      ]},
+      { "say": "...It's nothing. A thing I was making. Was. Past tense.", "pose": "vulnerable" },
+      { "say": "She snaps the laptop shut.", "who": "narr" }
+    ]}
+  ]
+}

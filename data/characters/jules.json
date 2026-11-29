@@ -1,0 +1,61 @@
+{
+  "id": "jules",
+  "name": "Julieta \"Jules\" Ortega",
+  "short": "Jules",
+  "romance": true,
+  "trope": "Slacker",
+  "age": 24,
+  "pronouns": "she/her",
+  "color": "#7fb4a8",
+  "tagline": "Professional napper. Amateur everything else. Secretly a genius.",
+  "look": "5'5\", slouchy. Messy chin-length dark brown bob with grown-out bleached ends, usually under a faded beanie. Heavy-lidded sleepy brown eyes with dark circles, a bandage on her nose that she never explains. Oversized faded band tee or hoodie, joggers, socks with slides. Always has a lollipop or a can of Riptide Energy. Headphones around her neck.",
+  "personality": "Deadpan, sarcastic, conflict-averse, and allergic to effort. Every sentence sounds like a shrug. Underneath the apathy: burnout, a terror of failing if she actually tries, and real brilliance with code and music. When she cares, she cares hard, and hates that she does.",
+  "background": "First-gen college kid who got into OSU for computer science on full scholarship. She burned out junior year under family pressure and walked away. She hasn't told her parents in Salem that she dropped out; they think she graduated. She works (barely) at Low Tide Records & Arcade on the boardwalk and lives with Bree. On an old laptop she has 80% of an indie game called 'Driftwood' that she hasn't touched in a year.",
+  "arc": "Helping Jules finish 'Driftwood' and face her parents. Player stats matter: Smarts helps with code, Creativity with art and music. Her ending can be a game launch at the boardwalk arcade. She's a tired soul who learns to want things again.",
+  "facts": [
+    { "tier": "stranger", "text": "Works at Low Tide Records & Arcade. Allegedly." },
+    { "tier": "acquaintance", "text": "Lives with Bree. Bree does all the dishes." },
+    { "tier": "friend", "text": "Studied computer science at OSU." },
+    { "tier": "close", "text": "Her parents think she graduated. She didn't." },
+    { "tier": "crush", "text": "Has a nearly finished indie game called 'Driftwood' on her laptop." },
+    { "tier": "devoted", "text": "The nose bandage is from a bike crash the night she dropped out." }
+  ],
+  "poses": [
+    { "id": "neutral", "desc": "Hands in hoodie pocket, half-lidded stare." },
+    { "id": "happy", "desc": "Small genuine lopsided smile, lollipop stick in her mouth." },
+    { "id": "laugh", "desc": "Snorting, covering her mouth, shoulders shaking." },
+    { "id": "blush", "desc": "Pulling her beanie down over her eyes, red ears." },
+    { "id": "flirty", "desc": "Smirking, leaning on a wall, one eyebrow up." },
+    { "id": "sad", "desc": "Hood up, staring at the ground, knees pulled to her chest if seated." },
+    { "id": "angry", "desc": "Flat, annoyed glare, pulling headphones off." },
+    { "id": "surprised", "desc": "Lollipop falling out of her mouth, eyes actually open." },
+    { "id": "thinking", "desc": "Chewing her lollipop stick, staring at a laptop screen." },
+    { "id": "embarrassed", "desc": "Turned half away, scratching her cheek, avoiding eye contact." },
+    { "id": "sleepy", "desc": "Mid-yawn, eyes closed, swaying. Possibly asleep standing." },
+    { "id": "smirk", "desc": "Sly, knowing smirk with eyes narrowed. Her signature." },
+    { "id": "gaming", "desc": "Hunched over a controller, tongue out, intensely focused." },
+    { "id": "vulnerable", "desc": "Beanie off, hair messy, looking straight at the viewer with tired, honest eyes." }
+  ],
+  "schedule": {
+    "weekday": [null, "boardwalk", "boardwalk", "bar"],
+    "weekend": [null, "beach", "boardwalk", null],
+    "notes": "Never available mornings. Asleep."
+  },
+  "gifts": {
+    "loves": ["games", "nerdy", "junk"],
+    "likes": ["music", "food", "sweet", "casual"],
+    "dislikes": ["fitness", "healthy", "formal", "flowers"],
+    "hates": ["luxury"],
+    "itemLoves": ["game_cartridge", "energy_drink", "snack_pack"],
+    "itemHates": ["protein_shake"],
+    "notes": "'What do I do with flowers? Water them? Every day?'"
+  },
+  "dates": { "loves": ["boardwalk", "home"], "likes": ["beach", "bar", "cemetery"], "dislikes": ["trail", "bistro"] },
+  "statAppeal": ["smarts", "creativity"],
+  "poly": {
+    "difficulty": 30,
+    "summary": "Easy-moderate. 'Honestly? Less pressure on me. As long as I don't have to make a calendar.' She resists any relationship that feels like a chore or comes with formal labels.",
+    "notes": "Secretly has feelings for Bree. A polycule with both of them unlocks a special 'cottage' storyline."
+  },
+  "jealousyMultiplier": 0.7
+}

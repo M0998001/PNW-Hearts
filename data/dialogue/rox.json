@@ -1,0 +1,69 @@
+{
+  "character": "rox",
+  "about": "Rox Delgado — Criminal. Starter scenes only; full route to be written. Override confront: lying to Rox is extra costly.",
+  "scenes": [
+    { "id": "rox_intro", "pool": "intro", "script": [
+      { "say": "The garage door at Delgado's is half-open. Legs in steel-toe boots stick out from under a lifted pickup. Classic rock crackles from a radio.", "who": "narr" },
+      { "say": "If you're selling something, I'm not buying. If you're a cop, I'm not talking. If you're lost, the beach is that way.", "pose": "neutral" },
+      { "choice": [
+        { "text": "None of the above. Just saying hi.", "fx": { "aff": 1 }, "go": "hi" },
+        { "text": "My car's making a weird noise.", "fx": { "aff": 2 }, "go": "car" },
+        { "text": "[Fitness] Hand her the wrench she's reaching for.", "req": { "stat": { "fitness": 10 } }, "fx": { "aff": 4 }, "go": "wrench" }
+      ]},
+      { "label": "hi" },
+      { "say": "She rolls out on a creeper and squints at you. There's a scar through her eyebrow.", "who": "narr" },
+      { "say": "'Just saying hi.' Huh. Nobody just says hi at the harbor.", "pose": "smirk" },
+      { "go": "end" },
+      { "label": "car" },
+      { "say": "Everybody's car makes a weird noise. Describe it.", "pose": "thinking" },
+      { "say": "You do your best impression. It's bad. She laughs, a short surprised bark.", "who": "narr" },
+      { "say": "That's your serpentine belt, genius. Bring it by. I'll only overcharge you a little.", "pose": "laugh" },
+      { "go": "end" },
+      { "label": "wrench" },
+      { "say": "You spot the 9/16 just out of her reach and slap it into her palm. She pauses, then rolls out.", "who": "narr" },
+      { "say": "...Okay. You're useful. That's rare.", "pose": "smirk" },
+      { "label": "end" },
+      { "say": "Rox. Delgado, like the sign. You're the new guy in Walt's building. Across from my cousin.", "pose": "neutral" },
+      { "say": "She leans in close, smelling like motor oil and cigarettes.", "who": "narr" },
+      { "say": "Hannah's sweet. Too sweet. Anybody messes with her, they deal with me. We clear?", "pose": "threatening" }
+    ]},
+
+    { "id": "rox_talk_rich", "pool": "talk", "when": { "tierMax": "friend" }, "script": [
+      { "say": "See that Range Rover? Ashcroft's people. They drive down here once a week to look at the harbor like it's a menu.", "pose": "angry" },
+      { "choice": [
+        { "text": "What do they want with the harbor?", "fx": { "aff": 2 } },
+        { "text": "Nice car, though.", "fx": { "aff": -1 } }
+      ]},
+      { "say": "Everything. They want everything. And they usually get it.", "pose": "neutral" }
+    ]},
+
+    { "id": "rox_confront", "pool": "confront", "priority": 1, "script": [
+      { "say": "You're leaning on my car. Get off it. Then explain {other} to me.", "pose": "threatening" },
+      { "say": "And do not lie to me. I'll know. I always know.", "pose": "angry" },
+      { "choice": [
+        { "text": "I'm sorry. I'll end it with {other}.", "fx": { "breakup": "$other", "aff": 2, "jealousy": -30 }, "go": "ended" },
+        { "text": "I should've told you. I care about you both. Could you live with that?", "go": "ask" },
+        { "text": "It's not what you think.", "go": "lie" }
+      ]},
+      { "label": "ended" },
+      { "say": "...Okay. Took you long enough.", "pose": "sad" },
+      { "end": true },
+      { "label": "ask" },
+      { "check": { "poly": true, "penalty": 5 }, "pass": "yes", "fail": "no" },
+      { "label": "yes" },
+      { "say": "...I don't do rules. Guess that includes this one. But you EVER hide something from me again, we're done.", "pose": "neutral", "fx": { "jealousy": -25 } },
+      { "end": true },
+      { "label": "no" },
+      { "say": "No. You don't get to have it both ways. Choose.", "pose": "angry" },
+      { "choice": [
+        { "text": "You.", "fx": { "breakup": "$other" }, "go": "ended" },
+        { "text": "I can't.", "go": "split" }
+      ]},
+      { "label": "lie" },
+      { "say": "She stares at you for a long, cold second.", "who": "narr" },
+      { "say": "I did eighteen months with liars. You're not even a good one.", "pose": "threatening", "fx": { "aff": -15 } },
+      { "label": "split" },
+      { "say": "Get out of my garage.", "pose": "angry", "fx": { "breakup": "$char" } }
+    ]}
+  ]
+}

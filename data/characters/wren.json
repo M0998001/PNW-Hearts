@@ -1,0 +1,61 @@
+{
+  "id": "wren",
+  "name": "Wren Castellano",
+  "short": "Wren",
+  "romance": true,
+  "trope": "Goth",
+  "age": 22,
+  "pronouns": "she/her",
+  "color": "#8a6fb0",
+  "tagline": "Poet, bassist, cemetery photographer. Her jokes are as dark as her lipstick.",
+  "look": "5'4\", slender and pale. Long straight black hair with heavy blunt bangs and a single silver-white streak. Heterochromia: one storm-gray eye, one green. Dark plum lipstick, sharp winged eyeliner. Black lace choker, a layered black dress with a corset bodice, fishnets, platform boots, silver rings on every finger, and a crow-feather earring. Carries a vintage film camera.",
+  "personality": "Deadpan, morbidly funny, perceptive, and quietly kind. She talks about death like other people talk about the weather. She hates small talk and loves real talk. Under the ice: grief she has never processed. She writes poems she never shows anyone.",
+  "background": "Her twin brother Felix drowned off Gull Point when they were fifteen. She was on the beach and couldn't reach him. She dropped out of school, started photographing graves, and took over the register at Hollow Moon Curios, her grandmother Nonna Castellano's occult shop. She plays bass in Velvet Drowning, a darkwave band with her best friend Remy.",
+  "arc": "Grief and the ghost of Gull Point Lighthouse. Something is turning the light, and Wren is sure it's Felix. Her route mixes supernatural ambiguity with real grief work. Her ending: she reads her poetry out loud at the Salty Anchor for the first time. She is also the key ally for Ivy's MENDING path.",
+  "facts": [
+    { "tier": "stranger", "text": "Works the register at Hollow Moon Curios." },
+    { "tier": "acquaintance", "text": "Plays bass in Velvet Drowning with Remy." },
+    { "tier": "friend", "text": "Photographs gravestones with a vintage film camera." },
+    { "tier": "close", "text": "Had a twin brother, Felix. He drowned when they were fifteen." },
+    { "tier": "crush", "text": "Writes poetry she's never shown anyone." },
+    { "tier": "devoted", "text": "Believes Felix's ghost turns the light at Gull Point." }
+  ],
+  "poses": [
+    { "id": "neutral", "desc": "Arms loosely crossed, flat unimpressed expression." },
+    { "id": "happy", "desc": "A small, rare, real smile she seems surprised by." },
+    { "id": "laugh", "desc": "Short, surprised laugh behind a ring-covered hand." },
+    { "id": "blush", "desc": "Hiding the lower half of her face in her collar or scarf, eyes darting away." },
+    { "id": "flirty", "desc": "Leaning close, dark-lipped smirk, trailing a fingernail along the viewer's jaw." },
+    { "id": "sad", "desc": "Staring out at the sea, wind in her hair, holding a photo." },
+    { "id": "angry", "desc": "Cold, sharp stare, eyes narrowed, lips pressed thin." },
+    { "id": "surprised", "desc": "Both eyebrows up, blinking slowly, a crack in the deadpan." },
+    { "id": "thinking", "desc": "Chewing a pen, notebook open, looking into the distance." },
+    { "id": "embarrassed", "desc": "Turning her face away, hand over her eyes." },
+    { "id": "deadpan", "desc": "Completely expressionless stare, one eyebrow very slightly raised. Signature." },
+    { "id": "smirk", "desc": "Dark amused half-smile." },
+    { "id": "camera", "desc": "Holding her film camera up to her eye, aiming at the viewer." },
+    { "id": "bass", "desc": "Playing her bass guitar on a small stage, hair in her face." }
+  ],
+  "schedule": {
+    "weekday": [null, "curios", "curios", "cemetery"],
+    "weekend": ["cemetery", "curios", "bar", "lighthouse"],
+    "notes": "Velvet Drowning plays the Salty Anchor on weekend evenings. Saturday mornings in the fog at the cemetery overlap with Ivy's Saturday afternoon visits."
+  },
+  "gifts": {
+    "loves": ["dark", "occult"],
+    "likes": ["music", "book", "cozy", "romantic"],
+    "dislikes": ["cheerful", "cute", "junk"],
+    "hates": [],
+    "itemLoves": ["black_dahlias", "poetry_book", "tarot_deck"],
+    "itemHates": ["sunflowers", "plushie"],
+    "notes": "Black dahlias: 'You understand me. That's alarming.'"
+  },
+  "dates": { "loves": ["cemetery", "lighthouse"], "likes": ["bar", "home", "cafe"], "dislikes": ["beach", "boardwalk"] },
+  "statAppeal": ["creativity", "smarts"],
+  "poly": {
+    "difficulty": 40,
+    "summary": "Moderate-easy. 'Monogamy is a social construct. So is Tuesday. I'm open.' She's not traditional, but she needs emotional honesty and space.",
+    "notes": "Fascinated by Ivy rather than threatened. In a polycule containing Ivy, Wren raises Ivy's stability. Close bond with Remy: a Wren+Remy polycule unlocks band storylines."
+  },
+  "jealousyMultiplier": 0.8
+}

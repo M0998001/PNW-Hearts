@@ -1,0 +1,62 @@
+{
+  "id": "vivienne",
+  "name": "Vivienne Ashcroft",
+  "short": "Vivienne",
+  "romance": true,
+  "trope": "Conceited Rich Girl",
+  "age": 23,
+  "pronouns": "she/her",
+  "color": "#b8c7e0",
+  "tagline": "Heiress to Ashcroft Timber. She owns half the town and looks down on the other half.",
+  "look": "5'8\" (5'11\" in heels, which is always). Sleek platinum-blonde hair in glossy waves past her shoulders. Icy gray-blue eyes, sharp brows, red lipstick. Pearl earrings, a cream cashmere coat over designer dresses, oversized sunglasses pushed up into her hair. Moves like she's on a runway. Clutches a phone in a crystal case.",
+  "personality": "Imperious, sharp-tongued, image-obsessed, and devastatingly witty. She weaponizes condescension before anyone can hurt her. Inside, she's lonely and never sure whether anyone likes her or her money. She has never once been told 'no' by someone who meant it, and that might be exactly what she needs.",
+  "background": "Daughter of Edmund Ashcroft, CEO of Ashcroft Timber and the most powerful man on the coast. Raised by nannies, boarding schools, and a cold mother who forbade her childhood friendship with a 'market girl' (Hannah). Came back from Paris after a tabloid scandal. Her father is using her as the pretty face of the Ashcroft Shores resort, a development that would clear-cut part of Echo Ridge and bulldoze the boardwalk.",
+  "arc": "Defying her father. The player helps Vivienne discover she's more than a pedigree: she has a sharp business mind and could stop the development from the inside. Her route weaves into Rox's (the loan shark connected to Edmund) and Hannah's (the lost friendship). Endings range from 'disinherited and happier' to 'takes over the company.'",
+  "facts": [
+    { "tier": "stranger", "text": "An Ashcroft. Of Ashcroft Timber. Of the Ashcroft Estate. She'll remind you." },
+    { "tier": "acquaintance", "text": "Recently came back from Paris after 'an incident.'" },
+    { "tier": "friend", "text": "Is the spokesperson for the Ashcroft Shores resort development." },
+    { "tier": "close", "text": "Was best friends with Hannah when they were little. Her mother ended it." },
+    { "tier": "crush", "text": "Secretly plays a fantasy MMO under the name 'NotAnHeiress'." },
+    { "tier": "devoted", "text": "Has never had a birthday party where someone wasn't paid to be there." }
+  ],
+  "poses": [
+    { "id": "neutral", "desc": "Arms crossed, chin up, looking down her nose." },
+    { "id": "happy", "desc": "Small satisfied closed-lip smile, hand on her hip." },
+    { "id": "laugh", "desc": "Elegant laugh with the back of her hand to her lips." },
+    { "id": "blush", "desc": "Looking sharply away, flushed, twirling a lock of hair. 'It's the wind.'" },
+    { "id": "flirty", "desc": "Sunglasses lowered, sultry half-lidded gaze, one finger beckoning." },
+    { "id": "sad", "desc": "Looking out a window, arms wrapped around herself, composure cracking." },
+    { "id": "angry", "desc": "Pointing imperiously, eyes blazing, mouth open mid-tirade." },
+    { "id": "surprised", "desc": "Hand pressed to her chest, scandalized gasp." },
+    { "id": "thinking", "desc": "Tapping a manicured nail on her phone, calculating." },
+    { "id": "embarrassed", "desc": "Hiding behind her sunglasses and coat collar." },
+    { "id": "smug", "desc": "Hair flip, superior smirk, eyes closed." },
+    { "id": "disgusted", "desc": "Lip curled, recoiling, holding something at arm's length." },
+    { "id": "vulnerable", "desc": "No makeup, hair down and messy, in an oversized sweater, eyes red. Rare." },
+    { "id": "gamer", "desc": "In glasses and a hoodie, headset on, gripping a mouse, competitive snarl. Secret-identity pose." }
+  ],
+  "schedule": {
+    "weekday": ["cliffside", "boutique", "bistro", null],
+    "weekend": ["cliffside", "mainstreet", "bistro", "bar"],
+    "notes": "Saturday nights she 'slums it' at the Salty Anchor, where she pretends nobody recognizes her."
+  },
+  "approach": { "stat": { "style": 10 }, "message": "Vivienne glances at your hoodie and turns away before you can say a word. Maybe dress the part first. (Style 10)" },
+  "gifts": {
+    "loves": ["luxury", "fashion"],
+    "likes": ["romantic", "book", "alcohol"],
+    "dislikes": ["cute", "casual", "nature"],
+    "hates": ["junk"],
+    "itemLoves": ["designer_bag", "silk_scarf", "game_cartridge"],
+    "itemHates": ["snack_pack", "taffy", "lockpick_set"],
+    "notes": "Secretly loves the rare game cartridge, but only if given privately (her reaction changes once the 'gamer' fact is unlocked)."
+  },
+  "dates": { "loves": ["bistro", "lighthouse"], "likes": ["bar", "home"], "dislikes": ["boardwalk", "cemetery", "trail"] },
+  "statAppeal": ["style", "confidence"],
+  "poly": {
+    "difficulty": 85,
+    "summary": "Very hard. 'Share? I don't share. I am the main course.' Pride is the obstacle, not morality. She needs to feel chosen, never like a backup.",
+    "notes": "Easier if Hannah is in the polycule and they've reconciled. Rox in the polycule makes it much harder unless their rivals-to-lovers subplot has played out."
+  },
+  "jealousyMultiplier": 1.4
+}

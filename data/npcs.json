@@ -1,0 +1,92 @@
+[
+  {
+    "id": "walt", "name": "Walt Hendricks", "short": "Walt", "role": "Landlord, Driftwood Apartments", "color": "#8d6e63",
+    "look": "70s, barrel-chested retired crab fisherman. White beard, knit watch cap, suspenders over a flannel shirt, reading glasses on a cord. Missing the tip of one finger.",
+    "personality": "Gruff, nosy, secretly sentimental. Knows every tenant's business. Collects rent in person, every Monday, no exceptions.",
+    "poses": ["neutral", "happy", "annoyed", "suspicious"]
+  },
+  {
+    "id": "danny", "name": "Danny Cho", "short": "Danny", "role": "Your college best friend", "color": "#4fc3f7",
+    "look": "Mid-20s, lanky, round glasses, a perpetual 'I have a plan' grin, Oregon State hoodie. Usually seen on video calls.",
+    "personality": "Hype man, terrible life advice, great heart. He grew up in Echo Bay, talked you into moving here, then took a job in Portland the week you arrived. He's your guide over text.",
+    "poses": ["neutral", "happy", "smug", "facepalm"]
+  },
+  {
+    "id": "marge", "name": "Marge Okafor", "short": "Marge", "role": "Owner, The Foggy Bean", "color": "#a1887f",
+    "look": "50s, round and warm, gray locs piled up under a bandana, half-moon glasses, an apron covered in espresso stains.",
+    "personality": "Motherly, no-nonsense, terrifying before her first coffee. Believes a good scone can fix most problems.",
+    "poses": ["neutral", "happy", "stern"]
+  },
+  {
+    "id": "agnes", "name": "Agnes Pike", "short": "Agnes", "role": "Owner, Tidepool Books", "color": "#90a4ae",
+    "look": "80s, tiny, silver bun stabbed through with pencils, cardigan with elbow patches, cat hair on everything.",
+    "personality": "Sharp as a tack, the town's living archive and biggest gossip. Knows every secret in Echo Bay going back sixty years.",
+    "poses": ["neutral", "happy", "knowing"]
+  },
+  {
+    "id": "dale", "name": "Dale Whitaker", "short": "Dale", "role": "Head Ranger, Echo Ridge State Park", "color": "#6d8b4e",
+    "look": "60, weathered, gray mustache, campaign hat, green ranger uniform, a pocket full of trail mix.",
+    "personality": "Laconic, patient, deeply in love with the forest. Fiercely opposed to the Ashcroft development.",
+    "poses": ["neutral", "happy", "concerned"]
+  },
+  {
+    "id": "bo", "name": "Captain Bo Lindqvist", "short": "Bo", "role": "Captain of the Mary Kathleen", "color": "#546e7a",
+    "look": "40s, huge, red-blond braided beard, yellow rain slicker, forearms like hams.",
+    "personality": "Loud, superstitious, generous. Swears in Norwegian. Will promote you the moment you stop puking over the rail.",
+    "poses": ["neutral", "happy", "shouting"]
+  },
+  {
+    "id": "gus", "name": "Gus Moreau", "short": "Gus", "role": "Owner, The Salty Anchor", "color": "#795548",
+    "look": "50s, bald, eye patch (claims a shark, was actually a fishhook), forearm tattoos, towel over his shoulder.",
+    "personality": "Dry humor, sees everything, says nothing. Neutral ground for every faction in town, including Rox's crew.",
+    "poses": ["neutral", "happy", "grim"]
+  },
+  {
+    "id": "kevin", "name": "Kevin Park", "short": "Kevin", "role": "Engineering Manager, CloudHarbor Systems", "color": "#26a69a",
+    "look": "30s, startup fleece vest, AirPods, standing desk background, always on video with a slightly frozen frame.",
+    "personality": "Relentlessly upbeat startup-speak. 'Let's circle back.' Actually a decent mentor.",
+    "poses": ["neutral", "happy", "frozen"]
+  },
+  {
+    "id": "patricia", "name": "Patricia Hale", "short": "Patricia", "role": "Branch Manager, Coastal Ledger Insurance", "color": "#7e57c2",
+    "look": "40s, sharp gray pantsuit, tight bun, reading glasses on a chain, a mug that says WORLD'S OKAYEST BOSS.",
+    "personality": "Strict, fair, ambitious. Rewards competence. Rumored to have a past as a punk drummer.",
+    "poses": ["neutral", "happy", "disappointed"]
+  },
+  {
+    "id": "earl", "name": "Earl Timms", "short": "Earl", "role": "Owner, Timberline Home Goods", "color": "#a0522d",
+    "look": "60s, sawdust in his eyebrows, overalls, a tape measure clipped to every pocket.",
+    "personality": "Talks lovingly about wood grain for unreasonable lengths of time. Gives discounts to people who listen.",
+    "poses": ["neutral", "happy"]
+  },
+  {
+    "id": "edmund", "name": "Edmund Ashcroft", "short": "Edmund", "role": "CEO, Ashcroft Timber", "color": "#37474f",
+    "look": "60, silver-haired, tall, tailored charcoal suit, cold gray eyes like his daughter's, a signet ring.",
+    "personality": "The main antagonist. Charming in public, ruthless in private. Wants to turn Echo Bay into a luxury resort and doesn't care who gets bulldozed.",
+    "poses": ["neutral", "smile", "cold"]
+  },
+  {
+    "id": "crane", "name": "Silas Crane", "short": "Crane", "role": "Loan shark", "color": "#424242",
+    "look": "40s, slicked-back hair, long camel coat, toothpick, gold watch, a smile with no warmth in it.",
+    "personality": "Soft-spoken and frightening. Collects debts for himself and does dirty work for Edmund Ashcroft.",
+    "poses": ["neutral", "smile", "threatening"]
+  },
+  {
+    "id": "tate", "name": "Sheriff Rhonda Tate", "short": "Sheriff Tate", "role": "County Sheriff", "color": "#5d4037",
+    "look": "50s, stocky, close-cropped gray hair, mirrored aviators, sheriff's uniform, always holding a gas-station coffee.",
+    "personality": "Shrewd, tired, honest in a town where honesty is expensive. Has been trying to pin Crane for years. Thinks Rox is the way in.",
+    "poses": ["neutral", "suspicious", "approving"]
+  },
+  {
+    "id": "nonna", "name": "Nonna Castellano", "short": "Nonna", "role": "Owner, Hollow Moon Curios; Wren's grandmother", "color": "#6a1b9a",
+    "look": "80s, tiny, black lace shawl, enormous rings, cloudy eyes that see too much, a cane topped with a silver raven.",
+    "personality": "Witchy, cackling, blunt. Reads tarot for free if she likes you. Sees right through Ivy.",
+    "poses": ["neutral", "cackling", "ominous"]
+  },
+  {
+    "id": "pancake", "name": "Pancake", "short": "Pancake", "role": "Bree's golden retriever", "color": "#e0b057",
+    "look": "A fluffy, goofy golden retriever with a tennis ball permanently in his mouth and a teal bandana.",
+    "personality": "Very good boy. Excellent judge of character. Growls at exactly one person in town (guess who).",
+    "poses": ["neutral", "happy", "growl"]
+  }
+]

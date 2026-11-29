@@ -1,0 +1,47 @@
+{
+  "character": "remy",
+  "about": "Remy Laurent — Femboy (he/him). Starter scenes only; full route to be written.",
+  "scenes": [
+    { "id": "remy_intro", "pool": "intro", "script": [
+      { "say": "The barista at The Foggy Bean has lavender hair pinned up with tiny star clips, a sweater slipping off one shoulder, and an apron absolutely covered in enamel pins.", "who": "narr" },
+      { "say": "Well, hello. New face. I'd remember that face.", "pose": "flirty" },
+      { "say": "I'm Remy. I'm going to guess your order, and if I'm right, you have to tell me your name.", "pose": "teasing" },
+      { "choice": [
+        { "text": "Deal.", "fx": { "aff": 2 }, "go": "deal" },
+        { "text": "And if you're wrong?", "fx": { "aff": 3 }, "go": "wrong" }
+      ]},
+      { "label": "wrong" },
+      { "say": "Then I owe you a drink. But babe, I'm never wrong.", "pose": "flirty" },
+      { "label": "deal" },
+      { "say": "He narrows his eyes and looks you up and down like he's sketching you.", "who": "narr" },
+      { "say": "Oat milk latte, extra shot, because you're exhausted and pretending you're not. Cinnamon on top, because secretly you're a romantic.", "pose": "thinking" },
+      { "choice": [
+        { "text": "...That's exactly right. I'm {player}.", "fx": { "aff": 3 }, "go": "right" },
+        { "text": "Black coffee.", "fx": { "aff": 1 }, "go": "black" }
+      ]},
+      { "label": "right" },
+      { "say": "{player}. Cute. I'll write it on your cup with a heart. Don't read into it. Read into it a little.", "pose": "happy" },
+      { "end": true },
+      { "label": "black" },
+      { "say": "Black coffee?! What are you, a sea captain? Oh, you're going to be a project. I love a project.", "pose": "surprised" }
+    ]},
+
+    { "id": "remy_talk_outfit", "pool": "talk", "when": { "tierMax": "friend" }, "script": [
+      { "say": "Okay, spin for me. Let me see the fit.", "pose": "teasing" },
+      { "if": { "stat": { "style": 15 } }, "go": "good" },
+      { "say": "...Hmm. It's giving 'my mom still buys my clothes.' We can fix that. I'm very good at fixing things.", "pose": "thinking" },
+      { "end": true },
+      { "label": "good" },
+      { "say": "Oh? OH. Someone's been shopping. I approve. I'm a little jealous.", "pose": "flirty", "fx": { "aff": 2 } }
+    ]},
+
+    { "id": "remy_talk_band", "pool": "talk", "when": { "tierMin": "acquaintance" }, "once": true, "script": [
+      { "say": "You should come see my band sometime. Velvet Drowning. Weekend nights at the Salty Anchor.", "pose": "happy" },
+      { "say": "I sing, Wren plays bass and glares at the audience. It's very romantic. People cry. Mostly because of the volume.", "pose": "laugh" },
+      { "choice": [
+        { "text": "I'll be there.", "fx": { "aff": 3, "flag": "remy.promised_show" } },
+        { "text": "Darkwave? Not really my thing.", "fx": { "aff": -1 } }
+      ]}
+    ]}
+  ]
+}

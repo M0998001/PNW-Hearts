@@ -1,0 +1,185 @@
+{
+  "character": "_generic",
+  "about": "Fallback scenes used when a character has no scene of their own for a pool. The speaker defaults to whoever you're talking to. Each character file should override these with their own voice over time.",
+  "scenes": [
+    { "id": "g_intro", "pool": "intro", "script": [
+      { "say": "Oh, hi. You're new around here, right? I'm {name}.", "pose": "neutral" },
+      { "choice": [
+        { "text": "I'm {player}. Just moved in.", "fx": { "aff": 2 } },
+        { "text": "Nice to meet you, {name}.", "fx": { "aff": 1 } }
+      ]},
+      { "say": "Well, welcome to Echo Bay. See you around.", "pose": "happy" }
+    ]},
+
+    { "id": "g_talk_1", "pool": "talk", "when": { "tierMax": "acquaintance" }, "script": [
+      { "say": "Oh, hey {player}. How are you settling in?", "pose": "neutral" },
+      { "choice": [
+        { "text": "Still finding my way around.", "fx": { "aff": 1 } },
+        { "text": "Better now that I ran into you.", "req": { "stat": { "charm": 15 } }, "fx": { "aff": 2 } }
+      ]},
+      { "say": "It's a small town. You'll know everyone's business in a week.", "pose": "happy" }
+    ]},
+    { "id": "g_talk_2", "pool": "talk", "when": { "tierMax": "acquaintance" }, "script": [
+      { "say": "Foggy today, huh? Classic Echo Bay.", "pose": "neutral" },
+      { "say": "You get used to it. Then you start to miss it when it's gone.", "pose": "thinking" }
+    ]},
+    { "id": "g_talk_3", "pool": "talk", "when": { "tierMin": "friend", "tierMax": "close" }, "script": [
+      { "say": "{player}! I was hoping I'd see you today.", "pose": "happy" },
+      { "choice": [
+        { "text": "Yeah? What's up?", "fx": { "aff": 1 } },
+        { "text": "Were you thinking about me?", "req": { "stat": { "confidence": 20 } }, "fx": { "aff": 2 } }
+      ]},
+      { "say": "Nothing. I just like talking to you, that's all.", "pose": "blush" }
+    ]},
+    { "id": "g_talk_4", "pool": "talk", "when": { "tierMin": "friend" }, "script": [
+      { "say": "Can I tell you something kind of embarrassing?", "pose": "embarrassed" },
+      { "choice": [
+        { "text": "Always.", "fx": { "aff": 2 } },
+        { "text": "Only if I get to tell you one after.", "fx": { "aff": 2 } }
+      ]},
+      { "say": "...Never mind. Another time. But thanks.", "pose": "blush" }
+    ]},
+    { "id": "g_talk_5", "pool": "talk", "when": { "tierMin": "crush" }, "script": [
+      { "say": "You know, when you first showed up I didn't think much of you.", "pose": "thinking" },
+      { "say": "Now I kind of look for you everywhere I go.", "pose": "blush" }
+    ]},
+    { "id": "g_talk_6", "pool": "talk", "when": { "status": "dating" }, "script": [
+      { "say": "Hey, you.", "pose": "flirty" },
+      { "say": "I was just thinking about our last date.", "pose": "happy" },
+      { "choice": [
+        { "text": "Me too.", "fx": { "aff": 1 } },
+        { "text": "Let's plan the next one.", "fx": { "aff": 2 } }
+      ]}
+    ]},
+
+    { "id": "g_flirt_ok", "pool": "flirt_success", "script": [
+      { "say": "{name} catches your eye and holds it a beat too long.", "who": "narr" },
+      { "say": "...You're trouble, you know that?", "pose": "blush" }
+    ]},
+    { "id": "g_flirt_fail", "pool": "flirt_fail", "script": [
+      { "say": "Your line comes out a lot clumsier than it sounded in your head.", "who": "narr" },
+      { "say": "Did you... practice that?", "pose": "surprised" }
+    ]},
+
+    { "id": "g_gift_love", "pool": "gift_love", "script": [
+      { "say": "Wait... {item}? For me? I love it!", "pose": "happy" }
+    ]},
+    { "id": "g_gift_like", "pool": "gift_like", "script": [
+      { "say": "Oh, {item}! That's really sweet of you. Thanks.", "pose": "happy" }
+    ]},
+    { "id": "g_gift_neutral", "pool": "gift_neutral", "script": [
+      { "say": "Oh. {item}. Thanks, I guess.", "pose": "neutral" }
+    ]},
+    { "id": "g_gift_dislike", "pool": "gift_dislike", "script": [
+      { "say": "Um... {item}? I'm not really into this. But thanks.", "pose": "thinking" }
+    ]},
+    { "id": "g_gift_hate", "pool": "gift_hate", "script": [
+      { "say": "...{item}? Seriously? Do you even know me?", "pose": "angry" }
+    ]},
+
+    { "id": "g_date_great", "pool": "date", "when": {}, "script": [
+      { "if": { "result": "great" }, "go": "great" },
+      { "if": { "result": "good" }, "go": "good" },
+      { "if": { "result": "meh" }, "go": "meh" },
+      { "go": "bad" },
+      { "label": "great" },
+      { "say": "The date at {venue} couldn't have gone better. You lose track of time completely.", "who": "narr" },
+      { "say": "I don't want tonight to end.", "pose": "blush" },
+      { "end": true },
+      { "label": "good" },
+      { "say": "You and {name} have a genuinely good time at {venue}.", "who": "narr" },
+      { "say": "This was really nice. Let's do it again.", "pose": "happy" },
+      { "end": true },
+      { "label": "meh" },
+      { "say": "The date at {venue} is... fine. A few awkward silences, a few laughs.", "who": "narr" },
+      { "say": "Well, that was something.", "pose": "neutral" },
+      { "end": true },
+      { "label": "bad" },
+      { "say": "The date at {venue} is a disaster. {name} spends most of it on their phone.", "who": "narr" },
+      { "say": "Maybe next time pick somewhere I'd actually like?", "pose": "angry" }
+    ]},
+
+    { "id": "g_askout_yes", "pool": "askout_accept", "script": [
+      { "say": "You tell {name} how you feel. Your heart is pounding.", "who": "narr" },
+      { "say": "...I was hoping you'd say that. Yes. Obviously, yes.", "pose": "blush" }
+    ]},
+    { "id": "g_askout_no", "pool": "askout_reject", "script": [
+      { "say": "You tell {name} how you feel.", "who": "narr" },
+      { "say": "I... I'm sorry. I like you, but I'm not there yet.", "pose": "sad" }
+    ]},
+
+    { "id": "g_poly_talk", "pool": "poly_talk", "script": [
+      { "say": "You take a breath and bring it up: whether {name} would be open to you seeing other people too. Honestly, and out in the open.", "who": "narr" },
+      { "say": "...Oh. Wow. Okay. Give me a second.", "pose": "thinking" },
+      { "check": { "poly": true }, "pass": "yes", "fail": "no" },
+      { "label": "yes" },
+      { "say": "I think... I could do that. As long as you're honest with me. Always.", "pose": "happy" },
+      { "end": true },
+      { "label": "no" },
+      { "say": "I don't think I'm ready for that. Can we not talk about it right now?", "pose": "sad" }
+    ]},
+
+    { "id": "g_confront", "pool": "confront", "script": [
+      { "say": "{player}. We need to talk. Now.", "pose": "angry" },
+      { "say": "I know about you and {other}. Don't you dare lie to me.", "pose": "sad" },
+      { "choice": [
+        { "text": "I'm sorry. I'll end things with {other}.", "fx": { "breakup": "$other", "aff": 3, "jealousy": -30 }, "go": "ended_other" },
+        { "text": "I care about you both. Could you be open to this?", "go": "ask" },
+        { "text": "It's not what it looks like.", "go": "lie" },
+        { "text": "...Maybe we should end this.", "go": "split" }
+      ]},
+      { "label": "ended_other" },
+      { "say": "...Okay. Thank you for finally being honest.", "pose": "sad" },
+      { "end": true },
+      { "label": "ask" },
+      { "check": { "poly": true, "penalty": 15 }, "pass": "ask_yes", "fail": "ask_no" },
+      { "label": "ask_yes" },
+      { "say": "I need time to process this. But... I'm not going anywhere. Just no more secrets.", "pose": "thinking", "fx": { "jealousy": -20 } },
+      { "end": true },
+      { "label": "ask_no" },
+      { "say": "No. I can't share you. It's me or {other}.", "pose": "angry" },
+      { "choice": [
+        { "text": "Then it's you.", "fx": { "breakup": "$other", "jealousy": -20 }, "go": "ended_other" },
+        { "text": "I can't choose.", "go": "split" }
+      ]},
+      { "label": "lie" },
+      { "check": { "stats": ["charm", "confidence"], "dc": 45 }, "pass": "lie_ok", "fail": "lie_bad" },
+      { "label": "lie_ok" },
+      { "say": "...Fine. I believe you. Don't make me regret it.", "pose": "thinking", "fx": { "forget": "$other", "jealousy": 10 } },
+      { "end": true },
+      { "label": "lie_bad" },
+      { "say": "Wow. You're lying to my face right now.", "pose": "angry", "fx": { "aff": -10 } },
+      { "label": "split" },
+      { "say": "We're done, {player}.", "pose": "sad", "fx": { "breakup": "$char" } }
+    ]},
+
+    { "id": "g_jealous", "pool": "jealous", "script": [
+      { "say": "Do you even notice me anymore? Or am I just... one of your options?", "pose": "sad" },
+      { "choice": [
+        { "text": "You're not an option. You matter to me. Let me prove it.", "fx": { "jealousy": -35, "aff": 2 } },
+        { "text": "You knew what this was.", "fx": { "jealousy": 10, "aff": -5 } },
+        { "text": "[Charm] Take their hands and talk it through, really listen.", "req": { "stat": { "charm": 35 } }, "fx": { "jealousy": -60, "aff": 4 } }
+      ]},
+      { "say": "...Okay. Okay. I just needed to hear it.", "pose": "neutral" }
+    ]},
+
+    { "id": "g_exclusive", "pool": "exclusive", "script": [
+      { "say": "You ask {name} if they want to make it official: just the two of you.", "who": "narr" },
+      { "say": "Just us? ...Yeah. I'd really like that.", "pose": "blush" }
+    ]},
+    { "id": "g_breakup", "pool": "breakup", "script": [
+      { "say": "You tell {name} it's over. It doesn't go well.", "who": "narr" },
+      { "say": "...Right. Okay. I guess I should've seen this coming.", "pose": "sad" }
+    ]},
+
+    { "id": "g_hired", "pool": "hired", "script": [
+      { "say": "You're hired. Welcome to {employer}. You'll start as {title}: ${pay} a shift. Don't be late.", "who": "$boss", "pose": "neutral" },
+      { "say": "Check your phone for your shift schedule. Work hard and there's room to move up.", "who": "$boss", "pose": "happy" }
+    ]},
+    { "id": "g_promotion", "pool": "promotion", "script": [
+      { "say": "Got a minute? I've been watching your work.", "who": "$boss", "pose": "neutral" },
+      { "say": "You've earned this. As of today, you're our new {title}. ${pay} a shift.", "who": "$boss", "pose": "happy" },
+      { "say": "A promotion! You can't stop grinning.", "who": "narr" }
+    ]}
+  ]
+}
