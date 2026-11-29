@@ -44,6 +44,20 @@
     ]
   },
   {
+    "id": "rick",
+    "name": "Rick Kowalski",
+    "short": "Rick",
+    "role": "Bree's father",
+    "color": "#b08d57",
+    "look": "50s, sun-damaged handsome gone to seed: the same wide blue eyes as Bree, a bleached goatee, a faded Coos Bay Pirates cap, a Hawaiian shirt over a too-tight undershirt, a gold chain, and a casino lanyard he never takes off.",
+    "personality": "Charming in thirty-second bursts. A gambler and a talker who left when Bree was nine and reappears whenever he needs money. He genuinely believes his own stories, which makes him dangerous.",
+    "poses": [
+      "neutral",
+      "smile",
+      "angry"
+    ]
+  },
+  {
     "id": "marge",
     "name": "Marge Okafor",
     "short": "Marge",

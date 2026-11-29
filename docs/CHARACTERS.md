@@ -184,8 +184,9 @@ Affinity from -50 (enemies) to +50 (inseparable). Low affinity between partners 
 - *close:* Struggled in school. Hates reading out loud.
 - *crush:* Keeps every note anyone has ever written her in a shoebox.
 - *devoted:* Dreams of turning the Smoothie Shack into a real café.
+- *soulmate:* She has dyslexia, and she's one of the smartest people you know. Both things are true.
 
-**Poses (14).** `neutral`, `happy`, `laugh`, `blush`, `flirty`, `sad`, `angry`, `surprised`, `thinking`, `embarrassed`, `confused`, `excited`, `surfboard`, `with_pancake`
+**Poses (17).** `neutral`, `happy`, `laugh`, `blush`, `flirty`, `sad`, `angry`, `surprised`, `thinking`, `embarrassed`, `confused`, `excited`, `surfboard`, `with_pancake`, `reading`, `cafe`, `crying`
 
 ---
 
@@ -406,6 +407,8 @@ Affinity from -50 (enemies) to +50 (inseparable). Low affinity between partners 
 **Lorraine Thornbury** (Owner, Thornbury Florals; Ivy's aunt). Gentle, worn down, guilt-ridden. She took Ivy in at sixteen and has been looking the other way ever since, because looking straight at it is too frightening. *Look:* 60s, silver bob, gardening gloves always tucked in her apron, kind tired eyes behind cat-eye glasses, cardigan with a brooch shaped like a bee.
 
 **Danny Cho** (Your college best friend). Hype man, terrible life advice, great heart. He grew up in Echo Bay, talked you into moving here, then took a job in Portland the week you arrived. He's your guide over text. *Look:* Mid-20s, lanky, round glasses, a perpetual 'I have a plan' grin, Oregon State hoodie. Usually seen on video calls.
+
+**Rick Kowalski** (Bree's father). Charming in thirty-second bursts. A gambler and a talker who left when Bree was nine and reappears whenever he needs money. He genuinely believes his own stories, which makes him dangerous. *Look:* 50s, sun-damaged handsome gone to seed: the same wide blue eyes as Bree, a bleached goatee, a faded Coos Bay Pirates cap, a Hawaiian shirt over a too-tight undershirt, a gold chain, and a casino lanyard he never takes off.
 
 **Marge Okafor** (Owner, The Foggy Bean). Motherly, no-nonsense, terrifying before her first coffee. Believes a good scone can fix most problems. *Look:* 50s, round and warm, gray locs piled up under a bandana, half-moon glasses, an apron covered in espresso stains.
 

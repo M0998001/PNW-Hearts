@@ -1,0 +1,239 @@
+{
+  "character": "bree",
+  "about": "Bree Kowalski: romance pools. Ask-out, exclusivity, breakup, the poly talk (she's the easiest in the game), jealousy (she only gets jealous when she feels left out), discovery/confrontation (being lied to hurts her more than the other person does), witness reactions, and dates at every venue.",
+  "scenes": [
+    {"id": "bree_askout_yes", "pool": "askout_accept", "script": [
+      {"say": "You ask Bree if she wants to be together. For real.", "who": "narr"},
+      {"say": "Wait. Wait wait wait. Are you asking me OUT? Like, out-out? Not out to the beach?", "pose": "surprised"},
+      {"say": "YES. Yes! Pancake! PANCAKE! We have a boyfriend!", "pose": "excited", "fx": {"flag": "bree.confessed"}},
+      {"say": "Pancake, sensing the moment, knocks you both into the sand.", "who": "narr"}
+    ]},
+
+    {"id": "bree_askout_no", "pool": "askout_reject", "script": [
+      {"say": "Oh! Oh. I— you're so great. I just... I want to be sure. I've rushed into stuff before and it went bad. Can we keep hanging out first?", "pose": "embarrassed"},
+      {"say": "That's not a no-no. It's a not-yet. A wait-for-the-set.", "pose": "thinking"}
+    ]},
+
+    {"id": "bree_exclusive", "pool": "exclusive", "script": [
+      {"say": "You ask Bree if she wants it to be just the two of you.", "who": "narr"},
+      {"say": "Just us? Like, official official? Like, I can say 'my boyfriend' to tourists and point at you?", "pose": "excited"},
+      {"say": "She makes a matching friendship bracelet on the spot, this time with an extra strand of pink.", "who": "narr"},
+      {"say": "Pink means us now. I decided.", "pose": "blush", "fx": {"flag": "bree.exclusive", "add": {"bree.selfworth": 3}}}
+    ]},
+
+    {"id": "bree_breakup", "pool": "breakup", "script": [
+      {"say": "You tell Bree it's over.", "who": "narr"},
+      {"say": "Oh. Okay. Did I— was it something I did? I can do better. I can, like, learn.", "pose": "sad", "fx": {"add": {"bree.selfworth": -10}}},
+      { "choice": [
+        {"text": "It's not you. You didn't do anything wrong.", "fx": {"add": {"bree.selfworth": 6}}, "go": "notyou"},
+        {"text": "I'm sorry, Bree.", "go": "sorry"}
+      ] },
+      {"label": "notyou"},
+      {"say": "...Okay. I'm gonna try really hard to believe that. Thanks for saying it.", "pose": "sad"},
+      {"end": true},
+      {"label": "sorry"},
+      {"say": "Yeah. Me too. I'm gonna go surf until I can't feel anything. That's healthy, right? Ocean therapy.", "pose": "sad"}
+    ]},
+
+    {"id": "bree_poly_talk", "pool": "poly_talk", "script": [
+      {"say": "You carefully bring up the idea of being open: of you loving more than one person, honestly.", "who": "narr"},
+      {"say": "Wait, that's a thing you can just DO? Like, with words? And everybody knows?", "pose": "confused"},
+      {"check": {"poly": true}, "pass": "yes", "fail": "no"},
+      {"label": "yes"},
+      {"say": "Duh. I love, like, a hundred people. I love the guy at the gas station. I love Pancake. Love isn't a pie, it's a... a smoothie. You can always make more smoothie.", "pose": "excited"},
+      {"say": "Just promise you'll tell me stuff. And don't forget to invite me to things. I hate being left out. That's my only rule!", "pose": "happy", "fx": {"add": {"bree.selfworth": 2}}},
+      {"end": true},
+      {"label": "no"},
+      {"say": "I think I'd be okay with it? But right now I'd just be scared you'd forget about me. Can we talk about it later, when I'm less... wobbly?", "pose": "thinking"}
+    ]},
+
+    {"id": "bree_left_out", "pool": "left_out", "script": [
+      {"say": "Bree is drawing circles in the sand with a stick and doesn't look up when you sit down.", "who": "narr"},
+      {"say": "I'm not mad. I'm just... you haven't been around. And I see you everywhere with everybody else, and I'm happy you're happy, I really am.", "pose": "sad"},
+      {"say": "I just don't want to be the friend you forget to text.", "pose": "sad"},
+      { "choice": [
+        {"text": "You're not forgettable. Let's do something, just us. Today.", "fx": {"jealousy": -40, "aff": 3}},
+        {"text": "Want to plan a group day? Everyone, together?", "fx": {"jealousy": -30, "aff": 2, "flag": "bree.wants_group"}},
+        {"text": "I've been busy, Bree.", "fx": {"jealousy": 5, "aff": -2, "add": {"bree.selfworth": -3}}}
+      ] },
+      {"say": "She leans into your side. Pancake leans into hers.", "who": "narr"}
+    ]},
+
+    {"id": "bree_jealous", "pool": "jealous", "script": [
+      {"say": "Hey. Can I say a feeling without it being a whole thing?", "pose": "sad"},
+      {"say": "I feel kind of extra. Like I'm the bonus round. And I know that's my brain being mean, but it's really loud right now.", "pose": "sad"},
+      { "choice": [
+        {"text": "You're not the bonus round. You're the main event.", "fx": {"jealousy": -40, "aff": 3, "add": {"bree.selfworth": 3}}},
+        {"text": "[Charm] Ask what would help her feel secure, and actually listen.", "req": {"stat": {"charm": 30}}, "fx": {"jealousy": -60, "aff": 4, "add": {"bree.selfworth": 4}}}
+      ] },
+      {"say": "Okay. Okay! Feeling said. Feeling gone. Mostly. Wanna get tacos?", "pose": "happy"}
+    ]},
+
+    {"id": "bree_confront", "pool": "confront", "script": [
+      {"say": "Bree's eyes are red. She's holding her phone so tightly the case is creaking.", "who": "narr"},
+      {"say": "Somebody told me about you and {other}. And I kept saying no way, not my {player}, he'd tell me.", "pose": "sad"},
+      {"say": "You know I would've said YES? If you'd just asked? I'm, like, the easiest yes in this whole town. You didn't have to hide it.", "pose": "angry"},
+      { "choice": [
+        {"text": "You're right. I should have asked. I'm so sorry. Can we start over, honestly?", "go": "ask"},
+        {"text": "I'll end it with {other}.", "fx": {"breakup": "$other", "jealousy": -20}, "go": "ended"},
+        {"text": "It's not what you think.", "go": "lie"}
+      ] },
+      {"label": "ask"},
+      {"check": {"poly": true, "penalty": 10}, "pass": "yes", "fail": "no"},
+      {"label": "yes"},
+      {"say": "...Okay. Yes. But the next thing you're scared to tell me, you tell me FIRST. Pinky swear.", "pose": "sad", "fx": {"jealousy": -20}},
+      {"say": "She holds out her pinky. You take it.", "who": "narr"},
+      {"end": true},
+      {"label": "no"},
+      {"say": "I want to say yes. I just can't right now. My heart's too sunburned. Can you give me some space?", "pose": "sad", "fx": {"aff": -5}},
+      {"end": true},
+      {"label": "ended"},
+      {"say": "You didn't have to do that. I didn't ask you to do that. I asked you to tell me the truth.", "pose": "sad"},
+      {"say": "...But okay. Thank you. I think.", "pose": "thinking"},
+      {"end": true},
+      {"label": "lie"},
+      {"say": "Bree looks at you for a long moment. For the first time since you've known her, she doesn't look confused at all.", "who": "narr"},
+      {"say": "I'm not dumb. I know everybody thinks I am. But I'm not dumb about people.", "pose": "angry", "fx": {"aff": -12, "add": {"bree.selfworth": 4}}},
+      {"say": "Come find me when you're ready to be honest. I'll be in the water.", "pose": "sad", "fx": {"breakup": "$char"}}
+    ]},
+
+    {"id": "bree_witness", "pool": "witness", "script": [
+      {"say": "I saw you with {other}! They seem really nice. Are you guys, like... a thing?", "pose": "thinking"},
+      { "choice": [
+        {"text": "Just friends.", "fx": {"aff": 1}, "go": "friends"},
+        {"text": "Would it bother you if we were?", "go": "bother"}
+      ] },
+      {"label": "friends"},
+      {"say": "Cool cool cool. Not that I was worried. I wasn't. I was just... wondering. Out loud. Okay bye!", "pose": "embarrassed"},
+      {"end": true},
+      {"label": "bother"},
+      {"say": "Bother? No! I mean... kinda? I mean, not bother. I'd just want to know if there's room. For me. Too.", "pose": "blush", "fx": {"aff": 2}}
+    ]},
+
+    {"id": "bree_date_beach", "pool": "date", "when": {"venue": "beach"}, "script": [
+      {"bg": "beach"},
+      {"say": "Bree packs a picnic: four kinds of chips, a thermos of smoothie, and a blanket with a giant crab on it. Pancake is the chaperone.", "who": "narr"},
+      {"if": {"slot": ["Evening", "Night"]}, "go": "night"},
+      {"say": "You build a sandcastle. Bree builds a sand-Pancake. Pancake destroys both and is extremely proud of himself.", "who": "narr"},
+      {"go": "res"},
+      {"label": "night"},
+      {"say": "After dark, the waves start to glow blue where they break. Bioluminescence. Bree runs into the shallows and kicks up sparks of light.", "who": "narr"},
+      {"say": "THE OCEAN IS DOING MAGIC. Get in here!", "pose": "excited"},
+      {"label": "res"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "A seagull steals half the picnic. Bree chases it down the beach for five minutes. It's still a pretty good day.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "She falls asleep on your shoulder with sand in her hair, completely, perfectly happy.", "who": "narr"}
+    ]},
+
+    {"id": "bree_date_boardwalk", "pool": "date", "when": {"venue": "boardwalk"}, "script": [
+      {"bg": "boardwalk"},
+      {"say": "Bree drags you to every single game on the boardwalk. She is shockingly, terrifyingly good at skee-ball.", "who": "narr"},
+      {"say": "Hand-eye coordination! It's the surfing! Stand back!", "pose": "excited"},
+      {"if": {"char": "jules", "met": true}, "go": "jules"},
+      {"go": "res"},
+      {"label": "jules"},
+      {"say": "Jules waves lazily from behind the Low Tide counter and slides you both free tokens without a word.", "who": "narr"},
+      {"label": "res"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "You lose every game. Bree wins you a rubber duck anyway and presents it like a medal.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "On the carousel she picks the possessed horse on purpose and screams the whole way around. You kiss her at the top of the Ferris wheel.", "who": "narr"},
+      {"say": "Best. Date. Ever. I'm putting the ticket stubs in the shoebox.", "pose": "blush"}
+    ]},
+
+    {"id": "bree_date_cafe", "pool": "date", "when": {"venue": "cafe"}, "script": [
+      {"bg": "cafe"},
+      {"say": "Bree studies the Foggy Bean like a spy. She takes notes. In drawings.", "who": "narr"},
+      {"say": "Research. For my future café. Look how they do the cups. And the little plants. Ooh, they have a dog water bowl. Pancake needs a dog water bowl.", "pose": "thinking"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "She spills her latte on her research. The drawings become abstract art.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "By the end she's sketched the whole café she dreams about on three napkins. She gives you one to keep.", "who": "narr"}
+    ]},
+
+    {"id": "bree_date_trail", "pool": "date", "when": {"venue": "trail"}, "script": [
+      {"bg": "trail"},
+      {"say": "Bree hikes the redwood loop at a near-sprint, hugging trees along the way.", "who": "narr"},
+      {"say": "This one's two thousand years old. Imagine being two thousand years old and still being this pretty. Goals.", "pose": "happy"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "She gets you both a little lost. You find the trail again by following Pancake, who was never lost at all.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "Inside a hollow redwood she whispers so the tree can't hear: 'I think I'm falling for you.' Then: 'Sorry, tree.'", "who": "narr"}
+    ]},
+
+    {"id": "bree_date_bar", "pool": "date", "when": {"venue": "bar"}, "script": [
+      {"bg": "bar"},
+      {"say": "At the Salty Anchor, Bree knows every fisherman by name and every name of every fisherman's boat.", "who": "narr"},
+      {"say": "That's Big Lou. His boat's the Lady Luck. She's not lucky. She sank twice.", "pose": "laugh"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "She challenges a fisherman to pool and loses spectacularly. She buys him a beer for being a good sport.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "She drags you up to dance to the jukebox. Nobody else is dancing. She doesn't care, so after a minute, neither do you.", "who": "narr"}
+    ]},
+
+    {"id": "bree_date_home", "pool": "date", "when": {"venue": "home"}, "script": [
+      {"bg": "home"},
+      {"say": "Bree shows up at your place with Pancake, a pizza, and three bags of snacks 'for emergencies.'", "who": "narr"},
+      {"if": {"unlock": "games"}, "go": "games"},
+      {"say": "You watch an ocean documentary. Bree yells at a shark for being rude.", "who": "narr"},
+      {"go": "res"},
+      {"label": "games"},
+      {"say": "She discovers your console and challenges you to a racing game. She drives exclusively backwards. She somehow wins.", "who": "narr"},
+      {"label": "res"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "Pancake eats a slice of pizza off the counter. Chaos ensues. It's still fun.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "You end up in a pile on the futon: you, Bree, and seventy pounds of golden retriever. You've never been so warm.", "who": "narr"}
+    ]},
+
+    {"id": "bree_date_bistro", "pool": "date", "when": {"venue": "bistro"}, "script": [
+      {"bg": "bistro"},
+      {"say": "Tidewater Bistro. Bree is wearing her one nice dress, and she keeps tugging at it like it's a wetsuit.", "who": "narr"},
+      {"if": {"flag": "bree.diagnosed"}, "go": "dx"},
+      {"say": "She stares at the menu for a long time, then quietly closes it.", "who": "narr"},
+      {"say": "I'll have... whatever you're having. Everything sounds good! Too good. I can't choose.", "pose": "embarrassed", "fx": {"add": {"bree.selfworth": -2}}},
+      {"go": "res"},
+      {"label": "dx"},
+      {"say": "She pulls out a tinted reading overlay and works through the menu line by line, unbothered.", "who": "narr"},
+      {"say": "Dungeness crab ravioli. And I'm saying it right. Ra-vee-OH-lee.", "pose": "happy"},
+      {"label": "res"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "It's fancy and quiet, and Bree is a little too loud for it. She laughs anyway. You decide that's the best thing in the room.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "She makes the waiter laugh three times. By dessert, the whole staff knows her name and the chef sends out a free crème brûlée.", "who": "narr"}
+    ]},
+
+    {"id": "bree_date_lighthouse", "pool": "date", "when": {"venue": "lighthouse"}, "script": [
+      {"bg": "lighthouse"},
+      {"say": "You picnic under Gull Point Lighthouse. Bree counts the light's rotations out loud and loses count at nine.", "who": "narr"},
+      {"say": "Do you think the lighthouse gets lonely? It just stands there being helpful all night and nobody says thank you.", "pose": "thinking"},
+      {"say": "She cups her hands and yells THANK YOU, LIGHTHOUSE at the top of her lungs.", "who": "narr"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "On the walk back she says the lighthouse probably felt really good about itself after that. You're inclined to agree.", "who": "narr"}
+    ]},
+
+    {"id": "bree_date_cemetery", "pool": "date", "when": {"venue": "cemetery"}, "script": [
+      {"bg": "cemetery"},
+      {"say": "Bree tiptoes through Pioneer Cemetery whispering 'sorry, sorry, excuse me' to each grave.", "who": "narr"},
+      {"say": "This guy was named Ezekiel Bumpus. Ezekiel BUMPUS. I hope he had a fun life with that name.", "pose": "laugh"},
+      {"if": {"char": "wren", "met": true}, "go": "wren"},
+      {"end": true},
+      {"label": "wren"},
+      {"show": "wren", "pose": "deadpan"},
+      {"say": "Wren materializes from the fog behind a headstone. Bree screams. Wren looks pleased.", "who": "narr"},
+      {"say": "Ezekiel Bumpus was a lighthouse keeper. He died of a sneeze. Statistically, the funniest death in Coos County.", "who": "wren", "pose": "smirk"},
+      {"show": null},
+      {"say": "Vampire princess! Hi! Can you come to the beach sometime? You'd love the glowing waves!", "pose": "excited", "fx": {"harmony": {"bree|wren": 5}}}
+    ]}
+  ]
+}

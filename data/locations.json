@@ -1,147 +1,460 @@
 [
   {
-    "id": "home", "name": "Your Apartment", "district": "Driftwood", "home": true,
+    "id": "home",
+    "name": "Your Apartment",
+    "district": "Driftwood",
+    "home": true,
     "desc": "Unit 2B at Driftwood Apartments. A little damp, a lot of potential. You can hear the ocean if the radiator isn't clanking.",
-    "open": [0, 1, 2, 3], "public": false,
-    "activities": ["sleep", "nap", "study_online", "home_workout", "paint", "play_games", "cook_meal"],
-    "date": { "cost": 10, "tags": ["cozy", "private"], "label": "Dinner at your place" }
+    "open": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "public": false,
+    "activities": [
+      "sleep",
+      "nap",
+      "study_online",
+      "home_workout",
+      "paint",
+      "play_games",
+      "cook_meal"
+    ],
+    "date": {
+      "cost": 10,
+      "tags": [
+        "cozy",
+        "private"
+      ],
+      "label": "Dinner at your place"
+    }
   },
   {
-    "id": "driftwood", "name": "Driftwood Apartments", "district": "Driftwood",
+    "id": "driftwood",
+    "name": "Driftwood Apartments",
+    "district": "Driftwood",
     "desc": "A three-story shingle building with a mossy courtyard, a broken fountain, and a landlord who sees everything.",
-    "open": [0, 1, 2, 3], "public": false,
-    "activities": ["courtyard_hangout"]
+    "open": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "public": false,
+    "activities": [
+      "courtyard_hangout"
+    ]
   },
   {
-    "id": "mainstreet", "name": "Main Street", "district": "Downtown",
+    "id": "mainstreet",
+    "name": "Main Street",
+    "district": "Downtown",
     "desc": "Echo Bay's four blocks of downtown. Hanging flower baskets, a clock tower that's always six minutes slow, and fog that rolls in by lunch.",
-    "open": [0, 1, 2, 3], "public": true,
-    "activities": ["people_watch", "street_music"]
+    "open": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "public": true,
+    "activities": [
+      "people_watch",
+      "street_music"
+    ]
   },
   {
-    "id": "cafe", "name": "The Foggy Bean", "district": "Downtown",
+    "id": "cafe",
+    "name": "The Foggy Bean",
+    "district": "Downtown",
     "desc": "A cozy coffee shop with mismatched armchairs, local art, and the best marionberry scones on the coast.",
-    "open": [0, 1, 2], "public": true,
-    "activities": ["cafe_write"],
-    "shop": ["coffee", "scone_box"],
-    "date": { "cost": 15, "tags": ["cozy", "casual"], "label": "Coffee date" }
+    "open": [
+      0,
+      1,
+      2
+    ],
+    "public": true,
+    "activities": [
+      "cafe_write"
+    ],
+    "shop": [
+      "coffee",
+      "scone_box"
+    ],
+    "date": {
+      "cost": 15,
+      "tags": [
+        "cozy",
+        "casual"
+      ],
+      "label": "Coffee date"
+    }
   },
   {
-    "id": "books", "name": "Tidepool Books", "district": "Downtown",
+    "id": "books",
+    "name": "Tidepool Books",
+    "district": "Downtown",
     "desc": "Floor-to-ceiling shelves, a sleeping cat named Melville, and a rare-books room that smells like old secrets.",
-    "open": [0, 1, 2], "public": true,
-    "activities": ["read_books"],
-    "shop": ["poetry_book", "mystery_novel", "cookbook", "graphic_novel"]
+    "open": [
+      0,
+      1,
+      2
+    ],
+    "public": true,
+    "activities": [
+      "read_books"
+    ],
+    "shop": [
+      "poetry_book",
+      "mystery_novel",
+      "cookbook",
+      "graphic_novel"
+    ]
   },
   {
-    "id": "florist", "name": "Thornbury Florals", "district": "Downtown",
+    "id": "florist",
+    "name": "Thornbury Florals",
+    "district": "Downtown",
     "desc": "A florist bursting with color. Every bouquet comes with a handwritten card explaining what the flowers mean.",
-    "open": [0, 1], "public": true,
+    "open": [
+      0,
+      1
+    ],
+    "public": true,
     "activities": [],
-    "shop": ["roses", "wildflowers", "sunflowers", "black_dahlias", "succulent"]
+    "shop": [
+      "roses",
+      "wildflowers",
+      "sunflowers",
+      "black_dahlias",
+      "succulent"
+    ]
   },
   {
-    "id": "boutique", "name": "Salt & Cedar Boutique", "district": "Downtown",
+    "id": "boutique",
+    "name": "Salt & Cedar Boutique",
+    "district": "Downtown",
     "desc": "Expensive clothes for people who summer here. The owner can price your outfit from across the room.",
-    "open": [0, 1, 2], "public": true,
-    "activities": ["try_on"],
-    "shop": ["outfit_flannel", "outfit_smart", "outfit_leather", "outfit_designer", "perfume", "silk_scarf", "designer_bag"]
+    "open": [
+      0,
+      1,
+      2
+    ],
+    "public": true,
+    "activities": [
+      "try_on"
+    ],
+    "shop": [
+      "outfit_flannel",
+      "outfit_smart",
+      "outfit_leather",
+      "outfit_designer",
+      "perfume",
+      "silk_scarf",
+      "designer_bag"
+    ]
   },
   {
-    "id": "curios", "name": "Hollow Moon Curios", "district": "Downtown",
+    "id": "curios",
+    "name": "Hollow Moon Curios",
+    "district": "Downtown",
     "desc": "Candles, crystals, taxidermy, tarot decks, and things you're pretty sure aren't legal to sell.",
-    "open": [1, 2, 3], "public": true,
-    "activities": ["tarot_reading"],
-    "shop": ["tarot_deck", "crystal", "candle_set", "vinyl_record", "black_dahlias", "outfit_goth"]
+    "open": [
+      1,
+      2,
+      3
+    ],
+    "public": true,
+    "activities": [
+      "tarot_reading"
+    ],
+    "shop": [
+      "tarot_deck",
+      "crystal",
+      "candle_set",
+      "vinyl_record",
+      "black_dahlias",
+      "outfit_goth"
+    ]
   },
   {
-    "id": "gym", "name": "Ironwood Fitness", "district": "Downtown",
+    "id": "gym",
+    "name": "Ironwood Fitness",
+    "district": "Downtown",
     "desc": "Rubber floors, a juice bar, and a guy who's been on the same treadmill since 1998.",
-    "open": [0, 1, 2, 3], "public": true,
-    "activities": ["gym_workout", "yoga_class"],
-    "shop": ["protein_shake", "energy_drink"]
+    "open": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "public": true,
+    "activities": [
+      "gym_workout",
+      "yoga_class"
+    ],
+    "shop": [
+      "protein_shake",
+      "energy_drink"
+    ]
   },
   {
-    "id": "office", "name": "Coastal Ledger Insurance", "district": "Downtown",
+    "id": "office",
+    "name": "Coastal Ledger Insurance",
+    "district": "Downtown",
     "desc": "Beige carpet, beige cubicles, and a beige break room. But the 401k is real.",
-    "open": [0, 1], "public": false,
+    "open": [
+      0,
+      1
+    ],
+    "public": false,
     "activities": []
   },
   {
-    "id": "homegoods", "name": "Timberline Home Goods", "district": "Downtown",
+    "id": "homegoods",
+    "name": "Timberline Home Goods",
+    "district": "Downtown",
     "desc": "Furniture, decor, and housewares. Earl will tell you about every single piece's wood grain.",
-    "open": [0, 1, 2], "public": true,
+    "open": [
+      0,
+      1,
+      2
+    ],
+    "public": true,
     "activities": [],
     "shop": "furniture"
   },
   {
-    "id": "market", "name": "Bayside Market", "district": "Driftwood",
+    "id": "market",
+    "name": "Bayside Market",
+    "district": "Driftwood",
     "desc": "The neighborhood grocery. Fresh crab, day-old bread, and the only ATM in a mile.",
-    "open": [0, 1, 2, 3], "public": true,
+    "open": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "public": true,
     "activities": [],
-    "shop": ["groceries", "energy_drink", "chocolates", "wine", "craft_beer", "snack_pack", "dog_treats"]
+    "shop": [
+      "groceries",
+      "energy_drink",
+      "chocolates",
+      "wine",
+      "craft_beer",
+      "snack_pack",
+      "dog_treats"
+    ]
   },
   {
-    "id": "harbor", "name": "Echo Bay Harbor", "district": "Waterfront",
+    "id": "harbor",
+    "name": "Echo Bay Harbor",
+    "district": "Waterfront",
     "desc": "Fishing boats, sea lions barking on the docks, Delgado's Garage, and a fish market that opens at 4am.",
-    "open": [0, 1, 2, 3], "public": true,
-    "activities": ["dock_fishing"]
+    "open": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "public": true,
+    "activities": [
+      "dock_fishing"
+    ]
   },
   {
-    "id": "bistro", "name": "Tidewater Bistro", "district": "Waterfront",
+    "id": "bistro",
+    "name": "Tidewater Bistro",
+    "district": "Waterfront",
     "desc": "White tablecloths on the harbor. Candlelight, Dungeness crab, and a wine list longer than your lease.",
-    "open": [2, 3], "public": true,
+    "open": [
+      2,
+      3
+    ],
+    "public": true,
     "activities": [],
-    "date": { "cost": 90, "tags": ["fancy", "romantic"], "label": "Dinner at Tidewater" }
+    "date": {
+      "cost": 90,
+      "tags": [
+        "fancy",
+        "romantic"
+      ],
+      "label": "Dinner at Tidewater"
+    }
   },
   {
-    "id": "boardwalk", "name": "The Boardwalk", "district": "Waterfront",
+    "id": "boardwalk",
+    "name": "The Boardwalk",
+    "district": "Waterfront",
     "desc": "Saltwater taffy, Low Tide Records & Arcade, skee-ball, and a carousel with one possessed horse.",
-    "open": [1, 2, 3], "public": true,
-    "activities": ["arcade"],
-    "shop": ["plushie", "game_cartridge", "taffy", "vinyl_record"],
-    "date": { "cost": 30, "tags": ["fun", "casual", "games"], "label": "Arcade night" }
+    "open": [
+      1,
+      2,
+      3
+    ],
+    "public": true,
+    "activities": [
+      "arcade"
+    ],
+    "shop": [
+      "plushie",
+      "game_cartridge",
+      "taffy",
+      "vinyl_record"
+    ],
+    "date": {
+      "cost": 30,
+      "tags": [
+        "fun",
+        "casual",
+        "games"
+      ],
+      "label": "Arcade night"
+    }
   },
   {
-    "id": "beach", "name": "Echo Bay Beach", "district": "Waterfront",
+    "id": "beach",
+    "name": "Echo Bay Beach",
+    "district": "Waterfront",
     "desc": "Gray sand, giant driftwood, tide pools, and sea stacks fading into the mist. The water is cold enough to stop your heart.",
-    "open": [0, 1, 2, 3], "public": true,
-    "activities": ["beach_jog", "surf_lesson", "beach_sketch"],
-    "shop": ["smoothie"],
-    "date": { "cost": 5, "tags": ["outdoors", "casual", "romantic"], "label": "Beach walk" }
+    "open": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "public": true,
+    "activities": [
+      "help_shack",
+      "beach_jog",
+      "surf_lesson",
+      "beach_sketch"
+    ],
+    "shop": [
+      "smoothie"
+    ],
+    "date": {
+      "cost": 5,
+      "tags": [
+        "outdoors",
+        "casual",
+        "romantic"
+      ],
+      "label": "Beach walk"
+    }
   },
   {
-    "id": "bar", "name": "The Salty Anchor", "district": "Waterfront",
+    "id": "bar",
+    "name": "The Salty Anchor",
+    "district": "Waterfront",
     "desc": "Dark wood, fishing nets on the ceiling, a pool table with a lean, and Thursday open mic.",
-    "open": [2, 3], "public": true,
-    "activities": ["open_mic", "pool_game"],
-    "date": { "cost": 40, "tags": ["nightlife", "casual"], "label": "Drinks at the Anchor" }
+    "open": [
+      2,
+      3
+    ],
+    "public": true,
+    "activities": [
+      "open_mic",
+      "pool_game"
+    ],
+    "date": {
+      "cost": 40,
+      "tags": [
+        "nightlife",
+        "casual"
+      ],
+      "label": "Drinks at the Anchor"
+    }
   },
   {
-    "id": "trail", "name": "Echo Ridge Redwoods", "district": "Wilds",
+    "id": "trail",
+    "name": "Echo Ridge Redwoods",
+    "district": "Wilds",
     "desc": "Old-growth redwoods so tall the light comes down green. The ranger station is at the trailhead.",
-    "open": [0, 1, 2], "public": false,
-    "activities": ["hike", "meditate", "forage"],
-    "date": { "cost": 0, "tags": ["outdoors", "nature", "active"], "label": "Redwood hike" }
+    "open": [
+      0,
+      1,
+      2
+    ],
+    "public": false,
+    "activities": [
+      "hike",
+      "meditate",
+      "forage"
+    ],
+    "date": {
+      "cost": 0,
+      "tags": [
+        "outdoors",
+        "nature",
+        "active"
+      ],
+      "label": "Redwood hike"
+    }
   },
   {
-    "id": "lighthouse", "name": "Gull Point Lighthouse", "district": "Wilds",
+    "id": "lighthouse",
+    "name": "Gull Point Lighthouse",
+    "district": "Wilds",
     "desc": "A white lighthouse on a cliff above the sea. The light still turns. People say a keeper's ghost turns it.",
-    "open": [0, 1, 2, 3], "public": false,
-    "activities": ["photography"],
-    "date": { "cost": 10, "tags": ["romantic", "outdoors", "quiet"], "label": "Lighthouse picnic" }
+    "open": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "public": false,
+    "activities": [
+      "photography"
+    ],
+    "date": {
+      "cost": 10,
+      "tags": [
+        "romantic",
+        "outdoors",
+        "quiet"
+      ],
+      "label": "Lighthouse picnic"
+    }
   },
   {
-    "id": "cemetery", "name": "Old Pioneer Cemetery", "district": "Wilds",
+    "id": "cemetery",
+    "name": "Old Pioneer Cemetery",
+    "district": "Wilds",
     "desc": "Leaning headstones from the 1850s, wrapped in moss and ivy. Very quiet. Usually.",
-    "open": [0, 1, 2, 3], "public": false,
-    "activities": ["gravestone_rubbing"],
-    "date": { "cost": 0, "tags": ["spooky", "quiet"], "label": "Midnight cemetery walk" }
+    "open": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "public": false,
+    "activities": [
+      "gravestone_rubbing"
+    ],
+    "date": {
+      "cost": 0,
+      "tags": [
+        "spooky",
+        "quiet"
+      ],
+      "label": "Midnight cemetery walk"
+    }
   },
   {
-    "id": "cliffside", "name": "Cliffside Estates", "district": "Wilds",
+    "id": "cliffside",
+    "name": "Cliffside Estates",
+    "district": "Wilds",
     "desc": "Gated mansions on the bluff. The Ashcroft estate sits at the top like it owns the town. It basically does.",
-    "open": [0, 1, 2], "public": true,
-    "activities": ["scenic_overlook"]
+    "open": [
+      0,
+      1,
+      2
+    ],
+    "public": true,
+    "activities": [
+      "scenic_overlook"
+    ]
   }
 ]

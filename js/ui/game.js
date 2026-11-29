@@ -72,6 +72,7 @@ function showEnding(e) {
       <h1>${esc(e.title)}</h1>
       <p>${esc(e.text || '')}</p>
       <p class="tiny muted">Endings found: ${Object.keys(found).length}</p>
+      ${bad ? '<p class="tiny muted">Loading your autosave gives you two days to change course before this can happen again.</p>' : ''}
       ${bad
         ? '<button class="btn wide" data-e="load">Load last autosave</button><button class="btn wide ghost" data-e="title">Title screen</button>'
         : '<button class="btn wide" data-e="continue">Keep living in Echo Bay</button><button class="btn wide ghost" data-e="title">Title screen</button>'}
@@ -82,7 +83,12 @@ function showEnding(e) {
     if (!a) return;
     ov.remove();
     if (a === 'title') { if (!bad) { G.s.pendingEnding = null; saveGame('auto'); } return onQuit(); }
-    if (a === 'load') { loadGame('auto'); G.s.pendingEnding = null; tab = 'here'; return after(); }
+    if (a === 'load') {
+      loadGame('auto'); G.s.pendingEnding = null; tab = 'here';
+      // grace period: the ending that just played can't fire again for 2 in-game days, so the player can change course
+      if (e.scene) G.s.vars['_grace.' + e.scene] = G.s.day + 2;
+      return after();
+    }
     G.s.pendingEnding = null; saveGame('auto'); render();
   });
 }
@@ -151,7 +157,7 @@ function viewHere() {
   if (open && loc.activities?.length) {
     h += `<section class="card"><h3>Things to do</h3>${loc.activities.map(id => {
       const a = D.act[id];
-      if (!a) return '';
+      if (!a || (a.showIf && !L.check(a.showIf, {}))) return '';
       const av = L.activityAvailability(a);
       const chips = [];
       if (a.cost) chips.push(chip(`$${a.cost}`, 'warn'));

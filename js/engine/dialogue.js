@@ -5,8 +5,11 @@ import { check, apply, statVal, rand, resolveId, describeCond, note } from './lo
 import { attemptPoly } from './romance.js';
 
 /** Is a scene playable right now? */
+const inGrace = sc => (G.s.vars['_grace.' + sc.id] || 0) > G.s.day;
+
 function eligible(sc, ctx) {
   if (sc.once && G.s.seen[sc.id]) return false;
+  if (inGrace(sc)) return false;
   return check(sc.when, ctx);
 }
 
@@ -47,7 +50,7 @@ export function pendingStoryScene() {
     for (const sc of pools.auto || []) {
       const ctx = owner.startsWith('_') ? {} : { char: owner };
       if (!owner.startsWith('_') && !G.s.chars[owner]?.met && !sc.anytime) continue;
-      if (!storyPlayed(sc) && check(sc.when, ctx)) list.push({ sc, ctx });
+      if (!storyPlayed(sc) && !inGrace(sc) && check(sc.when, ctx)) list.push({ sc, ctx });
     }
   }
   if (!list.length) return null;
@@ -89,7 +92,13 @@ export class Runner {
     this.steps.forEach((st, i) => { if (st && st.label) this.labels[st.label] = i; });
     this.pendingChoice = null;
     G.s.seen[scene.id] = (G.s.seen[scene.id] || 0) + 1;
-    if (scene.fx) apply(scene.fx, this.ctx);
+    if (scene.fx) this.fx(scene.fx);
+  }
+
+  /** Apply effects; if they trigger an ending, remember which scene did it (for the reload grace period). */
+  fx(f) {
+    apply(f, this.ctx);
+    if (G.s.pendingEnding && !G.s.pendingEnding.scene) G.s.pendingEnding.scene = this.scene.id;
   }
 
   jump(label) {
@@ -116,7 +125,7 @@ export class Runner {
       if (st.say !== undefined) {
         const w = this.speaker(st);
         if (st.pose) this.poses[w] = st.pose;
-        if (st.fx) apply(st.fx, this.ctx);
+        if (st.fx) this.fx(st.fx);
         return { type: 'say', who: w, pose: this.poses[w] || 'neutral', text: interpolate(st.say, this.ctx), style: st.style };
       }
       if (st.choice) {
@@ -135,7 +144,7 @@ export class Runner {
       }
       if (st.go !== undefined) { this.jump(st.go); continue; }
       if (st.end) { this.i = this.steps.length; break; }
-      if (st.fx) { apply(st.fx, this.ctx); continue; }
+      if (st.fx) { this.fx(st.fx); continue; }
       if (st.check) { this.jump(this.roll(st.check) ? st.pass : st.fail); continue; }
       if (st.show !== undefined || st.bg !== undefined || st.cg !== undefined) {
         if (st.show && st.pose) this.poses[resolveId(st.show, this.ctx)] = st.pose;
@@ -151,7 +160,7 @@ export class Runner {
     const o = this.pendingChoice?.[index];
     this.pendingChoice = null;
     if (!o) return;
-    if (o.fx) apply(o.fx, this.ctx);
+    if (o.fx) this.fx(o.fx);
     if (o.go) this.jump(o.go);
   }
 

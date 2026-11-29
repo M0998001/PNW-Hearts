@@ -1,0 +1,571 @@
+{
+  "character": "bree",
+  "about": "Bree Kowalski: story arcs. (1) The Smoothie Shack: Ashcroft Development serves an eviction notice; you have 21 days to raise bree.shack to 70 by helping at the shack and recruiting friends. (2) Sideways: Bree's undiagnosed dyslexia, screening and diagnosis. (3) Rick: her father returns for her café savings. (4) The Cottage: Jules's secret love for Bree, and a possible triad. Endings: Sunrise Session, Bonfire, The Cottage, Best Buds, Low Tide, Riptide.",
+  "scenes": [
+    {"id": "bree_ev_surf_lesson", "pool": "event", "priority": 2, "once": true, "when": {"tierMin": "acquaintance", "location": "beach", "slot": ["Morning", "Afternoon"]}, "script": [
+      {"bg": "beach"},
+      {"say": "Free lesson time! You got tackled, you get a lesson. Those are the rules.", "pose": "surfboard"},
+      {"say": "Twenty minutes later you're in a rented wetsuit that smells like a previous owner, lying on a foam board in the shallows.", "who": "narr"},
+      {"say": "Okay! Paddle, paddle, paddle, POP UP! Like a toaster! Be the toast!", "pose": "excited"},
+      {"check": {"stats": ["fitness", "confidence"], "dc": 15}, "pass": "toast", "fail": "wipe"},
+      {"label": "toast"},
+      {"cg": "bree_surf_lesson"},
+      {"say": "You pop up. You wobble. You ride the whitewater all the way to the sand like a confused but triumphant king.", "who": "narr"},
+      {"say": "YOU WERE THE TOAST!! I'm literally the best teacher alive!", "pose": "excited", "fx": {"aff": 4, "stat": {"fitness": 1, "confidence": 2}}},
+      {"cg": null},
+      {"end": true},
+      {"label": "wipe"},
+      {"cg": "bree_surf_lesson"},
+      {"say": "You pop up directly into a faceplant. The ocean fills your sinuses with the entire Pacific. Pancake swims out to rescue you.", "who": "narr"},
+      {"say": "That was AMAZING! The fall, I mean. Ten out of ten fall. Most people quit after one. You're gonna get back on, right?", "pose": "laugh"},
+      {"cg": null},
+      { "choice": [
+        {"text": "Get back on.", "fx": {"aff": 4, "stat": {"fitness": 1, "confidence": 1}}},
+        {"text": "I think the ocean won this round.", "fx": {"aff": 2}}
+      ] },
+      {"say": "You've got salt in places salt shouldn't be. You've also got a huge grin. So does she.", "who": "narr"}
+    ]},
+
+    {"id": "bree_ev_menu_board", "pool": "event", "priority": 2, "once": true, "when": {"tierMin": "friend", "location": "beach"}, "script": [
+      {"bg": "beach"},
+      {"say": "A tourist in a golf visor is reading the Smoothie Shack's chalkboard out loud to his friends.", "who": "narr"},
+      {"say": "\"Strawbery Bananna Blast.\" \"Peenut Butter Dream.\" Wow. Who wrote this, a golden retriever?", "who": "narr"},
+      {"say": "His friends laugh. Bree laughs too, a beat late, and her ears go red.", "who": "narr"},
+      { "choice": [
+        {"text": "[Confidence] \"She runs a business. What did you do today, buy a visor?\"", "req": {"stat": {"confidence": 15}}, "fx": {"aff": 5, "add": {"bree.selfworth": 8}}, "go": "defend"},
+        {"text": "Order the biggest smoothie on the menu, loudly, and tip $20.", "fx": {"aff": 4, "money": -26, "add": {"bree.selfworth": 5}}, "go": "tip"},
+        {"text": "Laugh along. It is kind of funny.", "fx": {"aff": -4, "add": {"bree.selfworth": -10}}, "go": "laugh"},
+        {"text": "Wait until they leave, then help her fix the board.", "fx": {"aff": 2, "add": {"bree.selfworth": 1}}, "go": "fix"}
+      ] },
+      {"label": "defend"},
+      {"say": "The tourist sputters something about a joke and slinks off with his smoothie. Bree stares at you like you just slayed a dragon.", "who": "narr"},
+      {"say": "Nobody's ever... you stood up for me. In front of people. On purpose.", "pose": "blush"},
+      {"end": true},
+      {"label": "tip"},
+      {"say": "Bree makes your smoothie with three extra scoops of everything and draws a heart on the lid with a Sharpie.", "who": "narr"},
+      {"say": "That was the most passive-aggressive smoothie order ever. I love you. I mean— I love that. The thing you did.", "pose": "embarrassed"},
+      {"end": true},
+      {"label": "laugh"},
+      {"say": "Bree keeps smiling while she blends. She doesn't look at you for the rest of the afternoon.", "who": "narr"},
+      {"end": true},
+      {"label": "fix"},
+      {"say": "You fix the spelling. She watches you do it with her arms crossed.", "who": "narr"},
+      {"say": "Thanks. I mean it. I know I'm bad at spelling. It's fine. It's totally fine.", "pose": "sad"},
+      {"say": "It doesn't sound totally fine.", "who": "mc"}
+    ]},
+
+    {"id": "bree_ev_bonfire", "pool": "event", "priority": 3, "once": true, "when": {"tierMin": "friend", "location": "beach", "slot": "Night", "weekend": true}, "script": [
+      {"bg": "beach"},
+      {"cg": "bree_bonfire"},
+      {"say": "Bree's Saturday bonfire. Driftwood logs, a crackling fire, a speaker playing beach rock, and half the twenty-somethings in Echo Bay.", "who": "narr"},
+      {"if": {"char": "jules", "met": true}, "go": "jules"},
+      {"say": "Bree introduces you to everyone as 'my friend who survived the Pacific.' A girl in a beanie lifts a can of Riptide Energy at you from a log without getting up. That must be her roommate.", "who": "narr"},
+      {"go": "talk"},
+      {"label": "jules"},
+      {"show": "jules", "pose": "smirk"},
+      {"say": "Oh good. Another one. She collects people, you know. Like seashells. Then she forgets which pocket she put them in.", "who": "jules", "pose": "smirk"},
+      {"say": "Jules watches Bree dance by the fire with an expression you can't quite read. Then she catches you looking and goes back to her phone.", "who": "narr", "fx": {"flag": "bree.saw_jules_look"}},
+      {"show": null},
+      {"label": "talk"},
+      {"cg": null},
+      {"say": "Later, Bree sits next to you on the log, toasting a marshmallow until it's completely on fire.", "who": "narr"},
+      {"say": "I like it best like this. Burnt outside, gooey inside. Like me! Crispy on the outside. Squishy feelings in the middle.", "pose": "laugh"},
+      { "choice": [
+        {"text": "Eat the burnt marshmallow with her.", "fx": {"aff": 4}},
+        {"text": "\"What kind of squishy feelings?\"", "fx": {"aff": 3, "add": {"bree.selfworth": 2}}, "go": "feelings"}
+      ] },
+      {"end": true},
+      {"label": "feelings"},
+      {"say": "The good kind. Mostly. And some 'am I enough' kind. Those come out at bonfires. Fire makes me honest.", "pose": "thinking"}
+    ]},
+
+    {"id": "bree_ev_letter", "pool": "event", "priority": 4, "once": true, "when": {"tierMin": "close"}, "script": [
+      {"bg": "beach"},
+      {"say": "Bree is sitting on the Smoothie Shack counter holding an official-looking envelope. It's been opened and smoothed flat a dozen times.", "who": "narr"},
+      {"say": "Can I ask you something kind of embarrassing? Can you... read this for me? Out loud?", "pose": "reading"},
+      {"say": "I've tried, like, six times. The words keep swimming. And it's got all these big lawyer words and I'm scared it's bad.", "pose": "sad"},
+      { "choice": [
+        {"text": "Of course. Sit with me. We'll go through it together.", "fx": {"aff": 4, "add": {"bree.selfworth": 5}}, "go": "read"},
+        {"text": "Wait, you can't read this?", "fx": {"aff": -3, "add": {"bree.selfworth": -8}}, "go": "cant"}
+      ] },
+      {"label": "cant"},
+      {"say": "I CAN read. Just... slow. And wrong sometimes. Forget it. Just read it. Please.", "pose": "angry"},
+      {"label": "read"},
+      {"say": "It's from Ashcroft Shores Development, LLC. The beach parcel lease is being terminated to make way for the resort. Thirty days to vacate. There's a public hearing in three weeks where tenants can contest it.", "who": "narr"},
+      {"say": "Bree goes very still.", "who": "narr"},
+      {"say": "Vacate means leave. Right? They're taking the shack.", "pose": "sad"},
+      {"say": "It's everything. It's my whole savings. It's the only thing I ever made that's mine.", "pose": "sad"},
+      { "choice": [
+        {"text": "Then we fight it. The hearing's in three weeks. We make the case.", "fx": {"aff": 4, "add": {"bree.selfworth": 4}}},
+        {"text": "Hold her while she cries.", "fx": {"aff": 4}}
+      ] },
+      {"say": "THREE WEEKS until the hearing. If the Shack is thriving enough to make a case, the town council could block the eviction.", "who": "narr", "fx": {"flag": ["bree.reading_secret", "bree.eviction"], "setDay": {"bree.deadline": 21}, "set": {"bree.shack": 10}}}
+    ]},
+
+    {"id": "bree_ev_save_plan", "pool": "event", "priority": 5, "once": true, "when": {"flag": "bree.eviction", "seen": "bree_ev_letter"}, "script": [
+      {"say": "Bree has a stack of napkins covered in drawings: arrows, smoothies, a crude map of the beach, and a stick figure labeled 'COUNSEL.'", "who": "narr"},
+      {"say": "Okay. I made a plan. It's mostly pictures. Step one: be so popular the town can't let me close. Step two: I don't know. Step three: win.", "pose": "thinking"},
+      { "choice": [
+        {"text": "[Smarts] Help her turn the napkins into a real business plan.", "req": {"stat": {"smarts": 25}}, "fx": {"aff": 3, "add": {"bree.shack": 15, "bree.selfworth": 4}}, "go": "plan"},
+        {"text": "Step two is getting everyone we know to help.", "fx": {"aff": 3, "add": {"bree.shack": 5}}, "go": "friends"},
+        {"text": "I'll work the counter with you as much as I can.", "fx": {"aff": 4, "add": {"bree.shack": 5}}, "go": "work"}
+      ] },
+      {"label": "plan"},
+      {"say": "You spend an afternoon turning her drawings into numbers. Her napkins were right about everything: foot traffic, the best hours, which smoothies sell. She just couldn't write it down.", "who": "narr"},
+      {"say": "Wait. I did this? This is my plan? It looks so... legit.", "pose": "surprised"},
+      {"go": "end"},
+      {"label": "friends"},
+      {"say": "Everybody we know! Jules is good with computers. Remy's good with making things pretty. Rox is good with... scaring people. All useful!", "pose": "excited"},
+      {"go": "end"},
+      {"label": "work"},
+      {"say": "You'd do that? Even the 6 am kale delivery? Nobody survives the kale delivery.", "pose": "happy"},
+      {"label": "end"},
+      {"say": "You can now help at Bree's Smoothie Shack at the beach (mornings and afternoons). Friends around town may pitch in too. Get the Shack to 70 before the hearing.", "who": "narr", "fx": {"flag": "bree.shack_open"}}
+    ]},
+
+    {"id": "bree_x_jules_website", "for": "jules", "pool": "event", "priority": 3, "once": true, "when": [{"met": true, "tierMin": "acquaintance"}, {"flag": "bree.shack_open", "notFlag": ["bree.shack_saved", "bree.shack_lost"]}], "script": [
+      {"say": "Jules is hunched over a laptop, the glow lighting up her tired face.", "who": "narr"},
+      {"say": "Bree told me about the hearing. So. I built her a website. And online ordering. And a little map with a dancing smoothie on it. Don't make it weird.", "pose": "embarrassed"},
+      {"say": "It's really good, Jules.", "who": "mc"},
+      {"say": "Yeah, well. She's... she's worth it. Don't tell her I said that. Tell her the website's from you.", "pose": "vulnerable"},
+      { "choice": [
+        {"text": "I'm telling her it was you.", "fx": {"aff": 2, "flag": "bree.jules_credited"}},
+        {"text": "Your secret's safe.", "fx": {"aff": 1}}
+      ] },
+      {"say": "Online orders roll in all week. The Shack's busier than ever.", "who": "narr", "fx": {"add": {"bree.shack": 12}, "harmony": {"bree|jules": 3}}}
+    ]},
+
+    {"id": "bree_x_remy_brand", "for": "remy", "pool": "event", "priority": 3, "once": true, "when": [{"met": true, "tierMin": "acquaintance"}, {"flag": "bree.shack_open", "notFlag": ["bree.shack_saved", "bree.shack_lost"]}], "script": [
+      {"say": "Remy grabs your arm the second he sees you.", "who": "narr"},
+      {"say": "Bree's shack is being evicted by THE ASHCROFTS? Oh, absolutely not. Not my sunshine girl. I have ideas. So many ideas.", "pose": "angry"},
+      {"say": "New logo. Pancake in sunglasses. Matching aprons. A pop-up photo wall. People will drive from Portland just to post it.", "pose": "thinking"},
+      { "choice": [
+        {"text": "Remy, you're a genius.", "fx": {"aff": 3}},
+        {"text": "Pancake in sunglasses is non-negotiable.", "fx": {"aff": 3}}
+      ] },
+      {"say": "By the weekend the Shack has a brand-new look, and a line of tourists taking selfies with a golden retriever in aviators.", "who": "narr", "fx": {"add": {"bree.shack": 10}, "harmony": {"bree|remy": 3}}}
+    ]},
+
+    {"id": "bree_x_rox_shack", "for": "rox", "pool": "event", "priority": 3, "once": true, "when": [{"met": true, "tierMin": "acquaintance"}, {"flag": "bree.shack_open", "notFlag": ["bree.shack_saved", "bree.shack_lost"]}], "script": [
+      {"say": "Rox has her toolbox open in the back of her truck.", "who": "narr"},
+      {"say": "Ashcroft's lawyers are gonna say that shack's a safety hazard. And they're right: it's held up by duct tape and Bree's optimism.", "pose": "neutral"},
+      {"say": "So I'm reframing it. New posts, new roof, up to code. Nobody condemns a building I put my hands on.", "pose": "smirk"},
+      {"say": "She brought me smoothies every week for a year when I got out. Every week. Didn't ask a single question.", "pose": "neutral"},
+      { "choice": [
+        {"text": "Let me help.", "req": {"stat": {"fitness": 15}}, "fx": {"aff": 3, "add": {"bree.shack": 4}}},
+        {"text": "You're a good friend, Rox.", "fx": {"aff": 2}}
+      ] },
+      {"say": "Two days later the Smoothie Shack stands straight for the first time in its life.", "who": "narr", "fx": {"add": {"bree.shack": 10}, "harmony": {"bree|rox": 3}}}
+    ]},
+
+    {"id": "bree_x_vivienne", "for": "vivienne", "pool": "event", "priority": 3, "once": true, "when": [{"met": true, "tierMin": "friend"}, {"flag": "bree.shack_open", "notFlag": ["bree.shack_saved", "bree.shack_lost"]}], "script": [
+      {"say": "Vivienne finds you, which is unusual. She's holding a folder.", "who": "narr"},
+      {"say": "I hear you're fighting my father's eviction of that smoothie... structure.", "pose": "neutral"},
+      {"say": "That girl calls me 'Vivi.' To my face. Every time. And she gave me a free smoothie the week I came back from Paris, when nobody in this town would look at me.", "pose": "thinking"},
+      {"say": "This is the parcel map. The Shack's lot isn't actually in Phase One. My father's lawyers padded the notice to scare her. If someone pointed that out at the hearing...", "pose": "smug"},
+      { "choice": [
+        {"text": "[Confidence] Will you point it out yourself?", "req": {"stat": {"confidence": 30}}, "fx": {"aff": 4, "add": {"bree.shack": 25}, "flag": "bree.viv_testify"}, "go": "testify"},
+        {"text": "Thank you, Vivienne. Really.", "fx": {"aff": 3, "add": {"bree.shack": 15}}, "go": "thanks"}
+      ] },
+      {"label": "testify"},
+      {"say": "Against my father? In public? ...Do you have any idea what you're asking?", "pose": "angry"},
+      {"say": "She looks at the map for a long time.", "who": "narr"},
+      {"say": "Fine. But I'm wearing sunglasses. And if Bree hugs me, I'm leaving.", "pose": "embarrassed", "fx": {"harmony": {"bree|vivienne": 10}}},
+      {"end": true},
+      {"label": "thanks"},
+      {"say": "Don't thank me. I was never here. This folder was never here. Ciao.", "pose": "smug", "fx": {"harmony": {"bree|vivienne": 5}}}
+    ]},
+
+    {"id": "bree_x_hannah_screening", "for": "hannah", "pool": "event", "priority": 3, "once": true, "when": [{"met": true, "tierMin": "acquaintance"}, {"flag": "bree.reading_secret", "notFlag": "bree.screening"}], "script": [
+      {"say": "Hannah corners you at the market with a stack of pamphlets.", "who": "narr"},
+      {"say": "Okay, I don't want to overstep. But Bree told me about the letter, and the swimming words, and I just did a unit on learning disabilities.", "pose": "worried"},
+      {"say": "It sounds a lot like dyslexia. It's super common, and nobody tested kids at her school. The college does free adult screenings. Disability services, second floor.", "pose": "thinking"},
+      {"say": "It might be easier coming from you. She lights up when you're around.", "pose": "shy"},
+      { "choice": [
+        {"text": "I'll talk to her. Thank you, Hannah.", "fx": {"aff": 3, "flag": "bree.screening_idea"}},
+        {"text": "Will you come with us?", "fx": {"aff": 4, "flag": ["bree.screening_idea", "bree.hannah_helps"]}}
+      ] },
+      {"say": "She presses a pamphlet into your hand. 'Different, Not Less: Adult Learning Differences.'", "who": "narr", "fx": {"harmony": {"bree|hannah": 5}}}
+    ]},
+
+    {"id": "bree_ev_screening", "pool": "event", "priority": 3, "once": true, "when": [{"flag": "bree.reading_secret", "notFlag": "bree.screening"}, {"any": [{"flag": "bree.dyslexia_hint"}, {"flag": "bree.screening_idea"}, {"var": {"bree.selfworth": 45}}]}], "script": [
+      {"say": "You bring it up gently: the swimming letters, the way reading drains her, and how it might have a name. Dyslexia. And there's a free screening at the community college.", "who": "narr"},
+      {"say": "A test? Like, a test test? I'm so bad at tests. That's the whole problem!", "pose": "surprised"},
+      {"say": "What if they test me and it's not anything? What if it's just... me? Just dumb?", "pose": "sad"},
+      { "choice": [
+        {"text": "Then nothing changes, and I still think you're brilliant. But I don't think that's what they'll find.", "fx": {"aff": 4, "add": {"bree.selfworth": 6}}, "go": "yes"},
+        {"text": "I'll come with you. You won't be alone in there.", "fx": {"aff": 4, "add": {"bree.selfworth": 4}}, "go": "yes"},
+        {"text": "It's your call, Bree. No pressure.", "fx": {"aff": 2}, "go": "maybe"}
+      ] },
+      {"label": "maybe"},
+      {"say": "...Okay. I'm scared. But I'm more tired of being scared than I am scared. Does that make sense?", "pose": "thinking"},
+      {"label": "yes"},
+      {"say": "Okay. Okay! I'm doing it. Pancake, I'm doing it!", "pose": "excited"},
+      {"say": "She books the screening for later this week. Results in about three days.", "who": "narr", "fx": {"flag": "bree.screening", "setDay": {"bree.test_day": 3}}}
+    ]},
+
+    {"id": "bree_ev_diagnosis", "pool": "event", "priority": 6, "once": true, "when": [{"flag": "bree.screening", "notFlag": "bree.diagnosed"}, {"pastVar": {"bree.test_day": 0}}], "script": [
+      {"bg": "beach"},
+      {"say": "Bree is sitting in her old truck in the beach lot, holding a folder against her chest. She's been crying, and she's smiling.", "who": "narr"},
+      {"cg": "bree_diagnosis"},
+      {"say": "It's a real thing. It has a name. Dyslexia. The lady said it's 'significant' and that I've been 'compensating remarkably' my whole life.", "pose": "crying"},
+      {"say": "Remarkably! She said my reasoning scores were 'well above average.' ABOVE. I've never been above anything except sea level!", "pose": "laugh"},
+      {"say": "All those teachers. All those times. I wasn't lazy. I wasn't stupid. My brain just... reads sideways.", "pose": "sad"},
+      { "choice": [
+        {"text": "I always knew you were brilliant. Now you've got it in writing.", "fx": {"aff": 5, "add": {"bree.selfworth": 15}}},
+        {"text": "Hold her while she laughs and cries at the same time.", "fx": {"aff": 5, "add": {"bree.selfworth": 12}}}
+      ] },
+      {"cg": null},
+      {"say": "Can you read me the part about 'remarkably' again? I want to hear it one more time.", "pose": "blush"},
+      {"say": "You read it to her four more times. She mouths along with every word.", "who": "narr", "fx": {"flag": "bree.diagnosed"}}
+    ]},
+
+    {"id": "bree_ev_dad_arrives", "pool": "auto", "once": true, "when": [{"tierMin": "close", "seen": "bree_ev_letter", "location": "beach", "slot": ["Morning", "Afternoon"]}, {"dayMin": 5}, {"pastVar": {"bree.deadline": -14}}], "script": [
+      {"bg": "beach"},
+      {"say": "There's a man leaning on the Smoothie Shack counter: Hawaiian shirt, casino lanyard, Bree's exact blue eyes in a sunburned face.", "who": "narr"},
+      {"show": "rick", "pose": "smile"},
+      {"say": "Bree-Bree! Look at you! All grown up and running a business! Your old man is so proud.", "who": "rick", "pose": "smile"},
+      {"show": null},
+      {"say": "Bree is frozen behind the blender.", "who": "narr"},
+      {"say": "Dad? What are— how did you know where I—", "pose": "surprised"},
+      {"show": "rick", "pose": "smile"},
+      {"say": "And who's this? The boyfriend? Firm handshake. Good. Bree, honey, we gotta catch up. I'm in town a few days. Things have been... tough.", "who": "rick", "pose": "neutral"},
+      {"show": null},
+      {"say": "He winks at you like you're in on something. Bree's hands are shaking.", "who": "narr", "fx": {"flag": "bree.dad_arrived", "setDay": {"bree.dad_day": 3}}}
+    ]},
+
+    {"id": "bree_x_rox_rick", "for": "rox", "pool": "event", "priority": 4, "once": true, "when": [{"met": true}, {"flag": "bree.dad_arrived", "notFlag": "bree.dad_resolved"}], "script": [
+      {"say": "Rox is wiping her hands on a rag, jaw tight.", "who": "narr"},
+      {"say": "Rick Kowalski's in town. Saw him at the Anchor last night buying rounds he can't pay for.", "pose": "angry"},
+      {"say": "He owes money to half of Coos Bay. Including some people Crane works with. Last time he showed up, he 'borrowed' Bree's mom's car and sold it in Medford.", "pose": "threatening"},
+      {"say": "He's here for Bree's café fund. Bet you anything. If he tries it, you call me.", "pose": "neutral"},
+      {"say": "She punches your number into her phone. Then she punches her own number into yours.", "who": "narr", "fx": {"flag": "bree.rox_warned"}}
+    ]},
+
+    {"id": "bree_ev_dad_money", "pool": "event", "priority": 7, "once": true, "when": [{"flag": "bree.dad_arrived", "notFlag": "bree.dad_resolved"}, {"pastVar": {"bree.dad_day": 0}}], "script": [
+      {"bg": "beach"},
+      {"say": "Rick is at the Shack again. Bree is holding a coffee can: her café fund. $2,400 in crumpled tips and birthday checks.", "who": "narr"},
+      {"show": "rick", "pose": "neutral"},
+      {"say": "It's the medical bills, Bree-Bree. My heart. Doctor says it's serious. I wouldn't ask if I had anybody else. You're all I got, kiddo.", "who": "rick", "pose": "neutral"},
+      {"show": null},
+      {"say": "Bree looks at the can. She looks at you.", "who": "narr"},
+      {"if": {"var": {"bree.selfworth": 65}}, "go": "strong"},
+      { "choice": [
+        {"text": "Stand beside her. Squeeze her hand. Let her decide.", "go": "beside"},
+        {"text": "[Confidence] Step in: \"Show us the medical bills, Rick.\"", "req": {"stat": {"confidence": 30}}, "go": "stepin"},
+        {"text": "Call Rox.", "if": {"flag": "bree.rox_warned"}, "go": "rox"},
+        {"text": "Stay out of it. It's her family.", "go": "give"}
+      ] },
+      {"label": "beside"},
+      {"if": {"var": {"bree.selfworth": 45}}, "go": "strong"},
+      {"go": "give"},
+      {"label": "strong"},
+      {"say": "Bree takes a breath. She puts the coffee can behind the counter, and she puts her hand on top of it.", "who": "narr"},
+      {"say": "No.", "pose": "angry"},
+      {"show": "rick", "pose": "angry"},
+      {"say": "No? Bree-Bree, I'm your father—", "who": "rick", "pose": "angry"},
+      {"show": null},
+      {"say": "You're my dad when you need something. You left when I was nine. You missed every birthday. Mom worked doubles for twenty years because of you.", "pose": "angry"},
+      {"say": "This money is my café. It's my future. I made it myself, one smoothie at a time. You don't get it. You don't get ME anymore.", "pose": "sad"},
+      {"say": "Rick stares at her like he's never seen her before. Maybe he hasn't. He leaves without another word.", "who": "narr"},
+      {"say": "...Did I just do that? Did that really happen? I think I'm gonna throw up. I think I'm also really, really proud.", "pose": "surprised", "fx": {"aff": 5, "add": {"bree.selfworth": 12}, "flag": ["bree.dad_resolved", "bree.stood_up"]}},
+      {"end": true},
+      {"label": "stepin"},
+      {"say": "Rick's smile flickers. He fumbles with his phone, says something about 'the clinic's email,' and doesn't find anything.", "who": "narr"},
+      {"show": "rick", "pose": "angry"},
+      {"say": "This isn't any of your business, pal.", "who": "rick", "pose": "angry"},
+      {"show": null},
+      {"say": "It's my business if you're lying to her.", "who": "mc"},
+      {"say": "He backs off, muttering. Bree watches him go, the can clutched to her chest.", "who": "narr"},
+      {"say": "Thank you. I— I wish I'd been the one to say it. But thank you.", "pose": "sad", "fx": {"aff": 3, "add": {"bree.selfworth": 2}, "flag": "bree.dad_resolved"}},
+      {"end": true},
+      {"label": "rox"},
+      {"say": "Rox's truck pulls into the lot six minutes later. She doesn't hurry getting out.", "who": "narr"},
+      {"show": "rox", "pose": "threatening"},
+      {"say": "Rick. You still owe Big Lou for the boat motor. And the Delgados for a transmission. And Bree's mom for a Corolla.", "who": "rox", "pose": "threatening"},
+      {"say": "Bree doesn't owe you a cent. Get in your car and go back to Coos Bay before I call the people you actually owe.", "who": "rox", "pose": "smirk"},
+      {"show": null},
+      {"say": "Rick goes. Fast. Bree stares at Rox, then bursts into tears and hugs her. Rox stands there like a statue and pats her back twice.", "who": "narr", "fx": {"aff": 3, "add": {"bree.selfworth": 4}, "flag": "bree.dad_resolved", "harmony": {"bree|rox": 8}}},
+      {"end": true},
+      {"label": "give"},
+      {"say": "Bree holds the can for a long moment. Then she hands it over.", "who": "narr"},
+      {"show": "rick", "pose": "smile"},
+      {"say": "That's my girl. I'll pay you back. Every cent. You know your old man's good for it.", "who": "rick", "pose": "smile"},
+      {"show": null},
+      {"say": "He's gone by sundown. His phone is disconnected by the weekend.", "who": "narr"},
+      {"say": "I know. I know. I knew when I handed it over. I just wanted him to love me for one second.", "pose": "sad", "fx": {"add": {"bree.selfworth": -12, "bree.shack": -20}, "flag": ["bree.dad_resolved", "bree.money_gone"]}}
+    ]},
+
+    {"id": "bree_ev_hearing", "pool": "auto", "once": true, "priority": 8, "when": [{"flag": "bree.shack_open", "notFlag": ["bree.shack_saved", "bree.shack_lost"]}, {"pastVar": {"bree.deadline": 0}}], "script": [
+      {"bg": "mainstreet"},
+      {"say": "Echo Bay Town Hall, 6 pm. The hearing on the Ashcroft Shores beach parcel. Bree is in her one nice dress, holding index cards so tightly they're bending.", "who": "narr"},
+      {"if": {"var": {"bree.shack": 70}}, "go": "strong"},
+      {"say": "The Ashcroft lawyers go first: a slideshow about 'revitalization.' When it's Bree's turn, the room is half empty.", "who": "narr"},
+      {"say": "She tries her best. It isn't enough. The council votes 4–1 to let the lease termination stand.", "who": "narr"},
+      {"say": "We tried. We really tried, right? We tried so hard.", "pose": "crying", "fx": {"flag": "bree.shack_lost", "add": {"bree.selfworth": -5}}},
+      {"end": true},
+      {"label": "strong"},
+      {"say": "The room is packed. Surf students, fishermen, tourists with Pancake-in-sunglasses T-shirts, half the boardwalk.", "who": "narr"},
+      {"if": {"flag": "bree.viv_testify"}, "go": "viv"},
+      {"go": "speech"},
+      {"label": "viv"},
+      {"show": "vivienne", "pose": "neutral"},
+      {"say": "For the record, the beach parcel is not included in Phase One. The notice was inaccurate. I'd know. I'm an Ashcroft.", "who": "vivienne", "pose": "smug"},
+      {"show": null},
+      {"say": "The Ashcroft lawyers go very pale. Somewhere, Edmund Ashcroft's phone starts ringing.", "who": "narr"},
+      {"label": "speech"},
+      {"say": "Then it's Bree's turn. She stands. She looks at her cards.", "who": "narr"},
+      {"if": {"flag": "bree.diagnosed"}, "go": "reads"},
+      {"say": "Her hands are shaking. She looks at you.", "who": "narr"},
+      { "choice": [
+        {"text": "Walk up and read her cards with her, line by line.", "fx": {"aff": 4}, "go": "together"},
+        {"text": "Mouth: 'Forget the cards. Just talk.'", "fx": {"aff": 3, "add": {"bree.selfworth": 6}}, "go": "talk"}
+      ] },
+      {"label": "reads"},
+      {"say": "She pulls out a tinted overlay, lays it over the first card, and reads. Slowly. Clearly. Every word.", "who": "narr"},
+      {"say": "My name is Brianna Kowalski. I have dyslexia, and I'm not very good at reading. So I'm going to read this anyway, because this is important.", "pose": "reading", "fx": {"add": {"bree.selfworth": 8}}},
+      {"go": "win"},
+      {"label": "together"},
+      {"say": "You stand beside her and read with her, quietly, so she can echo you. Halfway through she stops needing you.", "who": "narr"},
+      {"go": "win"},
+      {"label": "talk"},
+      {"say": "She puts the cards down and just talks: about being twelve and seeing the ocean, about every kid she's taught to stand on a board, about how a town is the people in it.", "who": "narr"},
+      {"label": "win"},
+      {"say": "When she finishes, the room stands up. The council votes 5–0 to block the termination of the beach lease.", "who": "narr"},
+      {"say": "We won? WE WON! Pancake! Where's Pancake? Is Pancake allowed in Town Hall?! PANCAKE, WE WON!", "pose": "excited", "fx": {"flag": "bree.shack_saved", "aff": 5, "add": {"bree.selfworth": 10}}}
+    ]},
+
+    {"id": "bree_ev_confess", "pool": "event", "priority": 5, "once": true, "when": {"tierMin": "crush", "status": "none", "location": "beach"}, "script": [
+      {"bg": "beach"},
+      {"say": "Bree runs up, grabs your hand, and drags you down the beach toward the tide line.", "who": "narr"},
+      {"say": "Close your eyes! Okay, open them! Look!", "pose": "excited"},
+      {"cg": "bree_sand_confession"},
+      {"say": "Written in the wet sand in letters ten feet tall, surrounded by a heart made of shells: I LICK YOU.", "who": "narr"},
+      {"say": "...", "who": "mc"},
+      {"say": "Why are you making that face? Is it too much? It's too much. Oh no. I meant it to be romantic—", "pose": "embarrassed"},
+      {"say": "She follows your gaze. Reads it. Reads it again. Her whole body goes red.", "who": "narr"},
+      {"say": "LIKE. I LIKE YOU. There's supposed to be a K and an E, it's like, not a lick, I don't LICK people— oh my gosh, a wave is coming, let it take me—", "pose": "embarrassed"},
+      {"cg": null},
+      { "choice": [
+        {"text": "Laugh, pick her up, and kiss her.", "fx": {"status": "dating", "aff": 8, "flag": ["bree.confessed", "bree.first_kiss"], "add": {"bree.selfworth": 5}}, "go": "yes"},
+        {"text": "\"I lick you too.\"", "fx": {"status": "dating", "aff": 8, "flag": "bree.confessed", "add": {"bree.selfworth": 5}}, "go": "lick"},
+        {"text": "Gently tell her you don't feel the same way.", "fx": {"aff": -6, "flag": ["bree.confessed", "bree.turned_down"]}, "go": "no"}
+      ] },
+      {"label": "yes"},
+      {"say": "The wave washes over your feet and erases half the message. Neither of you notices.", "who": "narr"},
+      {"say": "So that's a yes? That's a yes. I'm gonna need you to say it's a yes.", "pose": "blush"},
+      {"end": true},
+      {"label": "lick"},
+      {"say": "She makes a sound like a teakettle, laughs so hard she falls into the sand, and pulls you down with her.", "who": "narr"},
+      {"say": "We're telling everyone it was on purpose. That's our story forever.", "pose": "laugh"},
+      {"end": true},
+      {"label": "no"},
+      {"say": "Oh. Okay! Okay. That's okay. That's totally okay.", "pose": "sad"},
+      {"say": "She watches the next wave wash the letters away.", "who": "narr"},
+      {"say": "Still friends? Bracelet buddies? I'd really hate to lose you just 'cause I can't spell feelings.", "pose": "sad"}
+    ]},
+
+    {"id": "bree_ev_first_kiss", "pool": "event", "priority": 4, "when": {"status": "dating", "location": "beach", "slot": ["Evening", "Night"], "notFlag": ["bree.first_kiss", "bree.kiss_waited"]}, "script": [
+      {"bg": "beach"},
+      {"say": "Sunset. You're both standing knee-deep in the cold water, the sky going gold behind the sea stacks. Bree is shivering and refuses to get out.", "who": "narr"},
+      {"say": "Okay. I've been thinking about this a LOT. Can I kiss you? I've never asked before. I always just kind of crashed into people.", "pose": "blush"},
+      { "choice": [
+        {"text": "\"Yes.\"", "fx": {"aff": 5, "flag": "bree.first_kiss"}, "go": "kiss"},
+        {"text": "\"Not yet. But ask me again soon?\"", "fx": {"aff": 2, "flag": "bree.kiss_waited"}, "go": "wait"}
+      ] },
+      {"label": "wait"},
+      {"say": "Not yet! Okay! Asking again soon. I'm gonna ask so good next time.", "pose": "happy"},
+      {"say": "She splashes you instead. It's almost as good.", "who": "narr"},
+      {"end": true},
+      {"label": "kiss"},
+      {"cg": "bree_first_kiss"},
+      {"say": "She kisses you like she surfs: all in, a little clumsy, totally fearless. A wave knocks you both over. She comes up laughing and kisses you again.", "who": "narr"},
+      {"cg": null},
+      {"say": "I'm so cold. I can't feel my legs. Best moment of my whole entire life.", "pose": "happy"}
+    ]},
+
+    {"id": "bree_x_jules_secret", "for": "jules", "pool": "event", "priority": 4, "once": true, "when": [{"met": true, "tierMin": "close"}, {"char": "bree", "tierMin": "friend"}], "script": [
+      {"say": "Jules is sitting on the boardwalk railing at closing time, legs dangling, not looking at you.", "who": "narr"},
+      {"say": "Can I tell you something I've never said out loud? You can't make it weird. You definitely can't tell Bree.", "pose": "vulnerable"},
+      {"say": "I've been in love with her for, like... four years. Since the day she moved in and set off the smoke alarm making toast.", "pose": "vulnerable"},
+      {"if": {"char": "bree", "status": "dating"}, "go": "dating"},
+      { "choice": [
+        {"text": "You should tell her.", "fx": {"aff": 3, "flag": "bree.jules_encouraged"}, "go": "tell"},
+        {"text": "Have you thought about what you'd want, if she felt the same?", "fx": {"aff": 3, "flag": "bree.jules_encouraged"}, "go": "tell"},
+        {"text": "Thanks for trusting me with that.", "fx": {"aff": 2}, "go": "secret"}
+      ] },
+      {"label": "dating"},
+      {"say": "And then you showed up and she lit up like a Christmas tree. Which. Good. She deserves that. I just... wanted you to know. So you'd get why I'm weird sometimes.", "pose": "neutral"},
+      { "choice": [
+        {"text": "What if it didn't have to be either-or?", "fx": {"aff": 4, "flag": "bree.jules_encouraged"}, "go": "both"},
+        {"text": "I'll take care of her. I promise.", "fx": {"aff": 2, "flag": "bree.jules_blessing"}, "go": "secret"}
+      ] },
+      {"label": "both"},
+      {"say": "She actually looks at you for the first time.", "who": "narr"},
+      {"say": "...Are you saying what I think you're saying? Because that's, like, a lot. In a good way. Maybe. My brain just blue-screened.", "pose": "surprised"},
+      {"end": true},
+      {"label": "tell"},
+      {"say": "And ruin the best thing in my life? She's my person. If she said no, I'd have to move out, and Bree does all the dishes.", "pose": "smirk"},
+      {"say": "...I'll think about it. Maybe. Probably not. Thanks.", "pose": "vulnerable"},
+      {"end": true},
+      {"label": "secret"},
+      {"say": "Cool. Cool cool. Forget I said anything. I'm gonna go lie on the floor.", "pose": "sleepy"}
+    ]},
+
+    {"id": "bree_ev_cottage", "pool": "event", "priority": 6, "once": true, "when": [{"status": "dating", "flag": "bree.jules_encouraged"}, {"dating": ["bree", "jules"]}, {"char": "jules", "tierMin": "close"}], "script": [
+      {"bg": "beach"},
+      {"say": "Movie night at Bree and Jules's cottage. Three people, one couch, one golden retriever, and a bowl of popcorn nobody is eating.", "who": "narr"},
+      {"say": "Halfway through the movie, Jules pauses it.", "who": "narr"},
+      {"show": "jules", "pose": "vulnerable"},
+      {"say": "Bree. I need to say something, and {player} already knows, so don't be mad at them.", "who": "jules", "pose": "vulnerable"},
+      {"say": "I've been in love with you for four years. Since the toast. You don't have to say anything. I just couldn't sit here on this couch and not say it anymore.", "who": "jules", "pose": "vulnerable"},
+      {"show": null},
+      {"say": "Bree's mouth falls open. She looks at Jules. She looks at you. She looks at Pancake, who is no help at all.", "who": "narr"},
+      {"say": "Jules. JULES. You've loved me for four YEARS and you let me do ALL THE DISHES?", "pose": "surprised"},
+      {"say": "...Wait. Wait. That's not the important part. The important part is— oh. Oh. I think I've loved you too? I just thought that's how roommates felt?", "pose": "confused"},
+      { "choice": [
+        {"text": "Pull them both into a hug.", "fx": {"aff": {"bree": 6, "jules": 6}, "flag": "bree.cottage", "harmony": {"bree|jules": 20}}, "go": "hug"},
+        {"text": "\"For the record, I'm very okay with this.\"", "fx": {"aff": {"bree": 5, "jules": 5}, "flag": "bree.cottage", "harmony": {"bree|jules": 20}}, "go": "hug"}
+      ] },
+      {"label": "hug"},
+      {"cg": "bree_cottage"},
+      {"say": "It turns into a three-way hug, then a pile, then Pancake joins and it's a four-way pile. Jules is laughing. Jules never laughs.", "who": "narr"},
+      {"say": "Okay. New house rule. Jules does the dishes on Tuesdays. Four years of back-dishes.", "pose": "laugh"},
+      {"cg": null}
+    ]},
+
+    {"id": "bree_ev_opening", "pool": "event", "priority": 6, "once": true, "when": [{"flag": "bree.shack_saved", "tierMin": "close"}, {"pastVar": {"bree.deadline": 3}}], "script": [
+      {"bg": "beach"},
+      {"say": "Grand re-opening day. The Shack has a fresh coat of teal paint, new windows, a dog water bowl, and a hand-painted sign under a sheet.", "who": "narr"},
+      {"say": "You get to name it. I can't decide. Every time I try, I make up a new one and forget the old one.", "pose": "cafe"},
+      { "choice": [
+        {"text": "\"Pancake's.\"", "fx": {"flag": "bree.cafe_pancakes"}, "go": "named"},
+        {"text": "\"The Sunday Shack.\"", "fx": {"flag": "bree.cafe_sunday"}, "go": "named"},
+        {"text": "\"Sideways.\" Because that's how the best things get built.", "if": {"flag": "bree.diagnosed"}, "fx": {"flag": "bree.cafe_sideways", "add": {"bree.selfworth": 4}}, "go": "named"}
+      ] },
+      {"label": "named"},
+      {"say": "She pulls off the sheet. The crowd cheers. Pancake barks twice, which is approval.", "who": "narr"},
+      {"if": {"status": "dating"}, "go": "done"},
+      {"say": "After the crowd thins out, Bree hops up on the counter next to you, swinging her legs.", "who": "narr"},
+      {"say": "So. Um. You've been here for all of it. The letter. The hearing. Me crying in a truck. What are we? You can say anything. I can take it. Probably.", "pose": "embarrassed"},
+      { "choice": [
+        {"text": "I'd like to be more than friends.", "fx": {"aff": 3, "flag": "bree.wants_more"}, "go": "more"},
+        {"text": "You're my best friend, Bree.", "fx": {"aff": 2, "flag": "bree.friend_path"}, "go": "friend"}
+      ] },
+      {"label": "more"},
+      {"say": "Oh. Ohhh. Okay. Ask me properly sometime, then. With feelings. I'll say yes so fast.", "pose": "blush"},
+      {"go": "done"},
+      {"label": "friend"},
+      {"say": "BEST friend? Like, top spot? Above Jules? Don't tell Jules. Okay, tell Jules a little.", "pose": "happy"},
+      {"label": "done"}
+    ]},
+
+    {"id": "bree_end_sunrise", "pool": "event", "priority": 10, "once": true, "when": [{"flag": "bree.shack_saved", "status": "dating", "tierMin": "soulmate", "partnersMax": 1, "seen": "bree_ev_opening"}, {"var": {"bree.selfworth": 70}}], "script": [
+      {"bg": "beach"},
+      {"cg": "bree_end_sunrise"},
+      {"say": "Dawn patrol. The sky is pale pink over the sea stacks. You're both on your boards past the break, waiting for the first set.", "who": "narr"},
+      {"say": "Behind you, the café's lights are on. Jules is opening up. There's a line of surfers already waiting for coffee.", "who": "narr"},
+      {"say": "You know what I used to think, when I was a kid? That good stuff happened to other people. Smart people. People with dads who stayed.", "pose": "surfboard"},
+      {"say": "Now look at me. I own a café. I read a whole book last week. And I've got you.", "pose": "happy"},
+      {"say": "A wave rises behind you. She grins.", "who": "narr"},
+      {"say": "This one's ours. Paddle, paddle, paddle—", "pose": "excited"},
+      {"say": "You ride it together all the way to shore.", "who": "narr", "fx": {"flag": "bree.ending_good", "ending": {"id": "bree_sunrise_session", "char": "bree", "kind": "good", "title": "Sunrise Session", "text": "Bree saved the Shack, learned the name for the thing that made her feel stupid, and found out she never was. Every morning starts the same way now: cold water, warm coffee, and the person who believed in her before she did."}}}
+    ]},
+
+    {"id": "bree_end_bonfire", "pool": "event", "priority": 10, "once": true, "when": [{"flag": "bree.shack_saved", "status": "dating", "polyOK": true, "partnersMin": 2, "tierMin": "devoted", "seen": "bree_ev_opening"}, {"var": {"bree.selfworth": 60}}], "script": [
+      {"bg": "beach"},
+      {"cg": "bree_end_bonfire"},
+      {"say": "The first bonfire behind the new café. Bree insisted that everyone come, and everyone did.", "who": "narr"},
+      {"if": {"dating": "jules"}, "go": "jules"},
+      {"label": "jules_done"},
+      {"if": {"dating": "ivy"}, "go": "ivy"},
+      {"label": "ivy_done"},
+      {"if": {"dating": "wren"}, "go": "wren"},
+      {"label": "wren_done"},
+      {"if": {"dating": "remy"}, "go": "remy"},
+      {"label": "remy_done"},
+      {"if": {"dating": "rox"}, "go": "rox"},
+      {"label": "rox_done"},
+      {"if": {"dating": "hannah"}, "go": "hannah"},
+      {"label": "hannah_done"},
+      {"if": {"dating": "vivienne"}, "go": "viv"},
+      {"label": "viv_done"},
+      {"go": "fin"},
+      {"label": "jules"},
+      {"say": "Jules is on the log closest to the fire, Bree's hoodie over her own, pretending she isn't having a great time.", "who": "narr"},
+      {"go": "jules_done"},
+      {"label": "ivy"},
+      {"say": "Ivy brought flowers for the café tables and is quietly arranging them while Pancake keeps a careful eye on her.", "who": "narr"},
+      {"go": "ivy_done"},
+      {"label": "wren"},
+      {"say": "Wren is wading in the dark shallows, kicking up bioluminescent sparks, and for once she isn't pretending not to smile.", "who": "narr"},
+      {"go": "wren_done"},
+      {"label": "remy"},
+      {"say": "Remy has made everyone matching bonfire sweaters. Bree's has a pancake on it. Of course it does.", "who": "narr"},
+      {"go": "remy_done"},
+      {"label": "rox"},
+      {"say": "Rox built the fire, obviously, and is guarding it like a dragon with a marshmallow stick.", "who": "narr"},
+      {"go": "rox_done"},
+      {"label": "hannah"},
+      {"say": "Hannah brought three kinds of cookies and a first-aid kit, because someone always burns their thumb.", "who": "narr"},
+      {"go": "hannah_done"},
+      {"label": "viv"},
+      {"say": "Vivienne is sitting on a cashmere blanket she definitely brought from home, letting Bree call her Vivi without complaining. Much.", "who": "narr"},
+      {"go": "viv_done"},
+      {"label": "fin"},
+      {"say": "Bree climbs onto a log, raises her smoothie, and shouts over the crackle of the fire.", "who": "narr"},
+      {"say": "To my people! I used to think love was like a pie and there wasn't enough. It's not a pie! It's a bonfire! The more people sit around it, the warmer it gets!", "pose": "excited"},
+      {"say": "Everyone toasts. Pancake barks. The sparks go up into the stars.", "who": "narr", "fx": {"flag": "bree.ending_good", "ending": {"id": "bree_bonfire", "char": "bree", "kind": "good", "title": "Bonfire", "text": "Bree built the thing she always wanted: a place where nobody gets left out. The café is open, the fire is lit, and every Saturday night everyone she loves comes back to the beach."}}}
+    ]},
+
+    {"id": "bree_end_cottage", "pool": "event", "priority": 11, "once": true, "when": [{"flag": "bree.cottage", "status": "dating", "tierMin": "devoted"}, {"dating": ["bree", "jules"]}, {"any": [{"seen": "bree_ev_opening"}, {"flag": "bree.shack_lost"}]}, {"partnersMax": 2}], "script": [
+      {"bg": "beach"},
+      {"cg": "bree_end_cottage"},
+      {"say": "A year later, the cottage by the beach has three toothbrushes, two surfboards, one gaming PC, and a golden retriever who sleeps across everyone's feet.", "who": "narr"},
+      {"say": "Jules finished 'Driftwood.' Bree's café sells it on a little display by the register. Jules pretends to hate that and checks the sales every morning.", "who": "narr"},
+      {"show": "jules", "pose": "happy"},
+      {"say": "For the record, I'm still doing Tuesday dishes. Four years of back-dishes. I'm on year one.", "who": "jules", "pose": "smirk"},
+      {"show": null},
+      {"say": "We're a cottage now. Not a couple, a cottage. Small and cozy and full of people who love each other. And one dog.", "pose": "happy"},
+      {"say": "That's the best kind of house.", "pose": "blush", "fx": {"flag": "bree.ending_good", "ending": {"id": "bree_the_cottage", "char": "bree", "kind": "good", "title": "The Cottage", "text": "Four years of unspoken love, one movie night, and a lot of back-dishes later, the three of you made a home out of a beach cottage. Jules does the dishes on Tuesdays. Bree does the rest. You do the grocery runs. Pancake supervises."}}}
+    ]},
+
+    {"id": "bree_end_buds", "pool": "event", "priority": 9, "once": true, "when": [{"flag": ["bree.friend_path", "bree.shack_saved"], "statusNot": "dating", "tierMin": "close"}, {"var": {"bree.selfworth": 70}}], "script": [
+      {"bg": "beach"},
+      {"say": "Bree hands you a smoothie across the counter. The cup says BEST BUD in Sharpie, spelled correctly. She checked it three times.", "who": "narr"},
+      {"say": "New menu item. It's named after you. It's got everything in it. Like, everything. It's honestly kind of a disaster. But it's my favorite.", "pose": "cafe"},
+      {"say": "You changed my whole life, you know. Not by fixing anything. Just by acting like I was smart until I believed it.", "pose": "happy"},
+      {"say": "Bracelet buddies for life. That's legally binding. In Oregon.", "pose": "laugh", "fx": {"flag": "bree.ending_friend", "ending": {"id": "bree_best_buds", "char": "bree", "kind": "good", "title": "Best Buds", "text": "Not every love story is a romance. Bree has her café, her confidence, her dog, and a best friend with a smoothie named after him. Neither of you ever takes off the friendship bracelet."}}}
+    ]},
+
+    {"id": "bree_end_lowtide", "pool": "event", "priority": 9, "once": true, "when": [{"flag": "bree.shack_lost", "status": "dating", "tierMin": "devoted", "notFlag": "bree.cottage"}, {"var": {"bree.selfworth": 50}}, {"pastVar": {"bree.deadline": 5}}], "script": [
+      {"bg": "beach"},
+      {"say": "Low tide. Bree is standing where the Shack used to be, looking at the Ashcroft Shores sign. Then she turns around, and she's smiling.", "who": "narr"},
+      {"say": "I've been thinking. They took the shack. They didn't take ME. I still know every wave on this beach, and every regular's order, and how to make a kid stop crying with an ice cream ghost song.", "pose": "thinking"},
+      {"say": "So I bought a cart. A smoothie cart! With wheels! Let's see them evict WHEELS.", "pose": "excited"},
+      {"say": "The cart is teal and dented and perfect. The sign says LOW TIDE SMOOTHIES, painted by Bree herself, spelled exactly right.", "who": "narr", "fx": {"flag": "bree.ending_good", "ending": {"id": "bree_low_tide", "char": "bree", "kind": "neutral", "title": "Low Tide", "text": "They took the Shack, but the tide always comes back in. Bree rolls her smoothie cart up and down the beach every morning, with Pancake riding shotgun and you beside her. It isn't the café she dreamed of. Not yet."}}}
+    ]},
+
+    {"id": "bree_end_riptide", "pool": "auto", "once": true, "priority": 9, "when": [{"flag": ["bree.shack_lost", "bree.money_gone"], "notFlag": "bree.stayed"}, {"varMax": {"bree.selfworth": 29}}, {"pastVar": {"bree.deadline": 3}}], "script": [
+      {"bg": "beach"},
+      {"cg": "bree_end_riptide"},
+      {"say": "Bree's truck is packed. Surfboard on the roof, Pancake in the passenger seat, everything she owns in garbage bags in the back.", "who": "narr"},
+      {"say": "My dad called. He's got a 'business opportunity' in Coos Bay. He said I could help. He said family sticks together.", "pose": "sad"},
+      {"say": "I know. I know what he is. But the shack's gone, and the money's gone, and I'm just... tired of being the dumb girl on the beach. At least there he needs me.", "pose": "sad"},
+      { "choice": [
+        {"text": "\"Don't go. You were never the dumb girl on the beach. Stay. Let's start over, together.\"", "if": {"tierMin": "close"}, "go": "plead"},
+        {"text": "Let her go.", "go": "leave"}
+      ] },
+      {"label": "plead"},
+      {"check": {"stats": ["charm", "confidence"], "dc": 40}, "pass": "stay", "fail": "leave"},
+      {"label": "stay"},
+      {"say": "She stops with her hand on the truck door. For a long moment she just breathes.", "who": "narr"},
+      {"say": "...Nobody's ever asked me to stay. Not once. Everybody always lets me go.", "pose": "crying"},
+      {"say": "She takes the bags back out of the truck, one by one. Pancake jumps down and leans against your legs like he's making sure.", "who": "narr", "fx": {"add": {"bree.selfworth": 25}, "flag": "bree.stayed", "aff": 5}},
+      {"end": true},
+      {"label": "leave"},
+      {"say": "She hugs you, quick and tight, and gets in the truck before you can see her face.", "who": "narr"},
+      {"say": "In the rearview mirror, Pancake watches you until the road bends.", "who": "narr", "fx": {"flag": "bree.gone", "away": {"bree": 9999}, "breakup": "$char", "ending": {"id": "bree_riptide", "char": "bree", "kind": "bad", "title": "Riptide", "text": "A riptide doesn't look dangerous from the shore. It just pulls you out, slowly, while you're too tired to swim. Bree went back to Coos Bay and the father who never stopped taking. Nobody in Echo Bay told her she was enough until it was too late to matter."}}}
+    ]}
+  ]
+}

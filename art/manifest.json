@@ -37,7 +37,10 @@
       "art/characters/bree/confused.png",
       "art/characters/bree/excited.png",
       "art/characters/bree/surfboard.png",
-      "art/characters/bree/with_pancake.png"
+      "art/characters/bree/with_pancake.png",
+      "art/characters/bree/reading.png",
+      "art/characters/bree/cafe.png",
+      "art/characters/bree/crying.png"
     ],
     "jules": [
       "art/characters/jules/neutral.png",
@@ -153,6 +156,11 @@
       "art/npcs/danny/happy.png",
       "art/npcs/danny/smug.png",
       "art/npcs/danny/facepalm.png"
+    ],
+    "rick": [
+      "art/npcs/rick/neutral.png",
+      "art/npcs/rick/smile.png",
+      "art/npcs/rick/angry.png"
     ],
     "marge": [
       "art/npcs/marge/neutral.png",
@@ -349,6 +357,16 @@
     "art/cg/ivy_lighthouse_truth.jpg",
     "art/cg/ivy_journal_fire.jpg",
     "art/cg/ivy_end_perennial.jpg",
-    "art/cg/ivy_end_meadow.jpg"
+    "art/cg/ivy_end_meadow.jpg",
+    "art/cg/bree_surf_lesson.jpg",
+    "art/cg/bree_bonfire.jpg",
+    "art/cg/bree_diagnosis.jpg",
+    "art/cg/bree_sand_confession.jpg",
+    "art/cg/bree_first_kiss.jpg",
+    "art/cg/bree_cottage.jpg",
+    "art/cg/bree_end_sunrise.jpg",
+    "art/cg/bree_end_bonfire.jpg",
+    "art/cg/bree_end_cottage.jpg",
+    "art/cg/bree_end_riptide.jpg"
   ]
 }
