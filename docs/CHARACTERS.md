@@ -434,4 +434,4 @@ Affinity from -50 (enemies) to +50 (inseparable). Low affinity between partners 
 
 **Nonna Castellano** (Owner, Hollow Moon Curios; Wren's grandmother). Witchy, cackling, blunt. Reads tarot for free if she likes you. Sees right through Ivy. *Look:* 80s, tiny, black lace shawl, enormous rings, cloudy eyes that see too much, a cane topped with a silver raven.
 
-**Pancake** (Bree's golden retriever). Very good boy. Excellent judge of character. Growls at exactly one person in town (guess who). *Look:* A fluffy, goofy golden retriever with a tennis ball permanently in his mouth and a teal bandana.
+**Pancake** (Bree's golden retriever). Very good boy. Excellent judge of character. Growls at exactly one person in town (guess who). *Look:* A fluffy, goofy golden retriever with a brown leather collar and a silver bone-shaped tag. Big smile, bigger tongue.
