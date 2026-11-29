@@ -150,7 +150,7 @@ Affinity from -50 (enemies) to +50 (inseparable). Low affinity between partners 
 - *devoted:* She knows your schedule better than you do.
 - *soulmate:* The photo in her locket is of you, taken the day you arrived in Echo Bay.
 
-**Poses (17).** `neutral`, `happy`, `laugh`, `blush`, `flirty`, `sad`, `angry`, `surprised`, `thinking`, `embarrassed`, `yandere`, `obsessive`, `crying`, `menacing`, `gardening`, `journal`, `calm`
+**Poses (21).** `neutral`, `happy`, `laugh`, `blush`, `flirty`, `sad`, `angry`, `surprised`, `thinking`, `embarrassed`, `yandere`, `obsessive`, `crying`, `menacing`, `gardening`, `journal`, `calm`, `calm_happy`, `calm_laugh`, `calm_blush`, `calm_sad`
 
 ---
 

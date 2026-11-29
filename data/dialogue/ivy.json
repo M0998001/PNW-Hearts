@@ -283,17 +283,21 @@
 
     {"id": "ivy_talk_who_else", "pool": "talk", "when": {"tierMin": "close", "statusNot": "dating"}, "script": [
       {"say": "So who else do you hang out with? Besides me.", "pose": "happy"},
-      {"if": {"any": [{"char": "hannah", "met": true}, {"char": "bree", "met": true}, {"char": "remy", "met": true}]}, "go": "named"},
+      {"if": {"any": [{"char": "hannah", "met": true}, {"char": "bree", "met": true}, {"char": "remy", "met": true}, {"char": "wren", "met": true}, {"char": "rox", "met": true}, {"char": "jules", "met": true}, {"char": "vivienne", "met": true}]}, "go": "named"},
       {"say": "Nobody really. I'm still new.", "who": "mc"},
       {"say": "Good! I mean— that's sad. But good. For me. I'm so bad at this.", "pose": "laugh", "fx": {"aff": 2}},
       {"end": true},
       {"label": "named"},
       { "choice": [
-        {"text": "A few people. Hannah, Remy, the usual crowd.", "fx": {"add": {"ivy.obsession": 3}}, "go": "list"},
+        {"text": "A few people around town.", "fx": {"add": {"ivy.obsession": 3}}, "go": "list"},
         {"text": "Nobody as interesting as you.", "fx": {"aff": 3, "add": {"ivy.obsession": 2}}, "go": "flatter"}
       ] },
       {"label": "list"},
-      {"say": "Hannah. The nursing student. Across the hall from you.", "pose": "neutral"},
+      {"if": {"char": "hannah", "met": true}, "go": "hannah"},
+      {"say": "A few people. Hm. I'll have to learn their names. I like knowing names.", "pose": "yandere"},
+      {"end": true},
+      {"label": "hannah"},
+      {"say": "Like Hannah? The nursing student. Across the hall from you.", "pose": "neutral"},
       {"say": "She seems nice. Nice people are the ones you have to watch.", "pose": "yandere"},
       {"end": true},
       {"label": "flatter"},
@@ -473,18 +477,18 @@
     ]},
 
     {"id": "ivy_talk_d_routine", "pool": "talk", "when": {"status": "dating", "notFlag": "ivy.mending"}, "script": [
-      {"say": "You were at the gym at 7:40 this morning. Then you got a coffee. Then you sat on the bench by the clock tower for eleven minutes.", "pose": "happy"},
-      {"say": "Why eleven? You usually sit for five.", "pose": "thinking"},
+      {"say": "You left your building at 7:40 this morning. You stopped on the corner and looked at the water. Then you checked your phone and smiled at it.", "pose": "happy"},
+      {"say": "Who were you smiling at? You usually don't smile at your phone.", "pose": "thinking"},
       { "choice": [
         {"text": "Ivy... were you following me?", "fx": {"add": {"ivy.stability": 2}}, "go": "follow"},
-        {"text": "I was enjoying the view.", "fx": {"aff": 1, "add": {"ivy.obsession": 2}}, "go": "view"}
+        {"text": "Just a funny video.", "fx": {"aff": 1, "add": {"ivy.obsession": 2}}, "go": "view"}
       ] },
       {"label": "follow"},
       {"say": "Following is such an ugly word. I was walking the same direction. A lot.", "pose": "laugh"},
       {"say": "I just like knowing you're safe. Is that so bad?", "pose": "sad"},
       {"end": true},
       {"label": "view"},
-      {"say": "Me too.", "pose": "yandere"}
+      {"say": "...Okay. As long as it was a video.", "pose": "yandere"}
     ]},
 
     {"id": "ivy_talk_d_locket", "pool": "talk", "when": {"status": "dating", "tierMin": "devoted"}, "once": true, "script": [
@@ -624,12 +628,12 @@
         {"text": "That's real progress.", "fx": {"aff": 3, "add": {"ivy.stability": 3}}},
         {"text": "Want me to sit with you?", "fx": {"aff": 3, "add": {"ivy.stability": 2}}}
       ] },
-      {"say": "Yeah. Just for a minute. Then you should go do your thing. I'll be okay. I really think I'll be okay.", "pose": "happy"}
+      {"say": "Yeah. Just for a minute. Then you should go do your thing. I'll be okay. I really think I'll be okay.", "pose": "calm_happy"}
     ]},
 
     {"id": "ivy_talk_m_homework", "pool": "talk", "when": {"flag": "ivy.mending"}, "priority": 1, "script": [
-      {"say": "Therapy homework! I have to name three things I like about myself that aren't about you.", "pose": "thinking"},
-      {"say": "I got one. I'm good at peonies. I'm stuck on two and three.", "pose": "embarrassed"},
+      {"say": "Therapy homework! I have to name three things I like about myself that aren't about you.", "pose": "calm"},
+      {"say": "I got one. I'm good at peonies. I'm stuck on two and three.", "pose": "calm_blush"},
       { "choice": [
         {"text": "You're funny. Like, actually funny.", "fx": {"aff": 2, "add": {"ivy.stability": 3}}},
         {"text": "You notice beauty nobody else does.", "fx": {"aff": 2, "add": {"ivy.stability": 3}}},
@@ -641,8 +645,13 @@
 
     {"id": "ivy_talk_m_sorry", "pool": "talk", "when": {"flag": "ivy.mending"}, "once": true, "priority": 2, "script": [
       {"say": "I need to say this without flowers. Just words.", "pose": "calm"},
-      {"say": "I followed you. I went through your things. I hurt people because I was scared you'd choose them. I made you responsible for keeping me from falling apart.", "pose": "sad"},
-      {"say": "I'm sorry. Not 'sorry if.' Just sorry.", "pose": "crying"},
+      {"say": "I followed you. I went through your things. I hurt people because I was scared you'd choose them. I made you responsible for keeping me from falling apart.", "pose": "calm_sad"},
+      {"if": {"flag": "ivy.asked_slow"}, "go": "slow"},
+      {"go": "sorry"},
+      {"label": "slow"},
+      {"say": "And when you asked me to slow down, that was a fair thing to ask. The way I reacted was about me. It was never something you did wrong.", "pose": "calm_sad"},
+      {"label": "sorry"},
+      {"say": "I'm sorry. Not 'sorry if.' Just sorry.", "pose": "calm_sad"},
       { "choice": [
         {"text": "I forgive you.", "fx": {"aff": 4, "add": {"ivy.stability": 4}}},
         {"text": "Thank you for saying it. Forgiving takes time.", "fx": {"aff": 2, "add": {"ivy.stability": 6}}}
@@ -659,26 +668,26 @@
       ] },
       {"end": true},
       {"label": "mine"},
-      {"say": "Sweet pea still. But now it means 'thank you for a lovely time.' That's the real meaning, actually. I just used to skip that part.", "pose": "happy"}
+      {"say": "Sweet pea still. But now it means 'thank you for a lovely time.' That's the real meaning, actually. I just used to skip that part.", "pose": "calm_happy"}
     ]},
 
     {"id": "ivy_talk_m_laugh", "pool": "talk", "when": {"flag": "ivy.mending"}, "script": [
-      {"say": "Gerald the snail climbed into the cash register. Aunt Lorraine screamed so loud a customer dropped a fern.", "pose": "laugh"},
+      {"say": "Gerald the snail climbed into the cash register. Aunt Lorraine screamed so loud a customer dropped a fern.", "pose": "calm_laugh"},
       {"say": "She's laughing so hard she has to hold the counter. It's the first time you've heard her laugh without checking your face first.", "who": "narr", "fx": {"aff": 2, "add": {"ivy.stability": 2}}}
     ]},
 
     {"id": "ivy_talk_m_boundary", "pool": "talk", "when": {"flag": "ivy.mending", "status": "dating"}, "script": [
-      {"say": "Can I practice a boundary on you? Dr. Adeyemi says I should practice having them, not just respecting yours.", "pose": "thinking"},
+      {"say": "Can I practice a boundary on you? Dr. Adeyemi says I should practice having them, not just respecting yours.", "pose": "calm"},
       {"say": "I'm going to a pottery class on Thursday. Alone. And I'm not going to tell you where I sit or text you about it. Is that okay?", "pose": "calm"},
       { "choice": [
         {"text": "That's more than okay. I'm proud of you.", "fx": {"aff": 3, "add": {"ivy.stability": 4}}},
         {"text": "Should I be jealous of the pottery teacher?", "fx": {"aff": 2, "add": {"ivy.stability": 2}}}
       ] },
-      {"say": "She's eighty and her name is Bernadette. But thank you for asking. It felt nice to be the one with the secret.", "pose": "laugh"}
+      {"say": "She's eighty and her name is Bernadette. But thank you for asking. It felt nice to be the one with the secret.", "pose": "calm_laugh"}
     ]},
 
     {"id": "ivy_talk_m_friends", "pool": "talk", "when": {"flag": "ivy.mending", "char": "wren", "met": true}, "script": [
-      {"say": "Wren and I get coffee on Tuesdays now. She makes fun of my sundresses. I make fun of her everything.", "pose": "happy"},
+      {"say": "Wren and I get coffee on Tuesdays now. She makes fun of my sundresses. I make fun of her everything.", "pose": "calm_happy"},
       {"say": "I never had a friend before. Not a real one. Just people I was afraid to lose.", "pose": "calm", "fx": {"aff": 2, "add": {"ivy.stability": 2}}}
     ]},
 
@@ -727,7 +736,8 @@
       {"say": "You tell her she looks beautiful with her hair down.", "who": "narr"},
       {"say": "I didn't do anything to it today. No crown, no braids. Just me.", "pose": "calm"},
       {"say": "Just you is my favorite.", "who": "mc"},
-      {"say": "She hides her face in your shoulder and laughs.", "pose": "blush"}
+      {"say": "She hides her face in your shoulder and laughs.", "who": "narr"},
+      {"say": "You're going to make me cry in front of the succulents.", "pose": "calm_blush"}
     ]},
 
     {"id": "ivy_flirt_fail_1", "pool": "flirt_fail", "script": [

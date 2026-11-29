@@ -66,6 +66,7 @@ for (const c of Object.values(chars)) {
   for (const k of ['itemLoves', 'itemHates']) for (const v of c.gifts?.[k] || []) if (!item[v]) err(`${c.id}: gifts.${k} unknown item ${v}`);
   for (const f of c.facts || []) if (!tiers.includes(f.tier)) err(`${c.id}: fact tier ${f.tier} unknown`);
   if (!posesOf[c.id].has('neutral')) err(`${c.id}: needs a 'neutral' pose`);
+  for (const p of c.poses) if (p.fallback && !posesOf[c.id].has(p.fallback)) err(`${c.id}: pose ${p.id} falls back to unknown pose ${p.fallback}`);
 }
 const ids = Object.keys(chars);
 for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
@@ -131,6 +132,8 @@ for (const f of index.dialogue) {
       if (typeof st === 'string') return;
       const known = ['say', 'who', 'pose', 'style', 'fx', 'choice', 'label', 'go', 'if', 'else', 'end', 'check', 'pass', 'fail', 'show', 'bg', 'cg'];
       for (const k of Object.keys(st)) if (!known.includes(k)) err(`${w}: unknown step key '${k}'`);
+      if (st.say !== undefined && typeof st.say !== 'string') err(`${w}: "say" must be text`);
+      if (st.choice) st.choice.forEach((o, j) => { if (typeof o.text !== 'string') err(`${w} choice ${j + 1}: "text" must be text`); });
       if (st.say !== undefined) {
         const who = st.who ?? (owner.startsWith('_') ? '$char' : owner);
         if (st.pose) usePose(who, st.pose, w);
@@ -166,7 +169,7 @@ md += `## Romanceable characters\n\nPortraits: \`art/characters/<id>/<pose>.png\
 for (const c of Object.values(chars)) {
   manifest.characters[c.id] = c.poses.map(p => `art/characters/${c.id}/${p.id}.png`);
   md += `### ${c.name} (\`${c.id}\`): ${c.trope}\n\n**Look:** ${c.look}\n\n| Pose | File | Description |\n|---|---|---|\n`;
-  for (const p of c.poses) { const f = `art/characters/${c.id}/${p.id}.png`; md += `| ${count(f)} ${p.id} | \`${f}\` | ${p.desc} |\n`; }
+  for (const p of c.poses) { const f = `art/characters/${c.id}/${p.id}.png`; md += `| ${count(f)} ${p.id} | \`${f}\` | ${p.desc}${p.fallback ? ` _(until drawn, the game shows \`${p.fallback}\`)_` : ''} |\n`; }
   md += '\n';
 }
 md += `## Side characters (NPCs)\n\nPortraits: \`art/npcs/<id>/<pose>.png\`: same specs as main characters.\n\n`;

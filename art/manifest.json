@@ -17,7 +17,11 @@
       "art/characters/ivy/menacing.png",
       "art/characters/ivy/gardening.png",
       "art/characters/ivy/journal.png",
-      "art/characters/ivy/calm.png"
+      "art/characters/ivy/calm.png",
+      "art/characters/ivy/calm_happy.png",
+      "art/characters/ivy/calm_laugh.png",
+      "art/characters/ivy/calm_blush.png",
+      "art/characters/ivy/calm_sad.png"
     ],
     "bree": [
       "art/characters/bree/neutral.png",

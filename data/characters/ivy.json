@@ -110,6 +110,26 @@
     {
       "id": "calm",
       "desc": "Mending-era Ivy: hair loose with no flower crown, oversized sweater, a small tired but genuine smile, eyes clear."
+    },
+    {
+      "id": "calm_happy",
+      "fallback": "calm",
+      "desc": "Mending-era Ivy (hair loose, no flower crown, oversized cream sweater): a warm, relaxed, genuine smile, eyes soft. Same framing as calm."
+    },
+    {
+      "id": "calm_laugh",
+      "fallback": "calm",
+      "desc": "Mending-era Ivy: laughing freely, head tipped back a little, hand near her mouth. Hair down, no crown, oversized sweater."
+    },
+    {
+      "id": "calm_blush",
+      "fallback": "calm",
+      "desc": "Mending-era Ivy: pink-cheeked and shy, tucking loose hair behind her ear, small smile. Hair down, no crown."
+    },
+    {
+      "id": "calm_sad",
+      "fallback": "calm",
+      "desc": "Mending-era Ivy: quiet sadness or tears, but grounded, not frantic; arms loosely wrapped around herself. Hair down, no crown."
     }
   ],
   "schedule": {
@@ -302,6 +322,14 @@
           "ivy.obsession": -2,
           "ivy.stability": 1
         }
+      }
+    },
+    {
+      "when": {
+        "flag": "ivy.kiss_waited"
+      },
+      "fx": {
+        "unflag": "ivy.kiss_waited"
       }
     }
   ],

@@ -24,13 +24,28 @@ const missing = new Set();
 function initials(name) { return name.replace(/["“”].*?["“”]/g, '').split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join(''); }
 
 /** Portrait <img> that swaps to a labeled placeholder if the file doesn't exist yet. */
+/** Pose chain used when art is missing: the pose, its declared fallback(s), then neutral. */
+function poseChain(c, pose) {
+  const chain = [pose];
+  const defs = c.poses || [];
+  let cur = pose;
+  for (let i = 0; i < 4; i++) {
+    const fb = defs.find(p => p.id === cur)?.fallback;
+    if (!fb || chain.includes(fb)) break;
+    chain.push(fb); cur = fb;
+  }
+  if (!chain.includes('neutral')) chain.push('neutral');
+  return chain;
+}
+
+/** Portrait <img> that falls back through related poses, then to a labeled placeholder. */
 export function portraitHTML(id, pose = 'neutral', cls = '') {
   const c = who(id);
   if (!c) return '';
-  const src = ART.portrait(id, pose);
+  const srcs = poseChain(c, pose).map(p => ART.portrait(id, p)).filter(s => !missing.has(s));
   const ph = `<div class="ph-portrait ${cls}" style="--c:${c.color || '#888'}"><span class="ph-initials">${esc(initials(c.short || c.name))}</span><span class="ph-label">${esc(c.short)} · ${esc(pose)}</span></div>`;
-  if (missing.has(src)) return ph;
-  return `<img class="portrait ${cls}" src="${src}" alt="${esc(c.short)} (${esc(pose)})" data-ph="${esc(ph)}" onerror="window.__artMissing(this)">`;
+  if (!srcs.length) return ph;
+  return `<img class="portrait ${cls}" src="${srcs[0]}" alt="${esc(c.short)} (${esc(pose)})" data-alts="${esc(srcs.slice(1).join('|'))}" data-ph="${esc(ph)}" onerror="window.__artMissing(this)">`;
 }
 
 export function itemIconHTML(id) {
@@ -44,6 +59,8 @@ export function itemIconHTML(id) {
 
 window.__artMissing = img => {
   missing.add(img.getAttribute('src'));
+  const alts = (img.dataset.alts || '').split('|').filter(s => s && !missing.has(s));
+  if (alts.length) { img.dataset.alts = alts.slice(1).join('|'); img.src = alts[0]; return; }
   const ph = el(img.dataset.ph);
   img.replaceWith(ph);
 };
