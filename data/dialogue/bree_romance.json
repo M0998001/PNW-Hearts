@@ -200,7 +200,7 @@
 
     {"id": "bree_date_bistro", "pool": "date", "when": {"venue": "bistro"}, "script": [
       {"bg": "bistro"},
-      {"say": "Tidewater Bistro. Bree is wearing her cleanest hoodie, her good earrings, and a friendship bracelet for luck. She keeps tugging at her sleeves like she's waiting for someone to ask her to leave.", "who": "narr"},
+      {"say": "Tidewater Bistro. Bree is wearing her cleanest flannel, her good earrings, and a friendship bracelet for luck. She keeps tugging at her sleeves like she's waiting for someone to ask her to leave.", "who": "narr"},
       {"if": {"flag": "bree.diagnosed"}, "go": "dx"},
       {"say": "She stares at the menu for a long time, then quietly closes it.", "who": "narr"},
       {"say": "I'll have... whatever you're having. Everything sounds good! Too good. I can't choose.", "pose": "embarrassed", "fx": {"add": {"bree.selfworth": -2}}},

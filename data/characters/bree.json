@@ -8,7 +8,7 @@
   "pronouns": "she/her",
   "color": "#ffcf5c",
   "tagline": "Sunshine in a wetsuit. Thinks the moon is 'probably like two miles up.'",
-  "look": "5'6\", athletic surfer build, sun-kissed tan. Messy sun-bleached blonde beach waves with a few tiny braids and a shell clip. Huge sky-blue eyes, freckles across her nose, a gap-toothed grin. Usually a bright bikini top under an oversized pastel hoodie and board shorts; a puka-shell necklace and a dozen friendship bracelets. Often with her golden retriever, Pancake.",
+  "look": "5'6\", athletic surfer build, sun-kissed tan, freckles. Long, messy sun-bleached blonde curls, usually half-up with a long braid over one shoulder. Big blue-gray eyes and a wide grin. Default outfit: a faded cream crop tank with a wave-and-sunset print over a teal bikini top, an oversized slate-and-lavender plaid flannel worn off the shoulders, frayed denim cutoffs, a puka-shell and shell-pendant necklace, and a stack of friendship bracelets. Often with her golden retriever, Pancake.",
   "personality": "Bubbly, impulsive, endlessly enthusiastic, and hopeless with words: malapropisms, horoscopes, conspiracy theories about dolphins. People write her off as dumb, but she reads people better than anyone in town and says the profound thing at the exact right moment. Deep down she's afraid everyone just tolerates her.",
   "background": "Grew up in a trailer park outside Coos Bay, struggled through school, and never got the help she needed. Came to Echo Bay at nineteen for the waves and never left. She teaches surf lessons, runs Bree's Smoothie Shack on the beach, and shares a beach cottage with her best friend Jules.",
   "arc": "Bree finds out she has undiagnosed dyslexia, and that she isn't stupid at all. The player can encourage her to take a business course and turn the Smoothie Shack into a real café. Her dad resurfaces wanting money. Her route is the most purely joyful in the game, with real stakes about self-worth.",
@@ -93,7 +93,7 @@
     },
     {
       "id": "surfboard",
-      "desc": "Holding her surfboard under one arm, in a wetsuit pulled down to her waist over a bikini top."
+      "desc": "Hugging her pale blue surfboard (wave design) upright beside her, relaxed smile, default outfit."
     },
     {
       "id": "with_pancake",
@@ -105,7 +105,7 @@
     },
     {
       "id": "cafe",
-      "desc": "Future café owner: hair in a messy bun with a pencil through it, a teal apron with a pancake-shaped name tag reading 'BREE', holding a smoothie cup proudly."
+      "desc": "Future café owner: beaming, holding up a pink smoothie cup with a straw, other hand in her pocket, default outfit."
     },
     {
       "id": "crying",

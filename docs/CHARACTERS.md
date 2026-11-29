@@ -161,7 +161,7 @@ Affinity from -50 (enemies) to +50 (inseparable). Low affinity between partners 
 - **Age / pronouns:** 22, she/her
 - **Theme color:** `#ffcf5c`
 
-**Look.** 5'6", athletic surfer build, sun-kissed tan. Messy sun-bleached blonde beach waves with a few tiny braids and a shell clip. Huge sky-blue eyes, freckles across her nose, a gap-toothed grin. Usually a bright bikini top under an oversized pastel hoodie and board shorts; a puka-shell necklace and a dozen friendship bracelets. Often with her golden retriever, Pancake.
+**Look.** 5'6", athletic surfer build, sun-kissed tan, freckles. Long, messy sun-bleached blonde curls, usually half-up with a long braid over one shoulder. Big blue-gray eyes and a wide grin. Default outfit: a faded cream crop tank with a wave-and-sunset print over a teal bikini top, an oversized slate-and-lavender plaid flannel worn off the shoulders, frayed denim cutoffs, a puka-shell and shell-pendant necklace, and a stack of friendship bracelets. Often with her golden retriever, Pancake.
 
 **Personality.** Bubbly, impulsive, endlessly enthusiastic, and hopeless with words: malapropisms, horoscopes, conspiracy theories about dolphins. People write her off as dumb, but she reads people better than anyone in town and says the profound thing at the exact right moment. Deep down she's afraid everyone just tolerates her.
 

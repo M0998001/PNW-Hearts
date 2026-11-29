@@ -304,7 +304,7 @@
 
     {"id": "bree_ev_hearing", "pool": "auto", "once": true, "priority": 8, "when": [{"flag": "bree.shack_open", "notFlag": ["bree.shack_saved", "bree.shack_lost"]}, {"pastVar": {"bree.deadline": 0}}], "script": [
       {"bg": "mainstreet"},
-      {"say": "Echo Bay Town Hall, 6 pm. The hearing on the Ashcroft Shores beach parcel. Bree is in her cleanest hoodie with her hair actually brushed, holding index cards so tightly they're bending.", "who": "narr"},
+      {"say": "Echo Bay Town Hall, 6 pm. The hearing on the Ashcroft Shores beach parcel. Bree is in her cleanest flannel with her hair actually brushed, holding index cards so tightly they're bending.", "who": "narr"},
       {"if": {"var": {"bree.shack": 70}}, "go": "strong"},
       {"say": "The Ashcroft lawyers go first: a slideshow about 'revitalization.' When it's Bree's turn, the room is half empty.", "who": "narr"},
       {"say": "She tries her best. It isn't enough. The council votes 4–1 to let the lease termination stand.", "who": "narr"},
@@ -511,7 +511,7 @@
       {"label": "viv_done"},
       {"go": "fin"},
       {"label": "jules"},
-      {"say": "Jules is on the log closest to the fire, Bree's hoodie over her own, pretending she isn't having a great time.", "who": "narr"},
+      {"say": "Jules is on the log closest to the fire, Bree's flannel over her own hoodie, pretending she isn't having a great time.", "who": "narr"},
       {"go": "jules_done"},
       {"label": "ivy"},
       {"if": {"flag": "ivy.hurt_bree"}, "go": "ivy_hurt"},

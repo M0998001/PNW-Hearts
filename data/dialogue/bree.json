@@ -8,7 +8,7 @@
       {"show": "pancake", "pose": "happy"},
       {"say": "PANCAKE! No! Bad— okay, good boy, but BAD!", "pose": "surfboard"},
       {"show": null},
-      {"say": "A sun-bleached blonde in a half-zipped wetsuit jogs over, surfboard under one arm, and grins at you like you're old friends.", "who": "narr"},
+      {"say": "A sun-bleached blonde in a plaid flannel and cutoffs jogs over, a surfboard under one arm, curls still dripping, and grins at you like you're old friends.", "who": "narr"},
       {"say": "Sorry! He thinks everyone's his best friend. He's, like, a really good judge of character though, so... congrats?", "pose": "surfboard"},
       {"say": "I'm Bree! I teach surf lessons and run the smoothie shack. Oh my gosh, are you a Scorpio? You have Scorpio eyes.", "pose": "surfboard"},
       { "choice": [
@@ -86,7 +86,7 @@
     ]},
 
     {"id": "bree_talk_cold", "pool": "talk", "when": {"tierMax": "acquaintance"}, "script": [
-      {"say": "Bree is peeling off a wetsuit on the sand, teeth chattering, beaming. She's been in the water way too long.", "who": "narr"},
+      {"say": "Bree is wringing seawater out of her braid on the sand, flannel thrown over her shoulders, teeth chattering, beaming. She's been in the water way too long.", "who": "narr"},
       {"say": "W-water's a-amazing today! S-so good! I c-can't really f-feel my t-toes!", "pose": "surfboard"},
       { "choice": [
         {"text": "Wrap her in your jacket and steer her toward the shack's heater.", "fx": {"aff": 4}, "go": "jacket"},
