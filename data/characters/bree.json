@@ -233,6 +233,14 @@
       "fx": {
         "unflag": "bree.kiss_waited"
       }
+    },
+    {
+      "when": {
+        "flag": "bree.cottage_wait"
+      },
+      "fx": {
+        "unflag": "bree.cottage_wait"
+      }
     }
   ],
   "onWitness": [

@@ -63,7 +63,7 @@
       {"say": "Hey. Can I say a feeling without it being a whole thing?", "pose": "sad"},
       {"say": "I feel kind of extra. Like I'm the bonus round. And I know that's my brain being mean, but it's really loud right now.", "pose": "sad"},
       { "choice": [
-        {"text": "You're not the bonus round. You're the main event.", "fx": {"jealousy": -40, "aff": 3, "add": {"bree.selfworth": 3}}},
+        {"text": "\"You're not the bonus round. You're Bree. There's a Bree-shaped place in my life and nobody else fits it.\"", "fx": {"jealousy": -40, "aff": 3, "add": {"bree.selfworth": 3}}},
         {"text": "[Charm] Ask what would help her feel secure, and actually listen.", "req": {"stat": {"charm": 30}}, "fx": {"jealousy": -60, "aff": 4, "add": {"bree.selfworth": 4}}}
       ] },
       {"say": "Okay. Okay! Feeling said. Feeling gone. Mostly. Wanna get tacos?", "pose": "happy"}
@@ -140,7 +140,12 @@
       {"say": "You lose every game. Bree wins you a rubber duck anyway and presents it like a medal.", "who": "narr"},
       {"end": true},
       {"label": "good"},
+      {"if": {"flag": "bree.first_kiss"}, "go": "fw_kiss"},
+      {"say": "On the carousel she picks the possessed horse on purpose and screams the whole way around. At the top of the Ferris wheel she holds your hand and doesn't let go.", "who": "narr"},
+      {"go": "fw_done"},
+      {"label": "fw_kiss"},
       {"say": "On the carousel she picks the possessed horse on purpose and screams the whole way around. You kiss her at the top of the Ferris wheel.", "who": "narr"},
+      {"label": "fw_done"},
       {"say": "Best. Date. Ever. I'm putting the ticket stubs in the shoebox.", "pose": "blush"}
     ]},
 
@@ -195,7 +200,7 @@
 
     {"id": "bree_date_bistro", "pool": "date", "when": {"venue": "bistro"}, "script": [
       {"bg": "bistro"},
-      {"say": "Tidewater Bistro. Bree is wearing her one nice dress, and she keeps tugging at it like it's a wetsuit.", "who": "narr"},
+      {"say": "Tidewater Bistro. Bree is wearing her cleanest hoodie, her good earrings, and a friendship bracelet for luck. She keeps tugging at her sleeves like she's waiting for someone to ask her to leave.", "who": "narr"},
       {"if": {"flag": "bree.diagnosed"}, "go": "dx"},
       {"say": "She stares at the menu for a long time, then quietly closes it.", "who": "narr"},
       {"say": "I'll have... whatever you're having. Everything sounds good! Too good. I can't choose.", "pose": "embarrassed", "fx": {"add": {"bree.selfworth": -2}}},

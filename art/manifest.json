@@ -269,7 +269,9 @@
     "art/backgrounds/cemetery_day.jpg",
     "art/backgrounds/cemetery_night.jpg",
     "art/backgrounds/cliffside_day.jpg",
-    "art/backgrounds/cliffside_night.jpg"
+    "art/backgrounds/cliffside_night.jpg",
+    "art/backgrounds/cottage_day.jpg",
+    "art/backgrounds/cottage_night.jpg"
   ],
   "items": [
     "art/items/bed_futon.png",

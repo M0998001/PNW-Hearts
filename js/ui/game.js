@@ -187,7 +187,7 @@ function viewMap() {
   const s = G.s;
   const districts = [...new Set(D.locations.map(l => l.district))];
   return `<section class="card map-head"><h2>Echo Bay</h2><p class="muted">Getting around town is free. ${L.weekdayName()} ${L.slotName()}.</p></section>` +
-    districts.map(d => `<section class="card"><h3>${esc(d)}</h3><div class="locs">${D.locations.filter(l => l.district === d).map(l => {
+    districts.map(d => `<section class="card"><h3>${esc(d)}</h3><div class="locs">${D.locations.filter(l => l.district === d && !l.hidden).map(l => {
       const open = L.isOpen(l);
       const ppl = open ? L.charsAt(l.id) : [];
       const faces = ppl.map(id => `<span class="face" style="--c:${D.chars[id].color}" title="${s.chars[id].met ? esc(D.chars[id].short) : '?'}">${s.chars[id].met ? esc(D.chars[id].short[0]) : '?'}</span>`).join('');

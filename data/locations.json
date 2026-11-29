@@ -456,5 +456,20 @@
     "activities": [
       "scenic_overlook"
     ]
+  },
+  {
+    "id": "cottage",
+    "name": "Bree & Jules's Cottage",
+    "district": "Waterfront",
+    "hidden": true,
+    "desc": "A tiny weathered beach cottage behind the dunes: mismatched furniture, two surfboards in the hallway, a gaming PC glowing in the corner, and dog hair on everything.",
+    "open": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "public": false,
+    "activities": []
   }
 ]
