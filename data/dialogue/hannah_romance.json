@@ -1,0 +1,225 @@
+{
+  "character": "hannah",
+  "about": "Hannah Brooks: romance pools. Ask-out, exclusivity (she's always pictured just two people), breakup, the poly talk (hard: her obstacle is the life she pictured and the fear of being the backup; easy with Rox, her cousin, also in your life; easier with Vivienne after they reconcile; hardest with an un-mended Ivy), jealousy (quiet, self-blaming), discovery/confrontation, witness reactions, and dates at every venue.",
+  "scenes": [
+    {"id": "hannah_askout_yes", "pool": "askout_accept", "script": [
+      {"say": "You ask Hannah if she'd like to be together. For real.", "who": "narr"},
+      {"say": "She drops the dish towel she was holding. Then she picks it up. Then she drops it again.", "who": "narr"},
+      {"say": "Yes! Yes. Sorry. Yes. I was so sure I was imagining it. I made a pro and con list. The con column just said 'too good to be true.'", "pose": "blush"},
+      {"say": "Okay. We're dating. You're my... we're... I'm going to go tell Walt's cat.", "pose": "happy", "fx": {"flag": "hannah.confessed", "add": {"hannah.self": 5}}}
+    ]},
+
+    {"id": "hannah_askout_no", "pool": "askout_reject", "script": [
+      {"say": "Oh. Oh, gosh. I'm so flattered. Really.", "pose": "embarrassed"},
+      {"say": "I just... I don't know if I have room for anything else right now. School, Mom, the market. I'd be a terrible girlfriend. I'd fall asleep on every date.", "pose": "worried"},
+      {"say": "Ask me again sometime? When I'm less of a mess? If that ever happens?", "pose": "shy"}
+    ]},
+
+    {"id": "hannah_exclusive", "pool": "exclusive", "script": [
+      {"say": "You ask Hannah if she wants it to be just the two of you.", "who": "narr"},
+      {"say": "Just us. Yes. That's... that's what I always pictured. Two people. Porch. Tea.", "pose": "happy"},
+      {"say": "I'm so glad you asked first. I'd never have asked. I'd have just hoped really hard.", "pose": "blush", "fx": {"flag": "hannah.exclusive", "add": {"hannah.self": 3}}}
+    ]},
+
+    {"id": "hannah_breakup", "pool": "breakup", "script": [
+      {"say": "You tell Hannah it's over.", "who": "narr"},
+      {"say": "Oh. Okay. No, it's okay. I understand. I'm a lot of work. I always am.", "pose": "sad", "fx": {"add": {"hannah.self": -10}}},
+      { "choice": [
+        {"text": "\"It's not because you're a lot of work.\"", "fx": {"add": {"hannah.self": 4}}, "go": "not"},
+        {"text": "\"I'm sorry, Hannah.\"", "go": "sorry"}
+      ] },
+      {"label": "not"},
+      {"say": "...Okay. I'm going to try to believe that. It'll take a while.", "pose": "sad"},
+      {"end": true},
+      {"label": "sorry"},
+      {"say": "Me too. I'm still going to bring you cookies sometimes. I can't help it. Just leave the plate outside your door when you're done.", "pose": "sad"}
+    ]},
+
+    {"id": "hannah_poly_talk", "pool": "poly_talk", "script": [
+      {"say": "You bring it up: whether she'd be open to you seeing other people too, out in the open.", "who": "narr"},
+      {"say": "Oh. Oh, wow. I always pictured... just two people. A house. A dog. But I've also never felt like this.", "pose": "thinking"},
+      {"if": {"dating": "ivy", "notFlag": "ivy.mending"}, "go": "ivy"},
+      {"if": {"dating": "rox"}, "go": "rox"},
+      {"if": {"dating": "vivienne", "flag": "vivienne.hannah_reconciled"}, "go": "viv"},
+      {"check": {"poly": true}, "pass": "yes", "fail": "no"},
+      {"label": "ivy"},
+      {"say": "Ivy? From the flower shop? She... she looks at me like I'm a weed she's going to pull. I'm not imagining that. I'm not.", "pose": "worried"},
+      {"check": {"poly": true, "penalty": 45}, "pass": "yes", "fail": "no"},
+      {"label": "rox"},
+      {"say": "And you're with Rox. My cousin. Who will absolutely kill you if you hurt either of us, so honestly, I feel very safe.", "pose": "laugh"},
+      {"check": {"poly": true, "penalty": -20}, "pass": "yes", "fail": "no"},
+      {"label": "viv"},
+      {"say": "And Vivi. You're with Vivi. We spent one whole summer planning to marry the same boy band member. I guess this is kind of like that. But real.", "pose": "blush"},
+      {"check": {"poly": true, "penalty": -20}, "pass": "yes", "fail": "no"},
+      {"label": "yes"},
+      {"say": "Okay. I think I can. But I need to know I'm not the backup. I've been the backup my whole life. The reliable one. The one you call when everyone else is busy.", "pose": "worried"},
+      {"say": "If I'm in, I'm not the backup. Promise me.", "pose": "neutral", "fx": {"add": {"hannah.self": 4}}},
+      {"end": true},
+      {"label": "no"},
+      {"say": "I don't think I can. I'm sorry. I'd spend every night you weren't here wondering if I'm the one you'd choose last.", "pose": "sad"},
+      {"say": "Maybe someday. When I believe I'm worth choosing first.", "pose": "neutral"}
+    ]},
+
+    {"id": "hannah_jealous", "pool": "jealous", "script": [
+      {"say": "Hannah's door stays shut when you knock. There's a plate of cookies outside yours anyway, with a note: 'Busy! Enjoy! :)'. The smiley face is drawn very hard.", "who": "narr"},
+      {"say": "When she finally answers, she's smiling way too much.", "who": "narr"},
+      {"say": "I'm fine! Totally fine! You were busy. Everyone's busy. It's fine. I'm used to it.", "pose": "worried"},
+      { "choice": [
+        {"text": "\"You're not something I fit in around the edges.\"", "fx": {"jealousy": -35, "aff": 3, "add": {"hannah.self": 2}}},
+        {"text": "Bring tea and sit on her floor until she talks.", "fx": {"jealousy": -40, "aff": 3}},
+        {"text": "\"Great, then we're fine.\"", "fx": {"jealousy": 10, "aff": -3, "add": {"hannah.self": -3}}}
+      ] },
+      {"say": "She sighs. The too-big smile finally goes away. What's left underneath is smaller and more honest.", "who": "narr"}
+    ]},
+
+    {"id": "hannah_confront", "pool": "confront", "script": [
+      {"say": "Hannah is waiting in the hallway between your doors. She's been crying, and she's stopped, and she's decided something.", "who": "narr"},
+      {"say": "You and {other}. I know. I'm not stupid. Everyone thinks I'm sweet, so they think I'm stupid. I'm not.", "pose": "angry"},
+      {"say": "I'm the backup, aren't I? I'm always the backup.", "pose": "sad"},
+      { "choice": [
+        {"text": "\"You're not the backup. I should have told you. Can we figure this out honestly?\"", "go": "ask"},
+        {"text": "\"I'll end it with {other}.\"", "fx": {"breakup": "$other", "jealousy": -25}, "go": "ended"},
+        {"text": "\"You're overreacting.\"", "go": "lie"}
+      ] },
+      {"label": "ask"},
+      {"check": {"poly": true, "penalty": 10}, "pass": "yes", "fail": "no"},
+      {"label": "yes"},
+      {"say": "...Okay. Honestly. I can try honestly. I can't do secrets. Not one more.", "pose": "neutral", "fx": {"jealousy": -20}},
+      {"end": true},
+      {"label": "no"},
+      {"say": "I can't. Not right now. I'm going to go bake something until I feel normal.", "pose": "sad", "fx": {"aff": -6, "add": {"hannah.self": -4}}},
+      {"end": true},
+      {"label": "ended"},
+      {"say": "You'd... you'd do that? For me?", "pose": "surprised"},
+      {"say": "I don't know how to feel. Nobody's ever picked me before. I'll figure it out.", "pose": "blush"},
+      {"end": true},
+      {"label": "lie"},
+      {"say": "For one second she almost believes you. You see it. Then she doesn't.", "who": "narr"},
+      {"say": "No. No, I'm not. I'm finally reacting the right amount. Goodbye, {player}.", "pose": "angry", "fx": {"aff": -12, "add": {"hannah.self": 3}, "breakup": "$char"}},
+      {"say": "Her door closes. It's the first time she's ever closed it on anyone.", "who": "narr"}
+    ]},
+
+    {"id": "hannah_witness", "pool": "witness", "script": [
+      {"say": "Oh! Hi. I saw you with {other} today. You looked happy! That's... good. That's so good.", "pose": "happy"},
+      {"say": "Her smile is very bright and holds for about one second too long.", "who": "narr"},
+      { "choice": [
+        {"text": "\"Did that bother you?\"", "go": "bother"},
+        {"text": "\"We're just friends.\"", "fx": {"aff": 1}, "go": "friends"}
+      ] },
+      {"label": "bother"},
+      {"say": "No! I mean. Maybe a little. Which is silly. We're not... I don't have any right to... I'm going to go now.", "pose": "embarrassed", "fx": {"aff": 2}},
+      {"end": true},
+      {"label": "friends"},
+      {"say": "Oh. Okay! Good. Not that it's my business. It's not. I'm going to go water a plant I don't own.", "pose": "blush"}
+    ]},
+
+    {"id": "hannah_date_home", "pool": "date", "when": {"venue": "home"}, "script": [
+      {"bg": "home"},
+      {"say": "Hannah brings over a casserole, a board game, and her slippers. She's clearly planned this down to the minute.", "who": "narr"},
+      {"if": {"comfortMin": 40}, "go": "nice"},
+      {"say": "Oh! You don't have any pot holders. Or a colander. Or a table. That's okay. We'll eat on the floor! Picnic style!", "pose": "laugh"},
+      {"go": "res"},
+      {"label": "nice"},
+      {"say": "It's so cozy in here! You did this? I'm stealing your lamp idea.", "pose": "happy"},
+      {"label": "res"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "Her phone buzzes. Her mom needs help with something. She apologizes eleven times and leaves after an hour.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "Her phone buzzes. She looks at it. Then, for the first time you've ever seen, she turns it face-down and says, 'It can wait twenty minutes.' You play the board game. She cheats. Badly. On purpose, so you'll catch her.", "who": "narr", "fx": {"add": {"hannah.self": 2}}}
+    ]},
+
+    {"id": "hannah_date_cafe", "pool": "date", "when": {"venue": "cafe"}, "script": [
+      {"bg": "cafe"},
+      {"say": "The Foggy Bean. Marge sees Hannah and starts making her order before she's through the door: vanilla latte, extra foam, a ginger cookie.", "who": "narr"},
+      {"say": "I've been coming here since I was five. Marge used to give me hot chocolate when Mom had her appointments.", "pose": "happy"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "Three different people stop by to ask Hannah for favors. She says yes to all three.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "Someone stops by to ask her to cover a shift. She opens her mouth to say yes, looks at you, and says, 'Actually, I'm on a date.' The woman blinks. Hannah turns pink and sips her latte like she's just robbed a bank.", "who": "narr", "fx": {"add": {"hannah.self": 3}}}
+    ]},
+
+    {"id": "hannah_date_beach", "pool": "date", "when": {"venue": "beach"}, "script": [
+      {"bg": "beach"},
+      {"say": "Hannah packed sandwiches, sunscreen, a first aid kit, a blanket, a backup blanket, and a thermos.", "who": "narr"},
+      {"if": {"char": "bree", "met": true}, "go": "bree"},
+      {"go": "res"},
+      {"label": "bree"},
+      {"say": "Bree waves from her surfboard and yells 'HANNAH! YOUR SANDWICHES SAVED MY LIFE LAST WEEK!' Hannah waves back, delighted and mortified.", "who": "narr"},
+      {"label": "res"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "She spends most of the date putting sunscreen on a stranger's kid whose parents forgot.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "She takes off her shoes and runs into the surf in her sundress, shrieking at the cold. She doesn't check her phone once. She comes back soaked and laughing and kisses you with salt on her lips.", "who": "narr", "fx": {"add": {"hannah.self": 2}}}
+    ]},
+
+    {"id": "hannah_date_trail", "pool": "date", "when": {"venue": "trail"}, "script": [
+      {"bg": "trail"},
+      {"say": "Hannah hikes slow, stopping to identify every plant. 'Salal. Oregon grape. Sword fern. That's a banana slug. Hi, buddy.'", "who": "narr"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "She twists her ankle on a root and insists on wrapping it herself, narrating each step like a clinical exam.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "At the overlook, she sits on a stump and just breathes. 'I used to think resting was lazy. Now I think I've been holding my breath for about six years.'", "who": "narr", "fx": {"add": {"hannah.self": 2, "hannah.strain": -3}}}
+    ]},
+
+    {"id": "hannah_date_boardwalk", "pool": "date", "when": {"venue": "boardwalk"}, "script": [
+      {"bg": "boardwalk"},
+      {"say": "Hannah at the boardwalk is a kid again. Saltwater taffy, the carousel, the ring toss she's never once won.", "who": "narr"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "She loses the ring toss. She loses it eight more times. She's still smiling.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "She wins the ring toss. For the first time in her life. She picks the ugliest prize, a purple octopus, because 'nobody else was ever going to pick him.'", "who": "narr", "fx": {"add": {"hannah.self": 2}}}
+    ]},
+
+    {"id": "hannah_date_lighthouse", "pool": "date", "when": {"venue": "lighthouse"}, "script": [
+      {"bg": "lighthouse"},
+      {"say": "Gull Point at sunset. Hannah brought a thermos of cocoa and two mugs from her grandmother's set.", "who": "narr"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "The wind is brutal. You end up in her car with the heat on, watching the light come on through the windshield. It's still nice.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "She points north. 'Portland's that way. Sort of. Two and a half hours.' She doesn't explain why she said it. She keeps looking that way for a long time.", "who": "narr", "fx": {"add": {"hannah.self": 1}}}
+    ]},
+
+    {"id": "hannah_date_bistro", "pool": "date", "when": {"venue": "bistro"}, "script": [
+      {"bg": "bistro"},
+      {"say": "Tidewater Bistro. Hannah is wearing her one nice dress and keeps touching the tablecloth like she's not sure she's allowed.", "who": "narr"},
+      {"say": "I've never ordered dessert at a restaurant. It always seemed like too much. Is that weird?", "pose": "shy"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "She looks at the prices and orders the cheapest thing and tells you it's what she wanted.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "She orders the chocolate soufflé. She eats every bite. 'I'm a dessert person now. This is who I am.'", "who": "narr", "fx": {"add": {"hannah.self": 2}}}
+    ]},
+
+    {"id": "hannah_date_cemetery", "pool": "date", "when": {"venue": "cemetery"}, "script": [
+      {"bg": "cemetery"},
+      {"say": "Hannah stops at the cemetery gate. 'This is... an interesting choice.'", "who": "narr"},
+      {"say": "My grandma's here. Ruth. I don't come enough. I always say I'm too busy.", "pose": "sad"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "She tidies up every grave in the row, then says she's cold and wants to go.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "She tells Ruth about nursing school, about Mom, about you. 'You'd like them, Grandma. They make me take breaks.'", "who": "narr", "fx": {"add": {"hannah.self": 2}}}
+    ]},
+
+    {"id": "hannah_date_bar", "pool": "date", "when": {"venue": "bar"}, "script": [
+      {"bg": "bar"},
+      {"say": "The Salty Anchor. Hannah orders a white wine spritzer and Gus looks at her like she's asked for a unicorn.", "who": "narr"},
+      {"if": {"char": "rox", "met": true}, "go": "rox"},
+      {"go": "res"},
+      {"label": "rox"},
+      {"say": "Rox spots you from the pool table and points two fingers at her own eyes, then at you. Hannah buries her face in her hands.", "who": "narr"},
+      {"label": "res"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "A fisherman cries on her shoulder about his divorce for forty-five minutes. She gives him her number for a support group.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "She gets up for karaoke. Hannah Brooks, who apologizes to furniture, sings 'Dancing Queen' at the top of her lungs, badly, to a bar full of fishermen. They cheer.", "who": "narr", "fx": {"add": {"hannah.self": 3}}}
+    ]}
+  ]
+}

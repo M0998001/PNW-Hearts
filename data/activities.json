@@ -641,5 +641,81 @@
         "fitness": 1
       }
     }
+  },
+  {
+    "id": "sit_diane",
+    "name": "Sit with Diane",
+    "desc": "Cribbage, crossword, and a lot of opinions in 2C, so Hannah can sleep, study, or just sit somewhere quiet for an hour.",
+    "time": 1,
+    "energy": 10,
+    "slots": [
+      1,
+      2,
+      3
+    ],
+    "showIf": {
+      "flag": "hannah.diane_moved",
+      "notFlag": [
+        "hannah.decided",
+        "hannah.gone"
+      ]
+    },
+    "req": {
+      "flag": "hannah.diane_moved",
+      "notFlag": [
+        "hannah.decided",
+        "hannah.gone"
+      ]
+    },
+    "fx": {
+      "aff": {
+        "hannah": 1
+      },
+      "add": {
+        "hannah.strain": -8,
+        "hannah.diane": 1
+      },
+      "stat": {
+        "charm": 1
+      }
+    }
+  },
+  {
+    "id": "cover_shift",
+    "name": "Cover Hannah's market shift",
+    "desc": "Green apron, register three, Mr. Haskell's gout. Hannah gets four hours that belong to nobody but her.",
+    "time": 1,
+    "energy": 25,
+    "slots": [
+      0,
+      1,
+      2
+    ],
+    "showIf": {
+      "flag": "hannah.diane_moved",
+      "notFlag": [
+        "hannah.decided",
+        "hannah.gone"
+      ]
+    },
+    "req": {
+      "flag": "hannah.diane_moved",
+      "notFlag": [
+        "hannah.decided",
+        "hannah.gone"
+      ]
+    },
+    "fx": {
+      "aff": {
+        "hannah": 1
+      },
+      "add": {
+        "hannah.strain": -6,
+        "hannah.self": 2
+      },
+      "stat": {
+        "fitness": 1
+      }
+    }
   }
 ]

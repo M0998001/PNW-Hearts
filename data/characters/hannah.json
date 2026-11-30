@@ -13,49 +13,212 @@
   "background": "Grew up in Echo Bay. Her mom, Diane, has multiple sclerosis, which is why Hannah is in the nursing program at Coastal Community College. She works part-time at Bayside Market and lives in unit 2C, right across the hall from you. Rox is her older cousin. When they were kids, her best friend was Vivienne Ashcroft, until Vivienne's mother decided a market girl wasn't suitable company.",
   "arc": "Learning she's allowed to want things for herself. Nursing school pressure, her mom's illness getting worse, and a reckoning with Vivienne. In Ivy's route she becomes Ivy's primary target, which makes her the emotional stakes of the yandere storyline.",
   "facts": [
-    { "tier": "stranger", "text": "Your neighbor in 2C. Works at Bayside Market." },
-    { "tier": "acquaintance", "text": "In nursing school at Coastal Community College." },
-    { "tier": "friend", "text": "Rox Delgado is her cousin." },
-    { "tier": "close", "text": "Her mom has MS. Hannah helps take care of her." },
-    { "tier": "crush", "text": "Was best friends with Vivienne Ashcroft until they were twelve." },
-    { "tier": "devoted", "text": "Has a recipe box of her grandmother's that she's never baked from. Too scared to get it wrong." }
+    {
+      "tier": "stranger",
+      "text": "Your neighbor in 2C. Works at Bayside Market."
+    },
+    {
+      "tier": "acquaintance",
+      "text": "In nursing school at Coastal Community College."
+    },
+    {
+      "tier": "friend",
+      "text": "Rox Delgado is her cousin."
+    },
+    {
+      "tier": "close",
+      "text": "Her mom has MS. Hannah helps take care of her."
+    },
+    {
+      "tier": "crush",
+      "text": "Was best friends with Vivienne Ashcroft until they were twelve."
+    },
+    {
+      "tier": "devoted",
+      "text": "Has a recipe box of her grandmother's that she's never baked from. Too scared to get it wrong."
+    }
   ],
   "poses": [
-    { "id": "neutral", "desc": "Friendly smile, hands holding a grocery bag or textbook." },
-    { "id": "happy", "desc": "Beaming, dimple showing, eyes crinkled." },
-    { "id": "laugh", "desc": "Laughing with her head tipped back, hand on her chest." },
-    { "id": "blush", "desc": "Tucking hair behind her ear, cheeks red, shy smile." },
-    { "id": "flirty", "desc": "Biting her lip, glancing up, playing with her necklace." },
-    { "id": "sad", "desc": "Sitting on her apartment steps, eyes red, holding a phone." },
-    { "id": "angry", "desc": "Hands on hips, stern 'mom voice' expression, brows furrowed." },
-    { "id": "surprised", "desc": "Glasses slipping down her nose, mouth in an O." },
-    { "id": "thinking", "desc": "Pen in mouth, glasses on, frowning at a textbook." },
-    { "id": "embarrassed", "desc": "Hiding her face behind a textbook or oven mitt." },
-    { "id": "shy", "desc": "Peeking around her doorframe, fingers curled on the edge." },
-    { "id": "worried", "desc": "Hands clasped to her chest, brows drawn up, biting her lip." },
-    { "id": "baking", "desc": "Flour on her cheek, apron, holding out a tray of cookies." },
-    { "id": "scrubs", "desc": "In navy scrubs with a stethoscope, tired but proud." }
+    {
+      "id": "neutral",
+      "desc": "Friendly smile, hands holding a grocery bag or textbook."
+    },
+    {
+      "id": "happy",
+      "desc": "Beaming, dimple showing, eyes crinkled."
+    },
+    {
+      "id": "laugh",
+      "desc": "Laughing with her head tipped back, hand on her chest."
+    },
+    {
+      "id": "blush",
+      "desc": "Tucking hair behind her ear, cheeks red, shy smile."
+    },
+    {
+      "id": "flirty",
+      "desc": "Biting her lip, glancing up, playing with her necklace."
+    },
+    {
+      "id": "sad",
+      "desc": "Sitting on her apartment steps, eyes red, holding a phone."
+    },
+    {
+      "id": "angry",
+      "desc": "Hands on hips, stern 'mom voice' expression, brows furrowed."
+    },
+    {
+      "id": "surprised",
+      "desc": "Glasses slipping down her nose, mouth in an O."
+    },
+    {
+      "id": "thinking",
+      "desc": "Pen in mouth, glasses on, frowning at a textbook."
+    },
+    {
+      "id": "embarrassed",
+      "desc": "Hiding her face behind a textbook or oven mitt."
+    },
+    {
+      "id": "shy",
+      "desc": "Peeking around her doorframe, fingers curled on the edge."
+    },
+    {
+      "id": "worried",
+      "desc": "Hands clasped to her chest, brows drawn up, biting her lip."
+    },
+    {
+      "id": "baking",
+      "desc": "Flour on her cheek, apron, holding out a tray of cookies."
+    },
+    {
+      "id": "scrubs",
+      "desc": "In navy scrubs with a stethoscope, tired but proud."
+    }
   ],
   "schedule": {
-    "weekday": ["driftwood", "market", "driftwood", null],
-    "weekend": ["market", "cafe", "driftwood", null],
+    "weekday": [
+      "driftwood",
+      "market",
+      "driftwood",
+      null
+    ],
+    "weekend": [
+      "market",
+      "cafe",
+      "driftwood",
+      null
+    ],
     "notes": "Lives across the hall, so she's around Driftwood a lot. Best character for early, consistent contact."
   },
   "gifts": {
-    "loves": ["cozy", "food", "flowers"],
-    "likes": ["sweet", "cute", "book", "cheerful"],
-    "dislikes": ["edgy", "occult", "luxury"],
-    "hates": ["dark"],
-    "itemLoves": ["cookbook", "wildflowers", "candle_set"],
-    "itemHates": ["lockpick_set"],
+    "loves": [
+      "cozy",
+      "food",
+      "flowers"
+    ],
+    "likes": [
+      "sweet",
+      "cute",
+      "book",
+      "cheerful"
+    ],
+    "dislikes": [
+      "edgy",
+      "occult",
+      "luxury"
+    ],
+    "hates": [
+      "dark"
+    ],
+    "itemLoves": [
+      "cookbook",
+      "wildflowers",
+      "candle_set"
+    ],
+    "itemHates": [
+      "lockpick_set"
+    ],
     "notes": "Wine is fine. She'll share it with you."
   },
-  "dates": { "loves": ["home", "cafe"], "likes": ["beach", "trail", "boardwalk", "lighthouse"], "dislikes": ["cemetery", "bar"] },
-  "statAppeal": ["charm", "smarts"],
+  "dates": {
+    "loves": [
+      "home",
+      "cafe"
+    ],
+    "likes": [
+      "beach",
+      "trail",
+      "boardwalk",
+      "lighthouse"
+    ],
+    "dislikes": [
+      "cemetery",
+      "bar"
+    ]
+  },
+  "statAppeal": [
+    "charm",
+    "smarts"
+  ],
   "poly": {
     "difficulty": 75,
     "summary": "Hard. 'I always pictured... just two people. A house. A dog. But I've also never felt like this.' Her obstacle is the life she pictured. She needs security and to know she isn't the backup.",
     "notes": "Rox (cousin) in the polycule is easy; Vivienne is easy after reconciliation. Ivy in the polycule is the hardest pairing in the game: Ivy sees Hannah as her rival."
   },
-  "jealousyMultiplier": 1.1
+  "jealousyMultiplier": 1.1,
+  "meters": [
+    {
+      "var": "hannah.self",
+      "label": "For Herself",
+      "color": "#f4b942",
+      "hiddenUntil": {
+        "flag": "hannah.opened"
+      }
+    },
+    {
+      "var": "hannah.strain",
+      "label": "Strain",
+      "color": "#e57373",
+      "hiddenUntil": {
+        "flag": "hannah.diane_moved",
+        "notFlag": [
+          "hannah.decided"
+        ]
+      }
+    }
+  ],
+  "daily": [
+    {
+      "when": {
+        "flag": "hannah.diane_moved",
+        "notFlag": [
+          "hannah.decided",
+          "hannah.gone"
+        ]
+      },
+      "fx": {
+        "add": {
+          "hannah.strain": 4
+        }
+      }
+    },
+    {
+      "when": {
+        "flag": "hannah.kiss_waited"
+      },
+      "fx": {
+        "unflag": "hannah.kiss_waited"
+      }
+    }
+  ],
+  "onWitness": [
+    {
+      "when": {
+        "tierMin": "close",
+        "statusNot": "dating"
+      },
+      "queue": "witness"
+    }
+  ]
 }

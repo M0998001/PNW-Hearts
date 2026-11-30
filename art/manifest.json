@@ -246,6 +246,11 @@
       "art/npcs/hector/neutral.png",
       "art/npcs/hector/stern.png",
       "art/npcs/hector/proud.png"
+    ],
+    "diane": [
+      "art/npcs/diane/neutral.png",
+      "art/npcs/diane/laughing.png",
+      "art/npcs/diane/tired.png"
     ]
   },
   "backgrounds": [
@@ -416,6 +421,11 @@
     "art/cg/rox_end_time.jpg",
     "art/cg/rox_end_clean.jpg",
     "art/cg/rox_end_roadtrip.jpg",
-    "art/cg/rox_end_crew.jpg"
+    "art/cg/rox_end_crew.jpg",
+    "art/cg/hannah_pie.jpg",
+    "art/cg/hannah_first_kiss.jpg",
+    "art/cg/hannah_end_burnout.jpg",
+    "art/cg/hannah_end_porch.jpg",
+    "art/cg/hannah_end_open.jpg"
   ]
 }
