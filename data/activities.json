@@ -520,5 +520,41 @@
         "creativity": 1
       }
     }
+  },
+  {
+    "id": "war_room",
+    "name": "War room with Vivienne",
+    "desc": "A back table at Tidewater, a legal pad, three highlighters, and the Ashcroft Shores proposal. Every session builds her case.",
+    "time": 1,
+    "energy": 20,
+    "slots": [
+      2,
+      3
+    ],
+    "showIf": {
+      "flag": "vivienne.fighting",
+      "notFlag": [
+        "vivienne.vote_done"
+      ]
+    },
+    "req": {
+      "flag": "vivienne.fighting",
+      "notFlag": [
+        "vivienne.vote_done"
+      ]
+    },
+    "fx": {
+      "aff": {
+        "vivienne": 2
+      },
+      "add": {
+        "vivienne.leverage": 4,
+        "vivienne.real": 1
+      },
+      "stat": {
+        "smarts": 1,
+        "confidence": 1
+      }
+    }
   }
 ]

@@ -257,7 +257,7 @@ Affinity from -50 (enemies) to +50 (inseparable). Low affinity between partners 
 - *crush:* Secretly plays a fantasy MMO under the name 'NotAnHeiress'.
 - *devoted:* Has never had a birthday party where someone wasn't paid to be there.
 
-**Poses (14).** `neutral`, `happy`, `laugh`, `blush`, `flirty`, `sad`, `angry`, `surprised`, `thinking`, `embarrassed`, `smug`, `disgusted`, `vulnerable`, `gamer`
+**Poses (16).** `neutral`, `happy`, `laugh`, `blush`, `flirty`, `sad`, `angry`, `surprised`, `thinking`, `embarrassed`, `smug`, `disgusted`, `vulnerable`, `gamer`, `gala`, `ceo`
 
 ---
 

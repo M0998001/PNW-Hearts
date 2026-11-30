@@ -273,7 +273,9 @@
       3
     ],
     "public": true,
-    "activities": [],
+    "activities": [
+      "war_room"
+    ],
     "date": {
       "cost": 90,
       "tags": [

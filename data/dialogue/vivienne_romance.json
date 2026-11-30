@@ -1,0 +1,239 @@
+{
+  "character": "vivienne",
+  "about": "Vivienne Ashcroft: romance pools. Ask-out, exclusivity (she wants it, badly, and hates that she wants it), breakup, the poly talk (very hard: pride, not morality; much easier if Hannah is a partner and they've reconciled, much harder if Rox is a partner and the Porsche feud is unresolved), jealousy (loud, theatrical, hurt underneath), discovery/confrontation, witness reactions, and dates at every venue.",
+  "scenes": [
+    {"id": "vivienne_askout_yes", "pool": "askout_accept", "script": [
+      {"say": "You ask Vivienne if she'd like to be together. Properly.", "who": "narr"},
+      {"say": "Are you asking me out? Me? Do you have any idea what my father will say?", "pose": "surprised"},
+      {"say": "...He's going to hate it. He's going to hate it so much.", "pose": "laugh"},
+      {"say": "Yes. Obviously yes. I was beginning to think I'd have to ask you, and Ashcrofts don't ask. We acquire.", "pose": "blush", "fx": {"flag": "vivienne.confessed", "add": {"vivienne.real": 5}}}
+    ]},
+
+    {"id": "vivienne_askout_no", "pool": "askout_reject", "script": [
+      {"say": "Oh. Oh, that's sweet. No.", "pose": "neutral"},
+      {"say": "It's not you. It's that I don't know yet whether you'd be asking if my last name were Smith. Give me time to find out.", "pose": "thinking"}
+    ]},
+
+    {"id": "vivienne_exclusive", "pool": "exclusive", "script": [
+      {"say": "You ask Vivienne if she wants it to be just the two of you.", "who": "narr"},
+      {"say": "Just me. Only me. Nobody else.", "pose": "surprised"},
+      {"say": "Yes. God, yes. I've been chosen first for everything my whole life because of my name. Nobody's ever chosen me only because of me.", "pose": "vulnerable"},
+      {"say": "If you break this I'll have you buried at sea. With love.", "pose": "blush", "fx": {"flag": "vivienne.exclusive", "add": {"vivienne.real": 5}}}
+    ]},
+
+    {"id": "vivienne_breakup", "pool": "breakup", "script": [
+      {"say": "You tell Vivienne it's over.", "who": "narr"},
+      {"say": "She doesn't react. Not a flicker. She's had a lot of practice.", "who": "narr"},
+      {"say": "Of course. Yes. Thank you for letting me know. I'll have someone return your things.", "pose": "neutral", "fx": {"add": {"vivienne.real": -15}}},
+      { "choice": [
+        {"text": "It wasn't about who you are, Vivienne.", "fx": {"add": {"vivienne.real": 5}}, "go": "notyou"},
+        {"text": "I'm sorry.", "go": "sorry"}
+      ] },
+      {"label": "notyou"},
+      {"say": "It's always about who I am. That's the one thing I've learned. Ciao.", "pose": "sad"},
+      {"end": true},
+      {"label": "sorry"},
+      {"say": "She puts her sunglasses on. It's not sunny.", "who": "narr"}
+    ]},
+
+    {"id": "vivienne_poly_talk", "pool": "poly_talk", "script": [
+      {"say": "You bring it up: whether she'd be open to you seeing other people too, out in the open.", "who": "narr"},
+      {"say": "Share? I don't share. I am the main course. I am not a side salad.", "pose": "angry"},
+      {"say": "...But you're asking me. You're asking first. That's more than anyone's ever done.", "pose": "thinking"},
+      {"if": {"dating": "rox", "notFlag": "vivienne.porsche_resolved"}, "go": "rox"},
+      {"if": {"dating": "hannah", "flag": "vivienne.hannah_reconciled"}, "go": "hannah"},
+      {"check": {"poly": true}, "pass": "yes", "fail": "no"},
+      {"label": "rox"},
+      {"say": "Wait. You mean Roxanne Delgado. The woman who stole my car. That's who you want me to share a calendar with.", "pose": "disgusted"},
+      {"check": {"poly": true, "penalty": 25}, "pass": "yes", "fail": "no"},
+      {"label": "hannah"},
+      {"say": "Hannah. You mean Hannah, too.", "pose": "surprised"},
+      {"say": "She's quiet for a while. When she speaks again, it's softer.", "who": "narr"},
+      {"say": "I spent ten years missing her. If she's in it... that's not sharing. That's coming home.", "pose": "vulnerable"},
+      {"check": {"poly": true, "penalty": -25}, "pass": "yes", "fail": "no"},
+      {"label": "yes"},
+      {"say": "Fine. Conditions. I am never, ever the backup plan. I get Fridays. And anyone you bring in has to survive a dinner with me.", "pose": "smug"},
+      {"say": "And you tell me first. Always first. I find out things from tabloids. I will not find out things about you from a tabloid.", "pose": "vulnerable", "fx": {"add": {"vivienne.real": 3}}},
+      {"end": true},
+      {"label": "no"},
+      {"say": "No. I'm sorry. I can't. Every time you'd leave I'd wonder if you were leaving for someone better. And there's always someone better. I was raised to know exactly how much better.", "pose": "sad"},
+      {"say": "Ask me again when I believe I'm worth staying for. I'm working on it.", "pose": "neutral"}
+    ]},
+
+    {"id": "vivienne_jealous", "pool": "jealous", "script": [
+      {"say": "Vivienne cancels your plans by text. Then un-cancels them. Then cancels them again.", "who": "narr"},
+      {"say": "Oh, you're free? How lovely. I assumed you were busy. With your other, more convenient people.", "pose": "angry"},
+      { "choice": [
+        {"text": "\"You're not convenient. You're my favorite inconvenience.\"", "fx": {"jealousy": -35, "aff": 3}},
+        {"text": "Take her to the bistro. Your treat. Tonight.", "fx": {"jealousy": -40, "aff": 3, "money": -60}},
+        {"text": "\"You're being dramatic.\"", "fx": {"jealousy": 10, "aff": -4, "add": {"vivienne.real": -3}}}
+      ] },
+      {"say": "She's still annoyed. She lets you hold her hand anyway.", "who": "narr"}
+    ]},
+
+    {"id": "vivienne_confront", "pool": "confront", "script": [
+      {"say": "Vivienne is waiting for you, perfectly composed, perfectly dressed. That's how you know it's bad.", "who": "narr"},
+      {"say": "You and {other}. I saw. I didn't need to see. I had a photographer on retainer once; I know what this looks like.", "pose": "neutral"},
+      {"say": "I spent a year in Paris with a man who was lying to me. I swore I'd never be the last to know again. And here I am. Last.", "pose": "vulnerable"},
+      { "choice": [
+        {"text": "You're right. I should have told you. Can we do this honestly?", "go": "ask"},
+        {"text": "I'll end it with {other}.", "fx": {"breakup": "$other", "jealousy": -20}, "go": "ended"},
+        {"text": "It's not what it looks like.", "go": "lie"}
+      ] },
+      {"label": "ask"},
+      {"check": {"poly": true, "penalty": 15}, "pass": "yes", "fail": "no"},
+      {"label": "yes"},
+      {"say": "...Honestly. Fine. Honestly is the only way I'll do it. One more secret and I'm gone. I mean it.", "pose": "neutral", "fx": {"jealousy": -20}},
+      {"end": true},
+      {"label": "no"},
+      {"say": "I can't. Not right now. I need to be somewhere with a door that locks and a bath that's too hot.", "pose": "sad", "fx": {"aff": -6, "add": {"vivienne.real": -6}}},
+      {"end": true},
+      {"label": "ended"},
+      {"say": "You did that fast. Too fast. Is that what you'd do to me?", "pose": "thinking"},
+      {"say": "...I'm sorry. I'm not used to people choosing me. I'll get used to it.", "pose": "vulnerable"},
+      {"end": true},
+      {"label": "lie"},
+      {"say": "Don't. Don't do the face Julien did. I've seen that face. I threw a phone into the Seine because of that face.", "pose": "angry", "fx": {"aff": -12, "add": {"vivienne.real": -10}}},
+      {"say": "We're done. Have a lovely life.", "pose": "neutral", "fx": {"breakup": "$char"}}
+    ]},
+
+    {"id": "vivienne_witness", "pool": "witness", "script": [
+      {"say": "You were with {other} today. You looked very... comfortable.", "pose": "neutral"},
+      {"say": "Not that I noticed. Not that I care. I was simply passing. In my car. Slowly. Twice.", "pose": "embarrassed"},
+      { "choice": [
+        {"text": "\"Were you jealous?\"", "go": "jealous"},
+        {"text": "\"We're just friends.\"", "fx": {"aff": 1}, "go": "friends"}
+      ] },
+      {"label": "jealous"},
+      {"say": "Jealous? Of {other}? I'm an Ashcroft. I don't get jealous. I get even.", "pose": "angry"},
+      {"say": "...A little. Maybe. A very small, very well-dressed amount.", "pose": "blush", "fx": {"aff": 2}},
+      {"end": true},
+      {"label": "friends"},
+      {"say": "Good. I mean, fine. I mean, I didn't ask. Ciao.", "pose": "embarrassed"}
+    ]},
+
+    {"id": "vivienne_date_bistro", "pool": "date", "when": {"venue": "bistro"}, "script": [
+      {"bg": "bistro"},
+      {"say": "Tidewater Bistro. The maître d' doesn't ask for a name. He just walks Vivienne to the best table.", "who": "narr"},
+      {"say": "Order the crab. Don't look at the prices. Looking at the prices is a choice and it's the wrong one.", "pose": "smug"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "Someone from the board stops by the table and talks business for twenty minutes. She's polite. You eat the bread.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "She tells the story of the time she got kicked out of a Swiss boarding school for running a black-market chocolate ring. Out of her dorm. At eleven. You laugh so hard the next table complains.", "who": "narr", "fx": {"add": {"vivienne.real": 2}}},
+      {"say": "Nobody laughs at that story. They're always too busy being impressed by the school.", "pose": "happy"}
+    ]},
+
+    {"id": "vivienne_date_lighthouse", "pool": "date", "when": {"venue": "lighthouse"}, "script": [
+      {"bg": "lighthouse"},
+      {"say": "Gull Point. Vivienne brought a picnic. Or rather, the estate's chef brought a picnic and she carried it the last fifty feet.", "who": "narr"},
+      {"say": "My grandmother used to bring me here. She said Ashcrofts built the town but the lighthouse is the only thing that ever actually saved anyone in it.", "pose": "thinking"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "The wind takes her scarf straight off the cliff. She watches it go and says, 'Well. That was Hermès.'", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "As the light comes on, she leans into your shoulder. She doesn't make a joke about it. She doesn't say anything. For Vivienne, that's a love letter.", "who": "narr", "fx": {"add": {"vivienne.real": 2}}}
+    ]},
+
+    {"id": "vivienne_date_bar", "pool": "date", "when": {"venue": "bar"}, "script": [
+      {"bg": "bar"},
+      {"say": "The Salty Anchor. Vivienne is in the baseball cap again. Everyone still knows who she is.", "who": "narr"},
+      {"say": "Teach me a bar thing. A real one. Not a cocktail with a sprig of anything.", "pose": "thinking"},
+      {"if": {"char": "rox", "met": true}, "go": "rox"},
+      {"go": "res"},
+      {"label": "rox"},
+      {"say": "Across the bar, Rox looks up from her beer, sees Vivienne, and grins like a shark. Vivienne pretends very hard not to notice.", "who": "narr"},
+      {"label": "res"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "You teach her darts. She hits the wall, the floor, and nearly Gus. She tips Gus a hundred dollars as an apology.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "You teach her pool. She's frighteningly good by the third game. 'It's geometry and spite. I have plenty of both.'", "who": "narr", "fx": {"add": {"vivienne.real": 2}}}
+    ]},
+
+    {"id": "vivienne_date_home", "pool": "date", "when": {"venue": "home"}, "script": [
+      {"bg": "home"},
+      {"say": "Vivienne stands in your doorway and looks around your apartment for a long, long moment.", "who": "narr"},
+      {"if": {"comfortMin": 40}, "go": "nice"},
+      {"say": "It's... cozy. That's the word. That's the word people use. Cozy.", "pose": "disgusted"},
+      {"go": "res"},
+      {"label": "nice"},
+      {"say": "Oh. This is actually lovely. Who did this? You did this? With your own taste?", "pose": "surprised"},
+      {"label": "res"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "She sits on the very edge of your couch the whole evening, like it might swallow her.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "By midnight she's lying on your floor in your sweatshirt, eating takeout from the carton, telling you about every boarding school she was kicked out of. There were four.", "who": "narr", "fx": {"add": {"vivienne.real": 3}}}
+    ]},
+
+    {"id": "vivienne_date_boardwalk", "pool": "date", "when": {"venue": "boardwalk"}, "script": [
+      {"bg": "boardwalk"},
+      {"say": "The boardwalk. Vivienne looks at the carousel, the taffy pull, the arcade, like a scientist observing a different species.", "who": "narr"},
+      {"say": "This is all getting bulldozed for the resort, you know. If my father gets his way.", "pose": "thinking"},
+      {"if": {"char": "jules", "met": true}, "go": "jules"},
+      {"go": "res"},
+      {"label": "jules"},
+      {"say": "Jules watches you two from behind the arcade counter. 'Your Highness. Slumming it?' Vivienne glares. Jules salutes with a lollipop.", "who": "narr"},
+      {"label": "res"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "She gets taffy stuck in her veneers and has to be very quiet for an hour.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "You win her the ugliest stuffed crab at skee-ball. She holds it all night. She names it Edmund. She punches it lightly when she's annoyed.", "who": "narr", "fx": {"add": {"vivienne.real": 2}}}
+    ]},
+
+    {"id": "vivienne_date_cemetery", "pool": "date", "when": {"venue": "cemetery"}, "script": [
+      {"bg": "cemetery"},
+      {"say": "Vivienne picks her way between headstones in heels. 'This is a strange date. I'm into it, I think. It's very French.'", "who": "narr"},
+      {"say": "She stops at a grave near the back. A plain stone. MARGARET ASHCROFT.", "who": "narr"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "Her heel sinks into the mud up to the ankle. She spends the rest of the date mourning the shoe.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "My grandmother. She wanted a plain stone. My father wanted a mausoleum. She wrote it into her will. She always won.", "pose": "thinking"},
+      {"say": "Grandmother, this is the person I told you about. Be nice. They're not used to us.", "pose": "vulnerable", "fx": {"add": {"vivienne.real": 3}}}
+    ]},
+
+    {"id": "vivienne_date_trail", "pool": "date", "when": {"venue": "trail"}, "script": [
+      {"bg": "trail"},
+      {"say": "Vivienne shows up for a hike in boots that cost more than your monthly rent and have never seen dirt.", "who": "narr"},
+      {"say": "Nature. Yes. I've seen it from the helicopter.", "pose": "neutral"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "She makes it to the first bench and declares it the summit.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "Under the biggest redwood, she puts both palms flat on the bark and doesn't say anything for a long time. 'This is on the parcel map. Lot 14. He wants to cut this one.'", "who": "narr", "fx": {"add": {"vivienne.real": 2}}}
+    ]},
+
+    {"id": "vivienne_date_beach", "pool": "date", "when": {"venue": "beach"}, "script": [
+      {"bg": "beach"},
+      {"say": "Vivienne at the beach: enormous hat, enormous sunglasses, a cashmere wrap over everything. It's fifty-eight degrees.", "who": "narr"},
+      {"if": {"char": "bree", "met": true}, "go": "bree"},
+      {"go": "res"},
+      {"label": "bree"},
+      {"say": "Bree runs over, soaking wet, yelling 'VIVI!' and hugs her. Vivienne stands very stiffly, getting slowly damp, and lets it happen.", "who": "narr"},
+      {"label": "res"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "A seagull steals her croissant. She takes it extremely personally.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "She takes off her shoes. Then she walks into the freezing surf up to her ankles, screams, and laughs. A real laugh, too loud, nothing elegant about it.", "who": "narr", "fx": {"add": {"vivienne.real": 3}}}
+    ]},
+
+    {"id": "vivienne_date_cafe", "pool": "date", "when": {"venue": "cafe"}, "script": [
+      {"bg": "cafe"},
+      {"say": "The Foggy Bean. Vivienne orders an oat milk cortado with extreme precision.", "who": "narr"},
+      {"if": {"char": "remy", "met": true}, "go": "remy"},
+      {"go": "res"},
+      {"label": "remy"},
+      {"say": "Remy brings the drink and winks at Vivienne. She looks at the ceiling. You get the feeling they share a secret.", "who": "narr"},
+      {"label": "res"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "Marge calls her 'hon.' Vivienne doesn't know what to do with that and leaves a forty percent tip in confusion.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "You do the crossword together. She knows every answer about opera, sailing, and French law. You know every answer about everything else. You finish it in ink.", "who": "narr", "fx": {"add": {"vivienne.real": 2}}}
+    ]}
+  ]
+}

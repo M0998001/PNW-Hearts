@@ -13,50 +13,225 @@
   "background": "Daughter of Edmund Ashcroft, CEO of Ashcroft Timber and the most powerful man on the coast. Raised by nannies, boarding schools, and a cold mother who forbade her childhood friendship with a 'market girl' (Hannah). Came back from Paris after a tabloid scandal. Her father is using her as the pretty face of the Ashcroft Shores resort, a development that would clear-cut part of Echo Ridge and bulldoze the boardwalk.",
   "arc": "Defying her father. The player helps Vivienne discover she's more than a pedigree: she has a sharp business mind and could stop the development from the inside. Her route weaves into Rox's (the loan shark connected to Edmund) and Hannah's (the lost friendship). Endings range from 'disinherited and happier' to 'takes over the company.'",
   "facts": [
-    { "tier": "stranger", "text": "An Ashcroft. Of Ashcroft Timber. Of the Ashcroft Estate. She'll remind you." },
-    { "tier": "acquaintance", "text": "Recently came back from Paris after 'an incident.'" },
-    { "tier": "friend", "text": "Is the spokesperson for the Ashcroft Shores resort development." },
-    { "tier": "close", "text": "Was best friends with Hannah when they were little. Her mother ended it." },
-    { "tier": "crush", "text": "Secretly plays a fantasy MMO under the name 'NotAnHeiress'." },
-    { "tier": "devoted", "text": "Has never had a birthday party where someone wasn't paid to be there." }
+    {
+      "tier": "stranger",
+      "text": "An Ashcroft. Of Ashcroft Timber. Of the Ashcroft Estate. She'll remind you."
+    },
+    {
+      "tier": "acquaintance",
+      "text": "Recently came back from Paris after 'an incident.'"
+    },
+    {
+      "tier": "friend",
+      "text": "Is the spokesperson for the Ashcroft Shores resort development."
+    },
+    {
+      "tier": "close",
+      "text": "Was best friends with Hannah when they were little. Her mother ended it."
+    },
+    {
+      "tier": "crush",
+      "text": "Secretly plays a fantasy MMO under the name 'NotAnHeiress'."
+    },
+    {
+      "tier": "devoted",
+      "text": "Has never had a birthday party where someone wasn't paid to be there."
+    }
   ],
   "poses": [
-    { "id": "neutral", "desc": "Arms crossed, chin up, looking down her nose." },
-    { "id": "happy", "desc": "Small satisfied closed-lip smile, hand on her hip." },
-    { "id": "laugh", "desc": "Elegant laugh with the back of her hand to her lips." },
-    { "id": "blush", "desc": "Looking sharply away, flushed, twirling a lock of hair. 'It's the wind.'" },
-    { "id": "flirty", "desc": "Sunglasses lowered, sultry half-lidded gaze, one finger beckoning." },
-    { "id": "sad", "desc": "Looking out a window, arms wrapped around herself, composure cracking." },
-    { "id": "angry", "desc": "Pointing imperiously, eyes blazing, mouth open mid-tirade." },
-    { "id": "surprised", "desc": "Hand pressed to her chest, scandalized gasp." },
-    { "id": "thinking", "desc": "Tapping a manicured nail on her phone, calculating." },
-    { "id": "embarrassed", "desc": "Hiding behind her sunglasses and coat collar." },
-    { "id": "smug", "desc": "Hair flip, superior smirk, eyes closed." },
-    { "id": "disgusted", "desc": "Lip curled, recoiling, holding something at arm's length." },
-    { "id": "vulnerable", "desc": "No makeup, hair down and messy, in an oversized sweater, eyes red. Rare." },
-    { "id": "gamer", "desc": "In glasses and a hoodie, headset on, gripping a mouse, competitive snarl. Secret-identity pose." }
+    {
+      "id": "neutral",
+      "desc": "Arms crossed, chin up, looking down her nose."
+    },
+    {
+      "id": "happy",
+      "desc": "Small satisfied closed-lip smile, hand on her hip."
+    },
+    {
+      "id": "laugh",
+      "desc": "Elegant laugh with the back of her hand to her lips."
+    },
+    {
+      "id": "blush",
+      "desc": "Looking sharply away, flushed, twirling a lock of hair. 'It's the wind.'"
+    },
+    {
+      "id": "flirty",
+      "desc": "Sunglasses lowered, sultry half-lidded gaze, one finger beckoning."
+    },
+    {
+      "id": "sad",
+      "desc": "Looking out a window, arms wrapped around herself, composure cracking."
+    },
+    {
+      "id": "angry",
+      "desc": "Pointing imperiously, eyes blazing, mouth open mid-tirade."
+    },
+    {
+      "id": "surprised",
+      "desc": "Hand pressed to her chest, scandalized gasp."
+    },
+    {
+      "id": "thinking",
+      "desc": "Tapping a manicured nail on her phone, calculating."
+    },
+    {
+      "id": "embarrassed",
+      "desc": "Hiding behind her sunglasses and coat collar."
+    },
+    {
+      "id": "smug",
+      "desc": "Hair flip, superior smirk, eyes closed."
+    },
+    {
+      "id": "disgusted",
+      "desc": "Lip curled, recoiling, holding something at arm's length."
+    },
+    {
+      "id": "vulnerable",
+      "desc": "No makeup, hair down and messy, in an oversized sweater, eyes red. Rare."
+    },
+    {
+      "id": "gamer",
+      "desc": "In glasses and a hoodie, headset on, gripping a mouse, competitive snarl. Secret-identity pose."
+    },
+    {
+      "id": "gala",
+      "fallback": "neutral",
+      "desc": "At a podium in a floor-length deep green silk column gown (the exact green of redwoods) with a high collar and NO jewelry, folded speech pages in one hand, chin up, eyes bright and defiant, a little afraid. Ballroom lights behind her."
+    },
+    {
+      "id": "ceo",
+      "fallback": "smug",
+      "desc": "Charcoal power suit, tortoiseshell glasses, hair in a sleek low bun, standing at a tall office window with arms folded, a gaming headset slung around her neck. Calm, in charge, quietly amused."
+    }
   ],
   "schedule": {
-    "weekday": ["cliffside", "boutique", "bistro", null],
-    "weekend": ["cliffside", "mainstreet", "bistro", "bar"],
+    "weekday": [
+      "cliffside",
+      "boutique",
+      "bistro",
+      null
+    ],
+    "weekend": [
+      "cliffside",
+      "mainstreet",
+      "bistro",
+      "bar"
+    ],
     "notes": "Saturday nights she 'slums it' at the Salty Anchor, where she pretends nobody recognizes her."
   },
-  "approach": { "stat": { "style": 10 }, "message": "Vivienne glances at your hoodie and turns away before you can say a word. Maybe dress the part first. (Style 10)" },
+  "approach": {
+    "stat": {
+      "style": 10
+    },
+    "message": "Vivienne glances at your hoodie and turns away before you can say a word. Maybe dress the part first. (Style 10)"
+  },
   "gifts": {
-    "loves": ["luxury", "fashion"],
-    "likes": ["romantic", "book", "alcohol"],
-    "dislikes": ["cute", "casual", "nature"],
-    "hates": ["junk"],
-    "itemLoves": ["designer_bag", "silk_scarf", "game_cartridge"],
-    "itemHates": ["snack_pack", "taffy", "lockpick_set"],
+    "loves": [
+      "luxury",
+      "fashion"
+    ],
+    "likes": [
+      "romantic",
+      "book",
+      "alcohol"
+    ],
+    "dislikes": [
+      "cute",
+      "casual",
+      "nature"
+    ],
+    "hates": [
+      "junk"
+    ],
+    "itemLoves": [
+      "designer_bag",
+      "silk_scarf",
+      "game_cartridge"
+    ],
+    "itemHates": [
+      "snack_pack",
+      "taffy",
+      "lockpick_set"
+    ],
     "notes": "Secretly loves the rare game cartridge, but only if given privately (her reaction changes once the 'gamer' fact is unlocked)."
   },
-  "dates": { "loves": ["bistro", "lighthouse"], "likes": ["bar", "home"], "dislikes": ["boardwalk", "cemetery", "trail"] },
-  "statAppeal": ["style", "confidence"],
+  "dates": {
+    "loves": [
+      "bistro",
+      "lighthouse"
+    ],
+    "likes": [
+      "bar",
+      "home"
+    ],
+    "dislikes": [
+      "boardwalk",
+      "cemetery",
+      "trail"
+    ]
+  },
+  "statAppeal": [
+    "style",
+    "confidence"
+  ],
   "poly": {
     "difficulty": 85,
     "summary": "Very hard. 'Share? I don't share. I am the main course.' Pride is the obstacle, not morality. She needs to feel chosen, never like a backup.",
     "notes": "Easier if Hannah is in the polycule and they've reconciled. Rox in the polycule makes it much harder unless their rivals-to-lovers subplot has played out."
   },
-  "jealousyMultiplier": 1.4
+  "jealousyMultiplier": 1.4,
+  "meters": [
+    {
+      "var": "vivienne.real",
+      "label": "Unguarded",
+      "color": "#b8c7e0",
+      "hiddenUntil": {
+        "flag": "vivienne.cracked"
+      }
+    },
+    {
+      "var": "vivienne.leverage",
+      "label": "Leverage",
+      "color": "#d9b56a",
+      "hiddenUntil": {
+        "flag": "vivienne.fighting",
+        "notFlag": [
+          "vivienne.vote_done"
+        ]
+      }
+    }
+  ],
+  "daily": [
+    {
+      "when": {
+        "flag": "vivienne.fighting",
+        "notFlag": "vivienne.vote_done",
+        "unseenDays": 4
+      },
+      "fx": {
+        "add": {
+          "vivienne.real": -2
+        }
+      }
+    },
+    {
+      "when": {
+        "flag": "vivienne.kiss_waited"
+      },
+      "fx": {
+        "unflag": "vivienne.kiss_waited"
+      }
+    }
+  ],
+  "onWitness": [
+    {
+      "when": {
+        "tierMin": "close",
+        "statusNot": "dating"
+      },
+      "queue": "witness"
+    }
+  ]
 }
