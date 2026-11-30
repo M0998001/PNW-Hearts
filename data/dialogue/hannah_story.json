@@ -210,11 +210,12 @@
       {"say": "She wheels Diane straight down to the water. Diane, who hasn't been on the sand in four years, is shouting and laughing as the first wave washes over the tires and her bare feet.", "who": "narr"},
       {"say": "Pancake runs in circles around the chair barking with joy. Hannah stands at the tideline with her hands over her mouth.", "who": "narr"},
       {"if": {"flag": "bree.shack_lost"}, "go": "w_cart"},
-      {"say": "I'm gonna take her every Thursday! Thursdays are slow at the Shack! Hannah, you have to go do something for YOU on Thursdays. That's the rule. I just made it up. It's a real rule now.", "pose": "happy", "fx": {"add": {"hannah.net": 1, "hannah.strain": -8, "hannah.self": 2}, "flag": "hannah.bree_beach", "harmony": {"bree|hannah": 6}}},
+      {"say": "I'm gonna take her every Thursday! Thursdays are slow at the Shack! Hannah, you have to go do something for YOU on Thursdays. That's the rule. I just made it up. It's a real rule now.", "pose": "happy"},
       {"go": "w_cart_done"},
       {"label": "w_cart"},
       {"say": "I'm gonna take her every Thursday! Thursdays are slow for the cart! Hannah, you have to go do something for YOU on Thursdays. That's the rule. I just made it up. It's a real rule now.", "pose": "happy"},
-      {"label": "w_cart_done"}
+      {"label": "w_cart_done"},
+      {"fx": {"add": {"hannah.net": 1, "hannah.strain": -8, "hannah.self": 2}, "flag": "hannah.bree_beach", "harmony": {"bree|hannah": 6}}}
     ]},
 
     {"id": "hannah_x_jules", "for": "jules", "pool": "event", "priority": 3, "once": true, "when": [{"met": true, "tierMin": "acquaintance"}, {"flag": "hannah.diane_moved", "notFlag": ["hannah.decided", "jules.gone"]}], "script": [

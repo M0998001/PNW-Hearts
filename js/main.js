@@ -1,15 +1,17 @@
 // Boot: load data, show the title screen, start or continue a game.
 import { D, loadData } from './engine/data.js';
-import { G, newState, loadGame, saveMeta, hasAnySave, latestSlot, SAVE_SLOTS } from './engine/state.js';
-import { el, esc, ART, toast, applyPrefs } from './ui/dom.js';
-import { startGame, render } from './ui/game.js';
+import { G, newState, loadGame, saveGame, migrate, saveMeta, hasAnySave, latestSlot, SAVE_SLOTS } from './engine/state.js';
+import { el, esc, ART, toast, applyPrefs, watchModals } from './ui/dom.js';
+import { startGame, render, _test as gameTest } from './ui/game.js';
 import * as L from './engine/logic.js';
 import * as R from './engine/romance.js';
+import { Runner, queueStatus, takeQueued, pickScene, partnersAway } from './engine/dialogue.js';
 
 const app = document.getElementById('app');
 
 async function boot() {
   applyPrefs();
+  watchModals();
   try {
     await loadData();
   } catch (e) {
@@ -83,7 +85,7 @@ function nameEntry() {
 function begin() { startGame({ quit: title }); }
 
 // Offline play: cache the app once it's loaded (skipped under automation so tests always see fresh files).
-if ('serviceWorker' in navigator && !navigator.webdriver && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+if ('serviceWorker' in navigator && (!navigator.webdriver || new URLSearchParams(location.search).has('sw')) && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   navigator.serviceWorker.register('sw.js').then(reg => {
     reg.addEventListener('updatefound', () => {
       const nw = reg.installing;
@@ -95,6 +97,17 @@ if ('serviceWorker' in navigator && !navigator.webdriver && (location.protocol =
 }
 
 // Dev/test handle: in Safari's console, PNW.G.s is the live save state. After editing it, call PNW.render().
-window.PNW = { G, D, L, R, render };
+/** Test helper: play a scene without the UI. pick(options) returns the option to take (default: first selectable). */
+function runHeadless(id, ctx = {}, pick = o => o.find(x => !x.locked)) {
+  const r = new Runner(D.scenes[id], ctx), out = [];
+  for (let k = 0; k < 1000; k++) {
+    const st = r.next();
+    if (st.type === 'end') break;
+    if (st.type === 'say') out.push(st.text);
+    else { const o = pick(st.options); out.push('> ' + o.text); r.choose(o.index); }
+  }
+  return out;
+}
+window.PNW = { G, D, L, R, render, T: { ...gameTest, Runner, runHeadless, queueStatus, takeQueued, pickScene, partnersAway }, migrate, saveGame, loadGame };
 
 boot();

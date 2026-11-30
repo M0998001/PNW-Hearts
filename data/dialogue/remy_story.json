@@ -200,11 +200,12 @@
       {"say": "The caption: 'Every look you have ever photographed me in was designed by Remy Laurent of Echo Bay, Oregon. He has been my secret for three years. He shouldn't have been anyone's secret. Boardwalk, Echo Bay. You're invited.'", "who": "narr"},
       {"say": "I'm closing his show. Look eight-B. Don't tell Wren; she thinks she's closing. We'll both close. It'll be very dramatic. He'll love it.", "pose": "smug"},
       {"if": {"flag": "vivienne.disinherited"}, "go": "w_broke"},
-      {"say": "And he turned down my money. Again. To my face. Do you know how attractive it is when people say no to me? Exhausting. Wonderful. I'm investing in his first label instead, when he's ready. He can't say no to an investment. I'll make him sign things.", "pose": "thinking", "fx": {"add": {"remy.collection": 5, "remy.seen": 10}, "flag": ["remy.viv_public", "remy.walk_viv"], "harmony": {"vivienne|remy": 6}}},
+      {"say": "And he turned down my money. Again. To my face. Do you know how attractive it is when people say no to me? Exhausting. Wonderful. I'm investing in his first label instead, when he's ready. He can't say no to an investment. I'll make him sign things.", "pose": "thinking"},
       {"go": "w_broke_done"},
       {"label": "w_broke"},
       {"say": "And he turned down my money. Which is lucky, because I don't have any anymore. Gloriously broke. So I'm doing the only thing I can afford: telling four hundred thousand people his name.", "pose": "smug"},
-      {"label": "w_broke_done"}
+      {"label": "w_broke_done"},
+      {"fx": {"add": {"remy.collection": 5, "remy.seen": 10}, "flag": ["remy.viv_public", "remy.walk_viv"], "harmony": {"vivienne|remy": 6}}}
     ]},
 
     {"id": "remy_x_ivy", "for": "ivy", "pool": "event", "priority": 3, "once": true, "when": [{"met": true}, {"flag": ["remy.show_set", "ivy.mending"], "notFlag": ["remy.show_done", "ivy.gone"]}], "script": [

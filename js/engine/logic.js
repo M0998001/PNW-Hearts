@@ -336,7 +336,7 @@ export function check(c, ctx = {}) {
       case 'venue': if (!toArr(v).includes(ctx.venue)) return false; break;
       case 'result': if (!toArr(v).includes(ctx.result)) return false; break;
       case 'harmonyMin': for (const [pk, n] of Object.entries(v)) { const [a, b] = pk.split('|'); if (R.affinity(a, b) < n) return false; } break;
-      case 'chance': if (rand() >= v) return false; break;
+      case 'chance': if (!ctx.recheck && rand() >= v) return false; break; // decided once, when a choice is offered
       case 'giftItem': if (!toArr(v).includes(ctx.vars?.item)) return false; break;
       case 'var': for (const [vk, n] of Object.entries(v)) if (getVar(vk) < n) return false; break;
       case 'varMax': for (const [vk, n] of Object.entries(v)) if (getVar(vk) > n) return false; break;
@@ -345,7 +345,7 @@ export function check(c, ctx = {}) {
       case 'away': if (toArr(v).some(x => !isAway(x)) ) return false; break;
       // Every current partner has agreed to an open relationship and knows about everyone else (no secrets),
       // and no partner is in a route state that makes a happy group impossible (an un-mended Ivy).
-      case 'polyHealthy': if (R.polyHealthy() !== v) return false; break;
+      case 'polyHealthy': if (R.polyHealthy({ allowAway: v === 'remote' }) !== !!v) return false; break;
       default: console.warn('Unknown condition key', k);
     }
   }
@@ -394,11 +394,10 @@ export function apply(fx, ctx = {}) {
       case 'breakup': R.breakUp(resolveId(v, ctx), { quiet: false }); break;
       case 'polyOK': {
         // true/false for this scene's character, or { id: true, ... } when several people agree at once (e.g. a triad)
-        const set = (id, on) => { const c = s.chars[id]; if (!c) return; c.polyOK = !!on; if (on) { c.knows = R.partners().filter(p => p !== id); if (s.exclusive === id) s.exclusive = null; } };
-        if (typeof v === 'object') for (const [id, on] of Object.entries(v)) set(resolveId(id, ctx), on); else if (ctx.char) set(ctx.char, v);
+        if (typeof v === 'object') for (const [id, on] of Object.entries(v)) R.setPolyOK(resolveId(id, ctx), on); else if (ctx.char) R.setPolyOK(ctx.char, v);
       } break;
       case 'forget': if (ctx.char) { const c = s.chars[ctx.char]; c.knows = c.knows.filter(x => x !== resolveId(v, ctx)); } break;
-      case 'exclusive': s.exclusive = v ? ctx.char : null; break;
+      case 'exclusive': R.setExclusive(ctx.char, !!v); break;
       case 'queue': toArr(v).forEach(q => {
         const item = typeof q === 'string' ? { char: ctx.char, scene: q } : q;
         if (!s.queue.some(x => x.char === item.char && x.scene === item.scene)) s.queue.push(item);

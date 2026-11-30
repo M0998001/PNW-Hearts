@@ -2,6 +2,7 @@
 // Validates all game data and regenerates the art manifest.
 //   node tools/check.mjs          → validate + write docs/ART_MANIFEST.md and art/manifest.json
 // Exit code 1 if there are errors.
+import { imageInfo, specFor, strictCheck, exactCase } from './artqa.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -119,6 +120,8 @@ for (const f of index.dialogue) {
   for (const sc of file.scenes || []) {
     const owner = sc.for || fileOwner;
     if (sc.for && !anyone.has(sc.for)) err(`${f}.json › ${sc.id}: "for" unknown character ${sc.for}`);
+    for (const x of [].concat(sc.with || [])) if (!chars[x]) err(`${f}.json › ${sc.id}: "with" unknown character ${x}`);
+    if (sc.queueWhen !== undefined) checkCond(sc.queueWhen, `${f}.json › ${sc.id} queueWhen`);
     const where = `${f}.json › ${sc.id}`;
     if (!sc.id) { err(`${f}.json: scene without id`); continue; }
     if (sceneIds.has(sc.id)) err(`${where}: duplicate scene id`);
@@ -156,6 +159,16 @@ for (const f of index.dialogue) {
       if (st.fx && st.say === undefined) checkFx(st.fx, w);
       if (st.choice) st.choice.forEach(o => { if (o.fx?.ending) endings.add(o.fx.ending.id); });
       if (st.choice) st.choice.forEach((o, j) => { const cw = `${w} choice ${j + 1}`; checkCond(o.if, cw); checkCond(o.req, cw); checkFx(o.fx, cw); jumpOk(o.go, cw); if (!o.text) err(`${cw}: missing text`); });
+    });
+    // Text variants ({"if": X, "go": L} … {"go": "L_done"} {"label": L} … {"label": "L_done"}) must apply the same
+    // effects on both sides, or one world state silently loses rewards. Put shared effects after L_done.
+    const S = sc.script || [], at = l => S.findIndex(x => x && x.label === l);
+    S.forEach((st, i) => {
+      if (!st || st.if === undefined || !st.go || st.else) return;
+      const a = at(st.go), b = at(st.go + '_done');
+      if (a < 0 || b < a || S[a - 1]?.go !== st.go + '_done') return;
+      const fxOf = arr => JSON.stringify(arr.filter(x => x && x.fx).map(x => x.fx));
+      if (fxOf(S.slice(i + 1, a - 1)) !== fxOf(S.slice(a + 1, b))) err(`${where} step ${i + 1}: text variant '${st.go}' applies different effects than the default text; move shared effects after '${st.go}_done'`);
     });
   }
 }
@@ -251,31 +264,12 @@ fs.writeFileSync(path.join(ROOT, 'art/manifest.json'), JSON.stringify(manifest, 
 }
 
 // ---- art QA: real image dimensions, alpha and file size ----
-function imageInfo(file) {
-  const b = fs.readFileSync(file);
-  if (b[0] === 0x89 && b.toString('ascii', 1, 4) === 'PNG') return { type: 'png', w: b.readUInt32BE(16), h: b.readUInt32BE(20), alpha: b[25] === 6 || b[25] === 4 || (b[25] === 3 && b.includes('tRNS')), bytes: b.length }; // palette PNGs carry alpha in a tRNS chunk
-  if (b[0] === 0xff && b[1] === 0xd8) {
-    let i = 2;
-    while (i < b.length) {
-      if (b[i] !== 0xff) { i++; continue; }
-      const m = b[i + 1], len = b.readUInt16BE(i + 2);
-      if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return { type: 'jpg', h: b.readUInt16BE(i + 5), w: b.readUInt16BE(i + 7), alpha: false, bytes: b.length };
-      i += 2 + len;
-    }
-  }
-  return null;
-}
-const SPEC = [
-  [/^art\/(characters|npcs)\//, { w: 1024, h: 1536, alpha: true, max: 1.5e6 }],
-  [/^art\/backgrounds\//, { w: 1290, h: 2796, max: 7e5 }],
-  [/^art\/cg\//, { w: 1290, h: 2796, max: 1e6 }],
-  [/^art\/items\//, { w: 256, h: 256, alpha: true, max: 2e5 }],
-];
+const STRICT = process.argv.includes('--strict');
 let artIssues = 0;
 const artFiles = [...Object.values(manifest.characters).flat(), ...Object.values(manifest.npcs).flat(), ...manifest.backgrounds, ...manifest.items, ...manifest.cg];
 for (const f of artFiles) {
   if (!exists(f)) continue;
-  const spec = SPEC.find(([re]) => re.test(f))?.[1]; if (!spec) continue;
+  const spec = specFor(f); if (!spec) continue;
   const info = imageInfo(path.join(ROOT, f));
   const probs = [];
   if (!info) probs.push('unreadable image');
@@ -285,6 +279,24 @@ for (const f of artFiles) {
     if (info.bytes > spec.max) probs.push(`${(info.bytes / 1e6).toFixed(2)} MB, max ${(spec.max / 1e6).toFixed(2)} MB`);
   }
   if (probs.length) { artIssues++; warn(`art ${f}: ${probs.join('; ')}`); }
+}
+// Release mode: decode every pixel, check signatures, transparency, casing and the UI assets the app shell links to.
+if (STRICT) {
+  const ui = ['art/ui/app_icon.png'];
+  for (const f of [...artFiles, ...ui]) {
+    const abs = path.join(ROOT, f);
+    if (!fs.existsSync(abs)) { if (ui.includes(f)) err(`art ${f}: missing (needed by index.html and manifest.webmanifest)`); continue; }
+    if (!exactCase(ROOT, f)) { err(`art ${f}: file name casing doesn't match exactly (works on a Mac, 404s on GitHub Pages)`); continue; }
+    for (const p of await strictCheck(abs, f)) err(`art ${f}: ${p}`);
+  }
+  // files that differ from a manifest path only by case, or by extension
+  const want = new Set(artFiles.map(f => f.toLowerCase()));
+  const walk = d => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]);
+  for (const f of walk('art')) {
+    if (f.endsWith('.json') || f.endsWith('.md') || f.startsWith('art/ui/')) continue;
+    if (!artFiles.includes(f) && want.has(f.toLowerCase())) err(`art ${f}: wrong casing; the manifest expects a different spelling`);
+  }
+  console.log(`Strict art QA: ${artFiles.filter(exists).length} files decoded.`);
 }
 
 // ---- offline cache manifest: list the app shell + data and stamp a version from their contents ----

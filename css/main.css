@@ -203,3 +203,11 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
 @keyframes bob { 50% { transform: translateY(3px); } }
 
 @media (min-width: 700px) { #app { max-width: 480px; margin: 0 auto; border-left: 1px solid var(--panel-border); border-right: 1px solid var(--panel-border); } }
+
+/* long lines and big text must never push controls off a small screen (375×667 and narrower) */
+.dlg-box { max-height: calc(100% - env(safe-area-inset-top) - 64px); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.dlg-text { overflow-wrap: anywhere; }
+.ending { overflow-y: auto; } .ending-card { max-height: none; }
+.ending .btn { min-height: 44px; }
+.phone-tabs { grid-template-columns: repeat(7, minmax(44px, 1fr)); overflow-x: auto; scrollbar-width: none; } .phone-tabs::-webkit-scrollbar { display: none; }
+.phone-tabs button { min-width: 44px; }

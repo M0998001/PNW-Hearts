@@ -82,6 +82,10 @@ node tools/check.mjs
 
 This catches typos in poses, labels, items, conditions, and effects, then regenerates the art manifest and the character bible.
 
+## Release art check
+
+`node tools/check.mjs --strict` decodes every image (needs `sharp`): it fails on truncated files, PNGs named .jpg, portraits without a real transparent background, oversize files, wrong casing, and a missing app icon. Day-to-day runs only warn, so placeholders keep working.
+
 ## Debugging
 
 In the browser console, `PNW.G.s` is the live game state. Edit it, then call `PNW.render()`. For example: `PNW.G.s.money = 5000; PNW.render()`.

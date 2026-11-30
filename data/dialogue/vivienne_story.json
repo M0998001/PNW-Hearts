@@ -322,13 +322,21 @@
 
     {"id": "vivienne_x_bree", "for": "bree", "pool": "event", "priority": 3, "once": true, "when": [{"met": true, "tierMin": "acquaintance"}, {"flag": "vivienne.fighting", "notFlag": ["vivienne.vote_done", "vivienne.bree_petition", "bree.gone"]}], "script": [
       {"say": "Bree comes running down the beach with a clipboard held over her head like a trophy.", "who": "narr"},
-      {"if": {"flag": "bree.shack_saved"}, "go": "saved"},
+      {"if": {"flag": ["bree.shack_saved", "bree.viv_testify"]}, "go": "saved"},
+      {"if": {"flag": "bree.shack_saved"}, "go": "w_kept"},
+      {"if": {"flag": "bree.shack_lost"}, "go": "w_lost"},
       {"say": "Vivi told me about the ridge and the boardwalk and the birds! The little birds! Who nest in the trees! They have NESTS, {player}!", "pose": "excited"},
+      {"go": "pet"},
+      {"label": "w_kept"},
+      {"say": "We kept the Shack! So now we keep the ridge! The trees were here first! And the birds! The little birds! Who nest in the trees! They have NESTS, {player}!", "pose": "excited"},
+      {"go": "pet"},
+      {"label": "w_lost"},
+      {"say": "They took my Shack. They are NOT taking the birds. Vivi told me about the ridge! The little birds! Who nest in the trees! They have NESTS, {player}!", "pose": "angry"},
       {"go": "pet"},
       {"label": "saved"},
       {"say": "Vivi saved the Shack! She stood up at the hearing in her sunglasses and said the lawyers were wrong and they WERE! So now we save the ridge for her! That's how it works! That's friendship math!", "pose": "excited"},
       {"label": "pet"},
-      {"say": "I got signatures! Every surfer, every beach dog owner, every tourist who bought a smoothie this week. Pancake signed. Well, I helped Pancake sign.", "pose": "happy"},
+      {"say": "I got signatures! Every surfer, every beach dog owner, every tourist who ever bought a smoothie from me. Pancake signed. Well, I helped Pancake sign.", "pose": "happy"},
       {"say": "Nine hundred and twelve names. One paw print. She takes the clipboard to Vivienne herself. Vivienne holds it like it's made of glass.", "who": "narr", "fx": {"add": {"vivienne.leverage": 8}, "flag": "vivienne.bree_petition", "harmony": {"bree|vivienne": 10}}}
     ]},
 

@@ -1,10 +1,10 @@
 // Main game screen: HUD, location view, town map, phone, and all player actions.
 import { D, who } from '../engine/data.js';
-import { G, saveGame, loadGame, saveMeta, deleteSave, SAVE_SLOTS } from '../engine/state.js';
+import { G, saveGame, loadGame, saveMeta, deleteSave, SAVE_SLOTS, migrate } from '../engine/state.js';
 import * as L from '../engine/logic.js';
 import * as R from '../engine/romance.js';
-import { pickScene, resolveScene, pendingStoryScene, markStoryPlayed } from '../engine/dialogue.js';
-import { $, el, esc, portraitHTML, itemIconHTML, setBg, sheet, closeSheet, confirmSheet, bar, toast, prefs, setPref } from './dom.js';
+import { pickScene, resolveScene, pendingStoryScene, markStoryPlayed, takeQueued, hasQueued } from '../engine/dialogue.js';
+import { $, el, esc, portraitHTML, itemIconHTML, setBg, sheet, closeSheet, confirmSheet, bar, toast, prefs, setPref, trapFocus } from './dom.js';
 import { playScene, showNotes, dialogueHistory } from './dialogue-ui.js';
 
 let tab = 'here';
@@ -108,10 +108,16 @@ export function endingsFound() { try { return JSON.parse(localStorage.getItem(EN
 
 const KIND_LABEL = { good: 'GOOD ENDING', neutral: 'NEUTRAL ENDING', bad: 'BAD ENDING' };
 
-/** Restore the state from before the fatal action: the autosave if it reads cleanly, else the in-memory checkpoint. */
+/** Restore the state from just before the fatal action. The in-memory checkpoint is taken before every action
+ *  of *this* playthrough, so it comes first; the autosave is only a fallback, and only if it belongs to the same
+ *  playthrough (loading slot 1 and dying at once must not drop you into whatever the autosave held). */
 function recoverFromEnding() {
-  if (loadGame('auto') && !G.s.pendingEnding) return 'auto';
-  if (checkpoint) { try { const s = JSON.parse(checkpoint); s.pendingEnding = null; G.s = s; return 'checkpoint'; } catch {} }
+  const pid = G.s?.pid, current = G.s;
+  if (checkpoint) {
+    try { const s = migrate(JSON.parse(checkpoint)); if (!pid || s.pid === pid) { G.s = s; return 'checkpoint'; } } catch (e) { console.error(e); }
+  }
+  if (saveMeta('auto')?.pid === pid && loadGame('auto') && G.s.pid === pid) return 'auto';
+  G.s = current;
   return null;
 }
 
@@ -132,16 +138,19 @@ function showEnding(e) {
         : '<button class="btn wide" data-e="continue">Keep living in Echo Bay</button><button class="btn wide ghost" data-e="title">Title screen</button>'}
     </div></div>`);
   document.getElementById('app').appendChild(ov);
+  const release = trapFocus(ov);
   ov.querySelector('h1').focus();
+  let handled = false;
   ov.addEventListener('click', ev => {
     const a = ev.target.closest('[data-e]')?.dataset.e;
-    if (!a) return;
-    ov.remove();
+    if (!a || handled) return;
+    handled = true;
+    release(); ov.remove();
     if (a === 'title') { if (!bad) { G.s.pendingEnding = null; autosave(); } return onQuit(); }
     if (a === 'load') {
       const from = recoverFromEnding();
       if (!from) { toast("Couldn't find a save to go back to. Returning to the title screen; your manual saves are untouched.", 'bad'); return onQuit(); }
-      if (from === 'checkpoint') toast('The autosave was unreadable, so you went back to just before that choice.', 'warn');
+      
       G.s.pendingEnding = null; tab = 'here';
       // grace period: the ending that just played (and any linked crisis scenes) can't fire again for 2 in-game days
       for (const id of [e.scene, ...(D.scenes[e.scene]?.graceAlso || [])].filter(Boolean)) G.s.vars['_grace.' + id] = G.s.day + 2;
@@ -189,7 +198,7 @@ function viewHere() {
       const c = s.chars[id], ch = D.chars[id];
       const label = c.met ? ch.short : '???';
       const t = c.met ? L.tierOf(c.aff).name : 'Stranger';
-      const pend = s.queue.some(q => q.char === id) ? '<span class="dot">!</span>' : '';
+      const pend = hasQueued(id) ? '<span class="dot">!</span>' : '';
       return `<button class="person" data-act="approach" data-id="${id}" style="--c:${ch.color}">${pend}${portraitHTML(id, 'neutral', 'thumb')}<span class="pname">${esc(label)}</span><span class="ptier">${c.status === 'dating' ? '💗 ' : ''}${esc(t)}</span></button>`;
     }).join('')}</div></section>`;
   }
@@ -325,7 +334,7 @@ function relSummary() {
   if (!ps.length) return '<p class="muted">Single. For now.</p>';
   const names = ps.map(p => D.chars[p].short).join(', ');
   const secrets = R.secretPairs();
-  const mode = { exclusive: 'Exclusive 💍', dating: 'Dating', open: 'Polyamorous, everyone knows 💞', secret: 'Seeing multiple people, secretly ⚠️', undisclosed: "Open, but someone hasn't been told yet ⚠️" }[R.agreement()];
+  const mode = { exclusive: 'Exclusive 💍', dating: 'Dating', open: 'Polyamorous, everyone knows 💞', secret: 'Seeing multiple people, secretly ⚠️', undisclosed: "Open, but someone hasn't been told yet ⚠️", known: "Someone knows, but hasn't agreed ⚠️" }[R.agreement()];
   return `<p><b>${esc(mode)}</b>: ${esc(names)}</p>${secrets.length ? `<p class="warn tiny">${[...new Set(secrets.map(x => x[0]))].map(p => D.chars[p].short).join(', ')} ${secrets.length > 1 ? "don't" : "doesn't"} know everything. Secrets come out eventually.</p>` : ''}`;
 }
 
@@ -432,9 +441,14 @@ function exportSave() {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   toast('Backup exported. Keep it somewhere safe (Files, iCloud, email).', 'good');
 }
-/** Basic shape check so a random JSON file can't replace a save. */
-function validState(st) {
-  return st && typeof st.name === 'string' && Number.isFinite(st.day) && st.day >= 1 && typeof st.chars === 'object' && typeof st.stats === 'object' && D.loc[st.location];
+/** Validate and normalize a *copy* of an imported state. Returns { state } or { error }; never touches the game. */
+function checkImport(raw) {
+  try {
+    const st = migrate(JSON.parse(JSON.stringify(raw)));
+    if (!Number.isFinite(raw.day) && !(typeof raw.day === 'string' && Number.isFinite(Number(raw.day)))) throw new Error('This save has no valid day');
+    if (!D.loc[raw.location] && raw.location !== undefined) console.warn('Imported save: unknown location, reset to start');
+    return { state: st };
+  } catch (e) { return { error: e.message }; }
 }
 function importSave() {
   const inp = el('<input type="file" accept="application/json,.json" hidden>');
@@ -442,23 +456,21 @@ function importSave() {
   inp.onchange = async () => {
     const f = inp.files[0]; inp.remove();
     if (!f) return;
+    if (f.size > 2e6) return toast("That file is too big to be a PNW Hearts save.", 'bad');
     let parsed;
     try { parsed = JSON.parse(await f.text()); } catch { return toast("That file isn't a PNW Hearts backup.", 'bad'); }
-    const st = parsed?.state ?? parsed;
-    if (!validState(st)) return toast("That file isn't a valid PNW Hearts save.", 'bad');
+    const { state: st, error } = checkImport(parsed?.state ?? parsed);
+    if (error) return toast(`Couldn't import: ${error}`, 'bad');
     const slot = ['1', '2', '3'].find(x => !saveMeta(x)) || '3';
     const ok = await confirmSheet(`Import ${st.name}'s save (Day ${st.day}) into slot ${slot}${saveMeta(slot) ? ', replacing what is there' : ''}?`, 'Import');
     if (!ok) return;
-    const before = G.s;
-    G.s = st;
-    const saved = saveGame(slot);
-    G.s = before;
-    if (!saved) return toast("Couldn't write the save: browser storage is full or blocked.", 'bad');
+    if (!saveGame(slot, st)) return toast("Couldn't write the save: browser storage is full or blocked.", 'bad');
     toast(`Imported into slot ${slot}. Load it from the list above.`, 'good');
     render();
   };
   inp.click();
 }
+export const _test = { checkImport, recoverFromEnding: () => recoverFromEnding(), takeCheckpoint: () => takeCheckpoint() };
 
 // ---------- clicks ----------
 function onViewClick(e) {
@@ -485,13 +497,13 @@ function onViewClick(e) {
       if (!r.ok) return toast(r.why, 'warn');
       await playScene(pickScene('_generic', 'hired', { vars: r.vars }), { vars: r.vars, bg: D.job[id].location });
     }); break;
-    case 'quit': confirmSheet(`Quit your job at ${D.job[id].employer}? You'll lose your progress there.`, 'Quit').then(ok => { if (ok) { L.quitJob(id); after(); } }); break;
+    case 'quit': confirmSheet(`Quit your job at ${D.job[id].employer}? You'll lose your progress there.`, 'Quit').then(ok => { if (ok && !busy) { takeCheckpoint(); L.quitJob(id); after(); } }); break;
     case 'shop': openShop(); break;
     case 'approach': run(() => approach(id)); break;
     case 'profile': openProfile(id); break;
-    case 'equip': L.equipOutfit(id); after(); break;
-    case 'place': L.placeFurniture(id); after(); break;
-    case 'item': if (D.item[id].use) { L.useItem(id); after(); } else toast(D.item[id].desc); break;
+    case 'equip': takeCheckpoint(); L.equipOutfit(id); after(); break;
+    case 'place': takeCheckpoint(); L.placeFurniture(id); after(); break;
+    case 'item': if (D.item[id].use) { takeCheckpoint(); L.useItem(id); after(); } else toast(D.item[id].desc); break;
     case 'save': (saveMeta(id) ? confirmSheet(`Overwrite slot ${id}?`, 'Overwrite') : Promise.resolve(true)).then(ok => {
       if (!ok) return;
       if (saveGame(id)) toast(`Saved to slot ${id}.`, 'good');
@@ -531,7 +543,7 @@ function openShop() {
       if (!id) return;
       const r = L.buy(id);
       if (!r.ok) toast(r.why, 'warn');
-      showNotes(); saveGame('auto'); renderHud(); draw();
+      showNotes(); autosave(); renderHud(); draw();
     });
   };
   draw();
@@ -546,12 +558,11 @@ async function approach(id) {
     await playScene(pickScene(id, 'intro', { char: id }), { char: id });
     return; // they introduce themselves; tap again to interact
   }
-  const qi = s.queue.findIndex(q => q.char === id);
-  if (qi >= 0) {
-    const q = s.queue.splice(qi, 1)[0];
+  const q = takeQueued(id); // stale items (a confrontation about someone you've since left) are dropped here
+  if (q) {
     const ctx = { char: id, vars: q.vars || {} };
-    await playScene(resolveScene(q.scene, id, ctx), ctx);
-    return;
+    const sc = resolveScene(q.scene, id, ctx);
+    if (sc) { await playScene(sc, ctx); return; }
   }
   const ev = pickScene(id, 'event', { char: id });
   if (ev) { R.markInteract(id); await playScene(ev, { char: id }); return; }
@@ -616,9 +627,10 @@ function openDatePicker(id) {
     run(async () => {
       const r = R.doDate(id, v);
       if (!r.ok) return toast(r.why, 'warn');
-      const ctx = { char: id, venue: v, result: r.result, vars: { venue: v }, night: r.night, slot: r.slot };
-      await playScene(pickScene(id, 'date', ctx), ctx);
-      R.witness(id, r.present); // only people who were actually there when the date happened
+      // the clock hasn't moved yet: the scene, its conditions, lighting and any witnesses all see the date's real time
+      const ctx = { char: id, venue: v, result: r.result, vars: { venue: v } };
+      try { await playScene(pickScene(id, 'date', ctx), ctx); R.witness(id, r.present); }
+      finally { R.finishDate(); }
     });
   });
 }
