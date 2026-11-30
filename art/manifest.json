@@ -93,7 +93,8 @@
       "art/characters/rox/smirk.png",
       "art/characters/rox/threatening.png",
       "art/characters/rox/wounded.png",
-      "art/characters/rox/heist.png"
+      "art/characters/rox/heist.png",
+      "art/characters/rox/vulnerable.png"
     ],
     "wren": [
       "art/characters/wren/neutral.png",
@@ -215,6 +216,11 @@
       "art/npcs/crane/neutral.png",
       "art/npcs/crane/smile.png",
       "art/npcs/crane/threatening.png"
+    ],
+    "marco": [
+      "art/npcs/marco/neutral.png",
+      "art/npcs/marco/smile.png",
+      "art/npcs/marco/cold.png"
     ],
     "tate": [
       "art/npcs/tate/neutral.png",
@@ -401,6 +407,15 @@
     "art/cg/viv_end_takeover.jpg",
     "art/cg/viv_end_networth.jpg",
     "art/cg/viv_end_maincourse.jpg",
-    "art/cg/viv_end_ice.jpg"
+    "art/cg/viv_end_ice.jpg",
+    "art/cg/rox_caught.jpg",
+    "art/cg/rox_grave.jpg",
+    "art/cg/rox_first_kiss.jpg",
+    "art/cg/rox_bigjob.jpg",
+    "art/cg/rox_testimony.jpg",
+    "art/cg/rox_end_time.jpg",
+    "art/cg/rox_end_clean.jpg",
+    "art/cg/rox_end_roadtrip.jpg",
+    "art/cg/rox_end_crew.jpg"
   ]
 }

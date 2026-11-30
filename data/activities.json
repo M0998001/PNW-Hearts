@@ -556,5 +556,90 @@
         "confidence": 1
       }
     }
+  },
+  {
+    "id": "night_job",
+    "name": "Night job with Rox",
+    "desc": "Black hoodie, gloves, a slim jim, and a car that isn't hers. Every envelope chips at the debt. Every job turns up the heat.",
+    "time": 1,
+    "energy": 25,
+    "slots": [
+      3
+    ],
+    "showIf": {
+      "flag": "rox.crew",
+      "notFlag": [
+        "rox.free",
+        "rox.crane_down",
+        "rox.busted",
+        "rox.owned"
+      ]
+    },
+    "req": {
+      "flag": "rox.crew",
+      "notFlag": [
+        "rox.free",
+        "rox.crane_down",
+        "rox.busted",
+        "rox.owned"
+      ]
+    },
+    "fx": {
+      "aff": {
+        "rox": 2
+      },
+      "add": {
+        "rox.debt": -5,
+        "rox.heat": 9,
+        "rox.trust": 1
+      },
+      "money": 120,
+      "stat": {
+        "fitness": 1,
+        "confidence": 1
+      }
+    }
+  },
+  {
+    "id": "honest_work",
+    "name": "Shift at Delgado's",
+    "desc": "Oil changes, brake pads, and Manny's old files in the back office. Boring. Boring keeps you out of a cell.",
+    "time": 1,
+    "energy": 20,
+    "slots": [
+      0,
+      1
+    ],
+    "showIf": {
+      "flag": "rox.ultimatum",
+      "notFlag": [
+        "rox.busted",
+        "rox.deadline_done",
+        "rox.crane_down"
+      ]
+    },
+    "req": {
+      "flag": "rox.ultimatum",
+      "notFlag": [
+        "rox.busted",
+        "rox.deadline_done",
+        "rox.crane_down"
+      ]
+    },
+    "fx": {
+      "aff": {
+        "rox": 1
+      },
+      "add": {
+        "rox.heat": -5,
+        "rox.debt": -1,
+        "rox.case": 3,
+        "rox.trust": 1
+      },
+      "money": 40,
+      "stat": {
+        "fitness": 1
+      }
+    }
   }
 ]

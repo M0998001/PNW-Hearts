@@ -1,69 +1,392 @@
 {
   "character": "rox",
-  "about": "Rox Delgado — Criminal. Starter scenes only; full route to be written. Override confront: lying to Rox is extra costly.",
+  "about": "Rox Delgado: everyday conversations (intro, talk at every tier and story stage, flirting, gifts). Counters: rox.trust ('Trust', starts 10) is whether she believes you're not going to lie to her, use her, or sell her out; honesty and showing up raise it, lies cost double. rox.debt, rox.heat and rox.case belong to the Crane arc (see rox_story).",
   "scenes": [
-    { "id": "rox_intro", "pool": "intro", "script": [
-      { "say": "The garage door at Delgado's is half-open. Legs in steel-toe boots stick out from under a lifted pickup. Classic rock crackles from a radio.", "who": "narr" },
-      { "say": "If you're selling something, I'm not buying. If you're a cop, I'm not talking. If you're lost, the beach is that way.", "pose": "neutral" },
+    {"id": "rox_intro", "pool": "intro", "script": [
+      {"say": "The garage door at Delgado's is half-open. Legs in steel-toe boots stick out from under a lifted pickup. Classic rock crackles from a radio.", "who": "narr", "fx": {"set": {"rox.trust": 10}}},
+      {"say": "If you're selling something, I'm not buying. If you're a cop, I'm not talking. If you're lost, the beach is that way.", "pose": "neutral"},
       { "choice": [
-        { "text": "None of the above. Just saying hi.", "fx": { "aff": 1 }, "go": "hi" },
-        { "text": "My car's making a weird noise.", "fx": { "aff": 2 }, "go": "car" },
-        { "text": "[Fitness] Hand her the wrench she's reaching for.", "req": { "stat": { "fitness": 10 } }, "fx": { "aff": 4 }, "go": "wrench" }
-      ]},
-      { "label": "hi" },
-      { "say": "She rolls out on a creeper and squints at you. There's a scar through her eyebrow.", "who": "narr" },
-      { "say": "'Just saying hi.' Huh. Nobody just says hi at the harbor.", "pose": "smirk" },
-      { "go": "end" },
-      { "label": "car" },
-      { "say": "Everybody's car makes a weird noise. Describe it.", "pose": "thinking" },
-      { "say": "You do your best impression. It's bad. She laughs, a short surprised bark.", "who": "narr" },
-      { "say": "That's your serpentine belt, genius. Bring it by. I'll only overcharge you a little.", "pose": "laugh" },
-      { "go": "end" },
-      { "label": "wrench" },
-      { "say": "You spot the 9/16 just out of her reach and slap it into her palm. She pauses, then rolls out.", "who": "narr" },
-      { "say": "...Okay. You're useful. That's rare.", "pose": "smirk" },
-      { "label": "end" },
-      { "say": "Rox. Delgado, like the sign. You're the new guy in Walt's building. Across from my cousin.", "pose": "neutral" },
-      { "say": "She leans in close, smelling like motor oil and cigarettes.", "who": "narr" },
-      { "say": "Hannah's sweet. Too sweet. Anybody messes with her, they deal with me. We clear?", "pose": "threatening" }
+        {"text": "None of the above. Just saying hi.", "fx": {"aff": 1}, "go": "hi"},
+        {"text": "My car's making a weird noise.", "fx": {"aff": 2}, "go": "car"},
+        {"text": "[Fitness] Hand her the wrench she's reaching for.", "req": {"stat": {"fitness": 10}}, "fx": {"aff": 4, "add": {"rox.trust": 2}}, "go": "wrench"}
+      ] },
+      {"label": "hi"},
+      {"say": "She rolls out on a creeper and squints at you. There's a scar through her eyebrow.", "who": "narr"},
+      {"say": "'Just saying hi.' Huh. Nobody just says hi at the harbor.", "pose": "smirk"},
+      {"go": "end"},
+      {"label": "car"},
+      {"say": "Everybody's car makes a weird noise. Describe it.", "pose": "thinking"},
+      {"say": "You do your best impression. It's bad. She laughs, a short surprised bark.", "who": "narr"},
+      {"say": "That's your serpentine belt, genius. Bring it by. I'll only overcharge you a little.", "pose": "laugh", "fx": {"flag": "rox.belt"}},
+      {"go": "end"},
+      {"label": "wrench"},
+      {"say": "You spot the 9/16 just out of her reach and slap it into her palm. She pauses, then rolls out.", "who": "narr"},
+      {"say": "...Okay. You're useful. That's rare.", "pose": "smirk"},
+      {"label": "end"},
+      {"say": "Rox. Delgado, like the sign. You're the new guy in Walt's building. Across from my cousin.", "pose": "neutral"},
+      {"say": "She leans in close, smelling like motor oil and cigarettes.", "who": "narr"},
+      {"say": "Hannah's sweet. Too sweet. Anybody messes with her, they deal with me. We clear?", "pose": "threatening"}
     ]},
 
-    { "id": "rox_talk_rich", "pool": "talk", "when": { "tierMax": "friend" }, "script": [
-      { "say": "See that Range Rover? Ashcroft's people. They drive down here once a week to look at the harbor like it's a menu.", "pose": "angry" },
+    {"id": "rox_talk_rich", "pool": "talk", "when": {"tierMax": "friend"}, "script": [
+      {"say": "See that Range Rover? Ashcroft's people. They drive down here once a week to look at the harbor like it's a menu.", "pose": "angry"},
       { "choice": [
-        { "text": "What do they want with the harbor?", "fx": { "aff": 2 } },
-        { "text": "Nice car, though.", "fx": { "aff": -1 } }
-      ]},
-      { "say": "Everything. They want everything. And they usually get it.", "pose": "neutral" }
+        {"text": "What do they want with the harbor?", "fx": {"aff": 2}},
+        {"text": "Nice car, though.", "fx": {"aff": -1}}
+      ] },
+      {"say": "Everything. They want everything. And they usually get it.", "pose": "neutral"}
     ]},
 
-    { "id": "rox_confront", "pool": "confront", "priority": 1, "script": [
-      { "say": "You're leaning on my car. Get off it. Then explain {other} to me.", "pose": "threatening" },
-      { "say": "And do not lie to me. I'll know. I always know.", "pose": "angry" },
+    {"id": "rox_talk_cat", "pool": "talk", "when": {"tierMax": "acquaintance"}, "script": [
+      {"say": "A one-eyed orange cat is asleep on the warm hood of a Buick.", "who": "narr"},
+      {"say": "That's Carburetor. He's not mine. He just lives here, eats my food, and judges me. So, yeah. He's mine.", "pose": "neutral"},
       { "choice": [
-        { "text": "I'm sorry. I'll end it with {other}.", "fx": { "breakup": "$other", "aff": 2, "jealousy": -30 }, "go": "ended" },
-        { "text": "I should've told you. I care about you both. Could you live with that?", "go": "ask" },
-        { "text": "It's not what you think.", "go": "lie" }
-      ]},
-      { "label": "ended" },
-      { "say": "...Okay. Took you long enough.", "pose": "sad" },
-      { "end": true },
-      { "label": "ask" },
-      { "check": { "poly": true, "penalty": 5 }, "pass": "yes", "fail": "no" },
-      { "label": "yes" },
-      { "say": "...I don't do rules. Guess that includes this one. But you EVER hide something from me again, we're done.", "pose": "neutral", "fx": { "jealousy": -25 } },
-      { "end": true },
-      { "label": "no" },
-      { "say": "No. You don't get to have it both ways. Choose.", "pose": "angry" },
+        {"text": "Scratch Carburetor behind the ears.", "fx": {"aff": 2}, "go": "pet"},
+        {"text": "\"You named a cat Carburetor?\"", "fx": {"aff": 1}, "go": "name"}
+      ] },
+      {"label": "pet"},
+      {"say": "He bites you. Then he purrs. Rox watches this with something like respect.", "who": "narr"},
+      {"say": "He bit me for a year before he purred. You're ahead of schedule.", "pose": "smirk"},
+      {"end": true},
+      {"label": "name"},
+      {"say": "He showed up inside one. Engine bay of a '91 Civic. Screaming. So yeah, Carburetor.", "pose": "laugh"}
+    ]},
+
+    {"id": "rox_talk_belt", "pool": "talk", "once": true, "when": {"flag": "rox.belt", "tierMin": "acquaintance"}, "script": [
+      {"say": "Pull your car in. I'm doing that belt before it snaps on 101 and you end up in a ditch with the elk.", "pose": "neutral"},
+      {"say": "She doesn't just do it. She makes you do it, standing over your shoulder.", "who": "narr"},
       { "choice": [
-        { "text": "You.", "fx": { "breakup": "$other" }, "go": "ended" },
-        { "text": "I can't.", "go": "split" }
-      ]},
-      { "label": "lie" },
-      { "say": "She stares at you for a long, cold second.", "who": "narr" },
-      { "say": "I did eighteen months with liars. You're not even a good one.", "pose": "threatening", "fx": { "aff": -15 } },
-      { "label": "split" },
-      { "say": "Get out of my garage.", "pose": "angry", "fx": { "breakup": "$char" } }
+        {"text": "[Fitness] Crank the tensioner yourself.", "req": {"stat": {"fitness": 20}}, "fx": {"aff": 3, "add": {"rox.trust": 2}}, "go": "good"},
+        {"text": "Ask her to show you again. Slower.", "fx": {"aff": 2, "add": {"rox.trust": 1}}, "go": "slow"}
+      ] },
+      {"label": "good"},
+      {"say": "Huh. Not bad. My dad would've said 'not bad, mijo,' and then redone it anyway.", "pose": "happy"},
+      {"say": "No charge. Don't tell anyone. I have a reputation.", "pose": "smirk"},
+      {"end": true},
+      {"label": "slow"},
+      {"say": "She shows you again. Slower. She doesn't make fun of you once, which feels like a big deal.", "who": "narr"},
+      {"say": "Everybody's bad at stuff till they're not. That's the whole secret. Thirty bucks.", "pose": "neutral", "fx": {"money": -30}}
+    ]},
+
+    {"id": "rox_talk_hannah_vet", "pool": "talk", "when": [{"tierMax": "friend"}, {"char": "hannah", "met": true}], "script": [
+      {"say": "You've been talking to my cousin.", "pose": "threatening"},
+      {"say": "It's not a question. I know. Walt told me. Walt tells me everything for a free oil change.", "pose": "smirk"},
+      { "choice": [
+        {"text": "\"She's great. I'd never hurt her.\"", "fx": {"aff": 2, "add": {"rox.trust": 1}}, "go": "never"},
+        {"text": "\"Are you going to follow me around forever?\"", "fx": {"aff": 1}, "go": "follow"}
+      ] },
+      {"label": "never"},
+      {"say": "Everybody says never. I'll believe it in a year.", "pose": "neutral"},
+      {"end": true},
+      {"label": "follow"},
+      {"say": "Not forever. Just until you die. Of natural causes. Hopefully.", "pose": "smirk"}
+    ]},
+
+    {"id": "rox_talk_smoke", "pool": "talk", "when": {"tierMax": "friend"}, "script": [
+      {"say": "Rox lights a cigarette off the stub of the last one.", "who": "narr"},
+      { "choice": [
+        {"text": "\"Those'll kill you.\"", "fx": {"aff": -1}, "go": "kill"},
+        {"text": "Stand downwind and say nothing.", "fx": {"aff": 1}, "go": "quiet"}
+      ] },
+      {"label": "kill"},
+      {"say": "Get in line. It's a long line. The cigarettes are near the back.", "pose": "smirk"},
+      {"end": true},
+      {"label": "quiet"},
+      {"say": "...Hannah makes that face too. The 'I'm not saying anything' face. I'm quitting. Next month. Every month, next month.", "pose": "embarrassed"}
+    ]},
+
+    {"id": "rox_talk_tate", "pool": "talk", "when": {"tierMin": "acquaintance", "tierMax": "close"}, "script": [
+      {"say": "A sheriff's cruiser rolls past the garage, very slowly. The driver lowers her mirrored aviators and toasts Rox with a gas-station coffee.", "who": "narr"},
+      {"say": "Rox gives her the finger without looking up from the engine.", "who": "narr"},
+      {"say": "Tate. She drives by twice a day. Has for three years. She thinks if she stares at me long enough I'll confess to something.", "pose": "angry"},
+      {"say": "I'd confess to being bored. That's about it.", "pose": "smirk"}
+    ]},
+
+    {"id": "rox_talk_tattoo", "pool": "talk", "when": {"tierMin": "acquaintance"}, "script": [
+      {"say": "You're looking at the tattoo. Koi fish swim upstream. Go up the waterfall, turn into a dragon. My dad's idea. He had one on his shoulder.", "pose": "neutral"},
+      {"say": "The roses are for my mom. She left when I was six. They're not nice roses. Look. Thorns.", "pose": "smirk"},
+      {"say": "...I don't usually tell people that. You've got a face that makes me say stuff. Cut it out.", "pose": "embarrassed", "fx": {"add": {"rox.trust": 1}}}
+    ]},
+
+    {"id": "rox_talk_hands", "pool": "talk", "when": {"tierMin": "friend"}, "script": [
+      {"say": "Rox's knuckles are scraped raw. She notices you noticing and puts her hands in her pockets.", "who": "narr"},
+      { "choice": [
+        {"text": "\"Rough night?\"", "fx": {"aff": 1}, "go": "night"},
+        {"text": "Get the first aid kit off the wall and hold out your hand for hers.", "fx": {"aff": 3, "add": {"rox.trust": 3}}, "go": "kit"}
+      ] },
+      {"label": "night"},
+      {"say": "Stuck bolt. Very angry bolt. Won the fight.", "pose": "smirk"},
+      {"say": "It's not a bolt. You both know it's not a bolt.", "who": "narr"},
+      {"end": true},
+      {"label": "kit"},
+      {"say": "She stares at your outstretched hand for a long time. Then she gives you hers.", "who": "narr"},
+      {"say": "You clean the cuts. She doesn't flinch once. She also doesn't look at you once, which is somehow more intense.", "who": "narr"},
+      {"say": "...Thanks. Nobody's done that since my dad.", "pose": "blush"}
+    ]},
+
+    {"id": "rox_talk_county", "pool": "talk", "once": true, "when": {"tierMin": "friend"}, "script": [
+      {"say": "So you heard. County. Eighteen months. People like to tell that one.", "pose": "neutral"},
+      {"say": "Grand theft auto. I was nineteen. I did it, I did the time, I came out. End of story.", "pose": "angry"},
+      { "choice": [
+        {"text": "\"Okay.\" And leave it there.", "fx": {"aff": 3, "add": {"rox.trust": 3}}, "go": "okay"},
+        {"text": "\"Did you, though? Do it?\"", "fx": {"aff": 1, "add": {"rox.trust": -1}}, "go": "did"}
+      ] },
+      {"label": "okay"},
+      {"say": "She looks at you sideways, waiting for the next question. It doesn't come.", "who": "narr"},
+      {"say": "...Huh. You're the first one who didn't push.", "pose": "thinking"},
+      {"end": true},
+      {"label": "did"},
+      {"say": "I said end of story, didn't I?", "pose": "threatening"},
+      {"say": "She goes back under the car and doesn't come out for twenty minutes.", "who": "narr"}
+    ]},
+
+    {"id": "rox_talk_bree", "pool": "talk", "once": true, "when": [{"tierMin": "friend"}, {"char": "bree", "met": true}], "script": [
+      {"say": "When I got out of county nobody in this town would look at me. Except Bree.", "pose": "neutral"},
+      {"say": "Every week, she'd show up at the garage with a smoothie. Didn't ask where I'd been. Didn't ask anything. Just 'Hi Rox! It's mango today!' For a year.", "pose": "thinking"},
+      {"say": "Tell anyone I said this and I'll deny it, but I'd walk into the sea for that girl.", "pose": "embarrassed", "fx": {"add": {"rox.trust": 1}}}
+    ]},
+
+    {"id": "rox_talk_porsche", "pool": "talk", "when": [{"tierMin": "friend", "notFlag": "vivienne.porsche_resolved"}, {"char": "vivienne", "met": true}], "script": [
+      {"say": "You know Ashcroft's princess? The one in the coat that costs more than my truck?", "pose": "smirk"},
+      {"say": "I took her Porsche. Two years ago. Out of the country club lot. She'd left it running with the keys in it while she yelled at a valet.", "pose": "laugh"},
+      {"say": "Best forty minutes of my life. Six-speed. Purred like Carburetor. Never regretted it once.", "pose": "flirty"},
+      {"say": "...Okay, maybe once. She looked at me at the Anchor last month like I'd stolen her dog. Weird feeling. Don't like it.", "pose": "embarrassed"}
+    ]},
+
+    {"id": "rox_talk_porsche_after", "pool": "talk", "once": true, "when": {"flag": "vivienne.porsche_resolved", "tierMin": "acquaintance"}, "script": [
+      {"say": "The princess came to my garage. In person. And apologized. For her father. Out loud.", "pose": "surprised"},
+      {"say": "And then told me she never fixed the dent in the Porsche out of spite. Which is exactly what I would've done.", "pose": "laugh"},
+      {"say": "I don't like her. I don't. I just don't hate her anymore. It's annoying.", "pose": "blush"}
+    ]},
+
+    {"id": "rox_talk_ivy", "pool": "talk", "when": {"flag": "ivy.hurt_rox", "notFlag": "ivy.mending", "tierMin": "acquaintance"}, "script": [
+      {"say": "Your florist called in a tip on me. Got me pulled in. Seven days in a cell for a sweet voice on a phone.", "pose": "angry"},
+      {"say": "I did time with girls like her. Smile like a greeting card, eyes like a shark. Stay away from her. I mean it.", "pose": "threatening"}
+    ]},
+
+    {"id": "rox_talk_dad_shop", "pool": "talk", "when": {"tierMin": "close"}, "script": [
+      {"say": "The sign over the garage says DELGADO & DAUGHTER, except someone painted over the '& DAUGHTER' years ago.", "who": "narr"},
+      {"say": "He painted that when I was eight. I painted over it when I went to county. Didn't feel like I'd earned it anymore.", "pose": "sad"},
+      { "choice": [
+        {"text": "\"You'll earn it back.\"", "fx": {"aff": 3, "add": {"rox.trust": 2}}},
+        {"text": "\"I think he'd say you never lost it.\"", "fx": {"aff": 3, "add": {"rox.trust": 3}}}
+      ] },
+      {"say": "...Shut up. Hand me the 10mm. And don't look at me for a minute.", "pose": "embarrassed"}
+    ]},
+
+    {"id": "rox_talk_drive", "pool": "talk", "when": {"tierMin": "close"}, "script": [
+      {"say": "Get in. Don't ask where.", "pose": "smirk"},
+      {"say": "She drives you out past the harbor onto the coast road at night, fast, windows down, the bay a black mirror on the right.", "who": "narr"},
+      { "choice": [
+        {"text": "\"Faster.\"", "fx": {"aff": 3}, "go": "fast"},
+        {"text": "Grip the handle and laugh anyway.", "fx": {"aff": 2, "add": {"rox.trust": 1}}, "go": "grip"}
+      ] },
+      {"label": "fast"},
+      {"say": "She grins like you just said the most romantic thing in the world, and floors it.", "who": "narr"},
+      {"end": true},
+      {"label": "grip"},
+      {"say": "She slows down. Just a little. She doesn't say anything about it, which is how you know she did it for you.", "who": "narr"}
+    ]},
+
+    {"id": "rox_talk_close_honest", "pool": "talk", "once": true, "when": {"tierMin": "close"}, "script": [
+      {"say": "Ask me something. Anything. Go.", "pose": "neutral"},
+      {"say": "You can lie to me about anything else. Where you were, what you did. Just don't lie to me about you. I spent too long with someone who did.", "pose": "thinking"},
+      { "choice": [
+        {"text": "\"Deal. You too?\"", "fx": {"aff": 3, "add": {"rox.trust": 4}}, "go": "deal"},
+        {"text": "\"Who lied to you?\"", "fx": {"aff": 2, "add": {"rox.trust": 1}}, "go": "who"}
+      ] },
+      {"label": "deal"},
+      {"say": "...Me too. Shake on it.", "pose": "neutral"},
+      {"say": "Her grip is like a vise. She holds on a second longer than a handshake needs.", "who": "narr"},
+      {"end": true},
+      {"label": "who"},
+      {"say": "Somebody who's not worth the breath. Ask me again when I like you more.", "pose": "angry"}
+    ]},
+
+    {"id": "rox_talk_crew", "pool": "talk", "priority": 1, "when": {"flag": "rox.crew", "notFlag": ["rox.free", "rox.crane_down", "rox.busted"]}, "script": [
+      {"if": {"var": {"rox.heat": 60}}, "go": "hot"},
+      {"say": "Rule one: gloves. Rule two: you don't talk to anybody but me. Rule three: if I say run, you don't ask which way. You run toward the truck.", "pose": "neutral"},
+      {"say": "Rule four, which is really rule one: if this goes bad, you never met me. Got it?", "pose": "threatening"},
+      {"end": true},
+      {"label": "hot"},
+      {"say": "Tate's cruiser was outside the garage three times yesterday. Three. We need to cool it. Like, actually cool it.", "pose": "angry"},
+      {"say": "Honest work for a few days. Oil changes. Brake pads. Boring. Boring keeps you out of a cell.", "pose": "thinking"}
+    ]},
+
+    {"id": "rox_talk_case", "pool": "talk", "priority": 1, "when": {"flag": "rox.case_open", "notFlag": ["rox.crane_down", "rox.busted"]}, "script": [
+      {"say": "I talked to Tate again. On purpose. In daylight. I feel like I need a shower.", "pose": "angry"},
+      {"if": {"var": {"rox.case": 70}}, "go": "high"},
+      {"if": {"var": {"rox.case": 35}}, "go": "mid"},
+      {"say": "She says what we've got is 'a story.' Need paper. Need people who'll say it out loud. Good luck finding anybody in this town who'll say Crane's name out loud.", "pose": "neutral"},
+      {"end": true},
+      {"label": "mid"},
+      {"say": "She's starting to sound almost happy. Which is creepy. Tate doesn't smile. She just drinks coffee harder.", "pose": "smirk"},
+      {"end": true},
+      {"label": "high"},
+      {"say": "Tate says we've got enough. Enough to actually put him away. I keep waiting for the catch. There's always a catch.", "pose": "thinking"}
+    ]},
+
+    {"id": "rox_talk_debt_alone", "pool": "talk", "priority": 1, "when": {"flag": "rox.ultimatum", "notFlag": ["rox.crew", "rox.case_open", "rox.free", "rox.crane_down", "rox.busted", "rox.owned"]}, "script": [
+      {"say": "Rox has a fresh bruise along her jaw. She's been working nights. Alone.", "who": "narr"},
+      {"say": "Don't. I know the math. I'm doing the math every night. It doesn't come out.", "pose": "wounded"},
+      { "choice": [
+        {"text": "\"Let me come with you.\"", "fx": {"aff": 2, "flag": "rox.crew", "add": {"rox.trust": 3}}, "go": "crew"},
+        {"text": "\"There's another way. Talk to Tate.\"", "if": {"var": {"rox.trust": 40}}, "fx": {"flag": "rox.ask_tate"}, "go": "tate"},
+        {"text": "\"Be careful.\"", "go": "careful"}
+      ] },
+      {"label": "crew"},
+      {"say": "...You're an idiot. Fine. Harbor, eleven o'clock. Wear black. Don't wear that.", "pose": "smirk"},
+      {"say": "You can now join Rox for night jobs at the harbor. Each one chips away at the debt, and every one turns up the heat.", "who": "narr"},
+      {"end": true},
+      {"label": "tate"},
+      {"say": "I'll think about it. That's all I'm saying. I'll think about it.", "pose": "thinking"},
+      {"end": true},
+      {"label": "careful"},
+      {"say": "Careful's for people with options.", "pose": "neutral"}
+    ]},
+
+    {"id": "rox_talk_owned", "pool": "talk", "priority": 2, "when": {"flag": "rox.owned", "notFlag": ["rox.busted", "rox.crane_down"]}, "script": [
+      {"say": "The sign over the garage says SC HOLDINGS now. Rox is still the one under the cars. Crane lets her rent her own father's tools back by the hour.", "who": "narr"},
+      {"say": "I work for him now. Days, nights, whenever he calls. That's what you get when you can't pay. You get owned.", "pose": "sad"}
+    ]},
+
+    {"id": "rox_talk_d_rules", "pool": "talk", "once": true, "when": {"status": "dating"}, "script": [
+      {"say": "So we're a thing. Okay. Rules. I don't do cute nicknames. I don't do anniversaries. I don't do matching anything.", "pose": "neutral"},
+      {"say": "I will fix your car for free forever, beat up anyone who looks at you wrong, and probably never say anything nice out loud. That's the deal.", "pose": "smirk"},
+      {"say": "...I'll say it sometimes. When it's dark. Don't push it.", "pose": "blush", "fx": {"add": {"rox.trust": 2}}}
+    ]},
+
+    {"id": "rox_talk_d_jacket", "pool": "talk", "when": {"status": "dating"}, "script": [
+      {"say": "It's cold. Rox takes off her leather jacket and drops it on your shoulders without breaking stride.", "who": "narr"},
+      {"say": "Don't make it a thing. It's a jacket. It's a practical jacket transaction.", "pose": "embarrassed"},
+      {"say": "It smells like motor oil and cigarettes and her. She lets you keep it for a week.", "who": "narr"}
+    ]},
+
+    {"id": "rox_talk_d_garage", "pool": "talk", "when": {"status": "dating"}, "script": [
+      {"say": "You find her asleep in the garage, slumped in the old office chair, a wrench still in her hand and Carburetor on her chest.", "who": "narr"},
+      { "choice": [
+        {"text": "Put a blanket over both of them.", "fx": {"aff": 2, "add": {"rox.trust": 2}}, "go": "blanket"},
+        {"text": "Kiss her forehead.", "fx": {"aff": 3}, "go": "kiss"}
+      ] },
+      {"label": "blanket"},
+      {"say": "When you're halfway out the door she mumbles, without opening her eyes: 'I saw that. You're soft.' Then she pulls the blanket up to her chin.", "who": "narr"},
+      {"end": true},
+      {"label": "kiss"},
+      {"say": "She doesn't wake up. But she smiles. You didn't know she did that in her sleep.", "who": "narr"}
+    ]},
+
+    {"id": "rox_talk_d_hannah", "pool": "talk", "when": {"status": "dating", "dating": "hannah"}, "script": [
+      {"say": "So you're with me. And you're with my cousin. Who I have protected from every jerk in this zip code since she was four.", "pose": "threatening"},
+      {"say": "She says she's happy. She says it a lot. She means it. I checked.", "pose": "neutral"},
+      {"say": "If she ever stops meaning it, I don't care what we are. They will never find the body. Love you. Bye.", "pose": "smirk"}
+    ]},
+
+    {"id": "rox_talk_d_marco", "pool": "talk", "once": true, "when": {"status": "dating", "tierMin": "devoted"}, "script": [
+      {"say": "Rox is sitting on the tailgate of her truck, smoking, staring at the water.", "who": "narr"},
+      {"say": "You asked once who lied to me. His name's Marco. We were together at nineteen. He was the one driving that car. Not me.", "pose": "sad"},
+      {"say": "Cops pulled us over. He looked at me and said, 'Babe, I've got a record. You don't. They'll go easy.' So I said I was driving.", "pose": "thinking"},
+      {"say": "Eighteen months. He visited twice. Now he works for Crane. Drives the Lincoln. Waves at me at the harbor like we're old friends.", "pose": "angry"},
+      {"say": "I've never told anybody that. Not Hannah. Not my dad, before he died. You're the first.", "pose": "vulnerable", "fx": {"add": {"rox.trust": 5}, "flag": "rox.marco_told"}}
+    ]},
+
+    {"id": "rox_talk_d_say_it", "pool": "talk", "once": true, "when": {"status": "dating", "tierMin": "soulmate", "slot": ["Evening", "Night"]}, "script": [
+      {"say": "It's dark. You're both on the hood of her truck at the end of the jetty. The foghorn goes every thirty seconds.", "who": "narr"},
+      {"say": "It's dark. So I'm saying it. Once. Pay attention.", "pose": "embarrassed"},
+      {"say": "I love you. Okay. Done. That's it. That's the whole thing. Don't look at me.", "pose": "blush"},
+      { "choice": [
+        {"text": "\"I love you too.\"", "fx": {"aff": 4, "add": {"rox.trust": 3}}},
+        {"text": "Look at her anyway.", "fx": {"aff": 4, "add": {"rox.trust": 3}}}
+      ] },
+      {"say": "Ugh. You're the worst. Come here.", "pose": "happy"}
+    ]},
+
+    {"id": "rox_talk_after_free", "pool": "talk", "priority": 1, "when": {"flag": "rox.free", "notFlag": "rox.crane_down"}, "script": [
+      {"say": "Paid. All of it. I keep checking my phone waiting for Crane to text and say there's interest on the interest.", "pose": "thinking"},
+      {"say": "He hasn't. It's quiet. I hate quiet. I'm learning to like it.", "pose": "happy"}
+    ]},
+
+    {"id": "rox_talk_after_crane", "pool": "talk", "priority": 1, "when": {"flag": "rox.crane_down"}, "script": [
+      {"say": "Crane's in county. The same block I was in. I hope he gets my old bunk. The one with the spring that stabs you.", "pose": "smirk"},
+      {"say": "Tate came by with coffee. For me. Normal coffee, not gas-station. I think that's how she apologizes.", "pose": "laugh"},
+      {"say": "The garage is mine. Free and clear. Dad's name's still on the deed. Mine's under it.", "pose": "happy"}
+    ]},
+
+    {"id": "rox_flirt_ok_1", "pool": "flirt_success", "script": [
+      {"say": "She grabs your collar and pulls you in until you're nose to nose.", "who": "narr"},
+      {"say": "Was that supposed to work? ...It did. Don't let it go to your head.", "pose": "flirty"}
+    ]},
+
+    {"id": "rox_flirt_ok_2", "pool": "flirt_success", "script": [
+      {"say": "Okay, smooth talker. You buy the next round. And the one after that.", "pose": "smirk"},
+      {"say": "She's turning red. She'll fight you if you mention it.", "who": "narr"}
+    ]},
+
+    {"id": "rox_flirt_ok_3", "pool": "flirt_success", "when": {"status": "dating"}, "script": [
+      {"say": "Keep talking like that and I'm closing the shop early.", "pose": "flirty"},
+      {"say": "She pulls the garage door halfway down without breaking eye contact.", "who": "narr"}
+    ]},
+
+    {"id": "rox_flirt_fail_1", "pool": "flirt_fail", "script": [
+      {"say": "Did you practice that in a mirror? You should get a new mirror.", "pose": "smirk"}
+    ]},
+
+    {"id": "rox_flirt_fail_2", "pool": "flirt_fail", "script": [
+      {"say": "She laughs. Not in a good way. In a 'Carburetor just fell off the workbench' way.", "who": "narr"}
+    ]},
+
+    {"id": "rox_flirt_fail_3", "pool": "flirt_fail", "when": {"outfitTag": "formal"}, "script": [
+      {"say": "You look like a guy who's here to repossess my truck. Try again in jeans.", "pose": "neutral"}
+    ]},
+
+    {"id": "rox_gift_lockpicks", "pool": "gift_love", "priority": 1, "when": {"giftItem": "lockpick_set"}, "script": [
+      {"say": "Oh, these are nice. Sparrows. Tension wrenches and everything.", "pose": "happy"},
+      {"say": "For locksmithing purposes. Obviously. Legal hobby locksmithing.", "pose": "smirk"}
+    ]},
+
+    {"id": "rox_gift_beer", "pool": "gift_love", "priority": 1, "when": {"giftItem": "craft_beer"}, "script": [
+      {"say": "Pelican IPA. From Pacific City. You've been paying attention.", "pose": "happy"},
+      {"say": "She cracks one on the edge of the workbench and hands it to you first.", "who": "narr"}
+    ]},
+
+    {"id": "rox_gift_love", "pool": "gift_love", "script": [
+      {"say": "Huh. Okay. That's actually good. You can stay a little longer.", "pose": "happy"}
+    ]},
+
+    {"id": "rox_gift_like", "pool": "gift_like", "script": [
+      {"say": "Thanks. I'll use it. Probably.", "pose": "neutral"}
+    ]},
+
+    {"id": "rox_gift_dog_treats", "pool": "gift_like", "priority": 1, "when": {"giftItem": "dog_treats"}, "script": [
+      {"say": "Carburetor's a cat, genius. ...He's going to eat these anyway. He eats everything. He ate a fuse once.", "pose": "laugh"}
+    ]},
+
+    {"id": "rox_gift_neutral", "pool": "gift_neutral", "script": [
+      {"say": "Uh. Thanks? Put it on the bench.", "pose": "neutral"}
+    ]},
+
+    {"id": "rox_gift_dislike", "pool": "gift_dislike", "script": [
+      {"say": "What am I supposed to do with this? Seriously. Tell me. I'll wait.", "pose": "embarrassed"}
+    ]},
+
+    {"id": "rox_gift_roses_late", "pool": "gift_hate", "priority": 2, "once": true, "when": [{"giftItem": "roses", "tierMin": "close"}, {"var": {"rox.roses": 2}}], "script": [
+      {"say": "Roses. Again. You keep doing this.", "pose": "neutral"},
+      {"say": "She holds them for a long time without saying anything. Then she puts them in a coffee can full of water on the workbench, next to the others you've brought. She kept them all.", "who": "narr"},
+      {"say": "...Nobody's ever bought me flowers. My whole life. Not once. Not even when I got out. You keep doing it like it's normal.", "pose": "vulnerable"},
+      {"say": "Don't stop. That's all. Don't stop.", "pose": "blush", "fx": {"aff": 8, "add": {"rox.trust": 4}}}
+    ]},
+
+    {"id": "rox_gift_roses", "pool": "gift_hate", "priority": 1, "when": {"giftItem": "roses"}, "script": [
+      {"say": "Roses? For me? What am I, a prom?", "pose": "embarrassed"},
+      {"say": "She tosses them on the workbench with a scoff. When you come back the next day, they're in a coffee can full of water.", "who": "narr", "fx": {"add": {"rox.roses": 1}}}
+    ]},
+
+    {"id": "rox_gift_luxury", "pool": "gift_hate", "priority": 1, "when": {"giftItem": ["designer_bag", "perfume", "silk_scarf"]}, "script": [
+      {"say": "Is this a joke? This costs more than my compressor. Take it back and buy something real.", "pose": "angry"},
+      {"say": "Or give it to the princess up on the hill. She'll love it.", "pose": "smirk"}
+    ]},
+
+    {"id": "rox_gift_hate", "pool": "gift_hate", "script": [
+      {"say": "No. Just... no. Who did you think I was?", "pose": "angry"}
     ]}
   ]
 }

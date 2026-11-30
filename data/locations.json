@@ -260,7 +260,9 @@
     ],
     "public": true,
     "activities": [
-      "dock_fishing"
+      "dock_fishing",
+      "honest_work",
+      "night_job"
     ]
   },
   {
