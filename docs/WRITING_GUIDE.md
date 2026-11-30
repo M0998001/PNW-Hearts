@@ -23,6 +23,9 @@ Run `node tools/check.mjs` after writing; it catches typos in poses, labels, ite
 | `weight` | Relative chance among equally eligible scenes (default 1) |
 | `fx` | Effect applied when the scene starts |
 | `script` | The steps |
+| `repeat` | `true`: an `auto` scene may play again every time its `when` becomes true |
+| `remote` | `true`: the scene can play while its character is away (a phone call, a letter). Otherwise scenes owned by an away character wait until they're back. |
+| `graceAlso` | List of ending ids that the grace period after this scene's bad ending also blocks |
 
 Among eligible scenes the game prefers **unseen** ones, so write lots of `talk` scenes per tier and players will cycle through all of them before any repeats.
 
@@ -80,6 +83,10 @@ Anything a character file doesn't provide falls back to `_generic.json`. The goa
 { "end": true }
 ```
 
+A step can mix a visual directive (`show`, `bg`, `cg`) with `say` or `fx`: the visual change happens first, then the line. Never put `show`/`bg`/`cg` in the same step as a `choice` or `check` (the checker rejects it); give the visual its own step.
+
+If every option in a choice is hidden or locked, the game adds a **Continue** option so the player can never get stuck. The checker warns about choices where every option is conditional; always include one option without `if`/`req`.
+
 Labels can be any name, including `"end"`: if a label exists, `go` jumps to it. `"go": "end"` only finishes the scene when there's no label called `end`.
 
 A choice without `go` continues to the step after the choice block. Remember to `{"end": true}` (or `go`) before the next label, or the scene falls through into it.
@@ -96,6 +103,7 @@ All keys must be true. They check the scene's character unless `"char": "<id>"` 
 | `tierMin`, `tierMax` | `"tierMin": "friend"` (stranger, acquaintance, friend, close, crush, devoted, soulmate) |
 | `affMin`, `affMax`, `jealousyMin`, `polyMin` | numbers |
 | `polyOK`, `exclusive` | `true`/`false` |
+| `polyHealthy` | `true`: two or more partners, **all** have agreed to poly, everyone knows about everyone, and a dating Ivy is mending. Required on every group/polycule ending. |
 | `knows` | `"knows": "bree"`: they know you're dating Bree |
 | `flag`, `notFlag` | string or list |
 | `seen`, `notSeen` | scene ids |
@@ -125,11 +133,12 @@ A `when` can also be a **list** of condition objects that must all be true. Use 
 | `flag`, `unflag` | `"ivy.stage_root"` |
 | `status` | `"dating"` / `"none"` / `"ex"` |
 | `breakup` | `"$char"` or `"$other"` |
-| `polyOK`, `forget`, `exclusive` | special relationship toggles |
+| `polyOK` | `true`/`false` for this character, or `{ "bree": true, "jules": true }` for several. Setting it true clears `exclusive`. |
+| `forget`, `exclusive` | special relationship toggles |
 | `queue` | `"scene_id"` or `{ "char": "rox", "scene": "rox_heist_1" }`: plays next time you meet them |
 | `add`, `set` | `{ "ivy.obsession": 5 }` adds to a counter (clamped 0 to 100) · `set` assigns it |
 | `setDay` | `{ "bree.deadline": 21 }` stores today + 21 (a timer; check it with `pastVar`) |
-| `away` | `{ "hannah": 6 }`: character unavailable for 6 days |
+| `away` | `{ "hannah": 6 }`: character unavailable for 6 days. While away they skip daily neglect and rules (unless the rule has `"remote": true`); 365+ days also clears their queued scenes. |
 | `ending` | `{ "id": "ivy_perennial", "char": "ivy", "kind": "good\|neutral\|bad", "title": "…", "text": "…" }`: shows the ending screen after the scene. Bad endings send the player back to their autosave. |
 | `perf`, `time`, `move`, `chance`, `note` | `{ "barista": 5 }` · `1` · `"beach"` · `{ "p": 0.5, "fx": {...} }` · `"Text toast"` |
 
@@ -142,8 +151,11 @@ A `when` can also be a **list** of condition objects that must all be true. Use 
 | `follows: [{ when, chance }]` | Chance they show up wherever you are (the highest matching chance is used) |
 | `meters: [{ var, label, color, hiddenUntil }]` | Shows a counter in their Contacts profile once `hiddenUntil` is true |
 | `approach: { stat, message }` | Stats required before you can talk to them at all |
+| `journal: [{ when, deadline, title, goal, help }]` | Shown in Phone → Journal while `when` is true. `deadline` names a `setDay` counter so the journal can show days left; `goal` says what's at stake and `help` hints at what helps (no spoilers). |
 
 Full-screen CGs (`{"cg": "id"}`) need a description in `data/cg.json`. The checker fails if one is missing.
+
+**Group endings:** every ending that celebrates several partners together must include `{"polyHealthy": true}` in its `when`. Characters can be linked across routes: if one route's outcome changes a fact (a crane falls, someone is disinherited, a shop closes), other routes that mention it should branch on that flag.
 
 ## Conventions
 

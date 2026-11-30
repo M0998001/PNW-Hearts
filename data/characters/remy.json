@@ -227,5 +227,20 @@
       },
       "queue": "witness"
     }
+  ],
+  "journal": [
+    {
+      "when": {
+        "flag": "remy.show_set",
+        "notFlag": [
+          "remy.show_done",
+          "remy.gone"
+        ]
+      },
+      "deadline": "remy.show",
+      "title": "Remy's runway",
+      "goal": "The fellowship juror sees his collection on the boardwalk.",
+      "help": "Sewing nights at Salt & Cedar (evening). Friends around town can help."
+    }
   ]
 }

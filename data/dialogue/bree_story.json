@@ -240,7 +240,12 @@
     {"id": "bree_x_rox_rick", "for": "rox", "pool": "event", "priority": 4, "once": true, "when": [{"met": true}, {"flag": "bree.dad_arrived", "notFlag": "bree.dad_resolved"}], "script": [
       {"say": "Rox is wiping her hands on a rag, jaw tight.", "who": "narr"},
       {"say": "Rick Kowalski's in town. Saw him at the Anchor last night buying rounds he can't pay for.", "pose": "angry"},
+      {"if": {"flag": "rox.crane_down"}, "go": "w_rick"},
       {"say": "He owes money to half of Coos Bay. Including some people Crane works with. Last time he showed up, he 'borrowed' Bree's mom's car and sold it in Medford.", "pose": "threatening"},
+      {"go": "w_rick_done"},
+      {"label": "w_rick"},
+      {"say": "He owes money to half of Coos Bay. Used to owe Crane's people too, before Crane went to county. Last time he showed up, he 'borrowed' Bree's mom's car and sold it in Medford.", "pose": "threatening"},
+      {"label": "w_rick_done"},
       {"say": "He's here for Bree's café fund. Bet you anything. If he tries it, you call me.", "pose": "neutral"},
       {"say": "She punches your number into her phone. Then she punches her own number into yours.", "who": "narr", "fx": {"flag": "bree.rox_warned"}}
     ]},
@@ -434,7 +439,7 @@
       {"show": null},
       {"say": "Yes. I mean, I want to find out. Do you? {player}? Be honest. Honest is the whole thing now.", "pose": "blush"},
       { "choice": [
-        {"text": "\"I'm in, if you both are.\"", "fx": {"aff": {"bree": 6, "jules": 6}, "flag": "bree.cottage", "harmony": {"bree|jules": 20}}, "go": "hug"},
+        {"text": "\"I'm in, if you both are.\"", "fx": {"aff": {"bree": 6, "jules": 6}, "flag": "bree.cottage", "harmony": {"bree|jules": 20}, "polyOK": {"bree": true, "jules": true}}, "go": "hug"},
         {"text": "\"Let's not rush it. You two talk first. We'll figure it out together tomorrow.\"", "fx": {"aff": {"bree": 3, "jules": 3}, "flag": "bree.cottage_wait", "harmony": {"bree|jules": 10}}, "go": "wait"}
       ] },
       {"label": "wait"},
@@ -483,7 +488,12 @@
       {"bg": "beach"},
       {"cg": "bree_end_sunrise"},
       {"say": "Dawn patrol. The sky is pale pink over the sea stacks. You're both on your boards past the break, waiting for the first set.", "who": "narr"},
+      {"if": {"any": [{"flag": "jules.gone"}, {"char": "jules", "met": false}]}, "go": "w_opening"},
       {"say": "Behind you, the café's lights are on. Jules is opening up. There's a line of surfers already waiting for coffee.", "who": "narr"},
+      {"go": "w_opening_done"},
+      {"label": "w_opening"},
+      {"say": "Behind you, the café's lights are on. Pancake is supervising the coffee machine. There's a line of surfers already waiting for coffee.", "who": "narr"},
+      {"label": "w_opening_done"},
       {"say": "You know what I used to think, when I was a kid? That good stuff happened to other people. Smart people. People with dads who stayed.", "pose": "surfboard"},
       {"say": "Now look at me. I own a café. I passed a business class. I know how my own brain works. And I've got you.", "pose": "happy"},
       {"say": "A wave rises behind you. She grins.", "who": "narr"},
@@ -491,7 +501,7 @@
       {"say": "You ride it together all the way to shore.", "who": "narr", "fx": {"flag": "bree.ending_good", "ending": {"id": "bree_sunrise_session", "char": "bree", "kind": "good", "title": "Sunrise Session", "text": "Bree saved the Shack, learned the name for the thing that made her feel stupid, and found out she never was. Every morning starts the same way now: cold water, warm coffee, and the person who believed in her before she did."}}}
     ]},
 
-    {"id": "bree_end_bonfire", "pool": "event", "priority": 10, "once": true, "when": [{"flag": "bree.shack_saved", "status": "dating", "polyOK": true, "partnersMin": 2, "tierMin": "devoted", "seen": "bree_ev_opening"}, {"var": {"bree.selfworth": 60}}, {"any": [{"notDating": "ivy"}, {"flag": "ivy.mending"}]}], "script": [
+    {"id": "bree_end_bonfire", "pool": "event", "priority": 10, "once": true, "when": [{"flag": "bree.shack_saved", "status": "dating", "polyOK": true, "partnersMin": 2, "tierMin": "devoted", "seen": "bree_ev_opening"}, {"var": {"bree.selfworth": 60}}, {"polyHealthy": true}], "script": [
       {"bg": "beach"},
       {"cg": "bree_end_bonfire"},
       {"say": "The first bonfire behind the new café. Bree insisted that everyone come, and everyone did.", "who": "narr"},
@@ -541,7 +551,7 @@
       {"say": "Everyone toasts. Pancake barks. The sparks go up into the stars.", "who": "narr", "fx": {"flag": "bree.ending_good", "ending": {"id": "bree_bonfire", "char": "bree", "kind": "good", "title": "Bonfire", "text": "Bree built the thing she always wanted: a place where nobody gets left out. The café is open, the fire is lit, and every Saturday night everyone she loves comes back to the beach."}}}
     ]},
 
-    {"id": "bree_end_cottage", "pool": "event", "priority": 11, "once": true, "when": [{"flag": "bree.cottage", "status": "dating", "tierMin": "devoted"}, {"dating": ["bree", "jules"]}, {"any": [{"seen": "bree_ev_opening"}, {"flag": "bree.shack_lost"}]}, {"partnersMax": 2}], "script": [
+    {"id": "bree_end_cottage", "pool": "event", "priority": 11, "once": true, "when": [{"flag": "bree.cottage", "status": "dating", "tierMin": "devoted"}, {"dating": ["bree", "jules"]}, {"any": [{"seen": "bree_ev_opening"}, {"flag": "bree.shack_lost"}]}, {"partnersMax": 2}, {"polyHealthy": true}], "script": [
       {"bg": "cottage"},
       {"cg": "bree_end_cottage"},
       {"say": "A year later, the cottage by the beach has three toothbrushes, two surfboards, one gaming PC, and a golden retriever who sleeps across everyone's feet.", "who": "narr"},
@@ -559,7 +569,7 @@
     ]},
 
     {"id": "bree_end_buds", "pool": "event", "priority": 9, "once": true, "when": [{"flag": ["bree.friend_path", "bree.shack_saved"], "statusNot": "dating", "tierMin": "close"}, {"var": {"bree.selfworth": 70}}], "script": [
-      {"bg": "beach", "say": "Bree hands you a smoothie across the counter. The cup says BEST BUD in Sharpie, with a backwards S she's decided is her signature now."},
+      {"bg": "beach"},
       {"say": "Bree hands you a smoothie across the counter. The cup says BEST BUD in Sharpie, spelled correctly. She checked it three times.", "who": "narr"},
       {"say": "New menu item. It's named after you. It's got everything in it. Like, everything. It's honestly kind of a disaster. But it's my favorite.", "pose": "cafe"},
       {"say": "You changed my whole life, you know. Not by fixing anything. Just by acting like I was smart until I believed it.", "pose": "happy"},
@@ -568,7 +578,12 @@
 
     {"id": "bree_end_lowtide", "pool": "event", "priority": 9, "once": true, "when": [{"flag": "bree.shack_lost", "status": "dating", "tierMin": "devoted", "notFlag": "bree.cottage"}, {"var": {"bree.selfworth": 50}}, {"pastVar": {"bree.deadline": 5}}], "script": [
       {"bg": "beach"},
+      {"if": {"flag": "vivienne.blocked"}, "go": "w_lot"},
       {"say": "Low tide. Bree is standing where the Shack used to be, looking at the Ashcroft Shores sign. Then she turns around, and she's smiling.", "who": "narr"},
+      {"go": "w_lot_done"},
+      {"label": "w_lot"},
+      {"say": "Low tide. Bree is standing where the Shack used to be, looking at the chain-link fence around an empty lot. The resort it was cleared for never got built; the town voted it down. The Ashcrofts kept the lot anyway. Then she turns around, and she's smiling.", "who": "narr"},
+      {"label": "w_lot_done"},
       {"say": "I've been thinking. They took the shack. They didn't take ME. I still know every wave on this beach, and every regular's order, and how to make a kid stop crying with an ice cream ghost song.", "pose": "thinking"},
       {"say": "So I bought a cart. A smoothie cart! With wheels! Let's see them evict WHEELS.", "pose": "excited"},
       {"say": "The cart is teal and dented and perfect. The sign says LOW TIDE SMOOTHIES, painted by Bree herself, with a pancake for the O.", "who": "narr", "fx": {"flag": "bree.ending_good", "ending": {"id": "bree_low_tide", "char": "bree", "kind": "neutral", "title": "Low Tide", "text": "They took the Shack, but the tide always comes back in. Bree rolls her smoothie cart up and down the beach every morning, with Pancake riding shotgun and you beside her. It isn't the café she dreamed of. Not yet."}}}
@@ -604,7 +619,7 @@
       {"say": "We want to try. The three of us. If you do. And if you don't, that's okay too. We'll figure out our part either way.", "who": "jules", "pose": "vulnerable"},
       {"show": null},
       { "choice": [
-        {"text": "\"I do.\"", "fx": {"aff": {"bree": 6, "jules": 6}, "flag": "bree.cottage", "harmony": {"bree|jules": 10}}, "go": "yes"},
+        {"text": "\"I do.\"", "fx": {"aff": {"bree": 6, "jules": 6}, "flag": "bree.cottage", "harmony": {"bree|jules": 10}, "polyOK": {"bree": true, "jules": true}}, "go": "yes"},
         {"text": "\"I think this one's yours two. I'll be here either way.\"", "fx": {"aff": {"bree": 2, "jules": 2}, "flag": "bree.cottage_no"}, "go": "no"}
       ] },
       {"label": "yes"},

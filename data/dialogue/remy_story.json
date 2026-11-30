@@ -191,10 +191,20 @@
     ]},
 
     {"id": "remy_x_vivienne", "for": "vivienne", "pool": "event", "priority": 4, "once": true, "when": [{"met": true, "tierMin": "acquaintance"}, {"flag": "remy.show_set", "notFlag": ["remy.show_done", "remy.viv_public", "vivienne.gone"]}], "script": [
-      {"say": "Vivienne posts to her private Instagram for the first time in a year. Four hundred thousand followers. Three photos: the white coat from the Gazette, the red gown from the hospital gala, the green gown, or a sketch of it.", "who": "narr"},
+      {"if": {"flag": ["vivienne.remy_dress", "vivienne.gala_done"]}, "go": "w_gowns"},
+      {"say": "Vivienne posts to her private Instagram for the first time in a year. Four hundred thousand followers. Three photos: the white coat from the Gazette, the red gown from the hospital gala, and one of Remy's sketches nobody has seen made yet.", "who": "narr"},
+      {"go": "w_gowns_done"},
+      {"label": "w_gowns"},
+      {"say": "Vivienne posts to her private Instagram for the first time in a year. Four hundred thousand followers. Three photos: the white coat from the Gazette, the red gown from the hospital gala, and the green silk from the Ashcroft Shores gala.", "who": "narr"},
+      {"label": "w_gowns_done"},
       {"say": "The caption: 'Every look you have ever photographed me in was designed by Remy Laurent of Echo Bay, Oregon. He has been my secret for three years. He shouldn't have been anyone's secret. Boardwalk, Echo Bay. You're invited.'", "who": "narr"},
       {"say": "I'm closing his show. Look eight-B. Don't tell Wren; she thinks she's closing. We'll both close. It'll be very dramatic. He'll love it.", "pose": "smug"},
-      {"say": "And he turned down my money. Again. To my face. Do you know how attractive it is when people say no to me? Exhausting. Wonderful. I'm investing in his first label instead, when he's ready. He can't say no to an investment. I'll make him sign things.", "pose": "thinking", "fx": {"add": {"remy.collection": 5, "remy.seen": 10}, "flag": ["remy.viv_public", "remy.walk_viv"], "harmony": {"vivienne|remy": 6}}}
+      {"if": {"flag": "vivienne.disinherited"}, "go": "w_broke"},
+      {"say": "And he turned down my money. Again. To my face. Do you know how attractive it is when people say no to me? Exhausting. Wonderful. I'm investing in his first label instead, when he's ready. He can't say no to an investment. I'll make him sign things.", "pose": "thinking", "fx": {"add": {"remy.collection": 5, "remy.seen": 10}, "flag": ["remy.viv_public", "remy.walk_viv"], "harmony": {"vivienne|remy": 6}}},
+      {"go": "w_broke_done"},
+      {"label": "w_broke"},
+      {"say": "And he turned down my money. Which is lucky, because I don't have any anymore. Gloriously broke. So I'm doing the only thing I can afford: telling four hundred thousand people his name.", "pose": "smug"},
+      {"label": "w_broke_done"}
     ]},
 
     {"id": "remy_x_ivy", "for": "ivy", "pool": "event", "priority": 3, "once": true, "when": [{"met": true}, {"flag": ["remy.show_set", "ivy.mending"], "notFlag": ["remy.show_done", "ivy.gone"]}], "script": [
@@ -301,7 +311,7 @@
       {"if": {"tierMax": "friend"}, "go": "auto"},
       {"say": "Later, when everyone's gone, he sits with you at the end of the pier, shoes off, feet hanging over the water.", "who": "narr"},
       {"if": {"flag": "remy.fellowship"}, "go": "q_go"},
-      {"if": {"flag": "remy.viv_public", "var": {"remy.seen": 60}}, "go": "q_viv"},
+      {"if": [{"flag": "remy.viv_public", "notFlag": "vivienne.disinherited"}, {"var": {"remy.seen": 60}}], "go": "q_viv"},
       {"say": "So. I'm staying. For now. It's okay. Echo Bay is home. It's okay.", "pose": "sad", "fx": {"flag": ["remy.stayed", "remy.show_done"]}},
       {"go": "us"},
       {"label": "q_viv"},
@@ -409,10 +419,15 @@
       {"say": "Everyone's looking. Let them look. Babe, you let me go, and I came back to you every single time. That's the whole collection. That's what it was always about.", "pose": "happy", "fx": {"flag": "remy.ending_good", "ending": {"id": "remy_front_row", "char": "remy", "kind": "good", "title": "Front Row", "text": "You loved Remy Laurent enough to tell him to go, and he loved you enough to keep coming home. His first collection was named after the town that raised him, and every look was someone he loved. Now his name is on the label. Yours is stitched inside the lining, over the heart, where only the two of you know to look."}}}
     ]},
 
-    {"id": "remy_end_ensemble", "pool": "event", "priority": 10, "once": true, "when": [{"flag": "remy.went", "status": "dating", "polyOK": true, "partnersMin": 2, "tierMin": "devoted"}, {"var": {"remy.seen": 60}}], "script": [
+    {"id": "remy_end_ensemble", "pool": "event", "priority": 10, "once": true, "when": [{"flag": "remy.went", "status": "dating", "polyOK": true, "partnersMin": 2, "tierMin": "devoted"}, {"var": {"remy.seen": 60}}, {"polyHealthy": true}], "script": [
       {"bg": "boardwalk"},
       {"cg": "remy_end_ensemble"},
+      {"if": {"flag": "vivienne.passed"}, "go": "w_pier"},
       {"say": "A year later, back on the Echo Bay pier for the summer, Remy throws a second runway show. Not for a juror. For fun. The lot at the end of the pier is permanently strung with café lights now. The town calls it Remy's Runway.", "who": "narr"},
+      {"go": "w_pier_done"},
+      {"label": "w_pier"},
+      {"say": "A year later, back in Echo Bay for the summer, Remy throws a second runway show. The old boardwalk is an Ashcroft Shores promenade now, all handbag stores, but the last forty feet of the town pier stayed public land. Remy strung it with café lights and dared the resort to complain. The town calls it Remy's Runway.", "who": "narr"},
+      {"label": "w_pier_done"},
       {"say": "Every look this time is named after somebody he loves.", "who": "narr"},
       {"if": {"dating": "wren"}, "go": "wren"},
       {"label": "wren_done"},
@@ -442,7 +457,12 @@
       {"say": "Look four: 'PORCH LIGHT.' Hannah in a buttercream coat, carrying a pie down the runway because she wouldn't leave it in the car.", "who": "narr"},
       {"go": "hannah_done"},
       {"label": "viv"},
+      {"if": {"flag": "vivienne.disinherited"}, "go": "w_networth"},
       {"say": "Look five: 'INVESTOR.' Vivienne, in a suit made of money-green silk, refusing to give back the sunglasses.", "who": "narr"},
+      {"go": "w_networth_done"},
+      {"label": "w_networth"},
+      {"say": "Look five: 'NET WORTH.' Vivienne, in a thrifted suit Remy rebuilt from the lining out, refusing to give back the sunglasses.", "who": "narr"},
+      {"label": "w_networth_done"},
       {"go": "viv_done"},
       {"label": "jules"},
       {"say": "Look six: 'PLAYER TWO.' Jules in a hoodie, but a couture hoodie, which she hates and secretly sleeps in.", "who": "narr"},

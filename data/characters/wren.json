@@ -215,5 +215,20 @@
       },
       "queue": "witness"
     }
+  ],
+  "journal": [
+    {
+      "when": {
+        "flag": "wren.light_seen",
+        "notFlag": [
+          "wren.tenth_done",
+          "wren.gone"
+        ]
+      },
+      "deadline": "wren.tenth",
+      "title": "The tenth anniversary",
+      "goal": "Ten years since Felix. Velvet Drowning plays the Anchor that night.",
+      "help": "Night watch at Gull Point; write with Wren at Hollow Moon (evening or night)."
+    }
   ]
 }

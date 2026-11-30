@@ -1,41 +1,58 @@
 // Visual-novel style dialogue overlay.
+// Accessible: a real Next button, keyboard controls (Space/Enter/→ to advance, 1–9 to choose),
+// focus kept inside the overlay, lines announced to screen readers, and a Log of recent lines.
 import { D, who } from '../engine/data.js';
 import { G } from '../engine/state.js';
 import { Runner } from '../engine/dialogue.js';
 import { isNight, drainNotes } from '../engine/logic.js';
-import { el, esc, portraitHTML, setBg, toast, ART } from './dom.js';
+import { el, esc, portraitHTML, setBg, toast, ART, trapFocus } from './dom.js';
 
 export function showNotes() { for (const n of drainNotes()) toast(n.msg, n.kind); }
 
+// Recent dialogue lines across scenes (this session only; not saved).
+const history = [];
+const HISTORY_MAX = 120;
+export const dialogueHistory = () => history.slice();
+function remember(name, text, kind) {
+  history.push({ name, text, kind });
+  if (history.length > HISTORY_MAX) history.shift();
+}
+
 /**
  * Play a scene. Resolves when it ends.
- * ctx: { char, vars, venue, result, bg }
+ * ctx: { char, vars, venue, result, bg, night }
  */
 export function playScene(scene, ctx = {}) {
   if (!scene) return Promise.resolve();
   return new Promise(resolve => {
+    const returnFocus = document.activeElement;
     const ov = el(`
-      <div class="dlg" role="dialog" aria-label="Dialogue">
-        <div class="dlg-bg"></div>
-        <div class="dlg-cg hidden"></div>
-        <div class="dlg-stage"></div>
+      <div class="dlg" role="dialog" aria-modal="true" aria-label="Story scene">
+        <div class="dlg-bg" aria-hidden="true"></div>
+        <div class="dlg-cg hidden" role="img" aria-label="Illustration"></div>
+        <div class="dlg-stage" aria-hidden="true"></div>
+        <button class="dlg-log-btn" aria-label="Show recent lines">Log</button>
         <div class="dlg-box">
           <div class="dlg-name hidden"></div>
-          <div class="dlg-text"></div>
-          <div class="dlg-choices"></div>
-          <div class="dlg-next">▼</div>
+          <div class="dlg-text" aria-live="polite"></div>
+          <div class="dlg-choices" role="group" aria-label="Choices"></div>
+          <button class="dlg-next" aria-label="Next line">Next ▼</button>
         </div>
+        <div class="dlg-log hidden" role="region" aria-label="Recent lines"><div class="dlg-log-inner"></div><button class="btn small ghost dlg-log-close">Close log</button></div>
       </div>`);
     document.getElementById('app').appendChild(ov);
+    const untrap = trapFocus(ov);
     const bgEl = ov.querySelector('.dlg-bg'), stage = ov.querySelector('.dlg-stage'), cgEl = ov.querySelector('.dlg-cg');
     const nameEl = ov.querySelector('.dlg-name'), textEl = ov.querySelector('.dlg-text');
     const choicesEl = ov.querySelector('.dlg-choices'), nextEl = ov.querySelector('.dlg-next');
-    setBg(bgEl, ctx.bg || ctx.venue || G.s.location, isNight());
+    const logEl = ov.querySelector('.dlg-log'), logInner = ov.querySelector('.dlg-log-inner');
+    const night = ctx.night ?? isNight();
+    setBg(bgEl, ctx.bg || ctx.venue || G.s.location, night);
 
     let shown = null; // { id, pose } currently on stage
     const runner = new Runner(scene, ctx, {
       onVisual: v => {
-        if (v.bg) setBg(bgEl, v.bg, isNight());
+        if (v.bg) setBg(bgEl, v.bg, night);
         if (v.cg !== undefined) {
           if (v.cg) { cgEl.style.backgroundImage = `url("${ART.cg(v.cg)}"), linear-gradient(160deg, #2a1f2b, #0d0a0e)`; delete cgEl.dataset.label; const probe = new Image(); probe.onerror = () => { cgEl.dataset.label = v.cg; }; probe.src = ART.cg(v.cg); cgEl.classList.remove('hidden'); ov.classList.add('has-cg'); }
           else { cgEl.classList.add('hidden'); ov.classList.remove('has-cg'); }
@@ -51,12 +68,19 @@ export function playScene(scene, ctx = {}) {
       shown = { id, pose };
     }
 
-    let waiting = false;
+    let waiting = false, done = false;
+    function finish() {
+      if (done) return; done = true;
+      document.removeEventListener('keydown', onKey, true);
+      untrap();
+      ov.classList.add('out');
+      setTimeout(() => { ov.remove(); showNotes(); if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true }); resolve(); }, 180);
+    }
     function step() {
       showNotes();
       const r = runner.next();
       choicesEl.innerHTML = '';
-      if (r.type === 'end') { ov.classList.add('out'); setTimeout(() => { ov.remove(); showNotes(); resolve(); }, 180); return; }
+      if (r.type === 'end') return finish();
       if (r.type === 'say') {
         const speaker = r.who;
         const isChar = speaker && speaker !== 'narr' && speaker !== 'mc';
@@ -66,23 +90,56 @@ export function playScene(scene, ctx = {}) {
         nameEl.classList.toggle('hidden', !name);
         nameEl.style.setProperty('--c', isChar ? who(speaker)?.color || '#fff' : 'var(--accent)');
         textEl.className = 'dlg-text ' + (speaker === 'narr' ? 'narr' : speaker === 'mc' ? 'mc' : '') + (r.style === 'text' ? ' sms' : '');
-        textEl.innerHTML = esc(r.text);
+        // the speaker's name is read out first for screen readers
+        textEl.innerHTML = (name ? `<span class="sr-only">${esc(name)}: </span>` : '') + esc(r.text);
         textEl.classList.remove('fade'); void textEl.offsetWidth; textEl.classList.add('fade');
+        remember(name, r.text, speaker === 'narr' ? 'narr' : speaker === 'mc' ? 'mc' : 'char');
         nextEl.classList.remove('hidden');
         waiting = true;
+        if (document.activeElement !== nextEl) nextEl.focus({ preventScroll: true });
         return;
       }
       if (r.type === 'choice') {
         waiting = false;
         nextEl.classList.add('hidden');
-        choicesEl.innerHTML = r.options.map(o =>
-          `<button class="choice ${o.locked ? 'locked' : ''}" data-i="${o.index}" ${o.locked ? 'disabled' : ''}>${esc(o.text)}${o.locked ? `<span class="lock">🔒 ${esc(o.why)}</span>` : ''}</button>`).join('');
+        choicesEl.innerHTML = r.options.map((o, n) =>
+          `<button class="choice ${o.locked ? 'locked' : ''}" data-i="${o.index}" ${o.locked ? 'disabled aria-disabled="true"' : ''}><span class="choice-n" aria-hidden="true">${n + 1}</span><span class="choice-t">${esc(o.text)}</span>${o.locked ? `<span class="lock">🔒 ${esc(o.why)}</span>` : ''}</button>`).join('');
+        choicesEl.querySelector('.choice:not([disabled])')?.focus({ preventScroll: true });
       }
     }
+    function choose(btn) {
+      if (!btn || btn.disabled) return;
+      remember(G.s.name, '› ' + (btn.querySelector('.choice-t')?.textContent || ''), 'choice');
+      runner.choose(+btn.dataset.i);
+      step();
+    }
+    function openLog() {
+      logInner.innerHTML = history.slice(-40).map(h => `<p class="log-${h.kind}">${h.name ? `<b>${esc(h.name)}:</b> ` : ''}${esc(h.text)}</p>`).join('') || '<p class="muted">Nothing yet.</p>';
+      logEl.classList.remove('hidden');
+      logInner.scrollTop = logInner.scrollHeight;
+      ov.querySelector('.dlg-log-close').focus();
+    }
+    function closeLog() { logEl.classList.add('hidden'); (waiting ? nextEl : choicesEl.querySelector('.choice:not([disabled])'))?.focus(); }
+
+    function onKey(e) {
+      if (done) return;
+      if (!logEl.classList.contains('hidden')) { if (e.key === 'Escape') { e.preventDefault(); closeLog(); } return; }
+      if (waiting && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight')) {
+        e.preventDefault(); waiting = false; step(); return;
+      }
+      if (!waiting && /^[1-9]$/.test(e.key)) {
+        const btn = choicesEl.querySelectorAll('.choice')[+e.key - 1];
+        if (btn) { e.preventDefault(); choose(btn); }
+      }
+    }
+    document.addEventListener('keydown', onKey, true);
 
     ov.addEventListener('click', e => {
+      if (e.target.closest('.dlg-log-btn')) { e.stopPropagation(); return openLog(); }
+      if (e.target.closest('.dlg-log-close')) { e.stopPropagation(); return closeLog(); }
+      if (e.target.closest('.dlg-log')) return;
       const btn = e.target.closest('.choice');
-      if (btn) { if (btn.disabled) return; e.stopPropagation(); runner.choose(+btn.dataset.i); step(); return; }
+      if (btn) { e.stopPropagation(); return choose(btn); }
       if (waiting) { waiting = false; step(); }
     });
     step();

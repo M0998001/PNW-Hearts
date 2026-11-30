@@ -275,5 +275,20 @@
       },
       "queue": "witness"
     }
+  ],
+  "journal": [
+    {
+      "when": {
+        "flag": "rox.ultimatum",
+        "notFlag": [
+          "rox.deadline_done",
+          "rox.gone"
+        ]
+      },
+      "deadline": "rox.deadline",
+      "title": "Crane's deadline",
+      "goal": "Pay the debt in full, or he takes the garage.",
+      "help": "Harbor: honest shifts in the day, night jobs if you're with her crew. Watch the heat."
+    }
   ]
 }

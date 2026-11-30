@@ -75,7 +75,7 @@ for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
 }
 
 // ---- dialogue ----
-const COND = new Set(['char', 'any', 'not', 'met', 'tierMin', 'tierMax', 'affMin', 'affMax', 'status', 'statusNot', 'jealousyMin', 'polyMin', 'polyOK', 'exclusive', 'knows', 'flag', 'notFlag', 'stat', 'statMax', 'moneyMin', 'slot', 'weekday', 'weekend', 'location', 'dayMin', 'dayMax', 'item', 'outfitTag', 'unlock', 'comfortMin', 'job', 'jobLevel', 'partnersMin', 'partnersMax', 'dating', 'notDating', 'seen', 'notSeen', 'venue', 'result', 'harmonyMin', 'chance', 'var', 'varMax', 'unseenDays', 'away', 'giftItem', 'pastVar']);
+const COND = new Set(['char', 'any', 'not', 'met', 'tierMin', 'tierMax', 'affMin', 'affMax', 'status', 'statusNot', 'jealousyMin', 'polyMin', 'polyOK', 'exclusive', 'knows', 'flag', 'notFlag', 'stat', 'statMax', 'moneyMin', 'slot', 'weekday', 'weekend', 'location', 'dayMin', 'dayMax', 'item', 'outfitTag', 'unlock', 'comfortMin', 'job', 'jobLevel', 'partnersMin', 'partnersMax', 'dating', 'notDating', 'seen', 'notSeen', 'venue', 'result', 'harmonyMin', 'chance', 'var', 'varMax', 'unseenDays', 'away', 'giftItem', 'pastVar', 'polyHealthy']);
 const FX = new Set(['aff', 'jealousy', 'poly', 'harmony', 'stat', 'money', 'energy', 'flag', 'unflag', 'item', 'met', 'status', 'breakup', 'polyOK', 'forget', 'exclusive', 'queue', 'move', 'time', 'perf', 'chance', 'note', 'add', 'set', 'away', 'ending', 'setDay']);
 const POOLS = new Set(['intro', 'talk', 'event', 'flirt_success', 'flirt_fail', 'gift_love', 'gift_like', 'gift_neutral', 'gift_dislike', 'gift_hate', 'date', 'askout_accept', 'askout_reject', 'poly_talk', 'confront', 'jealous', 'exclusive', 'breakup', 'hired', 'promotion', 'auto', 'none', 'witness', 'sabotage', 'left_out']);
 const sceneIds = new Set();
@@ -133,6 +133,13 @@ for (const f of index.dialogue) {
       const known = ['say', 'who', 'pose', 'style', 'fx', 'choice', 'label', 'go', 'if', 'else', 'end', 'check', 'pass', 'fail', 'show', 'bg', 'cg'];
       for (const k of Object.keys(st)) if (!known.includes(k)) err(`${w}: unknown step key '${k}'`);
       if (st.say !== undefined && typeof st.say !== 'string') err(`${w}: "say" must be text`);
+      // Visual directives may share a step with text/effects (they run first), but show+say with a pose is ambiguous.
+      if (st.show !== undefined && st.say !== undefined && st.pose) warn(`${w}: "show" and "say" in one step: the pose applies to both; split them if you meant different poses`);
+      if ((st.bg !== undefined || st.cg !== undefined || st.show !== undefined) && (st.choice || st.check)) err(`${w}: put show/bg/cg in its own step before a choice or check`);
+      if (st.choice) {
+        const open = st.choice.filter(o => !o.if && !o.req);
+        if (!open.length) warn(`${w}: every option is conditional; if none apply the game falls back to a plain "Continue". Add an always-available option.`);
+      }
       if (st.choice) st.choice.forEach((o, j) => { if (typeof o.text !== 'string') err(`${w} choice ${j + 1}: "text" must be text`); });
       if (st.say !== undefined) {
         const who = st.who ?? (owner.startsWith('_') ? '$char' : owner);
@@ -154,7 +161,7 @@ for (const f of index.dialogue) {
 }
 // character data hooks
 for (const c of Object.values(chars)) {
-  for (const r of [].concat(c.daily || [], c.onWitness || [], c.follows || [], c.meters || [])) { checkCond(r.when || r.hiddenUntil, `${c.id} hooks`); checkFx(r.fx, `${c.id} hooks`); }
+  for (const r of [].concat(c.daily || [], c.onWitness || [], c.follows || [], c.meters || [], c.journal || [])) { checkCond(r.when || r.hiddenUntil, `${c.id} hooks`); checkFx(r.fx, `${c.id} hooks`); }
 }
 
 // ---- art manifest ----
@@ -219,9 +226,89 @@ fs.writeFileSync(path.join(ROOT, 'art/manifest.json'), JSON.stringify(manifest, 
   fs.writeFileSync(path.join(ROOT, 'docs/CHARACTERS.md'), b);
 }
 
+// ---- generated counts (README route row) ----
+{
+  const perChar = {};
+  for (const f of index.dialogue) {
+    const key = f.split('_')[0];
+    if (!chars[key]) continue;
+    const file = rd(`data/dialogue/${f}.json`);
+    perChar[key] = (perChar[key] || 0) + (file.scenes || []).length;
+  }
+  const endBy = {};
+  const allEnd = new Map();
+  for (const f of index.dialogue) for (const sc of rd(`data/dialogue/${f}.json`).scenes || []) {
+    const grab = fx => { for (const x of [].concat(fx || [])) if (x?.ending) allEnd.set(x.ending.id, x.ending.char); };
+    grab(sc.fx); for (const st of sc.script || []) if (st && typeof st === 'object') { grab(st.fx); (st.choice || []).forEach(o => grab(o.fx)); }
+  }
+  for (const [, ch] of allEnd) endBy[ch] = (endBy[ch] || 0) + 1;
+  const shared = rd('data/index.json').dialogue.filter(f => f.startsWith('_')).reduce((t, f) => t + (rd(`data/dialogue/${f}.json`).scenes || []).length, 0);
+  const row = `| Character routes | ${Object.keys(chars).map(id => `${chars[id].short} ✅ (${perChar[id] || 0} scenes, ${endBy[id] || 0} endings)`).join(' · ')}. Totals: ${sceneIds.size} scenes (${shared} shared), ${allEnd.size} endings. _Counts generated by tools/check.mjs._ |`;
+  const readme = path.join(ROOT, 'README.md');
+  const txt = fs.readFileSync(readme, 'utf8');
+  const next = txt.replace(/^\| Character routes \|.*$/m, row);
+  if (next !== txt) fs.writeFileSync(readme, next);
+}
+
+// ---- art QA: real image dimensions, alpha and file size ----
+function imageInfo(file) {
+  const b = fs.readFileSync(file);
+  if (b[0] === 0x89 && b.toString('ascii', 1, 4) === 'PNG') return { type: 'png', w: b.readUInt32BE(16), h: b.readUInt32BE(20), alpha: b[25] === 6 || b[25] === 4 || (b[25] === 3 && b.includes('tRNS')), bytes: b.length }; // palette PNGs carry alpha in a tRNS chunk
+  if (b[0] === 0xff && b[1] === 0xd8) {
+    let i = 2;
+    while (i < b.length) {
+      if (b[i] !== 0xff) { i++; continue; }
+      const m = b[i + 1], len = b.readUInt16BE(i + 2);
+      if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return { type: 'jpg', h: b.readUInt16BE(i + 5), w: b.readUInt16BE(i + 7), alpha: false, bytes: b.length };
+      i += 2 + len;
+    }
+  }
+  return null;
+}
+const SPEC = [
+  [/^art\/(characters|npcs)\//, { w: 1024, h: 1536, alpha: true, max: 1.5e6 }],
+  [/^art\/backgrounds\//, { w: 1290, h: 2796, max: 7e5 }],
+  [/^art\/cg\//, { w: 1290, h: 2796, max: 1e6 }],
+  [/^art\/items\//, { w: 256, h: 256, alpha: true, max: 2e5 }],
+];
+let artIssues = 0;
+const artFiles = [...Object.values(manifest.characters).flat(), ...Object.values(manifest.npcs).flat(), ...manifest.backgrounds, ...manifest.items, ...manifest.cg];
+for (const f of artFiles) {
+  if (!exists(f)) continue;
+  const spec = SPEC.find(([re]) => re.test(f))?.[1]; if (!spec) continue;
+  const info = imageInfo(path.join(ROOT, f));
+  const probs = [];
+  if (!info) probs.push('unreadable image');
+  else {
+    if (info.w !== spec.w || info.h !== spec.h) probs.push(`${info.w}×${info.h}, expected ${spec.w}×${spec.h}`);
+    if (spec.alpha && !info.alpha) probs.push('no transparency');
+    if (info.bytes > spec.max) probs.push(`${(info.bytes / 1e6).toFixed(2)} MB, max ${(spec.max / 1e6).toFixed(2)} MB`);
+  }
+  if (probs.length) { artIssues++; warn(`art ${f}: ${probs.join('; ')}`); }
+}
+
+// ---- offline cache manifest: list the app shell + data and stamp a version from their contents ----
+{
+  const crypto = await import('node:crypto');
+  const core = ['./', 'index.html', 'manifest.webmanifest', 'css/theme.css', 'css/main.css',
+    ...fs.readdirSync(path.join(ROOT, 'js')).filter(f => f.endsWith('.js')).map(f => `js/${f}`),
+    ...['engine', 'ui'].flatMap(d => fs.readdirSync(path.join(ROOT, 'js', d)).filter(f => f.endsWith('.js')).map(f => `js/${d}/${f}`)),
+    ...fs.readdirSync(path.join(ROOT, 'data')).filter(f => f.endsWith('.json')).map(f => `data/${f}`),
+    ...index.characters.map(id => `data/characters/${id}.json`), ...index.dialogue.map(f => `data/dialogue/${f}.json`)];
+  const h = crypto.createHash('sha256');
+  for (const f of core) if (f !== './') h.update(fs.readFileSync(path.join(ROOT, f)));
+  const version = h.digest('hex').slice(0, 12);
+  const swPath = path.join(ROOT, 'sw.js');
+  if (fs.existsSync(swPath)) {
+    const sw = fs.readFileSync(swPath, 'utf8');
+    const next = sw.replace(/const VERSION = '.*?';/, `const VERSION = '${version}';`).replace(/const CORE = \[[\s\S]*?\];/, `const CORE = ${JSON.stringify(core, null, 2)};`);
+    if (next !== sw) fs.writeFileSync(swPath, next);
+  }
+}
+
 // ---- report ----
 for (const [id, set] of Object.entries(posesUsed)) for (const p of posesOf[id]) if (!set.has(p)) {/* unused poses are fine */}
-console.log(`Scenes: ${sceneIds.size} · Endings: ${endings.size} · Art: ${have}/${total} files present`);
+console.log(`Scenes: ${sceneIds.size} · Endings: ${endings.size} · Art: ${have}/${total} files present (${artIssues} with size/format issues)`);
 warnings.forEach(w => console.log('⚠️  ' + w));
 errors.forEach(e => console.log('❌ ' + e));
 console.log(errors.length ? `\n${errors.length} error(s).` : '\nAll data valid ✓');

@@ -233,5 +233,20 @@
       },
       "queue": "witness"
     }
+  ],
+  "journal": [
+    {
+      "when": {
+        "flag": "vivienne.shores_seen",
+        "notFlag": [
+          "vivienne.vote_done",
+          "vivienne.gone"
+        ]
+      },
+      "deadline": "vivienne.vote",
+      "title": "The Ashcroft Shores vote",
+      "goal": "The town council votes on the resort.",
+      "help": "If she's fighting it: war-room nights at Tidewater Bistro (evening or night). The gala comes a few days before the vote."
+    }
   ]
 }

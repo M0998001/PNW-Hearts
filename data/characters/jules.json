@@ -251,5 +251,20 @@
       },
       "queue": "witness"
     }
+  ],
+  "journal": [
+    {
+      "when": {
+        "flag": "jules.game_on",
+        "notFlag": [
+          "jules.launched",
+          "jules.missed"
+        ]
+      },
+      "deadline": "jules.deadline",
+      "title": "Finish Driftwood",
+      "goal": "The festival submission deadline.",
+      "help": "Dev nights with Jules (Boardwalk, evening or night). Keep an eye on how she's holding up."
+    }
   ]
 }

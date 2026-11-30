@@ -1,7 +1,7 @@
 // Boot: load data, show the title screen, start or continue a game.
 import { D, loadData } from './engine/data.js';
 import { G, newState, loadGame, saveMeta, hasAnySave, latestSlot, SAVE_SLOTS } from './engine/state.js';
-import { el, esc, ART, toast } from './ui/dom.js';
+import { el, esc, ART, toast, applyPrefs } from './ui/dom.js';
 import { startGame, render } from './ui/game.js';
 import * as L from './engine/logic.js';
 import * as R from './engine/romance.js';
@@ -9,10 +9,15 @@ import * as R from './engine/romance.js';
 const app = document.getElementById('app');
 
 async function boot() {
+  applyPrefs();
   try {
     await loadData();
   } catch (e) {
-    app.innerHTML = `<div class="boot error"><h2>Couldn't load the game data</h2><p>${esc(e.message)}</p><p class="tiny">If you're running locally, use a local web server (see README).</p></div>`;
+    const offline = navigator.onLine === false;
+    app.innerHTML = `<div class="boot error"><div><h2>Couldn't load the game</h2><p>${esc(e.message)}</p>
+      <p class="tiny">${offline ? "You're offline. If you've played before on this device, the game should open once it has finished saving itself for offline use; otherwise connect and try again." : 'Check your connection and try again. Your saves are safe on this device.'}</p>
+      <button class="btn wide" id="retry">Try again</button></div></div>`;
+    app.querySelector('#retry').onclick = () => location.reload();
     console.error(e);
     return;
   }
@@ -39,7 +44,7 @@ function title() {
   app.querySelector('.title-menu').addEventListener('click', e => {
     const t = e.target.closest('[data-t]')?.dataset.t;
     if (t === 'new') nameEntry();
-    if (t === 'continue') { if (loadGame(latestSlot())) begin(); }
+    if (t === 'continue') { if (loadGame(latestSlot())) begin(); else toast("That save couldn't be read. Try Load to pick another slot.", 'bad'); }
     if (t === 'load') loadMenu();
   });
 }
@@ -52,7 +57,7 @@ function loadMenu() {
     const s = e.target.closest('[data-s]')?.dataset.s;
     if (!s) return;
     if (s === 'back') return title();
-    if (loadGame(s)) begin();
+    if (loadGame(s)) begin(); else toast("That save couldn't be read. It may be damaged.", 'bad');
   });
 }
 
@@ -77,8 +82,17 @@ function nameEntry() {
 
 function begin() { startGame({ quit: title }); }
 
-// iOS: prevent double-tap zoom & rubber-banding on the game shell
-document.addEventListener('dblclick', e => e.preventDefault(), { passive: false });
+// Offline play: cache the app once it's loaded (skipped under automation so tests always see fresh files).
+if ('serviceWorker' in navigator && !navigator.webdriver && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    reg.addEventListener('updatefound', () => {
+      const nw = reg.installing;
+      nw?.addEventListener('statechange', () => {
+        if (nw.state === 'installed' && navigator.serviceWorker.controller) toast('A new version of PNW Hearts is ready. It will load next time you open the game.', 'info');
+      });
+    });
+  }).catch(e => console.warn('Offline mode unavailable:', e.message));
+}
 
 // Dev/test handle: in Safari's console, PNW.G.s is the live save state. After editing it, call PNW.render().
 window.PNW = { G, D, L, R, render };

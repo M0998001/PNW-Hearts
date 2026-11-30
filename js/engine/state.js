@@ -83,14 +83,36 @@ export function latestSlot() {
   return best?.slot ?? null;
 }
 
-// Fill in anything added to the state shape after a save was made.
-function migrate(s) {
+// Bring an older (or hand-edited) save up to the current shape. Anything that refers to content that
+// no longer exists is dropped rather than left to crash the game later.
+export function migrate(s) {
+  if (!s || typeof s !== 'object' || typeof s.name !== 'string') throw new Error('Not a PNW Hearts save');
   const fresh = newState(s.name);
-  for (const k of Object.keys(fresh)) if (s[k] === undefined) s[k] = fresh[k];
+  for (const k of Object.keys(fresh)) if (s[k] === undefined || s[k] === null && fresh[k] !== null) s[k] = fresh[k];
+  for (const k of ['chars', 'stats', 'inventory', 'jobs', 'pairs', 'flags', 'seen', 'vars', 'away', 'furniture', 'totals'])
+    if (typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = fresh[k];
+  for (const k of ['queue', 'log', 'outfits', 'ownedFurniture']) if (!Array.isArray(s[k])) s[k] = fresh[k];
   for (const id of D.romanceIds) {
     s.chars[id] = { ...fresh.chars[id], ...(s.chars[id] || {}) };
+    const c = s.chars[id];
+    c.knows = (Array.isArray(c.knows) ? c.knows : []).filter(x => D.chars[x]);
+    if (!['none', 'dating', 'ex'].includes(c.status)) c.status = 'none';
+    if (typeof c.daily !== 'object' || !c.daily) c.daily = {};
   }
-  for (const st of Object.keys(fresh.stats)) s.stats[st] ??= 0;
+  for (const id of Object.keys(s.chars)) if (!D.chars[id]) delete s.chars[id];
+  for (const st of Object.keys(fresh.stats)) if (!Number.isFinite(s.stats[st])) s.stats[st] = 0;
+  if (!D.loc[s.location]) s.location = D.config.startLocation;
+  for (const id of Object.keys(s.inventory)) if (!D.item[id]) delete s.inventory[id];
+  for (const id of Object.keys(s.jobs)) if (!D.job[id]) delete s.jobs[id];
+  s.outfits = s.outfits.filter(id => D.item[id]); if (!s.outfits.length) s.outfits = fresh.outfits.slice();
+  if (!s.outfits.includes(s.outfit)) s.outfit = s.outfits[0];
+  s.ownedFurniture = s.ownedFurniture.filter(id => D.item[id]);
+  for (const [slot, id] of Object.entries(s.furniture)) if (!D.item[id]) delete s.furniture[slot];
+  s.queue = s.queue.filter(q => q && D.chars[q.char]);
+  if (s.exclusive && !D.chars[s.exclusive]) s.exclusive = null;
+  if (!Number.isFinite(s.day) || s.day < 1) s.day = 1;
+  if (![0, 1, 2, 3].includes(s.slot)) s.slot = 0;
+  s.pendingEnding = null; // a save is never taken mid-ending
   s.v = D.config.saveVersion;
   return s;
 }

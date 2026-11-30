@@ -127,7 +127,12 @@
       {"say": "I already stood up at a hearing and told the whole town his lawyers were lying. He hasn't forgiven me. Apparently I've already started.", "pose": "laugh", "fx": {"add": {"vivienne.leverage": 15}}},
       {"go": "bonus_bree_done"},
       {"label": "plan"},
+      {"if": {"flag": "rox.crane_down"}, "go": "w_crane"},
       {"say": "Facts. Paper. People who'll stand up in that room. We need all three, and my father has a law firm, a PR firm, and a man named Crane.", "pose": "thinking"},
+      {"go": "w_crane_done"},
+      {"label": "w_crane"},
+      {"say": "Facts. Paper. People who'll stand up in that room. We need all three, and my father has a law firm, a PR firm, and, until Roxanne Delgado put him in county, a man named Crane.", "pose": "thinking"},
+      {"label": "w_crane_done"},
       {"say": "We have me. And you. And whatever this town has left.", "pose": "smug", "fx": {"flag": "vivienne.fighting", "add": {"vivienne.real": 5}}},
       {"say": "THE COUNCIL VOTES IN 21 DAYS. Help Vivienne build Leverage to 70 by then. Join her for war-room nights at Tidewater Bistro in the evenings, and ask around town: people may help. Before the vote is the gala, where she's meant to give her father's speech.", "who": "narr"}
     ]},
@@ -239,7 +244,12 @@
       {"say": "Rox wipes her hands on a rag for a long time.", "who": "narr"},
       {"say": "...Huh. An Ashcroft apologizing. Should've filmed it. Would've paid off the debt.", "pose": "smirk"},
       {"say": "She hands over a folded, grease-stained page.", "who": "narr"},
+      {"if": {"flag": "rox.crane_down"}, "go": "w_cranedown"},
       {"say": "If this gets traced back to me, Crane buries me. So you don't lose this. And you don't lose. Got it, princess?", "pose": "neutral"},
+      {"go": "w_cranedown_done"},
+      {"label": "w_cranedown"},
+      {"say": "Crane's in county, so I don't need to hide this anymore. Tate copied everything. Take the original. And don't lose, princess.", "pose": "neutral"},
+      {"label": "w_cranedown_done"},
       {"show": "vivienne", "pose": "smug"},
       {"say": "I never lose. Also, the Porsche had a dent on the passenger door when you took it. I want you to know I never fixed it. Out of spite.", "who": "vivienne", "pose": "smug"},
       {"show": null},
@@ -684,7 +694,12 @@
       {"bg": "cliffside"},
       {"cg": "viv_end_takeover"},
       {"say": "Six months later. The top floor of Ashcroft Timber, which has a new name on the door: ASHCROFT & RIDGE.", "who": "narr"},
+      {"if": {"any": [{"flag": "jules.gone"}, {"char": "jules", "met": false}]}, "go": "w_arcade"},
       {"say": "Echo Ridge is a permanent conservation easement. The company does selective harvest now, certified, slower, with a forester Dale recommended. The boardwalk got a grant for new pilings. Jules's arcade is a historic landmark, which she finds hilarious.", "who": "narr"},
+      {"go": "w_arcade_done"},
+      {"label": "w_arcade"},
+      {"say": "Echo Ridge is a permanent conservation easement. The company does selective harvest now, certified, slower, with a forester Dale recommended. The boardwalk got a grant for new pilings, and the old arcade is a historic landmark with the lights kept on.", "who": "narr"},
+      {"label": "w_arcade_done"},
       {"say": "Vivienne is at the window in a charcoal suit, glasses on, a headset around her neck for the raid at seven.", "who": "narr"},
       {"say": "The board thinks I'm ruthless. The press thinks I'm a reformer. My father thinks I'm a traitor. I've never had so many opinions about me that were actually about me.", "pose": "ceo"},
       {"say": "You know what the best part is? Every single day, someone tells me no. And I listen.", "pose": "happy"},
@@ -709,7 +724,7 @@
       {"say": "Turns out that's my whole net worth: a pair of earrings, a library card, and you. I've run the numbers. I'm rich.", "pose": "happy", "fx": {"flag": "vivienne.ending_good", "ending": {"id": "vivienne_net_worth", "char": "vivienne", "kind": "good", "title": "Net Worth", "text": "Vivienne Ashcroft lost the house, the car, the accounts, and the name. She kept the pearls, the glasses, the guild, and the one person who'd been there before any of it was gone. She's a terror at the boutique, a legend in the Sunken Cathedral, and finally, after twenty-four years, worth exactly what she thinks she's worth."}}}
     ]},
 
-    {"id": "vivienne_end_main_course", "pool": "event", "priority": 10, "once": true, "when": [{"flag": "vivienne.vote_done", "status": "dating", "polyOK": true, "partnersMin": 2, "tierMin": "devoted"}, {"var": {"vivienne.real": 60}}, {"any": [{"flag": "vivienne.defied"}, {"flag": "vivienne.blocked"}]}], "script": [
+    {"id": "vivienne_end_main_course", "pool": "event", "priority": 10, "once": true, "when": [{"flag": "vivienne.vote_done", "status": "dating", "polyOK": true, "partnersMin": 2, "tierMin": "devoted"}, {"var": {"vivienne.real": 60}}, {"any": [{"flag": "vivienne.defied"}, {"flag": "vivienne.blocked"}]}, {"polyHealthy": true}], "script": [
       {"if": {"flag": "vivienne.disinherited"}, "go": "poor"},
       {"bg": "bistro"},
       {"say": "The private room at Tidewater Bistro. Vivienne has booked it every Friday for six months, and she sits at the head of the table every time.", "who": "narr"},

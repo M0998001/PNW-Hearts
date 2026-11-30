@@ -440,7 +440,17 @@
       {"bg": "lighthouse"},
       {"cg": "wren_end_light"},
       {"say": "A year later. The gallery of Gull Point Lighthouse, 11:10 pm. Wren has a key now: the state gave it to her when she started the volunteer restoration society. She has a clipboard. She has a thermos. She has you.", "who": "narr"},
-      {"say": "Her chapbook, WHAT THE LIGHTHOUSE SAYS, by Wren Castellano (name on the cover), is in its second printing. Vivienne cried at the launch. Agnes sold out in a week. Remy wore a cape.", "who": "narr"},
+      {"say": "Her chapbook, WHAT THE LIGHTHOUSE SAYS, by Wren Castellano (name on the cover), is in its second printing. Agnes sold out in a week.", "who": "narr"},
+      {"if": [{"char": "vivienne", "met": true}, {"notFlag": "vivienne.gone"}], "go": "w_viv"},
+      {"go": "w_viv_done"},
+      {"label": "w_viv"},
+      {"say": "Vivienne cried at the launch and claimed it was the lighting.", "who": "narr"},
+      {"label": "w_viv_done"},
+      {"if": [{"char": "remy", "met": true}, {"notFlag": "remy.gone"}], "go": "w_remy"},
+      {"go": "w_remy_done"},
+      {"label": "w_remy"},
+      {"say": "Remy wore a cape.", "who": "narr"},
+      {"label": "w_remy_done"},
       {"say": "We don't light it for anyone anymore. We just come up here. That's allowed, right? Just coming up here?", "pose": "neutral"},
       {"say": "11:14. Wren turns her own flashlight toward the town. Long. Short. Short. Come outside.", "who": "narr"},
       {"say": "Down in Echo Bay, in the window of a Driftwood apartment, a light blinks back. And another, from the harbor. And one from the cliffs. People have learned the signal. People answer now.", "who": "narr"},
@@ -448,7 +458,7 @@
       {"say": "I love you. Out loud. In the wind. Where it can't be taken back. Don't make that face. I know it's beautiful. That's the point now.", "pose": "blush", "fx": {"flag": "wren.ending_good", "ending": {"id": "wren_open_mic", "char": "wren", "kind": "good", "title": "Open Mic", "text": "Wren Castellano reads at the Salty Anchor on the first Saturday of every month, under her own name, with her eyes open. She still photographs graves. She also photographs you, constantly, badly lit, holding still for once. Every night at 11:14, the two of you send a light out over Echo Bay, and every night, somebody answers."}}}
     ]},
 
-    {"id": "wren_end_encore", "pool": "event", "priority": 10, "once": true, "when": [{"flag": "wren.read", "status": "dating", "polyOK": true, "partnersMin": 2, "tierMin": "devoted"}, {"var": {"wren.voice": 60}}], "script": [
+    {"id": "wren_end_encore", "pool": "event", "priority": 10, "once": true, "when": [{"flag": "wren.read", "status": "dating", "polyOK": true, "partnersMin": 2, "tierMin": "devoted"}, {"var": {"wren.voice": 60}}, {"polyHealthy": true}], "script": [
       {"bg": "bar"},
       {"cg": "wren_end_encore"},
       {"say": "The Salty Anchor, a year later. Velvet Drowning's anniversary show. Sixty people. Wren calls it 'an apocalypse.' She's smiling.", "who": "narr"},
