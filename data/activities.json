@@ -1,32 +1,486 @@
 [
-  { "id": "sleep", "name": "Sleep", "desc": "End the day. Restores energy based on your bed.", "special": "sleep" },
-  { "id": "nap", "name": "Take a nap", "desc": "Burn a time slot, get some energy back.", "time": 1, "energy": -25, "slots": [0, 1, 2] },
-  { "id": "study_online", "name": "Online course", "desc": "Free lectures on your laptop. A desk helps.", "time": 1, "energy": 15, "fx": { "stat": { "smarts": 2 } }, "bonus": { "key": "study", "stat": "smarts" } },
-  { "id": "home_workout", "name": "Home workout", "desc": "Needs workout gear.", "time": 1, "energy": 20, "req": { "unlock": "home_workout" }, "fx": { "stat": { "fitness": 2 } }, "bonus": { "key": "workout", "stat": "fitness" } },
-  { "id": "paint", "name": "Paint", "desc": "Needs an easel.", "time": 1, "energy": 15, "req": { "unlock": "paint" }, "fx": { "stat": { "creativity": 3 } }, "bonus": { "key": "art", "stat": "creativity" } },
-  { "id": "play_games", "name": "Play video games", "desc": "Needs a console. Unwind and recover a little.", "time": 1, "energy": -10, "req": { "unlock": "games" }, "fx": { "stat": { "creativity": 1 } } },
-  { "id": "cook_meal", "name": "Cook a meal", "desc": "Uses groceries. A better kitchen makes it more restorative.", "time": 1, "energy": -20, "req": { "item": "groceries" }, "fx": { "item": { "groceries": -1 }, "stat": { "creativity": 1 } }, "bonus": { "key": "cooking", "energy": true } },
-
-  { "id": "courtyard_hangout", "name": "Hang out in the courtyard", "desc": "Chat with neighbors by the broken fountain.", "time": 1, "energy": 5, "fx": { "stat": { "charm": 1, "confidence": 1 } } },
-  { "id": "people_watch", "name": "People-watch on a bench", "desc": "Study how people talk and move.", "time": 1, "energy": 5, "fx": { "stat": { "charm": 2 } } },
-  { "id": "street_music", "name": "Busk for change", "desc": "Play for tips. Takes nerve.", "time": 1, "energy": 15, "slots": [1, 2], "req": { "stat": { "creativity": 10 } }, "fx": { "stat": { "confidence": 2, "creativity": 1 } }, "earn": { "base": 10, "stat": "creativity", "per": 0.5 } },
-  { "id": "cafe_write", "name": "Write in a corner booth", "desc": "Coffee and a notebook.", "time": 1, "energy": 10, "cost": 5, "fx": { "stat": { "creativity": 2, "smarts": 1 } } },
-  { "id": "read_books", "name": "Read in the stacks", "desc": "Agnes lets you read as long as you don't crack the spines.", "time": 1, "energy": 10, "fx": { "stat": { "smarts": 3 } } },
-  { "id": "try_on", "name": "Try on clothes", "desc": "Learn what works on you. The owner judges silently.", "time": 1, "energy": 5, "fx": { "stat": { "style": 2 } } },
-  { "id": "tarot_reading", "name": "Get a tarot reading", "desc": "Spooky, weirdly accurate.", "time": 1, "energy": 5, "cost": 20, "fx": { "stat": { "confidence": 1, "creativity": 2 } } },
-  { "id": "gym_workout", "name": "Lift weights", "desc": "Day pass included in the price.", "time": 1, "energy": 25, "cost": 12, "fx": { "stat": { "fitness": 3, "confidence": 1 } } },
-  { "id": "yoga_class", "name": "Yoga class", "desc": "Flexibility, balance, and a lot of breathing.", "time": 1, "energy": 15, "cost": 15, "slots": [0, 2], "fx": { "stat": { "fitness": 2, "confidence": 1, "style": 1 } } },
-  { "id": "dock_fishing", "name": "Fish off the dock", "desc": "Quiet and meditative. Sometimes you catch dinner.", "time": 1, "energy": 10, "fx": { "stat": { "confidence": 1 }, "chance": { "p": 0.35, "fx": { "item": { "fresh_fish": 1 } } } } },
-  { "id": "arcade", "name": "Play arcade games", "desc": "A roll of tokens and some nostalgia.", "time": 1, "energy": 10, "cost": 10, "fx": { "stat": { "creativity": 1, "confidence": 1 } } },
-  { "id": "beach_jog", "name": "Jog on the beach", "desc": "Sand running is brutal. Free, though.", "time": 1, "energy": 25, "fx": { "stat": { "fitness": 2, "confidence": 1 } } },
-  { "id": "surf_lesson", "name": "Surf lesson", "desc": "Cold water, wetsuit, humility.", "time": 1, "energy": 30, "cost": 35, "slots": [0, 1], "fx": { "stat": { "fitness": 3, "confidence": 2 } } },
-  { "id": "beach_sketch", "name": "Sketch the sea stacks", "desc": "The fog makes everything look like a painting.", "time": 1, "energy": 10, "fx": { "stat": { "creativity": 2 } } },
-  { "id": "open_mic", "name": "Perform at open mic", "desc": "Thursdays only. Terrifying. Amazing.", "time": 1, "energy": 20, "weekday": [3], "req": { "stat": { "confidence": 15 } }, "fx": { "stat": { "confidence": 3, "charm": 2, "creativity": 2 } } },
-  { "id": "pool_game", "name": "Shoot pool with locals", "desc": "Lose a little money, gain some friends.", "time": 1, "energy": 10, "cost": 10, "fx": { "stat": { "charm": 2, "confidence": 1 } } },
-  { "id": "hike", "name": "Hike the ridge loop", "desc": "Six miles of switchbacks under the redwoods.", "time": 1, "energy": 30, "fx": { "stat": { "fitness": 3, "confidence": 1 } } },
-  { "id": "meditate", "name": "Meditate in the grove", "desc": "Sit inside a hollow redwood and breathe.", "time": 1, "energy": -15, "fx": { "stat": { "confidence": 2 } } },
-  { "id": "forage", "name": "Forage for mushrooms & berries", "desc": "Chanterelles in fall, berries in summer. Don't eat the wrong ones.", "time": 1, "energy": 15, "req": { "stat": { "smarts": 10 } }, "fx": { "stat": { "smarts": 1 }, "chance": { "p": 0.5, "fx": { "item": { "wild_berries": 1 } } } } },
-  { "id": "photography", "name": "Take photos", "desc": "Cliffs, waves, and the light.", "time": 1, "energy": 10, "fx": { "stat": { "creativity": 3 } } },
-  { "id": "gravestone_rubbing", "name": "Make gravestone rubbings", "desc": "Weird hobby. Very calming.", "time": 1, "energy": 5, "fx": { "stat": { "creativity": 1, "smarts": 1 } } },
-  { "id": "scenic_overlook", "name": "Sit at the overlook", "desc": "Watch how the other half lives, and the whales migrate.", "time": 1, "energy": -5, "fx": { "stat": { "style": 1, "confidence": 1 } } }
+  {
+    "id": "sleep",
+    "name": "Sleep",
+    "desc": "End the day. Restores energy based on your bed.",
+    "special": "sleep"
+  },
+  {
+    "id": "nap",
+    "name": "Take a nap",
+    "desc": "Burn a time slot, get some energy back.",
+    "time": 1,
+    "energy": -25,
+    "slots": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "id": "study_online",
+    "name": "Online course",
+    "desc": "Free lectures on your laptop. A desk helps.",
+    "time": 1,
+    "energy": 15,
+    "fx": {
+      "stat": {
+        "smarts": 2
+      }
+    },
+    "bonus": {
+      "key": "study",
+      "stat": "smarts"
+    }
+  },
+  {
+    "id": "home_workout",
+    "name": "Home workout",
+    "desc": "Needs workout gear.",
+    "time": 1,
+    "energy": 20,
+    "req": {
+      "unlock": "home_workout"
+    },
+    "fx": {
+      "stat": {
+        "fitness": 2
+      }
+    },
+    "bonus": {
+      "key": "workout",
+      "stat": "fitness"
+    }
+  },
+  {
+    "id": "paint",
+    "name": "Paint",
+    "desc": "Needs an easel.",
+    "time": 1,
+    "energy": 15,
+    "req": {
+      "unlock": "paint"
+    },
+    "fx": {
+      "stat": {
+        "creativity": 3
+      }
+    },
+    "bonus": {
+      "key": "art",
+      "stat": "creativity"
+    }
+  },
+  {
+    "id": "play_games",
+    "name": "Play video games",
+    "desc": "Needs a console. Unwind and recover a little.",
+    "time": 1,
+    "energy": -10,
+    "req": {
+      "unlock": "games"
+    },
+    "fx": {
+      "stat": {
+        "creativity": 1
+      }
+    }
+  },
+  {
+    "id": "cook_meal",
+    "name": "Cook a meal",
+    "desc": "Uses groceries. A better kitchen makes it more restorative.",
+    "time": 1,
+    "energy": -20,
+    "req": {
+      "item": "groceries"
+    },
+    "fx": {
+      "item": {
+        "groceries": -1
+      },
+      "stat": {
+        "creativity": 1
+      }
+    },
+    "bonus": {
+      "key": "cooking",
+      "energy": true
+    }
+  },
+  {
+    "id": "courtyard_hangout",
+    "name": "Hang out in the courtyard",
+    "desc": "Chat with neighbors by the broken fountain.",
+    "time": 1,
+    "energy": 5,
+    "fx": {
+      "stat": {
+        "charm": 1,
+        "confidence": 1
+      }
+    }
+  },
+  {
+    "id": "people_watch",
+    "name": "People-watch on a bench",
+    "desc": "Study how people talk and move.",
+    "time": 1,
+    "energy": 5,
+    "fx": {
+      "stat": {
+        "charm": 2
+      }
+    }
+  },
+  {
+    "id": "street_music",
+    "name": "Busk for change",
+    "desc": "Play for tips. Takes nerve.",
+    "time": 1,
+    "energy": 15,
+    "slots": [
+      1,
+      2
+    ],
+    "req": {
+      "stat": {
+        "creativity": 10
+      }
+    },
+    "fx": {
+      "stat": {
+        "confidence": 2,
+        "creativity": 1
+      }
+    },
+    "earn": {
+      "base": 10,
+      "stat": "creativity",
+      "per": 0.5
+    }
+  },
+  {
+    "id": "cafe_write",
+    "name": "Write in a corner booth",
+    "desc": "Coffee and a notebook.",
+    "time": 1,
+    "energy": 10,
+    "cost": 5,
+    "fx": {
+      "stat": {
+        "creativity": 2,
+        "smarts": 1
+      }
+    }
+  },
+  {
+    "id": "read_books",
+    "name": "Read in the stacks",
+    "desc": "Agnes lets you read as long as you don't crack the spines.",
+    "time": 1,
+    "energy": 10,
+    "fx": {
+      "stat": {
+        "smarts": 3
+      }
+    }
+  },
+  {
+    "id": "try_on",
+    "name": "Try on clothes",
+    "desc": "Learn what works on you. The owner judges silently.",
+    "time": 1,
+    "energy": 5,
+    "fx": {
+      "stat": {
+        "style": 2
+      }
+    }
+  },
+  {
+    "id": "tarot_reading",
+    "name": "Get a tarot reading",
+    "desc": "Spooky, weirdly accurate.",
+    "time": 1,
+    "energy": 5,
+    "cost": 20,
+    "fx": {
+      "stat": {
+        "confidence": 1,
+        "creativity": 2
+      }
+    }
+  },
+  {
+    "id": "gym_workout",
+    "name": "Lift weights",
+    "desc": "Day pass included in the price.",
+    "time": 1,
+    "energy": 25,
+    "cost": 12,
+    "fx": {
+      "stat": {
+        "fitness": 3,
+        "confidence": 1
+      }
+    }
+  },
+  {
+    "id": "yoga_class",
+    "name": "Yoga class",
+    "desc": "Flexibility, balance, and a lot of breathing.",
+    "time": 1,
+    "energy": 15,
+    "cost": 15,
+    "slots": [
+      0,
+      2
+    ],
+    "fx": {
+      "stat": {
+        "fitness": 2,
+        "confidence": 1,
+        "style": 1
+      }
+    }
+  },
+  {
+    "id": "dock_fishing",
+    "name": "Fish off the dock",
+    "desc": "Quiet and meditative. Sometimes you catch dinner.",
+    "time": 1,
+    "energy": 10,
+    "fx": {
+      "stat": {
+        "confidence": 1
+      },
+      "chance": {
+        "p": 0.35,
+        "fx": {
+          "item": {
+            "fresh_fish": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "arcade",
+    "name": "Play arcade games",
+    "desc": "A roll of tokens and some nostalgia.",
+    "time": 1,
+    "energy": 10,
+    "cost": 10,
+    "fx": {
+      "stat": {
+        "creativity": 1,
+        "confidence": 1
+      }
+    }
+  },
+  {
+    "id": "beach_jog",
+    "name": "Jog on the beach",
+    "desc": "Sand running is brutal. Free, though.",
+    "time": 1,
+    "energy": 25,
+    "fx": {
+      "stat": {
+        "fitness": 2,
+        "confidence": 1
+      }
+    }
+  },
+  {
+    "id": "surf_lesson",
+    "name": "Surf lesson",
+    "desc": "Cold water, wetsuit, humility.",
+    "time": 1,
+    "energy": 30,
+    "cost": 35,
+    "slots": [
+      0,
+      1
+    ],
+    "fx": {
+      "stat": {
+        "fitness": 3,
+        "confidence": 2
+      }
+    }
+  },
+  {
+    "id": "beach_sketch",
+    "name": "Sketch the sea stacks",
+    "desc": "The fog makes everything look like a painting.",
+    "time": 1,
+    "energy": 10,
+    "fx": {
+      "stat": {
+        "creativity": 2
+      }
+    }
+  },
+  {
+    "id": "open_mic",
+    "name": "Perform at open mic",
+    "desc": "Thursdays only. Terrifying. Amazing.",
+    "time": 1,
+    "energy": 20,
+    "weekday": [
+      3
+    ],
+    "req": {
+      "stat": {
+        "confidence": 15
+      }
+    },
+    "fx": {
+      "stat": {
+        "confidence": 3,
+        "charm": 2,
+        "creativity": 2
+      }
+    }
+  },
+  {
+    "id": "pool_game",
+    "name": "Shoot pool with locals",
+    "desc": "Lose a little money, gain some friends.",
+    "time": 1,
+    "energy": 10,
+    "cost": 10,
+    "fx": {
+      "stat": {
+        "charm": 2,
+        "confidence": 1
+      }
+    }
+  },
+  {
+    "id": "hike",
+    "name": "Hike the ridge loop",
+    "desc": "Six miles of switchbacks under the redwoods.",
+    "time": 1,
+    "energy": 30,
+    "fx": {
+      "stat": {
+        "fitness": 3,
+        "confidence": 1
+      }
+    }
+  },
+  {
+    "id": "meditate",
+    "name": "Meditate in the grove",
+    "desc": "Sit inside a hollow redwood and breathe.",
+    "time": 1,
+    "energy": -15,
+    "fx": {
+      "stat": {
+        "confidence": 2
+      }
+    }
+  },
+  {
+    "id": "forage",
+    "name": "Forage for mushrooms & berries",
+    "desc": "Chanterelles in fall, berries in summer. Don't eat the wrong ones.",
+    "time": 1,
+    "energy": 15,
+    "req": {
+      "stat": {
+        "smarts": 10
+      }
+    },
+    "fx": {
+      "stat": {
+        "smarts": 1
+      },
+      "chance": {
+        "p": 0.5,
+        "fx": {
+          "item": {
+            "wild_berries": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "photography",
+    "name": "Take photos",
+    "desc": "Cliffs, waves, and the light.",
+    "time": 1,
+    "energy": 10,
+    "fx": {
+      "stat": {
+        "creativity": 3
+      }
+    }
+  },
+  {
+    "id": "gravestone_rubbing",
+    "name": "Make gravestone rubbings",
+    "desc": "Weird hobby. Very calming.",
+    "time": 1,
+    "energy": 5,
+    "fx": {
+      "stat": {
+        "creativity": 1,
+        "smarts": 1
+      }
+    }
+  },
+  {
+    "id": "scenic_overlook",
+    "name": "Sit at the overlook",
+    "desc": "Watch how the other half lives, and the whales migrate.",
+    "time": 1,
+    "energy": -5,
+    "fx": {
+      "stat": {
+        "style": 1,
+        "confidence": 1
+      }
+    }
+  },
+  {
+    "id": "help_shack",
+    "name": "Help at Bree's Smoothie Shack",
+    "desc": "Blend, sell, and hype. Every shift brings the shack closer to being saved.",
+    "time": 1,
+    "energy": 15,
+    "slots": [
+      0,
+      1
+    ],
+    "req": {
+      "flag": "bree.shack_open",
+      "notFlag": [
+        "bree.shack_saved",
+        "bree.shack_lost"
+      ]
+    },
+    "fx": {
+      "aff": {
+        "bree": 2
+      },
+      "add": {
+        "bree.shack": 4
+      },
+      "money": 20,
+      "stat": {
+        "charm": 1
+      }
+    },
+    "showIf": {
+      "flag": "bree.shack_open",
+      "notFlag": [
+        "bree.shack_saved",
+        "bree.shack_lost"
+      ]
+    }
+  }
 ]

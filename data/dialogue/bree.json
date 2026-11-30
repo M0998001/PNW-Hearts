@@ -1,58 +1,519 @@
 {
   "character": "bree",
-  "about": "Bree Kowalski — Airhead. Starter scenes only; full route to be written.",
+  "about": "Bree Kowalski: everyday conversations (intro, talk at every tier, flirting, gifts). Counters: bree.selfworth (starts 30) rises when you take her seriously and falls when you treat her like the town airhead; bree.shack (0-100) tracks saving the Smoothie Shack. See bree_story.json for events and endings, docs/routes/BREE.md for the map.",
   "scenes": [
-    { "id": "bree_intro", "pool": "intro", "script": [
-      { "say": "A golden retriever with a tennis ball barrels across the sand and crashes into your shins.", "who": "narr" },
-      { "show": "pancake", "pose": "happy" },
-      { "say": "PANCAKE! No! Bad— okay, good boy, but BAD!", "pose": "surprised" },
-      { "show": null },
-      { "say": "A sun-bleached blonde in a half-zipped wetsuit jogs over, surfboard under one arm, and grins at you like you're old friends.", "who": "narr" },
-      { "say": "Sorry! He thinks everyone's his best friend. He's like, a really good judge of character though, so... congrats?", "pose": "happy" },
-      { "say": "I'm Bree! I teach surf lessons and run the smoothie shack. Oh my gosh, are you a Scorpio? You have Scorpio eyes.", "pose": "excited" },
+    {"id": "bree_intro", "pool": "intro", "fx": {"set": {"bree.selfworth": 30}}, "script": [
+      {"bg": "beach"},
+      {"say": "A golden retriever with a tennis ball barrels across the sand and crashes into your shins.", "who": "narr"},
+      {"show": "pancake", "pose": "happy"},
+      {"say": "PANCAKE! No! Bad— okay, good boy, but BAD!", "pose": "surfboard"},
+      {"show": null},
+      {"say": "A sun-bleached blonde in a plaid flannel and cutoffs jogs over, a surfboard under one arm, curls still dripping, and grins at you like you're old friends.", "who": "narr"},
+      {"say": "Sorry! He thinks everyone's his best friend. He's, like, a really good judge of character though, so... congrats?", "pose": "surfboard"},
+      {"say": "I'm Bree! I teach surf lessons and run the smoothie shack. Oh my gosh, are you a Scorpio? You have Scorpio eyes.", "pose": "surfboard"},
       { "choice": [
-        { "text": "I'm actually a Leo.", "fx": { "aff": 2 }, "go": "leo" },
-        { "text": "What are Scorpio eyes?", "fx": { "aff": 2 }, "go": "eyes" },
-        { "text": "I'm {player}. I just moved here.", "fx": { "aff": 2 }, "go": "name" }
-      ]},
-      { "label": "leo" },
-      { "say": "A LEO! That makes so much sense. Your hair is very mane-y. Is mane-y a word? It is now.", "pose": "laugh" },
-      { "go": "end" },
-      { "label": "eyes" },
-      { "say": "Like... intense. Like you're thinking about the ocean, but in a sad way. In a hot way! Not hot. I mean— okay.", "pose": "embarrassed" },
-      { "go": "end" },
-      { "label": "name" },
-      { "say": "{player}! Welcome to Echo Bay! The water's like, forty-nine degrees, but you get used to it. You don't. But you could!", "pose": "happy" },
-      { "label": "end" },
-      { "say": "You should totally take a lesson sometime! First one's free for people Pancake tackles.", "pose": "flirty" }
+        {"text": "I'm actually a Leo.", "fx": {"aff": 2}, "go": "leo"},
+        {"text": "What are Scorpio eyes?", "fx": {"aff": 2}, "go": "eyes"},
+        {"text": "I'm {player}. I just moved here.", "fx": {"aff": 2}, "go": "name"}
+      ] },
+      {"label": "leo"},
+      {"say": "A LEO! That makes so much sense. Your hair is very mane-y. Is mane-y a word? It is now.", "pose": "surfboard"},
+      {"go": "end"},
+      {"label": "eyes"},
+      {"say": "Like... intense. Like you're thinking about the ocean, but in a sad way. In a hot way! Not hot. I mean— okay.", "pose": "surfboard"},
+      {"go": "end"},
+      {"label": "name"},
+      {"say": "{player}! Welcome to Echo Bay! The water's like, forty-nine degrees, but you get used to it. You don't. But you could!", "pose": "surfboard"},
+      {"label": "end"},
+      {"say": "You should totally take a lesson sometime! First one's free for people Pancake tackles.", "pose": "surfboard"}
     ]},
 
-    { "id": "bree_talk_moon", "pool": "talk", "when": { "tierMax": "friend" }, "script": [
-      { "say": "Okay so I've been thinking. If the moon controls the tides... does it control, like, bathwater? Is my bathtub a tiny ocean?", "pose": "thinking" },
+    {"id": "bree_talk_moon", "pool": "talk", "when": {"tierMax": "friend"}, "script": [
+      {"say": "Okay so I've been thinking. If the moon controls the tides... does it control, like, bathwater? Is my bathtub a tiny ocean?", "pose": "thinking"},
       { "choice": [
-        { "text": "Technically... yes, a tiny bit.", "req": { "stat": { "smarts": 15 } }, "fx": { "aff": 3 }, "go": "yes" },
-        { "text": "That's the best question I've heard all week.", "fx": { "aff": 2 }, "go": "best" },
-        { "text": "No, Bree.", "fx": { "aff": -1 }, "go": "no" }
-      ]},
-      { "label": "yes" },
-      { "say": "WAIT. I was RIGHT? Nobody ever tells me I'm right!! I'm calling my mom.", "pose": "excited" },
-      { "end": true },
-      { "label": "best" },
-      { "say": "Right?? People always laugh but like, nobody actually answers.", "pose": "happy" },
-      { "end": true },
-      { "label": "no" },
-      { "say": "...Yeah. Dumb question. Sorry.", "pose": "sad" },
-      { "say": "She laughs it off, but it doesn't quite reach her eyes.", "who": "narr" }
+        {"text": "Technically... yes, a tiny bit.", "req": {"stat": {"smarts": 15}}, "fx": {"aff": 3, "add": {"bree.selfworth": 4}}, "go": "yes"},
+        {"text": "That's the best question I've heard all week.", "fx": {"aff": 2, "add": {"bree.selfworth": 2}}, "go": "best"},
+        {"text": "No, Bree.", "fx": {"aff": -1, "add": {"bree.selfworth": -4}}, "go": "no"}
+      ] },
+      {"label": "yes"},
+      {"say": "WAIT. I was RIGHT? Nobody ever tells me I'm right!! I'm calling my mom.", "pose": "excited"},
+      {"end": true},
+      {"label": "best"},
+      {"say": "Right?? People always laugh, but like, nobody actually answers.", "pose": "happy"},
+      {"end": true},
+      {"label": "no"},
+      {"say": "...Yeah. Dumb question. Sorry.", "pose": "sad"},
+      {"say": "She laughs it off, but it doesn't quite reach her eyes.", "who": "narr"}
     ]},
 
-    { "id": "bree_talk_jules", "pool": "talk", "when": { "tierMin": "acquaintance" }, "once": true, "script": [
-      { "say": "Have you met Jules yet? She's my roommate! She's like a cat. She sleeps all day and then judges you.", "pose": "happy" },
-      { "say": "She's really smart, though. Like, scary smart. She just doesn't let anybody see it.", "pose": "thinking" },
-      { "say": "Kinda like how I'm scary dumb and let everybody see it! Ha!", "pose": "laugh" },
+    {"id": "bree_talk_dolphins", "pool": "talk", "when": {"tierMax": "acquaintance"}, "script": [
+      {"say": "Do you think dolphins know they're dolphins? Like, do they look at each other and go 'sup, dolphin'?", "pose": "thinking"},
       { "choice": [
-        { "text": "You're not dumb, Bree.", "fx": { "aff": 4, "flag": "bree.told_not_dumb" } },
-        { "text": "Ha. Yeah.", "fx": { "aff": -2 } }
-      ]}
+        {"text": "They have names for each other, actually. Signature whistles.", "req": {"stat": {"smarts": 10}}, "fx": {"aff": 3, "add": {"bree.selfworth": 2}}, "go": "names"},
+        {"text": "Definitely 'sup, dolphin.'", "fx": {"aff": 2}, "go": "sup"}
+      ] },
+      {"label": "names"},
+      {"say": "THEY HAVE NAMES?? Okay. Okay. I'm naming one. I'm gonna whistle at the ocean until one answers. His name is Kevin.", "pose": "excited"},
+      {"end": true},
+      {"label": "sup"},
+      {"say": "SEE. You get it. Most people just stare at me like I'm a parking ticket.", "pose": "laugh"}
+    ]},
+
+    {"id": "bree_talk_horoscope", "pool": "talk", "when": {"tierMax": "acquaintance"}, "script": [
+      {"say": "My horoscope said today I'd 'meet an unexpected opportunity.' And then you showed up. So you're my unexpected opportunity.", "pose": "flirty"},
+      {"say": "Also it said to avoid shellfish. Which is hard. I live on a beach.", "pose": "confused"},
+      { "choice": [
+        {"text": "I'll be your opportunity any day.", "fx": {"aff": 3}},
+        {"text": "Do you really believe in horoscopes?", "fx": {"aff": 1}, "go": "real"}
+      ] },
+      {"end": true},
+      {"label": "real"},
+      {"say": "Kinda? It's nice to think the stars are paying attention to you. Somebody should be.", "pose": "thinking"},
+      {"say": "...That came out sadder than I meant! Want a smoothie?", "pose": "laugh"}
+    ]},
+
+    {"id": "bree_talk_pancake", "pool": "talk", "when": {"tierMax": "acquaintance"}, "script": [
+      {"show": "pancake", "pose": "happy"},
+      {"say": "Pancake can do math. Watch. Pancake, what's two plus two?", "pose": "excited"},
+      {"say": "Pancake barks once, sneezes, and lies down.", "who": "narr"},
+      {"say": "...He's tired. It's been a long day of math.", "pose": "with_pancake"},
+      {"show": null},
+      { "choice": [
+        {"text": "A genius never performs on command.", "fx": {"aff": 3}},
+        {"text": "Pretty sure that was one.", "fx": {"aff": 1}}
+      ] },
+      {"say": "Exactly. He's like Einstein. Einstein also didn't do tricks.", "pose": "happy"}
+    ]},
+
+    {"id": "bree_talk_cold", "pool": "talk", "when": {"tierMax": "acquaintance"}, "script": [
+      {"say": "Bree is wringing seawater out of her braid on the sand, flannel thrown over her shoulders, teeth chattering, beaming. She's been in the water way too long.", "who": "narr"},
+      {"say": "W-water's a-amazing today! S-so good! I c-can't really f-feel my t-toes!", "pose": "surfboard"},
+      { "choice": [
+        {"text": "Wrap her in your jacket and steer her toward the shack's heater.", "fx": {"aff": 4}, "go": "jacket"},
+        {"text": "Why do you do this to yourself?", "fx": {"aff": 1}, "go": "why"}
+      ] },
+      {"label": "jacket"},
+      {"say": "She disappears into it up to her nose. You don't let her go back in until she can feel her toes again.", "who": "narr"},
+      {"say": "It smells like you. In a good way! Like... coffee and deodorant. Ten out of ten.", "pose": "blush"},
+      {"end": true},
+      {"label": "why"},
+      {"say": "Because out there nobody asks me anything. The wave comes, you catch it or you don't. That's it. That's the whole test.", "pose": "thinking"}
+    ]},
+
+    {"id": "bree_talk_malaprop", "pool": "talk", "when": {"tierMax": "friend"}, "script": [
+      {"say": "Ugh, my boss at the surf school blamed ME for the broken board. I'm such an escape goat.", "pose": "angry"},
+      { "choice": [
+        {"text": "Scapegoat.", "fx": {"add": {"bree.selfworth": -2}}, "go": "correct"},
+        {"text": "Escape goat is honestly better.", "fx": {"aff": 3, "add": {"bree.selfworth": 2}}, "go": "better"}
+      ] },
+      {"label": "correct"},
+      {"say": "...Oh. Huh. Scape. That makes more sense. I've been saying it wrong my whole life.", "pose": "embarrassed"},
+      {"say": "For all intensive purposes I'm basically a genius, though.", "pose": "laugh"},
+      {"end": true},
+      {"label": "better"},
+      {"say": "RIGHT? A goat that ESCAPES. From blame. That's what I'm trying to be.", "pose": "excited"}
+    ]},
+
+    {"id": "bree_talk_menu_names", "pool": "talk", "when": {"tierMax": "acquaintance"}, "script": [
+      {"say": "New smoothie names! Tell me which is best. 'Berry White.' 'Mango Unchained.' 'The Kale-ifornia Dream.'", "pose": "excited"},
+      { "choice": [
+        {"text": "Berry White, obviously.", "fx": {"aff": 2}},
+        {"text": "Mango Unchained is genius.", "fx": {"aff": 2}},
+        {"text": "[Creativity] What about 'Sea Stack Attack'?", "req": {"stat": {"creativity": 15}}, "fx": {"aff": 4, "flag": "bree.named_smoothie"}}
+      ] },
+      {"say": "Adding it to the board! Well, Jules adds it to the board. My handwriting is... artistic.", "pose": "happy"}
+    ]},
+
+    {"id": "bree_talk_jules", "pool": "talk", "when": {"tierMin": "acquaintance"}, "once": true, "script": [
+      {"say": "Have you met Jules yet? She's my roommate! She's like a cat. She sleeps all day and then judges you.", "pose": "happy"},
+      {"say": "She's really smart, though. Like, scary smart. She just doesn't let anybody see it.", "pose": "thinking"},
+      {"say": "Kinda like how I'm scary dumb and let everybody see it! Ha!", "pose": "laugh"},
+      { "choice": [
+        {"text": "You're not dumb, Bree.", "fx": {"aff": 4, "flag": "bree.told_not_dumb", "add": {"bree.selfworth": 6}}},
+        {"text": "Ha. Yeah.", "fx": {"aff": -2, "add": {"bree.selfworth": -6}}}
+      ] }
+    ]},
+
+    {"id": "bree_talk_trailer", "pool": "talk", "when": {"tierMin": "friend"}, "once": true, "script": [
+      {"say": "I grew up in a trailer park outside Coos Bay. Sunset Shores. There was no shore. Or sunset. Just a gravel pit.", "pose": "laugh"},
+      {"say": "My mom worked doubles at the casino. My dad was... around. Sometimes. When he wanted something.", "pose": "neutral"},
+      {"say": "I saw the ocean for the first time when I was twelve. I cried so hard a lifeguard came over to check on me.", "pose": "happy"},
+      { "choice": [
+        {"text": "Twelve? That's so late.", "fx": {"aff": 2}},
+        {"text": "That's a beautiful first memory.", "fx": {"aff": 3, "add": {"bree.selfworth": 2}}}
+      ] },
+      {"say": "It's the best one I have. That's why I'm here. Every day I get to be that twelve-year-old again.", "pose": "happy"}
+    ]},
+
+    {"id": "bree_talk_shoebox", "pool": "talk", "when": {"tierMin": "friend"}, "once": true, "script": [
+      {"say": "Can I show you something dumb? Don't laugh.", "pose": "embarrassed"},
+      {"say": "She holds out a beat-up shoebox. Inside: sticky notes, napkins, birthday cards, a receipt with 'thx bree!!' scrawled on it.", "who": "narr"},
+      {"say": "Every nice thing anyone ever wrote me. I can't, um... I don't read them a lot. They take me a while. But I like knowing they're there.", "pose": "blush"},
+      { "choice": [
+        {"text": "Tear a page from your notebook and write her a note.", "fx": {"aff": 5, "flag": "bree.wrote_note", "add": {"bree.selfworth": 4}}, "go": "note"},
+        {"text": "That's not dumb at all.", "fx": {"aff": 3, "add": {"bree.selfworth": 2}}, "go": "nice"}
+      ] },
+      {"label": "note"},
+      {"say": "She takes the note and holds it close to her face, lips moving, tracing each word with her finger. It takes a while. You wait.", "who": "narr"},
+      {"say": "'You make this town brighter.' ...Oh. Oh no. I'm gonna cry on my own smoothie shack.", "pose": "reading"},
+      {"end": true},
+      {"label": "nice"},
+      {"say": "Thanks. You're nice. You might end up in the box, careful.", "pose": "happy"}
+    ]},
+
+    {"id": "bree_talk_school", "pool": "talk", "when": {"tierMin": "friend", "notFlag": ["bree.screening", "bree.diagnosed"]}, "once": true, "script": [
+      {"say": "School was... not my thing. Teachers called me lazy. One made me read out loud every day 'until I tried harder.'", "pose": "sad"},
+      {"say": "For me, the letters kind of swim. And I can't sound words out. I'd guess from the first letter and the picture, and the guess was wrong a lot. Everybody else just... read. I figured I was broken.", "pose": "thinking"},
+      { "choice": [
+        {"text": "Letters swimming... that sounds like it could be dyslexia, Bree.", "req": {"stat": {"smarts": 20}}, "fx": {"aff": 3, "flag": "bree.dyslexia_hint", "add": {"bree.selfworth": 4}}, "go": "dys"},
+        {"text": "You're not broken.", "fx": {"aff": 3, "add": {"bree.selfworth": 3}}, "go": "not"},
+        {"text": "Maybe you just needed to practice more.", "fx": {"aff": -3, "add": {"bree.selfworth": -6}}, "go": "practice"}
+      ] },
+      {"label": "dys"},
+      {"say": "Dis-what? Like... a real thing? With a name? You can't just say stuff like that to me, I'll believe you.", "pose": "surprised"},
+      {"end": true},
+      {"label": "not"},
+      {"say": "You say that, but you've never seen me try to read a parking sign.", "pose": "laugh"},
+      {"end": true},
+      {"label": "practice"},
+      {"say": "...Yeah. That's what everybody says.", "pose": "sad"}
+    ]},
+
+    {"id": "bree_talk_waves", "pool": "talk", "when": {"tierMin": "friend"}, "script": [
+      {"say": "Bree is sitting on her board past the break, waiting. You paddle out on a rental and nearly drown getting there.", "who": "narr"},
+      {"say": "You made it! Sit up. Don't look at the wave, feel it. The ocean's like a big dog. It'll tell you what it wants if you listen.", "pose": "surfboard"},
+      { "choice": [
+        {"text": "[Fitness] Catch the next wave with her.", "req": {"stat": {"fitness": 20}}, "fx": {"aff": 4, "stat": {"fitness": 1, "confidence": 1}}, "go": "ride"},
+        {"text": "Just float next to her.", "fx": {"aff": 2}, "go": "float"}
+      ] },
+      {"label": "ride"},
+      {"say": "For three glorious seconds, you're standing. Then you're not. You come up sputtering to Bree screaming with joy.", "who": "narr"},
+      {"say": "YOU STOOD UP!! I'm the best teacher in the WORLD!", "pose": "excited"},
+      {"end": true},
+      {"label": "float"},
+      {"say": "You bob together in the swells. She points out a seal. You point out a different seal. It's the same seal.", "who": "narr"}
+    ]},
+
+    {"id": "bree_talk_crystals", "pool": "talk", "when": {"tierMin": "friend"}, "script": [
+      {"say": "This is rose quartz. It's for love. This is tiger's eye, for courage. This one's a rock from the parking lot, but it's for vibes.", "pose": "happy"},
+      {"say": "Here. Hold the vibes rock. How do you feel?", "pose": "excited"},
+      { "choice": [
+        {"text": "...Weirdly great.", "fx": {"aff": 3}},
+        {"text": "Like I'm holding a rock.", "fx": {"aff": 1}}
+      ] },
+      {"say": "It's working. Keep it. Every rock is a crystal if you love it enough. That's science.", "pose": "laugh"}
+    ]},
+
+    {"id": "bree_talk_bracelet", "pool": "talk", "when": {"tierMin": "friend"}, "once": true, "script": [
+      {"say": "Hold out your wrist. No questions.", "pose": "flirty"},
+      {"say": "She ties on a friendship bracelet: teal, yellow, and one crooked pink strand.", "who": "narr"},
+      {"say": "Teal for the ocean, yellow for the sun, pink for... I ran out of the other colors. Pink is for whatever you want it to be.", "pose": "blush"},
+      { "choice": [
+        {"text": "I'm never taking it off.", "fx": {"aff": 4, "flag": "bree.bracelet"}},
+        {"text": "Make one for you, too.", "fx": {"aff": 4, "flag": "bree.bracelet"}}
+      ] },
+      {"say": "Matching! Now we're officially bracelet buddies. It's legally binding. In Oregon.", "pose": "happy"}
+    ]},
+
+    {"id": "bree_talk_mom", "pool": "talk", "when": {"tierMin": "friend"}, "script": [
+      {"say": "I called my mom today. She's still at the casino. Twenty years. She says the carpet's the same, it just smells worse.", "pose": "laugh"},
+      {"say": "She always told me, 'Brianna, you got your daddy's eyes and my stubbornness. Use the stubbornness.'", "pose": "thinking"},
+      { "choice": [
+        {"text": "Sounds like a wise woman.", "fx": {"aff": 2}},
+        {"text": "What about your dad?", "fx": {"aff": 1, "flag": "bree.asked_dad"}, "go": "dad"}
+      ] },
+      {"end": true},
+      {"label": "dad"},
+      {"say": "He's... a whole thing. He calls on my birthday sometimes. The week after. Usually he needs something.", "pose": "sad"},
+      {"say": "Anyway! Mom's coming to visit someday. You'd like her. She'd hate you at first and then love you. That's her move.", "pose": "happy"}
+    ]},
+
+    {"id": "bree_talk_ivy_pancake", "pool": "talk", "when": {"tierMin": "friend", "flag": "ivy.hurt_bree"}, "once": true, "priority": 1, "script": [
+      {"say": "Pancake's okay now. The vet said he's gonna be totally fine. I still check his breathing at night, though.", "pose": "with_pancake"},
+      {"say": "The basket had a sage-green ribbon on it. Thornbury Florals ribbon. And every time Ivy walks by, Pancake growls. He's never growled at anybody. He likes MAILMEN.", "pose": "thinking"},
+      {"if": {"flag": "ivy.gone"}, "go": "gone"},
+      {"say": "I'm not dumb about people. I know what that means. I told her to stay away from my house and my dog. I said it really nicely. I meant it really not-nicely.", "pose": "angry"},
+      { "choice": [
+        {"text": "You did the right thing.", "fx": {"aff": 3, "add": {"bree.selfworth": 3}}},
+        {"text": "If you ever feel unsafe, call me. Or Sheriff Tate.", "fx": {"aff": 3}}
+      ] },
+      {"end": true},
+      {"label": "gone"},
+      {"say": "She's gone now. I heard. I hope she gets help. I also hope she gets it really, really far away from Pancake.", "pose": "neutral"}
+    ]},
+
+    {"id": "bree_talk_dream", "pool": "talk", "when": {"tierMin": "close", "notFlag": ["bree.shack_saved", "bree.shack_lost"]}, "script": [
+      {"say": "Can I tell you my dream? Like, my life dream, not the one about the giant clam.", "pose": "blush"},
+      {"say": "A real café. Right here on the beach. Big windows, board racks out front, dog bowls, a little stage for open mic. Smoothies and coffee and Jules's terrible cinnamon rolls.", "pose": "excited"},
+      {"say": "People like me don't get to own stuff, though. You need, like, business plans. And loans. And reading.", "pose": "sad"},
+      { "choice": [
+        {"text": "People like you are exactly who should own stuff.", "fx": {"aff": 3, "add": {"bree.selfworth": 5}}},
+        {"text": "I'd help you with the plan.", "fx": {"aff": 4, "add": {"bree.selfworth": 3}, "flag": "bree.offered_help"}}
+      ] },
+      {"say": "You keep saying stuff that makes me feel like a real grown-up. It's very confusing. I like it.", "pose": "happy"}
+    ]},
+
+    {"id": "bree_talk_scared", "pool": "talk", "when": {"tierMin": "close"}, "once": true, "script": [
+      {"say": "Do you think people just put up with me? Like, I'm fun, so they keep me around, but they don't really... take me seriously?", "pose": "sad"},
+      { "choice": [
+        {"text": "I take you seriously. Completely.", "fx": {"aff": 4, "add": {"bree.selfworth": 6}}},
+        {"text": "Who made you feel like that?", "fx": {"aff": 3, "add": {"bree.selfworth": 4}}, "go": "who"},
+        {"text": "Everyone loves you, Bree!", "fx": {"aff": 1}, "go": "loves"}
+      ] },
+      {"say": "...Okay. Okay. I'm gonna choose to believe you. That's a skill I'm working on.", "pose": "blush"},
+      {"end": true},
+      {"label": "who"},
+      {"say": "Everybody? Teachers. My dad. Guys I dated who explained stuff to me really slowly. I'm not slow. I'm just... sideways.", "pose": "thinking"},
+      {"end": true},
+      {"label": "loves"},
+      {"say": "Yeah. Loving and taking seriously are different, though.", "pose": "neutral"}
+    ]},
+
+    {"id": "bree_talk_paddle", "pool": "talk", "when": {"tierMin": "close", "statusNot": "dating"}, "script": [
+      {"say": "You're both lying on boards beyond the break. Bree reaches across the water and hooks her pinky around yours so you don't drift apart.", "who": "narr"},
+      {"say": "Safety reasons. Ocean rules. Totally normal.", "pose": "blush"},
+      { "choice": [
+        {"text": "Lace your fingers through hers.", "fx": {"aff": 4}},
+        {"text": "Very safe. Very normal.", "fx": {"aff": 2}}
+      ] },
+      {"say": "You drift together for a long time. Neither of you mentions that you're both still holding on.", "who": "narr"}
+    ]},
+
+    {"id": "bree_talk_sunset_spot", "pool": "talk", "when": {"tierMin": "close"}, "script": [
+      {"say": "I have a secret sunset spot. On the big driftwood log by the north rocks. I've never shown anybody. Not even Jules.", "pose": "thinking"},
+      {"say": "Wanna see? You have to swear to protect it with your life.", "pose": "flirty"},
+      { "choice": [
+        {"text": "I swear.", "fx": {"aff": 3, "flag": "bree.sunset_spot"}},
+        {"text": "With my life?", "fx": {"aff": 2, "flag": "bree.sunset_spot"}}
+      ] },
+      {"say": "The sky goes orange, then pink, then a purple you didn't know existed. She doesn't say anything the whole time, which for Bree is a miracle.", "who": "narr"}
+    ]},
+
+    {"id": "bree_talk_compat", "pool": "talk", "when": {"tierMin": "close", "statusNot": "dating"}, "script": [
+      {"say": "So I looked up our compatibility. Astrologically.", "pose": "embarrassed"},
+      {"say": "It says we're a 'chaotic but magnetic pairing with strong potential for beach-related joy.' I might have written that last part.", "pose": "laugh"},
+      { "choice": [
+        {"text": "The stars don't lie.", "fx": {"aff": 3}},
+        {"text": "You looked up our compatibility?", "fx": {"aff": 2}, "go": "looked"}
+      ] },
+      {"end": true},
+      {"label": "looked"},
+      {"say": "For RESEARCH. I look up everybody's! ...I didn't look up anybody else's.", "pose": "blush"}
+    ]},
+
+    {"id": "bree_talk_smart_compliment", "pool": "talk", "when": {"tierMin": "close"}, "script": [
+      {"say": "A tourist kid is crying over a dropped ice cream. Bree crouches, makes up a song about the 'ice cream ghost,' and has the kid laughing in under a minute.", "who": "narr"},
+      { "choice": [
+        {"text": "You're incredible with people. That's a kind of genius.", "fx": {"aff": 4, "add": {"bree.selfworth": 5}}},
+        {"text": "That was adorable.", "fx": {"aff": 2}}
+      ] },
+      {"say": "Genius? Me? Say it again? I want to remember exactly how it sounded.", "pose": "blush"}
+    ]},
+
+    {"id": "bree_talk_d_morning", "pool": "talk", "when": {"status": "dating", "flag": "bree.first_kiss"}, "script": [
+      {"say": "Dawn patrol! The swell's perfect and you're my favorite person to be cold with.", "pose": "surfboard"},
+      {"say": "She kisses you. She tastes like salt and mango.", "who": "narr"},
+      { "choice": [
+        {"text": "Best alarm clock ever.", "fx": {"aff": 2}},
+        {"text": "It's 5 am, Bree.", "fx": {"aff": 1}}
+      ] },
+      {"say": "5 am is when the ocean's still sleepy. You have to sneak up on it.", "pose": "laugh"}
+    ]},
+
+    {"id": "bree_talk_d_pancake", "pool": "talk", "when": {"status": "dating"}, "once": true, "script": [
+      {"show": "pancake", "pose": "happy"},
+      {"say": "Pancake trots over and drops his tennis ball at your feet. Then, solemnly, he drops a second tennis ball.", "who": "narr"},
+      {"say": "Oh my gosh. TWO balls. He's never given anyone two balls. That's basically a marriage proposal.", "pose": "with_pancake"},
+      {"show": null},
+      {"say": "He approves of you. Officially. I'm gonna cry.", "pose": "excited", "fx": {"aff": 2}}
+    ]},
+
+    {"id": "bree_talk_d_nickname", "pool": "talk", "when": {"status": "dating"}, "once": true, "script": [
+      {"say": "I need a nickname for you. Babe is too basic. Honey's for grandmas.", "pose": "thinking"},
+      { "choice": [
+        {"text": "\"Kevin,\" like the dolphin.", "fx": {"aff": 3, "flag": "bree.nick_kevin"}, "go": "kevin"},
+        {"text": "Surprise me.", "fx": {"aff": 2}, "go": "surprise"}
+      ] },
+      {"label": "kevin"},
+      {"say": "KEVIN. Oh my gosh. My dolphin. You're my land dolphin. This is the best day of my life.", "pose": "laugh"},
+      {"end": true},
+      {"label": "surprise"},
+      {"say": "Okay. You're 'Sea Biscuit.' Like the horse. But ocean. I don't make the rules.", "pose": "happy"}
+    ]},
+
+    {"id": "bree_talk_d_cuddle", "pool": "talk", "when": {"status": "dating"}, "script": [
+      {"say": "Bree flops onto the sand with her head in your lap and immediately starts narrating the clouds.", "who": "narr"},
+      {"say": "That one's a rabbit. That one's a rabbit eating a smaller rabbit. That one's just Jules.", "pose": "laugh"},
+      {"say": "You play with her salty hair until she falls asleep mid-cloud.", "who": "narr", "fx": {"aff": 2}}
+    ]},
+
+    {"id": "bree_talk_d_future", "pool": "talk", "when": {"status": "dating", "tierMin": "devoted"}, "script": [
+      {"say": "Do you ever think about later? Like, way later? I used to never think about later. Later was scary.", "pose": "thinking"},
+      {"say": "Now I think about it all the time. You're in it. Pancake's in it. There's a café in it.", "pose": "blush"},
+      { "choice": [
+        {"text": "I'm in it for all of it.", "fx": {"aff": 3, "add": {"bree.selfworth": 3}}},
+        {"text": "What does the café look like?", "fx": {"aff": 2}}
+      ] },
+      {"say": "It looks like this. Like right now. But with better coffee.", "pose": "happy"}
+    ]},
+
+    {"id": "bree_talk_d_read_to_me", "pool": "talk", "when": {"status": "dating", "flag": "bree.reading_secret"}, "script": [
+      {"say": "Would you read to me? Anything. I like hearing words when they're not being a problem.", "pose": "blush"},
+      { "choice": [
+        {"text": "Read her a chapter of a surf novel.", "fx": {"aff": 3}},
+        {"text": "Read her the poems from the bookstore.", "fx": {"aff": 3, "stat": {"creativity": 1}}}
+      ] },
+      {"say": "She falls asleep somewhere in chapter two, smiling, her hand on your chest like she's keeping your place.", "who": "narr"}
+    ]},
+
+    {"id": "bree_talk_d_kiss", "pool": "talk", "when": {"status": "dating", "flag": "bree.first_kiss"}, "script": [
+      {"say": "Bree kisses you in the middle of a sentence. Hers.", "who": "narr"},
+      {"say": "Sorry. I forgot what I was saying. You were standing there being kissable. It's not my fault.", "pose": "flirty", "fx": {"aff": 2}}
+    ]},
+
+    {"id": "bree_talk_d_proud", "pool": "talk", "when": {"status": "dating", "tierMin": "soulmate"}, "script": [
+      {"say": "You know what I figured out? I'm not a lot of things. I'm not a good speller. I'm not on time.", "pose": "thinking"},
+      {"say": "But I'm really, really good at loving people. Like, professional level. And you're the one I'm best at.", "pose": "happy", "fx": {"aff": 2}}
+    ]},
+
+    {"id": "bree_talk_dx_audiobook", "pool": "talk", "when": {"flag": "bree.diagnosed"}, "priority": 1, "script": [
+      {"say": "I'm listening to a BOOK. An actual book! With my ears! It's about a lady who sails around the world alone.", "pose": "excited"},
+      {"say": "Nobody told me books were this good. I thought they were just... homework that hated me.", "pose": "laugh", "fx": {"add": {"bree.selfworth": 2}}},
+      { "choice": [
+        {"text": "Tell me about it.", "fx": {"aff": 3}},
+        {"text": "We should start a two-person book club.", "fx": {"aff": 3, "flag": "bree.book_club"}}
+      ] },
+      {"say": "She tells you every detail, in order, with sound effects. She remembers everything.", "who": "narr"}
+    ]},
+
+    {"id": "bree_talk_dx_menu", "pool": "talk", "when": {"flag": "bree.diagnosed"}, "once": true, "priority": 1, "script": [
+      {"say": "Guess what. GUESS WHAT.", "pose": "excited"},
+      {"say": "I read the whole menu at Tidewater Bistro. Out loud. With the special font. It took a while and Vivienne Ashcroft was rolling her eyes at the next table, but I DID IT.", "pose": "excited"},
+      {"say": "A tinted overlay helps me. It doesn't help everybody, but it helps me. And going slow. Slow isn't dumb. Slow is just slow!", "pose": "happy", "fx": {"add": {"bree.selfworth": 4}}}
+    ]},
+
+    {"id": "bree_talk_dx_sideways", "pool": "talk", "when": {"flag": "bree.diagnosed"}, "script": [
+      {"say": "The evaluator said a lot of people with dyslexia have strengths too. It's different for everybody. She asked what mine were and I just... knew.", "pose": "thinking"},
+      {"say": "Like how I always know which wave's gonna be good before it shows up. Or which customer needs extra whipped cream because they're sad. That's mine.", "pose": "happy"},
+      {"say": "I'm not broken. I'm just built sideways. Sideways is a direction!", "pose": "excited", "fx": {"aff": 2, "add": {"bree.selfworth": 2}}}
+    ]},
+
+    {"id": "bree_talk_dx_class", "pool": "talk", "when": {"flag": ["bree.diagnosed", "bree.eviction"]}, "script": [
+      {"say": "I signed up for a business class at the community college. With accommodations! I get extra time on tests and the readings come as audio.", "pose": "thinking"},
+      {"say": "We learned what 'overhead' means. It's not the ceiling. I was so sure it was the ceiling.", "pose": "laugh", "fx": {"add": {"bree.shack": 2, "bree.selfworth": 2}}}
+    ]},
+
+    {"id": "bree_talk_dad_worry", "pool": "talk", "when": {"flag": "bree.dad_arrived", "notFlag": "bree.dad_resolved"}, "priority": 2, "script": [
+      {"say": "My dad keeps texting. He's being so nice. Like, suspiciously nice. He said he's 'turned over a new leaf.'", "pose": "thinking"},
+      {"say": "He's turned over every leaf. He's run out of leaves.", "pose": "sad"},
+      { "choice": [
+        {"text": "Whatever you decide, I've got your back.", "fx": {"aff": 3, "add": {"bree.selfworth": 3}}},
+        {"text": "Be careful, Bree.", "fx": {"aff": 2}}
+      ] }
+    ]},
+
+    {"id": "bree_talk_lost_shack", "pool": "talk", "when": {"flag": "bree.shack_lost"}, "priority": 1, "script": [
+      {"say": "Bree is sitting on the sand where the shack used to be. There's just a square of flattened grass and a sign: ASHCROFT SHORES — COMING SOON.", "who": "narr"},
+      {"say": "It was just a shack. It was just a shack, right?", "pose": "sad"},
+      { "choice": [
+        {"text": "It was yours. It's okay to grieve it.", "fx": {"aff": 3, "add": {"bree.selfworth": 2}}},
+        {"text": "You'll build something better.", "fx": {"aff": 2}}
+      ] },
+      {"say": "She leans on your shoulder. Pancake lies down across both your feet.", "who": "narr"}
+    ]},
+
+    {"id": "bree_flirt_ok_1", "pool": "flirt_success", "script": [
+      {"say": "You tell Bree she looks like a sunrise.", "who": "narr"},
+      {"say": "A SUNRISE? Like, the whole thing? With the colors? Oh my gosh.", "pose": "blush"}
+    ]},
+
+    {"id": "bree_flirt_ok_2", "pool": "flirt_success", "script": [
+      {"say": "You brush sand off her cheek and let your hand linger.", "who": "narr"},
+      {"say": "You missed a spot. Here. And here. And— okay, I'm just pointing at my face now.", "pose": "flirty"}
+    ]},
+
+    {"id": "bree_flirt_ok_3", "pool": "flirt_success", "when": {"status": "dating"}, "script": [
+      {"say": "You scoop her up and carry her toward the water while she shrieks.", "who": "narr"},
+      {"say": "DON'T YOU DARE— okay you can dare a little— IT'S SO COLD—", "pose": "laugh"}
+    ]},
+
+    {"id": "bree_flirt_fail_1", "pool": "flirt_fail", "script": [
+      {"say": "You try a smooth line about catching waves and catching feelings. It comes out as 'catching wavelings.'", "who": "narr"},
+      {"say": "Wavelings! Are those baby waves? I love that. What were you saying?", "pose": "confused"}
+    ]},
+
+    {"id": "bree_flirt_fail_2", "pool": "flirt_fail", "when": {"notFlag": ["bree.shack_rebuilt", "bree.shack_saved", "bree.shack_lost"]}, "script": [
+      {"say": "You lean casually against the smoothie shack. It wobbles alarmingly.", "who": "narr"},
+      {"say": "Careful! That wall's held up by vibes and duct tape!", "pose": "surprised"}
+    ]},
+
+    {"id": "bree_flirt_fail_3", "pool": "flirt_fail", "script": [
+      {"say": "You go to wink just as Pancake shakes off seawater all over you.", "who": "narr"},
+      {"say": "Bree laughs so hard she has to sit down in the sand.", "who": "narr", "fx": {"aff": 1}}
+    ]},
+
+    {"id": "bree_gift_plushie", "pool": "gift_love", "when": {"giftItem": "plushie"}, "priority": 1, "script": [
+      {"say": "A SEA OTTER. HOLDING A CLAM. Otters hold hands when they sleep so they don't float apart. Did you know that? Is that why you got it?", "pose": "excited"},
+      {"say": "She squeezes it so hard the clam squeaks.", "who": "narr"},
+      {"say": "His name is Kevin Two. He's going in my bed. Next to my pillow. That's the place of honor.", "pose": "blush"}
+    ]},
+
+    {"id": "bree_gift_dog_treats", "pool": "gift_love", "when": {"giftItem": "dog_treats"}, "priority": 1, "script": [
+      {"show": "pancake", "pose": "happy"},
+      {"say": "You got PANCAKE a present? Pancake! Someone got you a PRESENT!", "pose": "with_pancake"},
+      {"say": "Pancake eats one treat, then very carefully buries the rest under Bree's beach towel for later.", "who": "narr"},
+      {"show": null},
+      {"say": "The way to my heart is through my dog. Now you're in. You can't leave. Those are the rules.", "pose": "happy"}
+    ]},
+
+    {"id": "bree_gift_crystal", "pool": "gift_love", "when": {"giftItem": "crystal"}, "priority": 1, "script": [
+      {"say": "AMETHYST! It's for calm and also for psychic dreams. If I dream about you tonight, it's the crystal's fault.", "pose": "flirty"}
+    ]},
+
+    {"id": "bree_gift_love", "pool": "gift_love", "script": [
+      {"say": "{item}?! For me? You're like Santa, but cute.", "pose": "excited"},
+      {"say": "She hugs you so hard your spine pops.", "who": "narr"}
+    ]},
+
+    {"id": "bree_gift_like", "pool": "gift_like", "script": [
+      {"say": "Aw, {item}! You're so sweet. Like, sweeter than a mango. And mangoes are SO sweet.", "pose": "happy"}
+    ]},
+
+    {"id": "bree_gift_neutral", "pool": "gift_neutral", "script": [
+      {"say": "Ooh, {item}. Cool! I'm gonna... figure out what to do with that. Thank you!", "pose": "confused"}
+    ]},
+
+    {"id": "bree_gift_dislike", "pool": "gift_dislike", "script": [
+      {"say": "{item}. Oh! Wow. This is really fancy. Like, too fancy for me? I'm scared I'll break it.", "pose": "embarrassed"}
+    ]},
+
+    {"id": "bree_gift_book", "pool": "gift_hate", "when": {"giftItem": "mystery_novel"}, "priority": 1, "script": [
+      {"say": "She flips the book open. The pages are dense with tiny print. Her smile freezes.", "who": "narr"},
+      {"if": {"flag": "bree.diagnosed"}, "go": "dx"},
+      {"say": "Oh. A book. With... a lot of words. That's so nice. I'll, um. I'll put it on my shelf.", "pose": "sad", "fx": {"add": {"bree.selfworth": -3}}},
+      {"end": true},
+      {"label": "dx"},
+      {"say": "Ooh, does it come as an audiobook? Because then, YES. If not, it's a very nice doorstop.", "pose": "laugh"}
+    ]},
+
+    {"id": "bree_gift_hate", "pool": "gift_hate", "script": [
+      {"say": "Oh... {item}. Um. Thank you? I'm gonna be honest, this isn't really my thing. But you tried! Effort counts!", "pose": "embarrassed"}
+    ]},
+
+    {"id": "bree_talk_dream_after", "pool": "talk", "when": {"tierMin": "close", "flag": "bree.shack_saved"}, "script": [
+      {"say": "Can I tell you something weird? I don't have a life dream anymore. Because I'm in it. Right now. It has a dog bowl.", "pose": "cafe"},
+      {"say": "So I'm making a new one. Open mic Fridays. A surf club for kids whose parents can't afford lessons. Maybe a second location someday. Don't laugh.", "pose": "thinking"},
+      { "choice": [
+        {"text": "I'm not laughing. I'm taking notes.", "fx": {"aff": 3, "add": {"bree.selfworth": 3}}},
+        {"text": "A surf club? Bree, that's beautiful.", "fx": {"aff": 3}}
+      ] },
+      {"say": "You think so? Okay. Then it's happening. You heard it first.", "pose": "happy"}
+    ]},
+
+    {"id": "bree_talk_ivy_amends", "pool": "talk", "once": true, "priority": 1, "when": {"tierMin": "friend", "flag": ["ivy.hurt_bree", "ivy.mending"], "seen": "ivy_m_amends"}, "script": [
+      {"say": "Ivy came by with you. She said sorry. To Pancake first, which, honestly, correct order.", "pose": "thinking"},
+      {"say": "I forgave her. For me, so I don't have to carry it around. Pancake doesn't have to forgive her, though. That's his call. Dogs get to have boundaries too.", "pose": "with_pancake"},
+      {"say": "She's not allowed at the cottage yet. Maybe someday. She said she understood. I think she actually did.", "pose": "neutral", "fx": {"add": {"bree.selfworth": 2}}}
     ]}
   ]
 }

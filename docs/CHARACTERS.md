@@ -161,7 +161,7 @@ Affinity from -50 (enemies) to +50 (inseparable). Low affinity between partners 
 - **Age / pronouns:** 22, she/her
 - **Theme color:** `#ffcf5c`
 
-**Look.** 5'6", athletic surfer build, sun-kissed tan. Messy sun-bleached blonde beach waves with a few tiny braids and a shell clip. Huge sky-blue eyes, freckles across her nose, a gap-toothed grin. Usually a bright bikini top under an oversized pastel hoodie and board shorts; a puka-shell necklace and a dozen friendship bracelets. Often with her golden retriever, Pancake.
+**Look.** 5'6", athletic surfer build, sun-kissed tan, freckles. Long, messy sun-bleached blonde curls, usually half-up with a long braid over one shoulder. Big blue-gray eyes and a wide grin. Default outfit: a faded cream crop tank with a wave-and-sunset print over a teal bikini top, an oversized slate-and-lavender plaid flannel worn off the shoulders, frayed denim cutoffs, a puka-shell and shell-pendant necklace, and a stack of friendship bracelets. Often with her golden retriever, Pancake.
 
 **Personality.** Bubbly, impulsive, endlessly enthusiastic, and hopeless with words: malapropisms, horoscopes, conspiracy theories about dolphins. People write her off as dumb, but she reads people better than anyone in town and says the profound thing at the exact right moment. Deep down she's afraid everyone just tolerates her.
 
@@ -184,8 +184,9 @@ Affinity from -50 (enemies) to +50 (inseparable). Low affinity between partners 
 - *close:* Struggled in school. Hates reading out loud.
 - *crush:* Keeps every note anyone has ever written her in a shoebox.
 - *devoted:* Dreams of turning the Smoothie Shack into a real café.
+- *soulmate:* She has dyslexia, and she's one of the smartest people you know. Both things are true.
 
-**Poses (14).** `neutral`, `happy`, `laugh`, `blush`, `flirty`, `sad`, `angry`, `surprised`, `thinking`, `embarrassed`, `confused`, `excited`, `surfboard`, `with_pancake`
+**Poses (17).** `neutral`, `happy`, `laugh`, `blush`, `flirty`, `sad`, `angry`, `surprised`, `thinking`, `embarrassed`, `confused`, `excited`, `surfboard`, `with_pancake`, `reading`, `cafe`, `crying`
 
 ---
 
@@ -407,6 +408,8 @@ Affinity from -50 (enemies) to +50 (inseparable). Low affinity between partners 
 
 **Danny Cho** (Your college best friend). Hype man, terrible life advice, great heart. He grew up in Echo Bay, talked you into moving here, then took a job in Portland the week you arrived. He's your guide over text. *Look:* Mid-20s, lanky, round glasses, a perpetual 'I have a plan' grin, Oregon State hoodie. Usually seen on video calls.
 
+**Rick Kowalski** (Bree's father). Charming in thirty-second bursts. A gambler and a talker who left when Bree was nine and reappears whenever he needs money. He genuinely believes his own stories, which makes him dangerous. *Look:* 50s, sun-damaged handsome gone to seed: the same wide blue eyes as Bree, a bleached goatee, a faded Coos Bay Pirates cap, a Hawaiian shirt over a too-tight undershirt, a gold chain, and a casino lanyard he never takes off.
+
 **Marge Okafor** (Owner, The Foggy Bean). Motherly, no-nonsense, terrifying before her first coffee. Believes a good scone can fix most problems. *Look:* 50s, round and warm, gray locs piled up under a bandana, half-moon glasses, an apron covered in espresso stains.
 
 **Agnes Pike** (Owner, Tidepool Books). Sharp as a tack, the town's living archive and biggest gossip. Knows every secret in Echo Bay going back sixty years. *Look:* 80s, tiny, silver bun stabbed through with pencils, cardigan with elbow patches, cat hair on everything.
@@ -431,4 +434,4 @@ Affinity from -50 (enemies) to +50 (inseparable). Low affinity between partners 
 
 **Nonna Castellano** (Owner, Hollow Moon Curios; Wren's grandmother). Witchy, cackling, blunt. Reads tarot for free if she likes you. Sees right through Ivy. *Look:* 80s, tiny, black lace shawl, enormous rings, cloudy eyes that see too much, a cane topped with a silver raven.
 
-**Pancake** (Bree's golden retriever). Very good boy. Excellent judge of character. Growls at exactly one person in town (guess who). *Look:* A fluffy, goofy golden retriever with a tennis ball permanently in his mouth and a teal bandana.
+**Pancake** (Bree's golden retriever). Very good boy. Excellent judge of character. Growls at exactly one person in town (guess who). *Look:* A fluffy, goofy golden retriever with a brown leather collar and a silver bone-shaped tag. Big smile, bigger tongue.

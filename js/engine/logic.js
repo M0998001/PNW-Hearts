@@ -340,6 +340,7 @@ export function check(c, ctx = {}) {
       case 'giftItem': if (!toArr(v).includes(ctx.vars?.item)) return false; break;
       case 'var': for (const [vk, n] of Object.entries(v)) if (getVar(vk) < n) return false; break;
       case 'varMax': for (const [vk, n] of Object.entries(v)) if (getVar(vk) > n) return false; break;
+      case 'pastVar': for (const [vk, n] of Object.entries(v)) if (!(vk in s.vars) || s.day < s.vars[vk] + n) return false; break;
       case 'unseenDays': if (s.day - (cs?.lastSeen ?? 0) < v) return false; break;
       case 'away': if (toArr(v).some(x => !isAway(x)) ) return false; break;
       default: console.warn('Unknown condition key', k);
@@ -402,6 +403,7 @@ export function apply(fx, ctx = {}) {
       case 'note': note(v); break;
       case 'add': for (const [vk, n] of Object.entries(v)) s.vars[vk] = clamp((s.vars[vk] || 0) + n, 0, 100); break;
       case 'set': for (const [vk, n] of Object.entries(v)) s.vars[vk] = n; break;
+      case 'setDay': for (const [vk, n] of Object.entries(v)) s.vars[vk] = s.day + n; break;
       case 'away': for (const [id, n] of Object.entries(v)) s.away[resolveId(id, ctx)] = s.day + n; break;
       case 'ending': s.pendingEnding = v; break;
       default: console.warn('Unknown effect key', k);

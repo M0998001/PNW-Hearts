@@ -75,9 +75,9 @@ for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
 }
 
 // ---- dialogue ----
-const COND = new Set(['char', 'any', 'not', 'met', 'tierMin', 'tierMax', 'affMin', 'affMax', 'status', 'statusNot', 'jealousyMin', 'polyMin', 'polyOK', 'exclusive', 'knows', 'flag', 'notFlag', 'stat', 'statMax', 'moneyMin', 'slot', 'weekday', 'weekend', 'location', 'dayMin', 'dayMax', 'item', 'outfitTag', 'unlock', 'comfortMin', 'job', 'jobLevel', 'partnersMin', 'partnersMax', 'dating', 'notDating', 'seen', 'notSeen', 'venue', 'result', 'harmonyMin', 'chance', 'var', 'varMax', 'unseenDays', 'away', 'giftItem']);
-const FX = new Set(['aff', 'jealousy', 'poly', 'harmony', 'stat', 'money', 'energy', 'flag', 'unflag', 'item', 'met', 'status', 'breakup', 'polyOK', 'forget', 'exclusive', 'queue', 'move', 'time', 'perf', 'chance', 'note', 'add', 'set', 'away', 'ending']);
-const POOLS = new Set(['intro', 'talk', 'event', 'flirt_success', 'flirt_fail', 'gift_love', 'gift_like', 'gift_neutral', 'gift_dislike', 'gift_hate', 'date', 'askout_accept', 'askout_reject', 'poly_talk', 'confront', 'jealous', 'exclusive', 'breakup', 'hired', 'promotion', 'auto', 'none', 'witness', 'sabotage']);
+const COND = new Set(['char', 'any', 'not', 'met', 'tierMin', 'tierMax', 'affMin', 'affMax', 'status', 'statusNot', 'jealousyMin', 'polyMin', 'polyOK', 'exclusive', 'knows', 'flag', 'notFlag', 'stat', 'statMax', 'moneyMin', 'slot', 'weekday', 'weekend', 'location', 'dayMin', 'dayMax', 'item', 'outfitTag', 'unlock', 'comfortMin', 'job', 'jobLevel', 'partnersMin', 'partnersMax', 'dating', 'notDating', 'seen', 'notSeen', 'venue', 'result', 'harmonyMin', 'chance', 'var', 'varMax', 'unseenDays', 'away', 'giftItem', 'pastVar']);
+const FX = new Set(['aff', 'jealousy', 'poly', 'harmony', 'stat', 'money', 'energy', 'flag', 'unflag', 'item', 'met', 'status', 'breakup', 'polyOK', 'forget', 'exclusive', 'queue', 'move', 'time', 'perf', 'chance', 'note', 'add', 'set', 'away', 'ending', 'setDay']);
+const POOLS = new Set(['intro', 'talk', 'event', 'flirt_success', 'flirt_fail', 'gift_love', 'gift_like', 'gift_neutral', 'gift_dislike', 'gift_hate', 'date', 'askout_accept', 'askout_reject', 'poly_talk', 'confront', 'jealous', 'exclusive', 'breakup', 'hired', 'promotion', 'auto', 'none', 'witness', 'sabotage', 'left_out']);
 const sceneIds = new Set();
 const cgs = {}; const endings = new Set();
 const posesUsed = {}; // id -> Set

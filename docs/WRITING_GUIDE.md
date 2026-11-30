@@ -107,6 +107,7 @@ All keys must be true. They check the scene's character unless `"char": "<id>"` 
 | `harmonyMin` | `{ "vivienne\|hannah": 20 }` |
 | `venue`, `result` | date scenes only |
 | `var`, `varMax` | `{ "ivy.obsession": 50 }`: story counters |
+| `pastVar` | `{ "bree.deadline": 0 }`: today is on or after the day stored in that counter (+n). Pair with the `setDay` effect. |
 | `unseenDays` | `3`: you haven't interacted with them for 3+ days |
 | `away` | `"hannah"`: they're away (hospital, jail…) |
 | `giftItem` | `"roses"`: in gift scenes, which item was given |
@@ -127,6 +128,7 @@ A `when` can also be a **list** of condition objects that must all be true. Use 
 | `polyOK`, `forget`, `exclusive` | special relationship toggles |
 | `queue` | `"scene_id"` or `{ "char": "rox", "scene": "rox_heist_1" }`: plays next time you meet them |
 | `add`, `set` | `{ "ivy.obsession": 5 }` adds to a counter (clamped 0 to 100) · `set` assigns it |
+| `setDay` | `{ "bree.deadline": 21 }` stores today + 21 (a timer; check it with `pastVar`) |
 | `away` | `{ "hannah": 6 }`: character unavailable for 6 days |
 | `ending` | `{ "id": "ivy_perennial", "char": "ivy", "kind": "good\|neutral\|bad", "title": "…", "text": "…" }`: shows the ending screen after the scene. Bad endings send the player back to their autosave. |
 | `perf`, `time`, `move`, `chance`, `note` | `{ "barista": 5 }` · `1` · `"beach"` · `{ "p": 0.5, "fx": {...} }` · `"Text toast"` |

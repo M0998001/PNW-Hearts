@@ -98,13 +98,15 @@ If you date someone without your other partner's acceptance, that's a **secret p
 
 - **Counters** (`state.vars`, 0 to 100) track route-specific meters like Ivy's Obsession and Healing.
 - **Away:** characters can be removed for a number of days (hospital, jail, treatment). They don't appear anywhere until they're back.
-- **Endings:** a scene can trigger an ending screen. **Bad** endings offer "Load last autosave". **Good/neutral** endings let you keep playing. Every ending you find is recorded per device and listed in Phone → System.
+- **Timers:** `setDay` stores a future day in a counter and `pastVar` checks it, for deadlines like Bree's hearing.
+- **Endings:** a scene can trigger an ending screen. **Bad** endings offer "Load last autosave", which also starts a 2-day grace period where that ending can't fire again, so the player can change course instead of looping. **Good/neutral** endings let you keep playing. Every ending you find is recorded per device and listed in Phone → System.
 
 ## Character routes
 
 | Character | Status | Route doc |
 |---|---|---|
 | Ivy | ✅ complete: 9 endings | [routes/IVY.md](routes/IVY.md) |
+| Bree | ✅ complete: 6 endings | [routes/BREE.md](routes/BREE.md) |
 | Others | starter scenes only | — |
 
 ## Roadmap
