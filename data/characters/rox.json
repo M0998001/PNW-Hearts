@@ -13,49 +13,267 @@
   "background": "Her dad Manny ran Delgado's Garage at the harbor until he died three years ago, owing $80,000 to Silas Crane, a loan shark with ties to the Ashcroft family. Rox did eighteen months in county at nineteen for grand theft auto (she was taking the fall for someone). Now she runs the garage legitimately by day and boosts cars and runs jobs for Crane's crew at night, paying down her father's debt one heist at a time.",
   "arc": "Getting out of the life, or going deeper. The player can help her go straight (legal route: get dirt on Crane and Ashcroft) or join her on jobs (crime route: money, danger, Sheriff Tate's attention). Her route crosses Vivienne's in a big way: Crane is Edmund Ashcroft's bagman, and Rox once stole Vivienne's Porsche.",
   "facts": [
-    { "tier": "stranger", "text": "Runs Delgado's Garage at the harbor." },
-    { "tier": "acquaintance", "text": "Hannah's older cousin. Very protective." },
-    { "tier": "friend", "text": "Did time in county jail at nineteen. Won't say for what." },
-    { "tier": "close", "text": "Her dad died owing a lot of money to the wrong people." },
-    { "tier": "crush", "text": "Steals cars at night to pay off the debt. You're one of maybe three people who know." },
-    { "tier": "devoted", "text": "Took the fall for her ex at nineteen. Never told anyone the truth." }
+    {
+      "tier": "stranger",
+      "text": "Runs Delgado's Garage at the harbor."
+    },
+    {
+      "tier": "acquaintance",
+      "text": "Hannah's older cousin. Very protective."
+    },
+    {
+      "tier": "friend",
+      "text": "Did time in county jail at nineteen. Won't say for what."
+    },
+    {
+      "tier": "close",
+      "text": "Her dad died owing a lot of money to the wrong people."
+    },
+    {
+      "tier": "crush",
+      "text": "Steals cars at night to pay off the debt. You're one of maybe three people who know."
+    },
+    {
+      "tier": "devoted",
+      "text": "Took the fall for her ex at nineteen. Never told anyone the truth."
+    }
   ],
   "poses": [
-    { "id": "neutral", "desc": "Leaning on a car, arms crossed, sizing you up." },
-    { "id": "happy", "desc": "Rare open grin, head thrown back a little." },
-    { "id": "laugh", "desc": "Loud barking laugh, slapping her knee or a car hood." },
-    { "id": "blush", "desc": "Scowling hard at nothing, red-faced, rubbing the back of her neck with a greasy hand." },
-    { "id": "flirty", "desc": "Leaning in close, smirk, tugging the viewer's collar." },
-    { "id": "sad", "desc": "Sitting on the garage floor against a tire, staring at a photo of her dad." },
-    { "id": "angry", "desc": "Fist clenched, jaw set, eyes blazing, wrench in hand." },
-    { "id": "surprised", "desc": "Eyebrows up, cigarette dangling, caught off guard." },
-    { "id": "thinking", "desc": "Under the hood of a car, glancing up sideways." },
-    { "id": "embarrassed", "desc": "Turned away, arms crossed tight, glaring at the floor." },
-    { "id": "smirk", "desc": "Cocky one-sided smirk, cigarette in her mouth. Her signature." },
-    { "id": "threatening", "desc": "Looming forward, knuckles cracked, low dangerous stare." },
-    { "id": "wounded", "desc": "Split lip, bruised cheek, holding her side, still defiant." },
-    { "id": "heist", "desc": "Black hoodie and gloves, bandana over her lower face, crouched with a slim jim." }
+    {
+      "id": "neutral",
+      "desc": "Leaning on a car, arms crossed, sizing you up."
+    },
+    {
+      "id": "happy",
+      "desc": "Rare open grin, head thrown back a little."
+    },
+    {
+      "id": "laugh",
+      "desc": "Loud barking laugh, slapping her knee or a car hood."
+    },
+    {
+      "id": "blush",
+      "desc": "Scowling hard at nothing, red-faced, rubbing the back of her neck with a greasy hand."
+    },
+    {
+      "id": "flirty",
+      "desc": "Leaning in close, smirk, tugging the viewer's collar."
+    },
+    {
+      "id": "sad",
+      "desc": "Sitting on the garage floor against a tire, staring at a photo of her dad."
+    },
+    {
+      "id": "angry",
+      "desc": "Fist clenched, jaw set, eyes blazing, wrench in hand."
+    },
+    {
+      "id": "surprised",
+      "desc": "Eyebrows up, cigarette dangling, caught off guard."
+    },
+    {
+      "id": "thinking",
+      "desc": "Under the hood of a car, glancing up sideways."
+    },
+    {
+      "id": "embarrassed",
+      "desc": "Turned away, arms crossed tight, glaring at the floor."
+    },
+    {
+      "id": "smirk",
+      "desc": "Cocky one-sided smirk, cigarette in her mouth. Her signature."
+    },
+    {
+      "id": "threatening",
+      "desc": "Looming forward, knuckles cracked, low dangerous stare."
+    },
+    {
+      "id": "wounded",
+      "desc": "Split lip, bruised cheek, holding her side, still defiant."
+    },
+    {
+      "id": "heist",
+      "desc": "Black hoodie and gloves, bandana over her lower face, crouched with a slim jim."
+    },
+    {
+      "id": "vulnerable",
+      "fallback": "sad",
+      "desc": "Bandana off, curls loose, no jacket, sitting on an overturned bucket with her forearms on her knees, looking straight at the viewer. Eyes wet but steady. The scar through her eyebrow very visible. Rare."
+    }
   ],
   "schedule": {
-    "weekday": ["harbor", "harbor", "bar", "harbor"],
-    "weekend": ["harbor", null, "bar", "cemetery"],
+    "weekday": [
+      "harbor",
+      "harbor",
+      "bar",
+      "harbor"
+    ],
+    "weekend": [
+      "harbor",
+      null,
+      "bar",
+      "cemetery"
+    ],
     "notes": "Weeknights at the harbor = shady deals. Sunday nights she visits her dad's grave at the cemetery."
   },
   "gifts": {
-    "loves": ["tools", "edgy", "junk"],
-    "likes": ["alcohol", "music", "pets", "food"],
-    "dislikes": ["flowers", "cute", "fashion", "romantic"],
-    "hates": ["luxury"],
-    "itemLoves": ["lockpick_set", "craft_beer"],
-    "itemHates": ["designer_bag", "perfume", "roses"],
+    "loves": [
+      "tools",
+      "edgy",
+      "junk"
+    ],
+    "likes": [
+      "alcohol",
+      "music",
+      "pets",
+      "food"
+    ],
+    "dislikes": [
+      "flowers",
+      "cute",
+      "fashion",
+      "romantic"
+    ],
+    "hates": [
+      "luxury"
+    ],
+    "itemLoves": [
+      "lockpick_set",
+      "craft_beer"
+    ],
+    "itemHates": [
+      "designer_bag",
+      "perfume",
+      "roses"
+    ],
     "notes": "Roses get a scoff. But keep them around, and one day she'll quietly admit nobody's ever bought her flowers."
   },
-  "dates": { "loves": ["bar", "boardwalk"], "likes": ["beach", "cemetery", "home", "trail"], "dislikes": ["bistro", "cafe"] },
-  "statAppeal": ["fitness", "confidence"],
+  "dates": {
+    "loves": [
+      "bar",
+      "boardwalk"
+    ],
+    "likes": [
+      "beach",
+      "cemetery",
+      "home",
+      "trail"
+    ],
+    "dislikes": [
+      "bistro",
+      "cafe"
+    ]
+  },
+  "statAppeal": [
+    "fitness",
+    "confidence"
+  ],
   "poly": {
     "difficulty": 50,
     "summary": "Moderate. 'I don't do rules. Guess that includes this one.' What she cares about is honesty: lying to her is worse than whatever the lie was about.",
     "notes": "Discovering a secret partner doubles the affection hit (she hates being lied to more than anything). She vetoes Ivy hard. Hannah is family: as metamours they're fine, but Rox becomes extra protective. Vivienne starts as enemy number one."
   },
-  "jealousyMultiplier": 1.0
+  "jealousyMultiplier": 1.0,
+  "meters": [
+    {
+      "var": "rox.trust",
+      "label": "Trust",
+      "color": "#d9534f",
+      "hiddenUntil": {
+        "flag": "rox.cracked"
+      }
+    },
+    {
+      "var": "rox.debt",
+      "label": "Debt ($k)",
+      "color": "#8d6e63",
+      "hiddenUntil": {
+        "flag": "rox.debt_told",
+        "notFlag": [
+          "rox.free",
+          "rox.crane_down",
+          "rox.owned"
+        ]
+      }
+    },
+    {
+      "var": "rox.heat",
+      "label": "Heat",
+      "color": "#ff7043",
+      "hiddenUntil": {
+        "flag": "rox.ultimatum",
+        "notFlag": [
+          "rox.crane_down",
+          "rox.stayed",
+          "rox.gone"
+        ]
+      }
+    },
+    {
+      "var": "rox.case",
+      "label": "Case",
+      "color": "#5c8ad6",
+      "hiddenUntil": {
+        "flag": "rox.case_open",
+        "notFlag": [
+          "rox.crane_down",
+          "rox.deadline_done"
+        ]
+      }
+    }
+  ],
+  "daily": [
+    {
+      "when": {
+        "flag": "rox.ultimatum",
+        "notFlag": [
+          "rox.crew",
+          "rox.case_open",
+          "rox.free",
+          "rox.crane_down",
+          "rox.busted",
+          "rox.owned",
+          "rox.deadline_done"
+        ]
+      },
+      "fx": {
+        "add": {
+          "rox.heat": 2,
+          "rox.debt": -1
+        }
+      }
+    },
+    {
+      "when": {
+        "flag": "rox.owned",
+        "notFlag": [
+          "rox.busted",
+          "rox.crane_down",
+          "rox.stayed"
+        ]
+      },
+      "fx": {
+        "add": {
+          "rox.heat": 5
+        }
+      }
+    },
+    {
+      "when": {
+        "flag": "rox.kiss_waited"
+      },
+      "fx": {
+        "unflag": "rox.kiss_waited"
+      }
+    }
+  ],
+  "onWitness": [
+    {
+      "when": {
+        "tierMin": "close",
+        "statusNot": "dating"
+      },
+      "queue": "witness"
+    }
+  ]
 }

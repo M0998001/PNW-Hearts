@@ -1,0 +1,231 @@
+{
+  "character": "rox",
+  "about": "Rox Delgado: romance pools. Ask-out, exclusivity, breakup, the poly talk (moderate: she doesn't do rules, she does honesty; hard veto on an un-mended Ivy, harder with Vivienne until the Porsche is settled, protective but fine with Hannah), jealousy (blunt), discovery/confrontation (lying costs double), witness reactions, and dates at every venue.",
+  "scenes": [
+    {"id": "rox_askout_yes", "pool": "askout_accept", "script": [
+      {"say": "You ask Rox if she wants to be together. For real.", "who": "narr"},
+      {"say": "She stares at you. Then she laughs, one loud bark, and wipes her hands on a rag for way too long.", "who": "narr"},
+      {"say": "Yeah. Okay. Yeah. You know what you're signing up for, right? Grease. Bad hours. A cat who bites.", "pose": "blush"},
+      {"say": "...C'mere.", "pose": "flirty", "fx": {"flag": "rox.confessed", "add": {"rox.trust": 5}}}
+    ]},
+
+    {"id": "rox_askout_no", "pool": "askout_reject", "script": [
+      {"say": "No. Not because of you. Because of me. I've got stuff going on you don't want to be standing next to when it goes bad.", "pose": "neutral"},
+      {"say": "Ask me when my life isn't on fire. If that ever happens.", "pose": "sad"}
+    ]},
+
+    {"id": "rox_exclusive", "pool": "exclusive", "script": [
+      {"say": "You ask Rox if she wants it to be just the two of you.", "who": "narr"},
+      {"say": "Just us. Okay. I'm good with that. I'm better than good with that.", "pose": "blush"},
+      {"say": "You break it, though, you tell me first. To my face. I can handle a lot. I can't handle finding out.", "pose": "neutral", "fx": {"flag": "rox.exclusive", "add": {"rox.trust": 4}}}
+    ]},
+
+    {"id": "rox_breakup", "pool": "breakup", "script": [
+      {"say": "You tell Rox it's over.", "who": "narr"},
+      {"say": "She nods. Lights a cigarette. Takes a long drag before she says anything.", "who": "narr"},
+      {"say": "Okay. At least you said it to my face. That's more than most.", "pose": "neutral", "fx": {"add": {"rox.trust": -8}}},
+      { "choice": [
+        {"text": "\"I'm sorry, Rox.\"", "go": "sorry"},
+        {"text": "\"I still want to be in your corner.\"", "fx": {"add": {"rox.trust": 4}}, "go": "corner"}
+      ] },
+      {"label": "corner"},
+      {"say": "...Yeah. We'll see. Give me a while.", "pose": "sad"},
+      {"end": true},
+      {"label": "sorry"},
+      {"say": "Don't be sorry. Be gone for a bit. I'll get over it. I'm good at that.", "pose": "sad"}
+    ]},
+
+    {"id": "rox_poly_talk", "pool": "poly_talk", "script": [
+      {"say": "You bring it up: whether she'd be open to you seeing other people too, out in the open.", "who": "narr"},
+      {"say": "I don't do rules. Guess that includes this one. What I do is honesty. All of it, all the time.", "pose": "thinking"},
+      {"if": {"dating": "ivy", "notFlag": "ivy.mending"}, "go": "ivy"},
+      {"if": {"dating": "vivienne", "notFlag": "vivienne.porsche_resolved"}, "go": "viv"},
+      {"if": {"dating": "hannah"}, "go": "hannah"},
+      {"check": {"poly": true}, "pass": "yes", "fail": "no"},
+      {"label": "ivy"},
+      {"say": "Wait. The florist? No. Absolutely not. I've seen girls like her inside. No.", "pose": "threatening"},
+      {"check": {"poly": true, "penalty": 40}, "pass": "yes", "fail": "no"},
+      {"label": "viv"},
+      {"say": "The princess? You want me to share a schedule with Vivienne Ashcroft? She'd want it laminated.", "pose": "angry"},
+      {"check": {"poly": true, "penalty": 15}, "pass": "yes", "fail": "no"},
+      {"label": "hannah"},
+      {"say": "My cousin. You're with my cousin too. Okay. Okay. That's... she's family. I'm not going anywhere near her like that, obviously. But I'm watching you twice as hard now.", "pose": "threatening"},
+      {"check": {"poly": true}, "pass": "yes", "fail": "no"},
+      {"label": "yes"},
+      {"say": "Fine. I'm in. You tell me everything. I don't want details, I want the truth. There's a difference.", "pose": "neutral"},
+      {"say": "And if anybody you're with ever messes with you, they deal with me. That part's not negotiable.", "pose": "smirk", "fx": {"add": {"rox.trust": 3}}},
+      {"end": true},
+      {"label": "no"},
+      {"say": "Not right now. I've got enough people in my life I don't fully trust. I'm not adding more on purpose.", "pose": "sad"},
+      {"say": "Ask me later. Maybe I'll be less of a mess.", "pose": "neutral"}
+    ]},
+
+    {"id": "rox_jealous", "pool": "jealous", "script": [
+      {"say": "Rox doesn't answer your texts. When you show up at the garage she's under a car and stays there.", "who": "narr"},
+      {"say": "Busy. Very busy. You're busy too, I hear. Lots of places to be.", "pose": "angry"},
+      { "choice": [
+        {"text": "Sit on the creeper next to her and hand her tools until she talks.", "fx": {"jealousy": -40, "aff": 3}},
+        {"text": "\"I'm here now. I came here for you.\"", "fx": {"jealousy": -30, "aff": 2}},
+        {"text": "\"You knew what this was.\"", "fx": {"jealousy": 10, "aff": -4, "add": {"rox.trust": -3}}}
+      ] },
+      {"say": "Eventually she rolls out. Grease on her nose. Still annoyed. Less.", "who": "narr"}
+    ]},
+
+    {"id": "rox_confront", "pool": "confront", "priority": 1, "script": [
+      {"say": "You're leaning on my car. Get off it. Then explain {other} to me.", "pose": "threatening"},
+      {"say": "And do not lie to me. I'll know. I always know.", "pose": "angry", "fx": {"add": {"rox.trust": -10}}},
+      { "choice": [
+        {"text": "I'm sorry. I'll end it with {other}.", "fx": {"breakup": "$other", "aff": 2, "jealousy": -30}, "go": "ended"},
+        {"text": "I should've told you. I care about you both. Could you live with that?", "go": "ask"},
+        {"text": "It's not what you think.", "go": "lie"}
+      ] },
+      {"label": "ended"},
+      {"say": "...Okay. Took you long enough.", "pose": "sad"},
+      {"end": true},
+      {"label": "ask"},
+      {"check": {"poly": true, "penalty": 5}, "pass": "yes", "fail": "no"},
+      {"label": "yes"},
+      {"say": "...I don't do rules. Guess that includes this one. But you EVER hide something from me again, we're done.", "pose": "neutral", "fx": {"jealousy": -25}},
+      {"end": true},
+      {"label": "no"},
+      {"say": "No. You don't get to have it both ways. Choose.", "pose": "angry"},
+      { "choice": [
+        {"text": "You.", "fx": {"breakup": "$other"}, "go": "ended"},
+        {"text": "I can't.", "go": "split"}
+      ] },
+      {"label": "lie"},
+      {"say": "She stares at you for a long, cold second.", "who": "narr"},
+      {"say": "I did eighteen months for a liar. You're not even a good one.", "pose": "threatening", "fx": {"aff": -15, "add": {"rox.trust": -20}}},
+      {"label": "split"},
+      {"say": "Get out of my garage.", "pose": "angry", "fx": {"breakup": "$char"}}
+    ]},
+
+    {"id": "rox_witness", "pool": "witness", "script": [
+      {"say": "Saw you with {other}. At the harbor. Holding hands like a postcard.", "pose": "neutral"},
+      {"say": "Not my business. I'm just telling you I saw. 'Cause I'm not gonna pretend I didn't.", "pose": "embarrassed"},
+      { "choice": [
+        {"text": "\"Does it bother you?\"", "go": "bother"},
+        {"text": "\"We're just friends.\"", "fx": {"aff": 1}, "go": "friends"}
+      ] },
+      {"label": "bother"},
+      {"say": "...Yeah. A little. More than I thought. Don't make me say it twice.", "pose": "blush", "fx": {"aff": 2}},
+      {"end": true},
+      {"label": "friends"},
+      {"say": "Okay. If that's true, cool. If it's not, I'll find out. I always find out.", "pose": "smirk"}
+    ]},
+
+    {"id": "rox_date_bar", "pool": "date", "when": {"venue": "bar"}, "script": [
+      {"bg": "bar"},
+      {"say": "The Salty Anchor. Gus pours Rox's beer before she sits down. Two fishermen move out of her favorite booth without being asked.", "who": "narr"},
+      {"say": "Pool. Loser buys. I've never bought.", "pose": "smirk"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "She destroys you. Twice. She buys anyway, and calls it 'charity.'", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "You sink the eight ball on a bank shot. The bar goes quiet. Rox stares at you like you've grown a second head. Then she kisses you, hard, in front of everyone, and Gus rings the bell over the bar.", "who": "narr", "fx": {"add": {"rox.trust": 2}}}
+    ]},
+
+    {"id": "rox_date_boardwalk", "pool": "date", "when": {"venue": "boardwalk"}, "script": [
+      {"bg": "boardwalk"},
+      {"say": "Rox at the boardwalk is a menace. She goes straight to the strength tester and rings the bell on the first swing.", "who": "narr"},
+      {"if": {"char": "jules", "met": true}, "go": "jules"},
+      {"go": "res"},
+      {"label": "jules"},
+      {"say": "Jules leans out of the arcade. 'Delgado. You broke my skee-ball machine last time.' Rox: 'It was already broken. I just finished the job.'", "who": "narr"},
+      {"label": "res"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "She gets into a shouting match with a teenager over air hockey. She loses. She demands a rematch. She loses again.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "She wins you the giant stuffed shark and carries it the whole night under one arm like a hostage. At the end she shoves it at you. 'Here. It's yours. Name it something stupid.'", "who": "narr", "fx": {"add": {"rox.trust": 2}}}
+    ]},
+
+    {"id": "rox_date_beach", "pool": "date", "when": {"venue": "beach"}, "script": [
+      {"bg": "beach"},
+      {"say": "Rox brings a cooler, a portable radio, and absolutely no sunscreen.", "who": "narr"},
+      {"if": {"slot": ["Evening", "Night"]}, "go": "night"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "She falls asleep in the sand with her jacket over her face. A seagull steals her sandwich. She swears revenge.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "She skips a stone seven times across a flat wave. 'My dad taught me. He could do eleven.'", "who": "narr", "fx": {"add": {"rox.trust": 2}}},
+      {"end": true},
+      {"label": "night"},
+      {"say": "You build a fire in a ring of stones. Rox stares into it and tells you, unprompted, about the first car she ever stole: her dad's, at twelve, to drive to the ocean. He found her asleep in it on this beach. He didn't yell. He just sat down next to her.", "who": "narr", "fx": {"add": {"rox.trust": 2}}}
+    ]},
+
+    {"id": "rox_date_cemetery", "pool": "date", "when": {"venue": "cemetery"}, "script": [
+      {"bg": "cemetery"},
+      {"say": "Old Pioneer Cemetery at night. Rox walks straight to a plain headstone near the fence. MANUEL DELGADO. HE COULD FIX ANYTHING.", "who": "narr"},
+      {"say": "Hey, Pop. Brought someone. Be nice.", "pose": "neutral"},
+      {"if": {"char": "wren", "met": true}, "go": "wren"},
+      {"go": "res"},
+      {"label": "wren"},
+      {"say": "Two rows over, Wren is sitting by Felix's stone with a camera. She lifts a hand. Rox lifts one back. They've been doing this for years.", "who": "narr"},
+      {"label": "res"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "It starts raining. Rox doesn't move. You stand there with her in the rain until she's ready.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "She sits on the grass with her back against the stone and lets you sit beside her. She tells him about the garage, the cat, and you. Mostly you. Like you're not right there.", "who": "narr", "fx": {"add": {"rox.trust": 3}}}
+    ]},
+
+    {"id": "rox_date_home", "pool": "date", "when": {"venue": "home"}, "script": [
+      {"bg": "home"},
+      {"say": "Rox shows up at your place with a six-pack, a pizza, and a toolbox.", "who": "narr"},
+      {"say": "Your cabinet door's been hanging off one hinge for a month. I've seen it from the hall. It's been haunting me.", "pose": "angry"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "She spends most of the evening fixing everything in your apartment. You eat pizza and hand her screwdrivers. It's oddly perfect.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "She fixes the cabinet, then the leaky tap, then sits on your kitchen counter eating cold pizza and tells you this is the best date she's ever been on. 'Most people take me somewhere to show me off. Or hide me.'", "who": "narr", "fx": {"add": {"rox.trust": 2}}}
+    ]},
+
+    {"id": "rox_date_trail", "pool": "date", "when": {"venue": "trail"}, "script": [
+      {"bg": "trail"},
+      {"say": "Rox hikes like she's being chased. You spend most of the trail looking at her back.", "who": "narr"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "At the top she says 'cool,' looks at the view for four seconds, and starts back down.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "At the top she sits on a log and lets the quiet in. 'No sirens up here. No phone. Nobody knows where I am but you. I like that. A lot.'", "who": "narr", "fx": {"add": {"rox.trust": 2}}}
+    ]},
+
+    {"id": "rox_date_bistro", "pool": "date", "when": {"venue": "bistro"}, "script": [
+      {"bg": "bistro"},
+      {"say": "Tidewater Bistro. Rox wears her leather jacket over a borrowed button-down and sits like she expects to be asked to leave.", "who": "narr"},
+      {"say": "Twenty-eight dollars for a salad. Twenty-eight. It's leaves. I could go outside and get leaves.", "pose": "angry"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "Ashcroft's people are two tables over. Rox glares at them for the whole meal. They leave before dessert.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "She ends up in the kitchen fixing the walk-in freezer's compressor. The chef comps your whole meal. Rox pretends this was the plan all along.", "who": "narr", "fx": {"add": {"rox.trust": 1}}}
+    ]},
+
+    {"id": "rox_date_cafe", "pool": "date", "when": {"venue": "cafe"}, "script": [
+      {"bg": "cafe"},
+      {"say": "The Foggy Bean. Rox orders black coffee and looks at the menu of syrups like it insulted her.", "who": "narr"},
+      {"if": {"char": "remy", "met": true}, "go": "remy"},
+      {"go": "res"},
+      {"label": "remy"},
+      {"say": "Remy brings it over and asks when his Vespa will be ready. Rox: 'When you stop riding it into curbs.' Remy, faintly: 'You're so mean. Do it again.'", "who": "narr"},
+      {"label": "res"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "It's too bright and too quiet and someone's playing acoustic guitar. She survives.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "Marge, who has known Rox since she was a kid, slips her a free scone and says, 'Your dad would've liked this one.' Rox doesn't say anything for a while.", "who": "narr", "fx": {"add": {"rox.trust": 2}}}
+    ]},
+
+    {"id": "rox_date_lighthouse", "pool": "date", "when": {"venue": "lighthouse"}, "script": [
+      {"bg": "lighthouse"},
+      {"say": "Gull Point. The gate is locked. Rox has it open in about four seconds.", "who": "narr"},
+      {"say": "What? It's a public lighthouse. Mostly. Spiritually.", "pose": "smirk"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "A ranger's flashlight sweeps the path. You run. You're both laughing too hard to run well.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "You climb all the way up and sit on the gallery with your legs through the railing. She points out every boat in the harbor and who owns it and what's wrong with its engine.", "who": "narr", "fx": {"add": {"rox.trust": 2}}}
+    ]}
+  ]
+}

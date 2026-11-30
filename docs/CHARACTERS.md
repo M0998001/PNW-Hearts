@@ -292,7 +292,7 @@ Affinity from -50 (enemies) to +50 (inseparable). Low affinity between partners 
 - *crush:* Steals cars at night to pay off the debt. You're one of maybe three people who know.
 - *devoted:* Took the fall for her ex at nineteen. Never told anyone the truth.
 
-**Poses (14).** `neutral`, `happy`, `laugh`, `blush`, `flirty`, `sad`, `angry`, `surprised`, `thinking`, `embarrassed`, `smirk`, `threatening`, `wounded`, `heist`
+**Poses (15).** `neutral`, `happy`, `laugh`, `blush`, `flirty`, `sad`, `angry`, `surprised`, `thinking`, `embarrassed`, `smirk`, `threatening`, `wounded`, `heist`, `vulnerable`
 
 ---
 
@@ -430,6 +430,8 @@ Affinity from -50 (enemies) to +50 (inseparable). Low affinity between partners 
 **Edmund Ashcroft** (CEO, Ashcroft Timber). The main antagonist. Charming in public, ruthless in private. Wants to turn Echo Bay into a luxury resort and doesn't care who gets bulldozed. *Look:* 60, silver-haired, tall, tailored charcoal suit, cold gray eyes like his daughter's, a signet ring.
 
 **Silas Crane** (Loan shark). Soft-spoken and frightening. Collects debts for himself and does dirty work for Edmund Ashcroft. *Look:* 40s, slicked-back hair, long camel coat, toothpick, gold watch, a smile with no warmth in it.
+
+**Marco Reyes** (Crane's driver; Rox's ex). Charming, lazy, and self-serving. Let Rox do eighteen months for a car he was driving, visited twice, and now drives the Lincoln for Silas Crane. Talks to her like they're old friends. *Look:* Early 30s, handsome in a cheap way: slicked dark hair, stubble, silver chain over a black button-up open one button too far, a fake Rolex, a smile that's done a lot of work.
 
 **Sheriff Rhonda Tate** (County Sheriff). Shrewd, tired, honest in a town where honesty is expensive. Has been trying to pin Crane for years. Thinks Rox is the way in. *Look:* 50s, stocky, close-cropped gray hair, mirrored aviators, sheriff's uniform, always holding a gas-station coffee.
 

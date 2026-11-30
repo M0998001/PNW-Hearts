@@ -197,6 +197,20 @@
     ]
   },
   {
+    "id": "marco",
+    "name": "Marco Reyes",
+    "short": "Marco",
+    "role": "Crane's driver; Rox's ex",
+    "color": "#5d4037",
+    "look": "Early 30s, handsome in a cheap way: slicked dark hair, stubble, silver chain over a black button-up open one button too far, a fake Rolex, a smile that's done a lot of work.",
+    "personality": "Charming, lazy, and self-serving. Let Rox do eighteen months for a car he was driving, visited twice, and now drives the Lincoln for Silas Crane. Talks to her like they're old friends.",
+    "poses": [
+      "neutral",
+      "smile",
+      "cold"
+    ]
+  },
+  {
     "id": "tate",
     "name": "Sheriff Rhonda Tate",
     "short": "Sheriff Tate",
