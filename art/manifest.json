@@ -75,7 +75,9 @@
       "art/characters/vivienne/smug.png",
       "art/characters/vivienne/disgusted.png",
       "art/characters/vivienne/vulnerable.png",
-      "art/characters/vivienne/gamer.png"
+      "art/characters/vivienne/gamer.png",
+      "art/characters/vivienne/gala.png",
+      "art/characters/vivienne/ceo.png"
     ],
     "rox": [
       "art/characters/rox/neutral.png",
@@ -390,6 +392,15 @@
     "art/cg/jules_end_coop.jpg",
     "art/cg/jules_end_party.jpg",
     "art/cg/jules_end_special_thanks.jpg",
-    "art/cg/jules_end_gameover.jpg"
+    "art/cg/jules_end_gameover.jpg",
+    "art/cg/viv_darts.jpg",
+    "art/cg/viv_raid.jpg",
+    "art/cg/viv_birthday.jpg",
+    "art/cg/viv_first_kiss.jpg",
+    "art/cg/viv_gala.jpg",
+    "art/cg/viv_end_takeover.jpg",
+    "art/cg/viv_end_networth.jpg",
+    "art/cg/viv_end_maincourse.jpg",
+    "art/cg/viv_end_ice.jpg"
   ]
 }

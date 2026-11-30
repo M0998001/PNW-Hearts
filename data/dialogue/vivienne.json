@@ -1,48 +1,481 @@
 {
   "character": "vivienne",
-  "about": "Vivienne Ashcroft — Conceited Rich Girl. Starter scenes only; full route to be written. Requires Style 10 to approach (see 'approach' in her character file).",
+  "about": "Vivienne Ashcroft: everyday conversations (intro, talk at every tier and story stage, flirting, gifts). Requires Style 10 to approach. Counters: vivienne.real ('Unguarded', starts 15) is how much of the real Vivienne she lets you see; it rises when you like her for herself (the gamer, the bare face, the bad jokes) and falls when you flatter the name, the money, or the image. vivienne.leverage is her case against Ashcroft Shores (see vivienne_story).",
   "scenes": [
-    { "id": "vivienne_intro", "pool": "intro", "script": [
-      { "say": "A woman in a cream cashmere coat stands in the middle of the room like she paid for it. She probably did. She lowers her sunglasses and looks you over, slowly, head to toe.", "who": "narr" },
-      { "say": "Hm. You're not from here. Locals don't stand up that straight.", "pose": "neutral" },
+    {"id": "vivienne_intro", "pool": "intro", "script": [
+      {"say": "A woman in a cream cashmere coat stands in the middle of the room like she paid for it. She probably did. She lowers her sunglasses and looks you over, slowly, head to toe.", "who": "narr", "fx": {"set": {"vivienne.real": 15}}},
+      {"say": "Hm. You're not from here. Locals don't stand up that straight.", "pose": "neutral"},
       { "choice": [
-        { "text": "And you are...?", "fx": { "aff": 1 }, "go": "who" },
-        { "text": "Thanks. You don't seem from here either.", "fx": { "aff": 3 }, "go": "notfrom" },
-        { "text": "[Confidence] Are you always this rude, or is it a special occasion?", "req": { "stat": { "confidence": 15 } }, "fx": { "aff": 5, "flag": "vivienne.talked_back" }, "go": "rude" }
-      ]},
-      { "label": "who" },
-      { "say": "You don't know? How refreshing. And a little insulting.", "pose": "smug" },
-      { "say": "Vivienne Ashcroft. As in Ashcroft Timber. As in the hospital wing, the library, the hill you can see from anywhere in town.", "pose": "neutral" },
-      { "go": "end" },
-      { "label": "notfrom" },
-      { "say": "Clever. I'm from here in the way a lighthouse is from the rocks. Above them.", "pose": "smug" },
-      { "say": "Vivienne Ashcroft. You may have heard the name.", "pose": "neutral" },
-      { "go": "end" },
-      { "label": "rude" },
-      { "say": "For a long second she just stares at you. Then, unexpectedly, the corner of her mouth twitches.", "who": "narr" },
-      { "say": "...Nobody talks to me like that.", "pose": "surprised" },
-      { "say": "Vivienne Ashcroft. Remember it. You'll be hearing it again.", "pose": "flirty" },
-      { "label": "end" },
-      { "say": "Now if you'll excuse me, I have a fitting, a board call, and an existential crisis to schedule. Ciao.", "pose": "smug" }
+        {"text": "And you are...?", "fx": {"aff": 1}, "go": "who"},
+        {"text": "Thanks. You don't seem from here either.", "fx": {"aff": 3}, "go": "notfrom"},
+        {"text": "[Confidence] Are you always this rude, or is it a special occasion?", "req": {"stat": {"confidence": 15}}, "fx": {"aff": 5, "flag": "vivienne.talked_back", "add": {"vivienne.real": 3}}, "go": "rude"}
+      ] },
+      {"label": "who"},
+      {"say": "You don't know? How refreshing. And a little insulting.", "pose": "smug"},
+      {"say": "Vivienne Ashcroft. As in Ashcroft Timber. As in the hospital wing, the library, the hill you can see from anywhere in town.", "pose": "neutral"},
+      {"go": "end"},
+      {"label": "notfrom"},
+      {"say": "Clever. I'm from here in the way a lighthouse is from the rocks. Above them.", "pose": "smug"},
+      {"say": "Vivienne Ashcroft. You may have heard the name.", "pose": "neutral"},
+      {"go": "end"},
+      {"label": "rude"},
+      {"say": "For a long second she just stares at you. Then, unexpectedly, the corner of her mouth twitches.", "who": "narr"},
+      {"say": "...Nobody talks to me like that.", "pose": "surprised"},
+      {"say": "Vivienne Ashcroft. Remember it. You'll be hearing it again.", "pose": "flirty"},
+      {"label": "end"},
+      {"say": "Now if you'll excuse me, I have a fitting, a board call, and an existential crisis to schedule. Ciao.", "pose": "smug"}
     ]},
 
-    { "id": "vivienne_talk_town", "pool": "talk", "when": { "tierMax": "friend" }, "script": [
-      { "say": "Do you know what this town needs? Ambition. And a decent sushi place.", "pose": "thinking" },
+    {"id": "vivienne_talk_town", "pool": "talk", "when": {"tierMax": "friend"}, "script": [
+      {"say": "Do you know what this town needs? Ambition. And a decent sushi place.", "pose": "thinking"},
       { "choice": [
-        { "text": "I like it how it is.", "fx": { "aff": 1 }, "go": "like" },
-        { "text": "Agreed on the sushi.", "fx": { "aff": 2 }, "go": "sushi" }
-      ]},
-      { "label": "like" },
-      { "say": "Of course you do. You haven't been here long enough to see it rot.", "pose": "neutral" },
-      { "say": "...That came out darker than I meant.", "pose": "embarrassed" },
-      { "end": true },
-      { "label": "sushi" },
-      { "say": "Finally, someone with taste. Maybe I'll let you buy me a coffee sometime. Maybe.", "pose": "smug" }
+        {"text": "I like it how it is.", "fx": {"aff": 1}, "go": "like"},
+        {"text": "Agreed on the sushi.", "fx": {"aff": 2}, "go": "sushi"}
+      ] },
+      {"label": "like"},
+      {"say": "Of course you do. You haven't been here long enough to see it rot.", "pose": "neutral"},
+      {"say": "...That came out darker than I meant.", "pose": "embarrassed"},
+      {"end": true},
+      {"label": "sushi"},
+      {"say": "Finally, someone with taste. Maybe I'll let you buy me a coffee sometime. Maybe.", "pose": "smug"}
     ]},
 
-    { "id": "vivienne_talk_hoodie", "pool": "talk", "when": { "outfitTag": "casual", "tierMax": "acquaintance" }, "script": [
-      { "say": "Is that a college hoodie? In public? On purpose?", "pose": "disgusted" },
-      { "say": "I'm not judging. I'm observing. Loudly.", "pose": "smug" }
+    {"id": "vivienne_talk_hoodie", "pool": "talk", "when": {"outfitTag": "casual", "tierMax": "acquaintance"}, "script": [
+      {"say": "Is that a college hoodie? In public? On purpose?", "pose": "disgusted"},
+      {"say": "I'm not judging. I'm observing. Loudly.", "pose": "smug"}
+    ]},
+
+    {"id": "vivienne_talk_dressed", "pool": "talk", "when": {"outfitTag": ["formal", "luxury"], "tierMax": "friend"}, "script": [
+      {"say": "She looks at your outfit. Then she looks again, which is rarer.", "who": "narr"},
+      {"say": "Well. Someone owns a mirror. I'll allow it.", "pose": "happy"},
+      {"say": "Don't let it go to your head. The lapels are a season behind.", "pose": "smug"}
+    ]},
+
+    {"id": "vivienne_talk_pearls", "pool": "talk", "when": {"tierMax": "acquaintance"}, "script": [
+      {"say": "You're staring at my earrings. They're my grandmother's. Mikimoto, 1962. Older than your entire family tree, probably.", "pose": "neutral"},
+      { "choice": [
+        {"text": "They're beautiful.", "fx": {"aff": 2}, "go": "nice"},
+        {"text": "Was your grandmother as charming as you?", "fx": {"aff": 3, "add": {"vivienne.real": 2}}, "go": "gran"}
+      ] },
+      {"label": "nice"},
+      {"say": "I know. That's why I wear them.", "pose": "smug"},
+      {"end": true},
+      {"label": "gran"},
+      {"say": "She was worse. She once made a senator cry over a seating chart.", "pose": "laugh"},
+      {"say": "...She was the only one in that house who ever laughed at my jokes.", "pose": "thinking"}
+    ]},
+
+    {"id": "vivienne_talk_waiter", "pool": "talk", "when": {"tierMax": "acquaintance", "location": "bistro"}, "script": [
+      {"say": "Vivienne sends back a glass of wine. Then she calls the waiter back and tips him a fifty for having to deal with her.", "who": "narr"},
+      {"say": "What? I'm difficult, not cruel. There's a difference. One's a personality, the other is a lawsuit.", "pose": "smug"}
+    ]},
+
+    {"id": "vivienne_talk_sunglasses", "pool": "talk", "when": {"tierMax": "acquaintance"}, "script": [
+      {"say": "It's overcast. It's always overcast. Why are you wearing sunglasses?", "who": "mc"},
+      {"say": "So people can't tell when I'm looking at them. It keeps them nervous.", "pose": "smug"},
+      {"say": "Also I cried in the car. That's none of your business. Next question.", "pose": "embarrassed"}
+    ]},
+
+    {"id": "vivienne_talk_paris_tease", "pool": "talk", "when": {"tierMin": "acquaintance", "notFlag": "vivienne.paris_told"}, "script": [
+      {"say": "You heard about Paris, didn't you. Everyone has. There's a GIF.", "pose": "neutral"},
+      { "choice": [
+        {"text": "I don't really read tabloids.", "fx": {"aff": 3, "add": {"vivienne.real": 2}}, "go": "no"},
+        {"text": "Is the GIF accurate?", "fx": {"aff": 1}, "go": "gif"}
+      ] },
+      {"label": "no"},
+      {"say": "...Huh. Keep it that way. It's a terrible GIF. My hair is doing something unforgivable.", "pose": "thinking"},
+      {"end": true},
+      {"label": "gif"},
+      {"say": "The GIF is accurate about what I did. It's very inaccurate about why.", "pose": "angry"},
+      {"say": "Maybe I'll tell you sometime. If you stop looking at me like I'm a headline.", "pose": "neutral"}
+    ]},
+
+    {"id": "vivienne_talk_boutique", "pool": "talk", "when": {"tierMax": "friend", "location": "boutique"}, "script": [
+      {"say": "Vivienne is holding two identical black dresses up to the light.", "who": "narr"},
+      {"say": "One of these is perfect and one of these is a crime. Choose.", "pose": "thinking"},
+      { "choice": [
+        {"text": "The left one.", "fx": {"aff": 1}, "go": "pick"},
+        {"text": "[Style] Neither. The neckline on both is wrong for you.", "req": {"stat": {"style": 25}}, "fx": {"aff": 4, "add": {"vivienne.real": 2}}, "go": "style"}
+      ] },
+      {"label": "pick"},
+      {"say": "Wrong. But confidently wrong. I respect that.", "pose": "smug"},
+      {"end": true},
+      {"label": "style"},
+      {"say": "She stares at you. Then at the dresses. Then she puts them both back.", "who": "narr"},
+      {"say": "...I have a person who'd say exactly that. Nobody's supposed to know about my person.", "pose": "surprised"}
+    ]},
+
+    {"id": "vivienne_talk_horse", "pool": "talk", "when": {"tierMax": "friend"}, "script": [
+      {"say": "I had a horse named Duchess. She bit everyone but me. We understood each other.", "pose": "happy"},
+      {"say": "My father sold her while I was at boarding school. He said I was 'too attached.' I was nine.", "pose": "neutral"},
+      {"say": "Anyway. I don't get attached anymore. It's very efficient.", "pose": "smug", "fx": {"add": {"vivienne.real": 1}}}
+    ]},
+
+    {"id": "vivienne_talk_anchor", "pool": "talk", "when": {"tierMin": "acquaintance", "location": "bar"}, "script": [
+      {"say": "Vivienne is in a baseball cap and a cashmere coat, nursing a well whiskey in the corner booth.", "who": "narr"},
+      {"say": "Shh. I'm incognito.", "pose": "embarrassed"},
+      {"say": "Gus brings her a second whiskey without being asked. 'On the house, Miss Ashcroft.'", "who": "narr"},
+      {"say": "...I'm so incognito.", "pose": "sad"}
+    ]},
+
+    {"id": "vivienne_talk_intimidated", "pool": "talk", "when": {"tierMin": "acquaintance", "tierMax": "friend"}, "script": [
+      {"say": "You're not scared of me. Why aren't you scared of me? Everyone's a little scared of me. It's load-bearing.", "pose": "thinking"},
+      { "choice": [
+        {"text": "You're all bark.", "fx": {"aff": 2, "add": {"vivienne.real": 2}}, "go": "bark"},
+        {"text": "I'm terrified. I'm just hiding it.", "fx": {"aff": 2}, "go": "terror"}
+      ] },
+      {"label": "bark"},
+      {"say": "I am mostly bark. Don't tell anyone. The bark is very expensive to maintain.", "pose": "embarrassed"},
+      {"end": true},
+      {"label": "terror"},
+      {"say": "Good. Keep hiding it. It's working. You look almost competent.", "pose": "laugh"}
+    ]},
+
+    {"id": "vivienne_talk_wren_zine", "pool": "talk", "once": true, "when": [{"tierMin": "friend"}, {"char": "wren", "met": true}], "script": [
+      {"say": "Vivienne has a thin photocopied booklet tucked inside a fashion magazine. The cover says GRAVE GOODS #14.", "who": "narr"},
+      {"say": "This? It's... a zine. An anonymous poetry zine. They leave them at the bookstore. It's not good. It's devastating. There's a difference.", "pose": "embarrassed"},
+      {"say": "'The sea keeps what it's given and gives back only salt.' Who WRITES like that in Echo Bay? I need to know. I need to fund them. Or marry them.", "pose": "thinking"},
+      {"say": "You have a pretty good guess who writes it. You decide to keep it to yourself. For now.", "who": "narr", "fx": {"add": {"vivienne.real": 2}}}
+    ]},
+
+    {"id": "vivienne_talk_father_call", "pool": "talk", "when": {"tierMin": "friend"}, "script": [
+      {"say": "Her phone buzzes. FATHER. She straightens up like someone pulled a string in her spine.", "who": "narr"},
+      {"say": "Yes. Yes. Of course. Seven o'clock. I'll wear the gray.", "pose": "neutral"},
+      {"say": "She hangs up. Her hand stays tight around the phone for a while.", "who": "narr"},
+      { "choice": [
+        {"text": "You sound different when you talk to him.", "fx": {"aff": 2, "add": {"vivienne.real": 3}}, "go": "diff"},
+        {"text": "Say nothing. Just stay.", "fx": {"aff": 3, "add": {"vivienne.real": 2}}, "go": "stay"}
+      ] },
+      {"label": "diff"},
+      {"say": "I sound like what he paid for. Twenty-three years of tuition. You'd be polite too.", "pose": "sad"},
+      {"end": true},
+      {"label": "stay"},
+      {"say": "...Thank you for not asking. Everyone always asks.", "pose": "thinking"}
+    ]},
+
+    {"id": "vivienne_talk_hannah", "pool": "talk", "once": true, "when": [{"tierMin": "close"}, {"char": "hannah", "met": true}], "script": [
+      {"say": "You see Hannah at the market sometimes. The girl across the hall from me.", "who": "mc"},
+      {"say": "Vivienne goes very still.", "who": "narr"},
+      {"say": "Hannah Brooks. Yes. We were... we knew each other. When we were small.", "pose": "neutral"},
+      {"say": "Her mother sold jam at the Saturday market and I used to escape my nanny and help. Hannah taught me to make change. I was eleven and I'd never touched a dollar bill.", "pose": "happy"},
+      {"say": "Then my mother saw me behind the stall. With jam on my dress. And that was the end of that.", "pose": "sad"},
+      {"say": "I never told Hannah why I stopped coming. I was twelve, and ashamed, and then I was at boarding school, and then it had been ten years.", "pose": "vulnerable"},
+      { "choice": [
+        {"text": "It's not too late to tell her.", "fx": {"aff": 3, "add": {"vivienne.real": 4}}},
+        {"text": "She'd probably like an apology.", "fx": {"aff": 2, "add": {"vivienne.real": 3}}}
+      ] },
+      {"say": "...Ashcrofts don't apologize. We issue statements.", "pose": "neutral"},
+      {"say": "But she does look like she's tired. And her mother. I heard about her mother.", "pose": "thinking", "fx": {"flag": "vivienne.hannah_told"}}
+    ]},
+
+    {"id": "vivienne_talk_ivy", "pool": "talk", "once": true, "when": {"flag": "ivy.hurt_vivienne", "tierMin": "acquaintance"}, "script": [
+      {"say": "Vivienne is thinner. She's wearing a high collar and holds her teacup with both hands.", "who": "narr"},
+      {"say": "I nearly died at my own fundraiser. Did you know that? Digitalis. From a centerpiece. I'm told it was a terrible accident.", "pose": "sad"},
+      {"say": "Then the florist's niece sent me a get-well card. With a pressed foxglove inside. Also an accident, I'm sure.", "pose": "angry"},
+      {"say": "I don't scare easily. I'm scared. Don't repeat that.", "pose": "vulnerable", "fx": {"add": {"vivienne.real": 3}}}
+    ]},
+
+    {"id": "vivienne_talk_gamer_casual", "pool": "talk", "when": {"flag": "vivienne.gamer_known", "tierMin": "friend"}, "script": [
+      {"say": "Tuesday raid tonight. If you message me during it, I will block you. Lovingly.", "pose": "smug"},
+      {"say": "We're on the Sunken Cathedral. The healer keeps standing in fire. I've written him a nine-paragraph letter.", "pose": "angry"}
+    ]},
+
+    {"id": "vivienne_talk_money", "pool": "talk", "once": true, "when": {"tierMin": "friend"}, "script": [
+      {"say": "Let me pay. I'll always pay. It's easier. Then nobody owes anybody anything.", "pose": "neutral"},
+      { "choice": [
+        {"text": "I'm getting this one. You can get the next.", "fx": {"aff": 3, "money": -20, "add": {"vivienne.real": 4}}, "go": "split"},
+        {"text": "Thanks! Free dinner.", "fx": {"aff": 1, "add": {"vivienne.real": -2}}, "go": "free"}
+      ] },
+      {"label": "split"},
+      {"say": "She stares at your card on the tray like it's a small animal that wandered in.", "who": "narr"},
+      {"say": "...Nobody's done that since I was nineteen. And he was trying to get into my father's fund.", "pose": "blush"},
+      {"end": true},
+      {"label": "free"},
+      {"say": "Mm. Yes. Everyone loves free.", "pose": "neutral"}
+    ]},
+
+    {"id": "vivienne_talk_tabloid", "pool": "talk", "when": {"tierMin": "friend"}, "script": [
+      {"say": "A woman at the next table takes a photo of Vivienne. Not subtly.", "who": "narr"},
+      {"say": "Vivienne turns her face toward the camera, gives a perfect smile, and holds it until the woman puts her phone away embarrassed.", "who": "narr"},
+      {"say": "Always give them your good side. Then they have nothing to sell.", "pose": "smug"},
+      {"say": "...It's exhausting, having a good side.", "pose": "sad"}
+    ]},
+
+    {"id": "vivienne_talk_shores", "pool": "talk", "priority": 1, "when": {"flag": "vivienne.shores_seen", "notFlag": ["vivienne.fighting", "vivienne.vote_done"]}, "script": [
+      {"say": "I had another fitting for the gala. The speech is three pages. 'Ashcroft Shores: A Legacy of Stewardship.' Stewardship. Of a clear-cut.", "pose": "neutral"},
+      { "choice": [
+        {"text": "You don't have to give it.", "fx": {"aff": 2, "add": {"vivienne.real": 3}}, "go": "dont"},
+        {"text": "You'll be great up there.", "fx": {"aff": 1, "add": {"vivienne.real": -1}}, "go": "great"}
+      ] },
+      {"label": "dont"},
+      {"say": "Everybody always has to do something. That's what being an Ashcroft means.", "pose": "thinking"},
+      {"say": "...Ask me again tomorrow. I might have a different answer tomorrow.", "pose": "sad"},
+      {"end": true},
+      {"label": "great"},
+      {"say": "I'm always great. That's the problem.", "pose": "smug"}
+    ]},
+
+    {"id": "vivienne_talk_war_progress", "pool": "talk", "priority": 1, "when": {"flag": "vivienne.fighting", "notFlag": "vivienne.vote_done"}, "script": [
+      {"say": "Vivienne has a legal pad covered in tiny, furious handwriting and three highlighters, color-coded.", "who": "narr"},
+      {"if": {"var": {"vivienne.leverage": 70}}, "go": "high"},
+      {"if": {"var": {"vivienne.leverage": 40}}, "go": "mid"},
+      {"say": "We have opinions and a fondness for trees. That won't survive one meeting with my father's lawyers. We need facts. Paper. People.", "pose": "thinking"},
+      {"end": true},
+      {"label": "mid"},
+      {"say": "It's getting there. If the vote were tomorrow we'd lose, but we'd lose loudly. I can work with loud.", "pose": "thinking"},
+      {"end": true},
+      {"label": "high"},
+      {"say": "We might actually win. I've never been on the side that might lose before. It's horrible. I'm having the time of my life.", "pose": "smug"}
+    ]},
+
+    {"id": "vivienne_talk_war_tired", "pool": "talk", "when": {"flag": "vivienne.fighting", "notFlag": "vivienne.vote_done", "tierMin": "close"}, "script": [
+      {"say": "Vivienne hasn't put on lipstick. You've never seen her without it.", "who": "narr"},
+      {"say": "He's stopped speaking to me at breakfast. He reads the paper and the staff serve the eggs and nobody says anything. It's like living in a museum after closing.", "pose": "sad"},
+      { "choice": [
+        {"text": "Come have breakfast at my place. It's tiny. Nobody serves anything.", "fx": {"aff": 3, "add": {"vivienne.real": 4}}, "go": "mine"},
+        {"text": "You're doing the right thing.", "fx": {"aff": 2, "add": {"vivienne.real": 2}}, "go": "right"}
+      ] },
+      {"label": "mine"},
+      {"say": "Your eggs will be terrible. ...What time?", "pose": "blush"},
+      {"end": true},
+      {"label": "right"},
+      {"say": "The right thing is very bad for my skin.", "pose": "laugh"}
+    ]},
+
+    {"id": "vivienne_talk_close_glasses", "pool": "talk", "when": {"tierMin": "close", "flag": "vivienne.gamer_known"}, "script": [
+      {"say": "Vivienne is wearing glasses. Actual glasses, tortoiseshell, slightly crooked.", "who": "narr"},
+      {"say": "Contacts dry my eyes out after a fourteen-hour raid. Not a word.", "pose": "embarrassed"},
+      { "choice": [
+        {"text": "You look really good in them.", "fx": {"aff": 3, "add": {"vivienne.real": 3}}, "go": "good"},
+        {"text": "Very 'secret librarian.'", "fx": {"aff": 2}, "go": "lib"}
+      ] },
+      {"label": "good"},
+      {"say": "Don't. Don't say it like you mean it. I can't do anything with that.", "pose": "blush"},
+      {"end": true},
+      {"label": "lib"},
+      {"say": "I will push you into the sea.", "pose": "flirty"}
+    ]},
+
+    {"id": "vivienne_talk_close_chosen", "pool": "talk", "once": true, "when": {"tierMin": "close", "statusNot": "dating"}, "script": [
+      {"say": "Can I ask you something and you won't make it a thing?", "pose": "thinking"},
+      {"say": "Why do you spend time with me? Honestly. I'm not fishing. I'm auditing.", "pose": "neutral"},
+      { "choice": [
+        {"text": "Because you're funny. Meaner than anyone I've met, and funny.", "fx": {"aff": 4, "add": {"vivienne.real": 4}}, "go": "funny"},
+        {"text": "Because you're interesting under all the armor.", "fx": {"aff": 3, "add": {"vivienne.real": 3}}, "go": "armor"},
+        {"text": "Honestly? You know a lot of useful people.", "fx": {"aff": -4, "add": {"vivienne.real": -6}}, "go": "useful"}
+      ] },
+      {"label": "funny"},
+      {"say": "Funny. Nobody's ever said funny. Rich, beautiful, a nightmare, yes. Funny...", "pose": "blush"},
+      {"say": "I'm keeping that one.", "pose": "happy"},
+      {"end": true},
+      {"label": "armor"},
+      {"say": "The armor is couture. But fine. Fine. I'll take it.", "pose": "embarrassed"},
+      {"end": true},
+      {"label": "useful"},
+      {"say": "There it is. Thank you for your honesty. It's the only refreshing thing about it.", "pose": "neutral"},
+      {"say": "She puts her sunglasses back on.", "who": "narr"}
+    ]},
+
+    {"id": "vivienne_talk_close_rain", "pool": "talk", "when": {"tierMin": "close"}, "script": [
+      {"say": "It starts pouring. Vivienne's coat costs more than a car. She doesn't run.", "who": "narr"},
+      {"say": "In Paris I'd have had someone with an umbrella. Here I have you, standing there getting wet with me like an idiot.", "pose": "laugh"},
+      {"say": "It's better. Don't ask me why. I don't know why.", "pose": "blush", "fx": {"add": {"vivienne.real": 1}}}
+    ]},
+
+    {"id": "vivienne_talk_close_food", "pool": "talk", "when": {"tierMin": "close"}, "script": [
+      {"say": "Confession: I've never had a corn dog. I've had caviar off a helicopter pad. Never a corn dog.", "pose": "embarrassed"},
+      { "choice": [
+        {"text": "We're fixing that today.", "fx": {"aff": 3, "add": {"vivienne.real": 2}}, "go": "fix"},
+        {"text": "Caviar off a WHAT?", "fx": {"aff": 2}, "go": "heli"}
+      ] },
+      {"label": "fix"},
+      {"say": "On the boardwalk, she eats the corn dog with a knife and fork. Then, on the second one, with her hands. Mustard on her chin. She's never looked happier.", "who": "narr"},
+      {"end": true},
+      {"label": "heli"},
+      {"say": "It was a birthday. Not mine. Some prince. He threw up on the pilot.", "pose": "smug"}
+    ]},
+
+    {"id": "vivienne_talk_d_labels", "pool": "talk", "once": true, "when": {"status": "dating"}, "script": [
+      {"say": "So what do I call you? 'Partner' sounds like a law firm. 'Boyfriend', 'girlfriend', those are for people with lockers.", "pose": "thinking"},
+      {"say": "I'm going to introduce you as 'mine.' Just 'mine.' People can work out the rest.", "pose": "smug"},
+      {"say": "...Unless that's too much. Is that too much? Tell me if that's too much.", "pose": "embarrassed", "fx": {"add": {"vivienne.real": 2}}}
+    ]},
+
+    {"id": "vivienne_talk_d_morning", "pool": "talk", "when": {"status": "dating", "slot": "Morning"}, "script": [
+      {"say": "Vivienne, before her coffee: hair up in a claw clip, no makeup, a sweatshirt that says HARBOR ROWING CLUB 1998 that has never belonged to her.", "who": "narr"},
+      {"say": "Don't look at me. I don't exist before ten. You're hallucinating.", "pose": "vulnerable"},
+      { "choice": [
+        {"text": "You're the prettiest hallucination I've ever had.", "fx": {"aff": 2, "add": {"vivienne.real": 3}}},
+        {"text": "Hand her a coffee, silently.", "fx": {"aff": 3, "add": {"vivienne.real": 2}}}
+      ] },
+      {"say": "...Okay. You can stay.", "pose": "blush"}
+    ]},
+
+    {"id": "vivienne_talk_d_chosen", "pool": "talk", "when": {"status": "dating"}, "script": [
+      {"say": "Tell me again. The thing. Why me.", "pose": "embarrassed"},
+      {"say": "You tell her. Again. She closes her eyes like she's memorizing it.", "who": "narr"},
+      {"say": "I know it's needy. I've been told I'm a lot. I'm aware of my lot-ness.", "pose": "vulnerable", "fx": {"add": {"vivienne.real": 1}}}
+    ]},
+
+    {"id": "vivienne_talk_d_raid", "pool": "talk", "when": {"status": "dating", "flag": "vivienne.gamer_known"}, "script": [
+      {"say": "I made you a character. Don't argue. You're a paladin. You're bad at it. I carry you. It's very romantic.", "pose": "smug"},
+      {"say": "I told the guild you're my 'duo.' They know. Everybody knows. Forty people in a Discord know before my father does. I've never felt so free.", "pose": "happy", "fx": {"add": {"vivienne.real": 1}}}
+    ]},
+
+    {"id": "vivienne_talk_d_jealous_tease", "pool": "talk", "when": {"status": "dating", "partnersMin": 2}, "script": [
+      {"say": "I'm not jealous. I don't get jealous. I simply have a very detailed list of everyone you've smiled at this week.", "pose": "smug"},
+      {"say": "Kidding. Mostly kidding. Sixty percent kidding.", "pose": "embarrassed"}
+    ]},
+
+    {"id": "vivienne_talk_d_cooking", "pool": "talk", "when": {"status": "dating", "tierMin": "devoted"}, "script": [
+      {"say": "I cooked. For you. Don't make a face. I watched a video.", "pose": "embarrassed"},
+      {"say": "It's pasta. It's... crunchy pasta. Apparently you're supposed to boil it longer than four minutes. The video lied.", "pose": "angry"},
+      { "choice": [
+        {"text": "Eat all of it.", "fx": {"aff": 3, "add": {"vivienne.real": 3}}, "go": "eat"},
+        {"text": "Teach her properly.", "fx": {"aff": 3, "add": {"vivienne.real": 2}, "stat": {"creativity": 1}}, "go": "teach"}
+      ] },
+      {"label": "eat"},
+      {"say": "You're lying with your whole face. It's the nicest thing anyone has ever done for me.", "pose": "laugh"},
+      {"end": true},
+      {"label": "teach"},
+      {"say": "Twenty minutes later she's standing over a pot, stirring with total seriousness, like she's defusing it.", "who": "narr"}
+    ]},
+
+    {"id": "vivienne_talk_d_family", "pool": "talk", "once": true, "when": {"status": "dating", "tierMin": "devoted"}, "script": [
+      {"say": "My mother used to say love is a merger. You find a partner who adds value and you sign the paperwork.", "pose": "thinking"},
+      {"say": "You don't add value. You add... noise. Mess. Corn dogs. My whole life was a catalogue and you're a Post-it note in the margin.", "pose": "neutral"},
+      {"say": "I like the margin better. Don't you dare tell my mother.", "pose": "blush", "fx": {"add": {"vivienne.real": 3}}}
+    ]},
+
+    {"id": "vivienne_talk_d_love", "pool": "talk", "once": true, "when": {"status": "dating", "tierMin": "soulmate"}, "script": [
+      {"say": "Vivienne doesn't look at you. She's looking at the bay, sunglasses up in her hair.", "who": "narr"},
+      {"say": "I love you. I'm saying it first because I'm an Ashcroft and we go first. Also because if I waited for you I'd die of old age.", "pose": "embarrassed"},
+      {"say": "Don't say it back unless you mean it. I'll know. I always know.", "pose": "vulnerable"},
+      { "choice": [
+        {"text": "\"I love you.\"", "fx": {"aff": 4, "add": {"vivienne.real": 4}}},
+        {"text": "Kiss her instead.", "fx": {"aff": 4, "add": {"vivienne.real": 3}}}
+      ] },
+      {"say": "...Yes. That one was real. I checked.", "pose": "happy"}
+    ]},
+
+    {"id": "vivienne_talk_after_disinherited", "pool": "talk", "priority": 1, "when": {"flag": "vivienne.disinherited"}, "script": [
+      {"say": "Vivienne is carrying her own groceries. One bag. She's holding it like a newborn.", "who": "narr"},
+      {"say": "Did you know eggs are four dollars? FOUR. For something a chicken does for free.", "pose": "surprised"},
+      {"say": "I got a job. Remy found it. Personal shopper at the boutique, for rich tourists. I'm extremely good at it. I'm terrifying them into excellent decisions.", "pose": "smug"},
+      {"say": "I'm broke. I'm also happier than I've been in my whole life. Explain that to me, because I can't.", "pose": "happy"}
+    ]},
+
+    {"id": "vivienne_talk_after_ceo", "pool": "talk", "priority": 1, "when": {"flag": "vivienne.ceo"}, "script": [
+      {"say": "Vivienne is in a charcoal suit. She has an assistant now. The assistant is terrified of her. She's very kind to him, which terrifies him more.", "who": "narr"},
+      {"say": "Interim Chair. The board gave me ninety days to prove I'm not a pretty face. I've fired three of my father's lawyers and hired a forester.", "pose": "smug"},
+      {"say": "Echo Ridge is a conservation easement now. Permanently. I signed it with my grandmother's pen.", "pose": "happy"}
+    ]},
+
+    {"id": "vivienne_talk_after_quiet", "pool": "talk", "priority": 1, "when": {"flag": "vivienne.quiet"}, "script": [
+      {"say": "He doesn't know. He thinks it was the lawyers, the birds, bad luck. He's furious at everyone but me.", "pose": "neutral"},
+      {"say": "I won and I can't tell anyone I won. It's like being a ghost at your own party.", "pose": "sad"}
+    ]},
+
+    {"id": "vivienne_talk_after_passed", "pool": "talk", "priority": 1, "when": {"flag": "vivienne.passed"}, "script": [
+      {"say": "They start surveying the ridge next month. Orange tape on the old trees. I see it from my window.", "pose": "sad"},
+      {"say": "Don't. Don't say it would've been different. I know what I didn't do.", "pose": "neutral"}
+    ]},
+
+    {"id": "vivienne_flirt_ok_1", "pool": "flirt_success", "script": [
+      {"say": "Was that a line? That was a line. It was a terrible line.", "pose": "blush"},
+      {"say": "Do it again.", "pose": "flirty"}
+    ]},
+
+    {"id": "vivienne_flirt_ok_2", "pool": "flirt_success", "script": [
+      {"say": "She lowers her sunglasses, very slowly.", "who": "narr"},
+      {"say": "You're either very brave or very stupid. I find I don't mind which.", "pose": "flirty"}
+    ]},
+
+    {"id": "vivienne_flirt_ok_3", "pool": "flirt_success", "script": [
+      {"say": "It's the wind. I'm red because of the wind. There's a very localized wind, right here, near my face.", "pose": "blush"}
+    ]},
+
+    {"id": "vivienne_flirt_ok_4", "pool": "flirt_success", "when": {"status": "dating"}, "script": [
+      {"say": "Say that in public. Say it in front of the whole bistro. I want the waiters to know.", "pose": "flirty"},
+      {"say": "...Actually don't. I'll combust. Say it later. Say it slowly.", "pose": "blush"}
+    ]},
+
+    {"id": "vivienne_flirt_fail_1", "pool": "flirt_fail", "script": [
+      {"say": "Oh, darling. No. Go practice on someone with lower standards. There are so many to choose from.", "pose": "smug"}
+    ]},
+
+    {"id": "vivienne_flirt_fail_2", "pool": "flirt_fail", "script": [
+      {"say": "Did you get that from a cereal box? I'm asking sincerely. I want to warn the manufacturer.", "pose": "disgusted"}
+    ]},
+
+    {"id": "vivienne_flirt_fail_3", "pool": "flirt_fail", "when": {"outfitTag": "casual"}, "script": [
+      {"say": "You're flirting with me. In that. Bold. Misguided, but bold.", "pose": "neutral"}
+    ]},
+
+    {"id": "vivienne_gift_bag", "pool": "gift_love", "priority": 1, "when": {"giftItem": "designer_bag"}, "script": [
+      {"say": "She opens the box. She goes quiet, which for Vivienne is dramatic.", "who": "narr"},
+      {"say": "This is this season's. They have a waitlist. How did you... You didn't have to.", "pose": "surprised"},
+      {"say": "Nobody buys me things. They buy my father things, through me.", "pose": "blush"}
+    ]},
+
+    {"id": "vivienne_gift_scarf", "pool": "gift_love", "priority": 1, "when": {"giftItem": "silk_scarf"}, "script": [
+      {"say": "Silk. Hand-rolled hem. You have taste. Or a very good salesperson. Either way.", "pose": "happy"},
+      {"say": "She ties it immediately, perfectly, without a mirror.", "who": "narr"}
+    ]},
+
+    {"id": "vivienne_gift_cartridge_known", "pool": "gift_love", "priority": 2, "when": {"giftItem": "game_cartridge", "flag": "vivienne.gamer_known"}, "script": [
+      {"say": "She looks around to make sure nobody's watching. Then she makes a sound like a kettle.", "who": "narr"},
+      {"say": "This is the JAPANESE PRINT. With the misprinted manual. Do you know what this— you don't. You absolutely don't. And you got it anyway.", "pose": "gamer"},
+      {"say": "I'm going to put it in a glass case. Next to my grandmother's pearls. I'm not joking.", "pose": "blush", "fx": {"add": {"vivienne.real": 5}}}
+    ]},
+
+    {"id": "vivienne_gift_cartridge_unknown", "pool": "gift_love", "priority": 1, "when": {"giftItem": "game_cartridge", "notFlag": "vivienne.gamer_known"}, "script": [
+      {"say": "A video game? For me? How... juvenile.", "pose": "disgusted"},
+      {"say": "She puts it in her bag very quickly and very carefully.", "who": "narr"},
+      {"say": "I'll give it to a charity. Tonight. At home. After I check that it works. For the charity.", "pose": "embarrassed"}
+    ]},
+
+    {"id": "vivienne_gift_perfume", "pool": "gift_love", "priority": 1, "when": {"giftItem": "perfume"}, "script": [
+      {"say": "She sprays it on her wrist and breathes in.", "who": "narr"},
+      {"say": "Oh. That's... that's nice. That's not a French house trying too hard. That's just nice.", "pose": "happy"}
+    ]},
+
+    {"id": "vivienne_gift_love", "pool": "gift_love", "script": [
+      {"say": "Well. Look at you. Someone pays attention.", "pose": "happy"},
+      {"say": "I'll think of you whenever I use it. Occasionally. When I'm in a generous mood.", "pose": "smug"}
+    ]},
+
+    {"id": "vivienne_gift_like", "pool": "gift_like", "script": [
+      {"say": "Acceptable. Better than acceptable. Don't tell anyone I said that.", "pose": "happy"}
+    ]},
+
+    {"id": "vivienne_gift_wine", "pool": "gift_like", "priority": 1, "when": {"giftItem": "wine"}, "script": [
+      {"say": "She checks the label. Her eyebrow does something judgmental. Then something approving.", "who": "narr"},
+      {"say": "A decent Willamette pinot. We'll drink it together. I'm not drinking alone like a tragic divorcée. Yet.", "pose": "smug"}
+    ]},
+
+    {"id": "vivienne_gift_neutral", "pool": "gift_neutral", "script": [
+      {"say": "Thank you. I'll... find a place for it. A drawer, maybe. A nice drawer.", "pose": "neutral"}
+    ]},
+
+    {"id": "vivienne_gift_cute", "pool": "gift_dislike", "priority": 1, "when": {"giftItem": ["plushie", "succulent", "crystal", "dog_treats"]}, "script": [
+      {"say": "Is this... for a child? Am I the child?", "pose": "disgusted"},
+      {"say": "She holds it at arm's length. Then, when she thinks you've looked away, she pats its head.", "who": "narr"}
+    ]},
+
+    {"id": "vivienne_gift_dislike", "pool": "gift_dislike", "script": [
+      {"say": "Oh. How... rustic.", "pose": "disgusted"},
+      {"say": "It's the thought that counts. The thought was misguided, but it counts.", "pose": "neutral"}
+    ]},
+
+    {"id": "vivienne_gift_lockpick", "pool": "gift_hate", "priority": 1, "when": {"giftItem": "lockpick_set"}, "script": [
+      {"say": "Lockpicks. Do you know who the last person I saw holding these was? The woman who stole my Porsche.", "pose": "angry"},
+      {"say": "Take them away before I call the sheriff on both of you.", "pose": "disgusted"}
+    ]},
+
+    {"id": "vivienne_gift_hate", "pool": "gift_hate", "script": [
+      {"say": "She holds it between two fingernails like it might be contagious.", "who": "narr"},
+      {"say": "Where did you get this? A gas station? Was it on the floor of the gas station?", "pose": "disgusted"}
     ]}
   ]
 }
