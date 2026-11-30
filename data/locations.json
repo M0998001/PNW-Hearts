@@ -143,7 +143,8 @@
     ],
     "public": true,
     "activities": [
-      "try_on"
+      "try_on",
+      "sew_remy"
     ],
     "shop": [
       "outfit_flannel",

@@ -1,47 +1,247 @@
 {
   "character": "remy",
-  "about": "Remy Laurent — Femboy (he/him). Starter scenes only; full route to be written.",
+  "about": "Remy Laurent: everyday conversations (intro, talk at every tier and story stage, flirting, gifts). Counter: remy.seen ('Seen', starts 10) is whether he believes people see him and not a costume or a novelty. It rises when you take his work seriously, ask about the real stuff, and are seen with him in public; it falls when you treat him as an accessory, a bit, or a secret. remy.collection belongs to the runway arc (see remy_story).",
   "scenes": [
-    { "id": "remy_intro", "pool": "intro", "script": [
-      { "say": "The barista at The Foggy Bean has lavender hair pinned up with tiny star clips, a sweater slipping off one shoulder, and an apron absolutely covered in enamel pins.", "who": "narr" },
-      { "say": "Well, hello. New face. I'd remember that face.", "pose": "flirty" },
-      { "say": "I'm Remy. I'm going to guess your order, and if I'm right, you have to tell me your name.", "pose": "teasing" },
+    {"id": "remy_intro", "pool": "intro", "script": [
+      {"say": "The barista at The Foggy Bean has lavender hair pinned up with tiny star clips, a sweater slipping off one shoulder, and an apron absolutely covered in enamel pins.", "who": "narr", "fx": {"set": {"remy.seen": 10}}},
+      {"say": "Well, hello. New face. I'd remember that face.", "pose": "flirty"},
+      {"say": "I'm Remy. I'm going to guess your order, and if I'm right, you have to tell me your name.", "pose": "teasing"},
       { "choice": [
-        { "text": "Deal.", "fx": { "aff": 2 }, "go": "deal" },
-        { "text": "And if you're wrong?", "fx": { "aff": 3 }, "go": "wrong" }
-      ]},
-      { "label": "wrong" },
-      { "say": "Then I owe you a drink. But babe, I'm never wrong.", "pose": "flirty" },
-      { "label": "deal" },
-      { "say": "He narrows his eyes and looks you up and down like he's sketching you.", "who": "narr" },
-      { "say": "Oat milk latte, extra shot, because you're exhausted and pretending you're not. Cinnamon on top, because secretly you're a romantic.", "pose": "thinking" },
+        {"text": "Deal.", "fx": {"aff": 2}, "go": "deal"},
+        {"text": "And if you're wrong?", "fx": {"aff": 3}, "go": "wrong"}
+      ] },
+      {"label": "wrong"},
+      {"say": "Then I owe you a drink. But babe, I'm never wrong.", "pose": "flirty"},
+      {"label": "deal"},
+      {"say": "He narrows his eyes and looks you up and down like he's sketching you.", "who": "narr"},
+      {"say": "Oat milk latte, extra shot, because you're exhausted and pretending you're not. Cinnamon on top, because secretly you're a romantic.", "pose": "thinking"},
       { "choice": [
-        { "text": "...That's exactly right. I'm {player}.", "fx": { "aff": 3 }, "go": "right" },
-        { "text": "Black coffee.", "fx": { "aff": 1 }, "go": "black" }
-      ]},
-      { "label": "right" },
-      { "say": "{player}. Cute. I'll write it on your cup with a heart. Don't read into it. Read into it a little.", "pose": "happy" },
-      { "end": true },
-      { "label": "black" },
-      { "say": "Black coffee?! What are you, a sea captain? Oh, you're going to be a project. I love a project.", "pose": "surprised" }
+        {"text": "...That's exactly right. I'm {player}.", "fx": {"aff": 3}, "go": "right"},
+        {"text": "Black coffee.", "fx": {"aff": 1}, "go": "black"}
+      ] },
+      {"label": "right"},
+      {"say": "{player}. Cute. I'll write it on your cup with a heart. Don't read into it. Read into it a little.", "pose": "happy"},
+      {"end": true},
+      {"label": "black"},
+      {"say": "Black coffee?! What are you, a sea captain? Oh, you're going to be a project. I love a project.", "pose": "surprised"}
     ]},
 
-    { "id": "remy_talk_outfit", "pool": "talk", "when": { "tierMax": "friend" }, "script": [
-      { "say": "Okay, spin for me. Let me see the fit.", "pose": "teasing" },
-      { "if": { "stat": { "style": 15 } }, "go": "good" },
-      { "say": "...Hmm. It's giving 'my mom still buys my clothes.' We can fix that. I'm very good at fixing things.", "pose": "thinking" },
-      { "end": true },
-      { "label": "good" },
-      { "say": "Oh? OH. Someone's been shopping. I approve. I'm a little jealous.", "pose": "flirty", "fx": { "aff": 2 } }
+    {"id": "remy_talk_outfit", "pool": "talk", "when": {"tierMax": "friend"}, "script": [
+      {"say": "Okay, spin for me. Let me see the fit.", "pose": "teasing"},
+      {"if": {"stat": {"style": 15}}, "go": "good"},
+      {"say": "...Hmm. It's giving 'my mom still buys my clothes.' We can fix that. I'm very good at fixing things.", "pose": "thinking"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "Oh? OH. Someone's been shopping. I approve. I'm a little jealous.", "pose": "flirty", "fx": {"aff": 2}}
     ]},
 
-    { "id": "remy_talk_band", "pool": "talk", "when": { "tierMin": "acquaintance" }, "once": true, "script": [
-      { "say": "You should come see my band sometime. Velvet Drowning. Weekend nights at the Salty Anchor.", "pose": "happy" },
-      { "say": "I sing, Wren plays bass and glares at the audience. It's very romantic. People cry. Mostly because of the volume.", "pose": "laugh" },
+    {"id": "remy_talk_band", "pool": "talk", "once": true, "when": {"tierMin": "acquaintance"}, "script": [
+      {"say": "You should come see my band sometime. Velvet Drowning. Weekend nights at the Salty Anchor.", "pose": "happy"},
+      {"say": "I sing, Wren plays bass and glares at the audience. It's very romantic. People cry. Mostly because of the volume.", "pose": "laugh"},
       { "choice": [
-        { "text": "I'll be there.", "fx": { "aff": 3, "flag": "remy.promised_show" } },
-        { "text": "Darkwave? Not really my thing.", "fx": { "aff": -1 } }
-      ]}
+        {"text": "I'll be there.", "fx": {"aff": 3, "flag": "remy.promised_show"}},
+        {"text": "Darkwave? Not really my thing.", "fx": {"aff": -1}}
+      ] }
+    ]},
+
+    {"id": "remy_talk_regulars", "pool": "talk", "when": {"tierMax": "acquaintance", "location": "cafe"}, "script": [
+      {"say": "See the man in the corner? Large drip, two sugars, reads the obituaries out loud to nobody. That's Mr. Haskell. I love him. He thinks I'm a girl named Remy. I've never corrected him. He tips me in butterscotch.", "pose": "barista"},
+      {"say": "Everyone in this town has an order. Learn the order, you learn the person. It's the only magic trick I know.", "pose": "teasing"}
+    ]},
+
+    {"id": "remy_talk_pins", "pool": "talk", "when": {"tierMax": "friend"}, "script": [
+      {"say": "You're counting my pins. Everyone counts the pins. Forty-three. Each one's a story. This frog is from my first heartbreak. This one says 'Nonbinary Wizard,' and it's a gift from a nonbinary wizard.", "pose": "teasing"},
+      { "choice": [
+        {"text": "\"Which one's your favorite?\"", "fx": {"aff": 2, "add": {"remy.seen": 2}}, "go": "fav"},
+        {"text": "\"You're a walking museum.\"", "fx": {"aff": 2}, "go": "museum"}
+      ] },
+      {"label": "fav"},
+      {"say": "He touches a tiny enamel sewing needle near his collarbone without looking at it.", "who": "narr"},
+      {"say": "This one. I bought it with my first paycheck. The day I moved out. It was the first thing I ever owned that nobody could take away.", "pose": "thinking"},
+      {"end": true},
+      {"label": "museum"},
+      {"say": "A walking museum. Free admission. Gift shop is my heart. Ha!", "pose": "laugh"}
+    ]},
+
+    {"id": "remy_talk_sweater", "pool": "talk", "when": {"tierMin": "acquaintance"}, "script": [
+      {"say": "Remy's sweater is a soft gray cable-knit, but the cuffs are lace and the hem is a scalloped edge that shouldn't work and absolutely works.", "who": "narr"},
+      {"say": "Thrift store, four dollars. Then I took it apart and lied to it about what it was. Clothes are just stories you can wear, babe.", "pose": "happy"}
+    ]},
+
+    {"id": "remy_talk_flirt_everyone", "pool": "talk", "when": {"tierMin": "acquaintance", "tierMax": "friend"}, "script": [
+      {"say": "You watch Remy flirt with the mail carrier, the UPS guy, a grandmother, and a golden retriever, all in the space of four minutes.", "who": "narr"},
+      { "choice": [
+        {"text": "\"Do you mean any of it?\"", "fx": {"aff": 2, "add": {"remy.seen": 3}}, "go": "mean"},
+        {"text": "\"You're shameless.\"", "fx": {"aff": 2}, "go": "shame"}
+      ] },
+      {"label": "mean"},
+      {"say": "He stops, mid-wink at the retriever. Looks at you a little too long.", "who": "narr"},
+      {"say": "...I mean it with the dog. Everyone else, it's armor. If I flirt first, I decide what they see. Nobody's asked that before.", "pose": "embarrassed"},
+      {"end": true},
+      {"label": "shame"},
+      {"say": "Completely. Shame is for people with boring outfits.", "pose": "flirty"}
+    ]},
+
+    {"id": "remy_talk_wren", "pool": "talk", "when": [{"tierMin": "acquaintance"}, {"char": "wren", "met": true}], "script": [
+      {"say": "Wren and I have been best friends since second grade. I punched a kid for calling her Wednesday Addams. Then I explained Wednesday was a style icon. Then I got suspended. Worth it.", "pose": "laugh"},
+      {"say": "When Felix died, everyone else got weird around her. I just kept showing up. Eyeliner, snacks, bad TV. She doesn't say thank you. She doesn't have to.", "pose": "sad", "fx": {"add": {"remy.seen": 1}}}
+    ]},
+
+    {"id": "remy_talk_vivienne_tease", "pool": "talk", "when": [{"tierMin": "friend", "notFlag": "remy.viv_public"}, {"char": "vivienne", "met": true}], "script": [
+      {"say": "Vivienne Ashcroft came in today. Oat cortado. She looked at my sweater for exactly one second longer than she looks at anything. Then she left a hundred-dollar tip.", "pose": "teasing"},
+      {"say": "No reason. Completely normal behavior. Rich people, am I right? Moving on. Next topic. Don't look at me like that.", "pose": "embarrassed"}
+    ]},
+
+    {"id": "remy_talk_close_dad", "pool": "talk", "once": true, "when": {"tierMin": "close"}, "script": [
+      {"say": "My dad was a Marine. Twenty years. He ran our house like a barracks. Bed corners. Haircuts every two weeks. Yes sir, no sir.", "pose": "neutral"},
+      {"say": "When I was sixteen, he found a skirt I made. Hand-pleated. Took me a month. He didn't yell. That was the scary part. He just put it in the burn barrel and stood there while it went.", "pose": "sad"},
+      {"say": "I moved out at eighteen. Haven't talked to him in three years. He lives six blocks from here. We buy groceries at the same market. We just don't see each other. Very good at not seeing each other, the Laurent men.", "pose": "thinking"},
+      { "choice": [
+        {"text": "\"That's a lot to carry six blocks.\"", "fx": {"aff": 3, "add": {"remy.seen": 4}}},
+        {"text": "Take his hand.", "fx": {"aff": 4, "add": {"remy.seen": 3}}}
+      ] },
+      {"say": "...You didn't make a joke. Everybody makes a joke to make it lighter. It's nice when somebody lets it be heavy.", "pose": "blush"}
+    ]},
+
+    {"id": "remy_talk_close_novelty", "pool": "talk", "once": true, "when": {"tierMin": "close"}, "script": [
+      {"say": "Can I tell you my worst fear? It's stupid.", "pose": "embarrassed"},
+      {"say": "That I'm a fun bit. That people like me the way they like a cool hat. 'Oh, look at him, isn't he fun.' And then they go home and date someone normal.", "pose": "sad"},
+      { "choice": [
+        {"text": "\"You're not a bit. You're the most real person I know.\"", "fx": {"aff": 4, "add": {"remy.seen": 5}}, "go": "real"},
+        {"text": "\"Cool hats are great, though.\"", "fx": {"aff": -2, "add": {"remy.seen": -5}}, "go": "hat"}
+      ] },
+      {"label": "real"},
+      {"say": "Don't. I'll cry, and this eyeliner is a forty-minute situation.", "pose": "blush"},
+      {"end": true},
+      {"label": "hat"},
+      {"say": "Ha. Yeah. Totally. Great hats.", "pose": "neutral"},
+      {"say": "He laughs. It doesn't reach anything.", "who": "narr"}
+    ]},
+
+    {"id": "remy_talk_close_sew", "pool": "talk", "when": {"tierMin": "close"}, "script": [
+      {"say": "Remy is hand-stitching a button onto your jacket while you're still wearing it. He's very close. He's humming.", "who": "narr"},
+      {"say": "Hold still. You've been walking around with a loose button for two weeks and it's been ruining my life.", "pose": "thinking"},
+      {"say": "He bites off the thread. His face is very close to yours. He doesn't move away right away.", "who": "narr", "fx": {"add": {"remy.seen": 1}}}
+    ]},
+
+    {"id": "remy_talk_collection", "pool": "talk", "priority": 1, "when": {"flag": "remy.show_set", "notFlag": "remy.show_done"}, "script": [
+      {"if": {"var": {"remy.collection": 70}}, "go": "high"},
+      {"if": {"var": {"remy.collection": 35}}, "go": "mid"},
+      {"say": "I have two finished looks and nine panic attacks. The juror's flying in from LA for this. LA, babe. I've been to Portland twice.", "pose": "sad"},
+      {"end": true},
+      {"label": "mid"},
+      {"say": "Halfway. Okay. Halfway is a real word. I'm not sleeping. My hands smell like steam. I've never been happier or more terrified.", "pose": "thinking"},
+      {"end": true},
+      {"label": "high"},
+      {"say": "It's done. Well. It's never done. But it's good. It's actually good. I keep checking to make sure I'm not lying to myself.", "pose": "happy"}
+    ]},
+
+    {"id": "remy_talk_d_hidden", "pool": "talk", "priority": 2, "when": [{"status": "dating", "notFlag": "remy.public"}, {"seen": "remy_ev_public"}], "script": [
+      {"say": "Remy watches you across Main Street. He waves. Small. Like he's not sure he's allowed.", "who": "narr"},
+      {"say": "It's fine. I get it. It's a small town. People talk. Last guy I dated hid me for a year. I can do it again. I'm really good at it.", "pose": "sad"},
+      { "choice": [
+        {"text": "Walk across the street and kiss him in front of everyone.", "fx": {"aff": 4, "flag": "remy.public", "add": {"remy.seen": 10}}, "go": "kiss"},
+        {"text": "\"Soon. I promise.\"", "fx": {"add": {"remy.seen": -3}}, "go": "soon"}
+      ] },
+      {"label": "kiss"},
+      {"say": "Mrs. Petrakis drops her groceries. Remy laughs into the kiss so hard he has to hold onto you.", "who": "narr"},
+      {"say": "Okay. OKAY. We're public. We're so public. I'm calling Wren. I'm calling everyone.", "pose": "happy"},
+      {"end": true},
+      {"label": "soon"},
+      {"say": "Soon. Sure. Soon's a nice word.", "pose": "neutral"}
+    ]},
+
+    {"id": "remy_talk_d_morning", "pool": "talk", "when": {"status": "dating", "slot": "Morning"}, "script": [
+      {"say": "Remy, before his shift: no makeup, hair a lavender bird's nest, wearing your shirt and a pair of fuzzy socks with cherries on them.", "who": "narr"},
+      {"say": "Don't look at me. I'm not assembled yet. You're seeing the factory floor.", "pose": "embarrassed"},
+      { "choice": [
+        {"text": "\"I like the factory floor.\"", "fx": {"aff": 3, "add": {"remy.seen": 3}}},
+        {"text": "Make him coffee for once.", "fx": {"aff": 3, "add": {"remy.seen": 2}}}
+      ] },
+      {"say": "...You're going to ruin me. In a good way. In the best way.", "pose": "blush"}
+    ]},
+
+    {"id": "remy_talk_d_outfit", "pool": "talk", "when": {"status": "dating"}, "script": [
+      {"say": "Remy hands you a package wrapped in tissue paper and a ribbon. Inside: a jacket. Your size exactly. He never measured you. He just knew.", "who": "narr"},
+      {"say": "I make clothes for people I love. It's the only way I know how to say it without making it weird. Is it weird? It's a little weird.", "pose": "blush", "fx": {"add": {"remy.seen": 2}}}
+    ]},
+
+    {"id": "remy_talk_d_love", "pool": "talk", "once": true, "when": {"status": "dating", "tierMin": "soulmate"}, "script": [
+      {"say": "Remy has said 'love you, babe' to roughly four hundred people this year. He doesn't say it now. He's quiet, which is how you know.", "who": "narr"},
+      {"say": "I love you. Not 'love you, babe.' The other one. The real one. I've never said the real one out loud.", "pose": "blush"},
+      { "choice": [
+        {"text": "\"I love you too, Remy. The real one.\"", "fx": {"aff": 4, "add": {"remy.seen": 4}}},
+        {"text": "Kiss him in the middle of the café.", "fx": {"aff": 4, "add": {"remy.seen": 5}}}
+      ] },
+      {"say": "Okay. Okay. I'm going to remember exactly what you're wearing right now forever. You'd better look good. You look good. Of course you do. I dressed you.", "pose": "happy"}
+    ]},
+
+    {"id": "remy_talk_after_went", "pool": "talk", "priority": 1, "when": {"flag": "remy.went"}, "script": [
+      {"say": "Remy, on video call from LA, in a studio with forty sewing machines behind him. His hair is pink now. He says LA made him do it.", "who": "narr"},
+      {"say": "My professor called my draping 'reckless.' I said 'thank you.' She said 'it wasn't a compliment.' I said 'I know, I just like the word.' She laughed! I think she likes me! I'm terrified of her!", "pose": "happy"}
+    ]},
+
+    {"id": "remy_talk_after_stayed", "pool": "talk", "priority": 1, "when": {"flag": "remy.stayed", "notFlag": "remy.went"}, "script": [
+      {"say": "I made a new collection. For the boutique. Mrs. Haskell bought a scarf. That's sort of a career. Right?", "pose": "neutral"}
+    ]},
+
+    {"id": "remy_flirt_ok_1", "pool": "flirt_success", "script": [
+      {"say": "Oh? OH. Was that for me? Say it again, slower, I want to remember it.", "pose": "flirty"}
+    ]},
+
+    {"id": "remy_flirt_ok_2", "pool": "flirt_success", "script": [
+      {"say": "He turns pink all the way to his ears, which is very rare and very dramatic.", "who": "narr"},
+      {"say": "Excuse you. I'm the one who flusters people. Those are the rules. You can't just... flip it.", "pose": "blush"}
+    ]},
+
+    {"id": "remy_flirt_ok_3", "pool": "flirt_success", "when": {"status": "dating"}, "script": [
+      {"say": "Keep talking like that and I'm putting your name in the lining of everything I make. Secretly. Forever.", "pose": "teasing"}
+    ]},
+
+    {"id": "remy_flirt_fail_1", "pool": "flirt_fail", "script": [
+      {"say": "Oh, honey. That was a 4 out of 10. The 4 is for confidence. Practice on me. I'm very patient.", "pose": "teasing"}
+    ]},
+
+    {"id": "remy_flirt_fail_2", "pool": "flirt_fail", "when": {"outfitTag": "fitness"}, "script": [
+      {"say": "You're flirting with me in a gym shirt. It's like being proposed to in a parking garage. I respect it. I can't accept it.", "pose": "laugh"}
+    ]},
+
+    {"id": "remy_gift_scarf", "pool": "gift_love", "priority": 1, "when": {"giftItem": "silk_scarf"}, "script": [
+      {"say": "Silk. Hand-rolled. Oh, I'm going to turn this into a top. A collar. A lining. All three. You'll see.", "pose": "happy"},
+      {"say": "A week later he wears it as a halter top over a mesh shirt, and it's the best thing you've ever seen anyone wear.", "who": "narr"}
+    ]},
+
+    {"id": "remy_gift_vinyl", "pool": "gift_love", "priority": 1, "when": {"giftItem": "vinyl_record"}, "script": [
+      {"say": "Is this... it's a first pressing. Oh, you're dangerous. Wren is going to be so jealous. I'm going to make her listen to it through a wall.", "pose": "surprised"}
+    ]},
+
+    {"id": "remy_gift_perfume", "pool": "gift_love", "priority": 1, "when": {"giftItem": "perfume"}, "script": [
+      {"say": "He sprays it on his wrist, closes his eyes, and breathes in.", "who": "narr"},
+      {"say": "Fig. And cedar. And something like a library. You picked this. You picked this for me. Oh no, I have feelings.", "pose": "blush"}
+    ]},
+
+    {"id": "remy_gift_love", "pool": "gift_love", "script": [
+      {"say": "Oh, you didn't. You DID. Come here, I'm hugging you, it's mandatory.", "pose": "happy"}
+    ]},
+
+    {"id": "remy_gift_like", "pool": "gift_like", "script": [
+      {"say": "Cute! You have taste. Some. Developing.", "pose": "teasing"}
+    ]},
+
+    {"id": "remy_gift_neutral", "pool": "gift_neutral", "script": [
+      {"say": "Aw, thank you. I'll find a use for it. I always find a use for things.", "pose": "neutral"}
+    ]},
+
+    {"id": "remy_gift_dislike", "pool": "gift_dislike", "script": [
+      {"say": "Oh. Oh, it's... a choice. I support your right to make choices.", "pose": "pouty"}
+    ]},
+
+    {"id": "remy_gift_protein", "pool": "gift_hate", "priority": 1, "when": {"giftItem": "protein_shake"}, "script": [
+      {"say": "A protein shake. For me. Is this a message? Are you trying to tell me something about my arms? My arms are delicate on purpose.", "pose": "angry"}
+    ]},
+
+    {"id": "remy_gift_hate", "pool": "gift_hate", "script": [
+      {"say": "Babe. No. We need to talk about where you shop.", "pose": "angry"}
     ]}
   ]
 }

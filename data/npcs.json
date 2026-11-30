@@ -307,5 +307,19 @@
       "sad",
       "kind"
     ]
+  },
+  {
+    "id": "ray",
+    "name": "Ray Laurent",
+    "short": "Ray",
+    "role": "Remy's father; retired Marine gunnery sergeant",
+    "color": "#5d6d4e",
+    "look": "Mid-50s, big and square-shouldered, gray high-and-tight buzz cut, clean-shaven, a faded Marine Corps jacket over a plaid flannel shirt, jeans, work boots. Posture like a flagpole. Remy's blue eyes, under heavier brows.",
+    "personality": "Gruff, rigid, few words. Burned his sixteen-year-old son's handmade skirt and has regretted it for nine years without knowing how to say so. Kept the scorched waistband in his wallet.",
+    "poses": [
+      "neutral",
+      "stern",
+      "soft"
+    ]
   }
 ]

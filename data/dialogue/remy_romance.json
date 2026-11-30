@@ -1,0 +1,213 @@
+{
+  "character": "remy",
+  "about": "Remy Laurent: romance pools. Ask-out, exclusivity, breakup, the poly talk (easy: 'enough love to fill a stadium'; even easier with Wren or Bree; the only rule is he won't be anyone's secret), jealousy (low, theatrical), discovery/confrontation (being hidden is his wound: discovery costs a lot of Seen), witness reactions, and dates at every venue.",
+  "scenes": [
+    {"id": "remy_askout_yes", "pool": "askout_accept", "script": [
+      {"say": "You ask Remy if he'd like to be together. For real.", "who": "narr"},
+      {"say": "He opens his mouth to say something flirty. Nothing comes out. He closes it. Opens it again.", "who": "narr"},
+      {"say": "I flirt with everyone, babe. Nobody ever asks back. Nobody ever... yes. Obviously yes. Ask me again so I can say it better.", "pose": "blush"},
+      {"say": "One condition. Out loud. In public. Not a secret. I did secret for a year with someone. I'm never doing secret again.", "pose": "neutral", "fx": {"flag": "remy.confessed", "add": {"remy.seen": 5}}}
+    ]},
+
+    {"id": "remy_askout_no", "pool": "askout_reject", "script": [
+      {"say": "Oh, you're sweet. Not yet. I need to know you're asking out me and not... the outfit. The bit. The fun guy at the café.", "pose": "thinking"},
+      {"say": "Ask me again when you've seen me on a bad day. I have very dramatic bad days. You'll know.", "pose": "teasing"}
+    ]},
+
+    {"id": "remy_exclusive", "pool": "exclusive", "script": [
+      {"say": "You ask Remy if he wants it to be just the two of you.", "who": "narr"},
+      {"say": "Just us. Monogamous. Me. The town flirt. Retiring from the circuit.", "pose": "surprised"},
+      {"say": "...Yes. God, yes. I'll miss the UPS guy. He'll survive. Just us.", "pose": "happy", "fx": {"flag": "remy.exclusive", "add": {"remy.seen": 4}}}
+    ]},
+
+    {"id": "remy_breakup", "pool": "breakup", "script": [
+      {"say": "You tell Remy it's over.", "who": "narr"},
+      {"say": "He nods. He's smiling. He's very good at smiling.", "who": "narr"},
+      {"say": "Totally. Totally fine. It was fun! I'm fun. That's sort of my whole thing.", "pose": "neutral", "fx": {"add": {"remy.seen": -10}}},
+      { "choice": [
+        {"text": "\"You were never just fun to me.\"", "fx": {"add": {"remy.seen": 4}}, "go": "never"},
+        {"text": "\"I'm sorry, Remy.\"", "go": "sorry"}
+      ] },
+      {"label": "never"},
+      {"say": "...Thanks. That's going to make it worse for a while and better later. Go. Before I do something dramatic.", "pose": "sad"},
+      {"end": true},
+      {"label": "sorry"},
+      {"say": "Don't be. Come get coffee sometime. I'll still remember your order. I always remember.", "pose": "sad"}
+    ]},
+
+    {"id": "remy_poly_talk", "pool": "poly_talk", "script": [
+      {"say": "You bring it up: whether he'd be open to you seeing other people too, out in the open.", "who": "narr"},
+      {"say": "Babe. I have enough love to fill a stadium. Bring them. Bring everyone. We'll need matching outfits.", "pose": "laugh"},
+      {"if": {"dating": "wren"}, "go": "wren"},
+      {"if": {"dating": "bree"}, "go": "bree"},
+      {"check": {"poly": true}, "pass": "yes", "fail": "no"},
+      {"label": "wren"},
+      {"say": "Wren?! You're with WREN? Oh, this is the best day of my life. I'm going to be so annoying about it. Band date nights. Coordinated black.", "pose": "surprised"},
+      {"check": {"poly": true, "penalty": -10}, "pass": "yes", "fail": "no"},
+      {"label": "bree"},
+      {"say": "Bree? My sunshine girl? You have such good taste. You're dating my taste. I approve of myself.", "pose": "happy"},
+      {"check": {"poly": true, "penalty": -10}, "pass": "yes", "fail": "no"},
+      {"label": "yes"},
+      {"say": "One rule. Only one. Nobody's a secret. Not me, not them. If I'm in, I'm in out loud. I'm not anyone's side door.", "pose": "neutral", "fx": {"add": {"remy.seen": 3}}},
+      {"end": true},
+      {"label": "no"},
+      {"say": "...Actually, can I be weird for a second? I want to be someone's only for a little while first. I've never been anyone's only. Ask me again later.", "pose": "embarrassed"}
+    ]},
+
+    {"id": "remy_jealous", "pool": "jealous", "script": [
+      {"say": "Remy has drawn a tiny sad face in the foam of your latte. There's a tiny tear coming out of it.", "who": "narr"},
+      {"say": "No reason. I'm fine. That's just art. Art is sometimes sad. Why would you assume it's about you? It's about you.", "pose": "pouty"},
+      { "choice": [
+        {"text": "\"Draw me a happy one. I'll stay till you do.\"", "fx": {"jealousy": -40, "aff": 3}},
+        {"text": "\"I'm all yours tonight. Pick anywhere.\"", "fx": {"jealousy": -35, "aff": 3}},
+        {"text": "\"You're being dramatic.\"", "fx": {"jealousy": 10, "aff": -2, "add": {"remy.seen": -3}}}
+      ] },
+      {"say": "The next latte has a heart in it. A slightly wonky one. He did it on purpose so you'd know it was real.", "who": "narr"}
+    ]},
+
+    {"id": "remy_confront", "pool": "confront", "script": [
+      {"say": "Remy is sitting on the counter of the closed café, still in his apron, very still. He's not performing anything. That's how you know.", "who": "narr"},
+      {"say": "You and {other}. And you didn't tell me. You were... seeing them, and I didn't know, and they didn't know about me either. Did they.", "pose": "sad"},
+      {"say": "I was someone's secret for a year. I said I'd never do it again. I didn't even know I was doing it.", "pose": "angry", "fx": {"add": {"remy.seen": -12}}},
+      { "choice": [
+        {"text": "\"You're right. I'm telling everyone. Today. All of it.\"", "go": "ask"},
+        {"text": "\"I'll end it with {other}.\"", "fx": {"breakup": "$other", "jealousy": -20}, "go": "ended"},
+        {"text": "\"It's not that serious.\"", "go": "lie"}
+      ] },
+      {"label": "ask"},
+      {"check": {"poly": true, "penalty": 15}, "pass": "yes", "fail": "no"},
+      {"label": "yes"},
+      {"say": "...Out loud? Everyone knows? Then okay. I can do loud. Loud is my favorite volume.", "pose": "neutral", "fx": {"jealousy": -20, "add": {"remy.seen": 4}}},
+      {"end": true},
+      {"label": "no"},
+      {"say": "I can't right now. I need to go home and take off all my makeup and sit in the dark like Wren. Don't follow me.", "pose": "sad", "fx": {"aff": -6}},
+      {"end": true},
+      {"label": "ended"},
+      {"say": "You'd... for me? I don't know what to do with that. I'll figure it out. I'm good at alterations.", "pose": "blush"},
+      {"end": true},
+      {"label": "lie"},
+      {"say": "Not that serious. That's what he said too. Every time.", "pose": "angry"},
+      {"say": "He unties his apron, folds it perfectly, and walks out of his own café.", "who": "narr", "fx": {"aff": -12, "add": {"remy.seen": -10}, "breakup": "$char"}}
+    ]},
+
+    {"id": "remy_witness", "pool": "witness", "script": [
+      {"say": "Saw you with {other}! Cute. You two looked cute. I'm not jealous. I'm a little jealous. I'm normal amounts of jealous.", "pose": "teasing"},
+      { "choice": [
+        {"text": "\"Would you rather it was you?\"", "go": "you"},
+        {"text": "\"We're just friends.\"", "fx": {"aff": 1}, "go": "friends"}
+      ] },
+      {"label": "you"},
+      {"say": "Babe, I'd rather it was me in literally every situation. That's my whole personality.", "pose": "flirty"},
+      {"say": "...But yeah. This time I mean it more than usual.", "pose": "blush", "fx": {"aff": 2}},
+      {"end": true},
+      {"label": "friends"},
+      {"say": "Friends. Okay. Great. Love friends. Huge fan of friends.", "pose": "pouty"}
+    ]},
+
+    {"id": "remy_date_boardwalk", "pool": "date", "when": {"venue": "boardwalk"}, "script": [
+      {"bg": "boardwalk"},
+      {"say": "The boardwalk. Remy holds your hand the whole time. Like, aggressively. In front of everyone. On purpose.", "who": "narr"},
+      {"if": {"char": "jules", "met": true}, "go": "jules"},
+      {"go": "res"},
+      {"label": "jules"},
+      {"say": "Jules leans out of the arcade: 'Are you two on a DATE? In PUBLIC? Gross. Congrats.'", "who": "narr"},
+      {"label": "res"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "He tries to win you a prize at ring toss and accidentally hits the attendant. He apologizes for ten minutes. The attendant gives you the prize out of pity.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "At the top of the Ferris wheel, he points at the empty lot at the end of the pier. 'That's where I'd do a runway. Lights strung across. The ocean behind.' He's never said it out loud before. You can tell.", "who": "narr", "fx": {"add": {"remy.seen": 3}}}
+    ]},
+
+    {"id": "remy_date_bistro", "pool": "date", "when": {"venue": "bistro"}, "script": [
+      {"bg": "bistro"},
+      {"say": "Tidewater Bistro. Remy arrives in a black suit he made, with a lace collar and a single pearl earring. Two tables stop eating.", "who": "narr"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "Someone whispers. Remy hears. He smiles bigger. He doesn't eat much.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "Halfway through dinner, the server, a girl of maybe nineteen, comes back and whispers: 'I'm sorry, I just have to know where you got that.' Remy hands her his card. It says REMY LAURENT, DESIGNER. He printed it last week. This is the first time he's given it to anyone.", "who": "narr", "fx": {"add": {"remy.seen": 3}}}
+    ]},
+
+    {"id": "remy_date_cafe", "pool": "date", "when": {"venue": "cafe"}, "script": [
+      {"bg": "cafe"},
+      {"say": "A date at Remy's own café, on his day off. He sits on the customer side of the counter for once and doesn't know what to do with his hands.", "who": "narr"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "He keeps getting up to fix the coffee machine.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "You make him a latte yourself. It's terrible. The heart in the foam looks like a potato. He takes a picture and makes it his lock screen.", "who": "narr", "fx": {"add": {"remy.seen": 2}}}
+    ]},
+
+    {"id": "remy_date_bar", "pool": "date", "when": {"venue": "bar"}, "script": [
+      {"bg": "bar"},
+      {"say": "The Salty Anchor on a night Velvet Drowning isn't playing. Remy is just in the audience for once, and keeps critiquing the karaoke singers' outfits.", "who": "narr"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "A fisherman calls him 'sweetheart' in a not-nice way. Gus throws the fisherman out personally.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "He drags you up for a duet. He sings the harmony and lets you have the melody, even though you're bad. Especially because you're bad.", "who": "narr", "fx": {"add": {"remy.seen": 2}}}
+    ]},
+
+    {"id": "remy_date_home", "pool": "date", "when": {"venue": "home"}, "script": [
+      {"bg": "home"},
+      {"say": "Remy shows up at your place with a garment bag, a sewing kit, and a bottle of cheap rosé.", "who": "narr"},
+      {"if": {"comfortMin": 40}, "go": "nice"},
+      {"say": "Your curtains are a crime. I'm fixing them. Sit. Don't help.", "pose": "angry"},
+      {"go": "res"},
+      {"label": "nice"},
+      {"say": "Oh, this is cute! Look at you, nesting. I'm so proud.", "pose": "happy"},
+      {"label": "res"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "He hems your curtains, re-buttons two shirts, and falls asleep on your couch with a needle still in his fingers.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "He gives you a fashion show of everything in your closet, styled four new ways each, narrating like a runway announcer. You laugh until you can't breathe. He bows to your couch like it's a standing ovation.", "who": "narr", "fx": {"add": {"remy.seen": 2}}}
+    ]},
+
+    {"id": "remy_date_beach", "pool": "date", "when": {"venue": "beach"}, "script": [
+      {"bg": "beach"},
+      {"say": "Remy wears a vintage swimsuit with a matching kimono and a hat the size of a tire.", "who": "narr"},
+      {"if": {"char": "bree", "met": true}, "go": "bree"},
+      {"go": "res"},
+      {"label": "bree"},
+      {"say": "Bree screams 'REMY! YOUR HAT!' from forty yards away and runs over to try it on. It does not survive Pancake.", "who": "narr"},
+      {"label": "res"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "The wind takes his hat. He chases it into the surf and loses. He mourns it all afternoon.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "He collects sea glass and lays it out on a towel in rows, sorted by color. 'This is a palette. This is a whole collection. Look at this green.'", "who": "narr", "fx": {"add": {"remy.seen": 2}}}
+    ]},
+
+    {"id": "remy_date_lighthouse", "pool": "date", "when": {"venue": "lighthouse"}, "script": [
+      {"bg": "lighthouse"},
+      {"say": "Gull Point. The wind keeps trying to undress Remy, and he keeps winning.", "who": "narr"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "He gets quiet at the edge. 'Felix brought me and Wren up here when we were twelve. We pretended it was a castle.' He doesn't say more.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "He points south, down the coast. 'LA's that way. Like, way that way.' Then, quieter: 'Would you hate me if I went?' He doesn't wait for an answer. He just leans on you.", "who": "narr", "fx": {"add": {"remy.seen": 2}}}
+    ]},
+
+    {"id": "remy_date_trail", "pool": "date", "when": {"venue": "trail"}, "script": [
+      {"bg": "trail"},
+      {"say": "Remy on a hiking trail is a tragedy in platform Mary Janes.", "who": "narr"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "He makes it a quarter mile and declares the forest 'too brown.'", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "He finds a fern with a perfect spiral and sketches it for twenty minutes. 'That's a sleeve. That's a whole sleeve, babe.'", "who": "narr", "fx": {"add": {"remy.seen": 1}}}
+    ]},
+
+    {"id": "remy_date_cemetery", "pool": "date", "when": {"venue": "cemetery"}, "script": [
+      {"bg": "cemetery"},
+      {"say": "The cemetery. Remy stops at the gate. 'This is Wren's office. Is she here? She's going to see me on a date in her office.'", "who": "narr"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "He jumps at every squirrel.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "He reads the Victorian headstone inscriptions out loud in a dramatic voice, then gets quiet at a small one. 'Somebody loved this person enough to carve a whole poem in a rock.'", "who": "narr", "fx": {"add": {"remy.seen": 1}}}
+    ]}
+  ]
+}

@@ -13,49 +13,219 @@
   "background": "Grew up in Echo Bay with a strict ex-Marine dad who couldn't handle a son who wore skirts. Moved out at eighteen. Works at The Foggy Bean (your coworker if you're a barista), sings in Velvet Drowning with childhood best friend Wren, and secretly designs custom pieces for one wealthy client: Vivienne Ashcroft. He's saving for fashion school in Los Angeles.",
   "arc": "Fashion school versus staying. The player can help him build a portfolio (Style and Creativity checks), stage a pop-up runway on the boardwalk, and confront his father. His route asks whether love means asking someone to stay or helping them go.",
   "facts": [
-    { "tier": "stranger", "text": "Barista at The Foggy Bean. Remembers everyone's order." },
-    { "tier": "acquaintance", "text": "Sings in Velvet Drowning with Wren." },
-    { "tier": "friend", "text": "Makes all of his own clothes." },
-    { "tier": "close", "text": "Hasn't spoken to his father in three years." },
-    { "tier": "crush", "text": "Secretly designs outfits for Vivienne Ashcroft." },
-    { "tier": "devoted", "text": "Has an acceptance letter from a fashion school in LA. He hasn't replied." }
+    {
+      "tier": "stranger",
+      "text": "Barista at The Foggy Bean. Remembers everyone's order."
+    },
+    {
+      "tier": "acquaintance",
+      "text": "Sings in Velvet Drowning with Wren."
+    },
+    {
+      "tier": "friend",
+      "text": "Makes all of his own clothes."
+    },
+    {
+      "tier": "close",
+      "text": "Hasn't spoken to his father in three years."
+    },
+    {
+      "tier": "crush",
+      "text": "Secretly designs outfits for Vivienne Ashcroft."
+    },
+    {
+      "tier": "devoted",
+      "text": "Has an acceptance letter from a fashion school in LA. He hasn't replied."
+    }
   ],
   "poses": [
-    { "id": "neutral", "desc": "Hand on hip, playful smile, weight on one leg." },
-    { "id": "happy", "desc": "Bright smile, hands clasped under his chin, sparkly eyes." },
-    { "id": "laugh", "desc": "Laughing with eyes closed, hand over his mouth, leaning back." },
-    { "id": "blush", "desc": "Genuinely flustered for once, pulling his sweater sleeves over his hands, red to his ears." },
-    { "id": "flirty", "desc": "Winking, blowing a kiss, one knee popped." },
-    { "id": "sad", "desc": "Hugging his knees, mascara smudged, looking small." },
-    { "id": "angry", "desc": "Arms crossed, nose in the air, offended huff." },
-    { "id": "surprised", "desc": "Hands on his cheeks, mouth open, theatrical gasp." },
-    { "id": "thinking", "desc": "Measuring tape around his neck, pencil behind his ear, sketching." },
-    { "id": "embarrassed", "desc": "Hiding his face behind a sketchbook." },
-    { "id": "pouty", "desc": "Exaggerated pout, puppy eyes, tugging the viewer's sleeve." },
-    { "id": "teasing", "desc": "Leaning in with a sly grin, finger poking the viewer's nose." },
-    { "id": "singing", "desc": "On stage with a microphone, dramatic lighting, eyes closed." },
-    { "id": "barista", "desc": "Behind the counter in his pinned apron, sliding a latte over with heart foam art." }
+    {
+      "id": "neutral",
+      "desc": "Hand on hip, playful smile, weight on one leg."
+    },
+    {
+      "id": "happy",
+      "desc": "Bright smile, hands clasped under his chin, sparkly eyes."
+    },
+    {
+      "id": "laugh",
+      "desc": "Laughing with eyes closed, hand over his mouth, leaning back."
+    },
+    {
+      "id": "blush",
+      "desc": "Genuinely flustered for once, pulling his sweater sleeves over his hands, red to his ears."
+    },
+    {
+      "id": "flirty",
+      "desc": "Winking, blowing a kiss, one knee popped."
+    },
+    {
+      "id": "sad",
+      "desc": "Hugging his knees, mascara smudged, looking small."
+    },
+    {
+      "id": "angry",
+      "desc": "Arms crossed, nose in the air, offended huff."
+    },
+    {
+      "id": "surprised",
+      "desc": "Hands on his cheeks, mouth open, theatrical gasp."
+    },
+    {
+      "id": "thinking",
+      "desc": "Measuring tape around his neck, pencil behind his ear, sketching."
+    },
+    {
+      "id": "embarrassed",
+      "desc": "Hiding his face behind a sketchbook."
+    },
+    {
+      "id": "pouty",
+      "desc": "Exaggerated pout, puppy eyes, tugging the viewer's sleeve."
+    },
+    {
+      "id": "teasing",
+      "desc": "Leaning in with a sly grin, finger poking the viewer's nose."
+    },
+    {
+      "id": "singing",
+      "desc": "On stage with a microphone, dramatic lighting, eyes closed."
+    },
+    {
+      "id": "barista",
+      "desc": "Behind the counter in his pinned apron, sliding a latte over with heart foam art."
+    }
   ],
   "schedule": {
-    "weekday": ["cafe", "cafe", "mainstreet", null],
-    "weekend": [null, "boardwalk", "bar", null],
+    "weekday": [
+      "cafe",
+      "cafe",
+      "mainstreet",
+      null
+    ],
+    "weekend": [
+      null,
+      "boardwalk",
+      "bar",
+      null
+    ],
     "notes": "If the player works at The Foggy Bean, shifts with Remy trigger coworker scenes."
   },
   "gifts": {
-    "loves": ["fashion", "cute", "music"],
-    "likes": ["sweet", "luxury", "flowers", "romantic"],
-    "dislikes": ["junk", "tools", "fitness"],
+    "loves": [
+      "fashion",
+      "cute",
+      "music"
+    ],
+    "likes": [
+      "sweet",
+      "luxury",
+      "flowers",
+      "romantic"
+    ],
+    "dislikes": [
+      "junk",
+      "tools",
+      "fitness"
+    ],
     "hates": [],
-    "itemLoves": ["silk_scarf", "vinyl_record", "perfume"],
-    "itemHates": ["protein_shake"],
+    "itemLoves": [
+      "silk_scarf",
+      "vinyl_record",
+      "perfume"
+    ],
+    "itemHates": [
+      "protein_shake"
+    ],
     "notes": "Will remake any clothing gift into something better and show you."
   },
-  "dates": { "loves": ["boardwalk", "bistro"], "likes": ["cafe", "bar", "home", "beach"], "dislikes": ["trail"] },
-  "statAppeal": ["style", "creativity"],
+  "dates": {
+    "loves": [
+      "boardwalk",
+      "bistro"
+    ],
+    "likes": [
+      "cafe",
+      "bar",
+      "home",
+      "beach"
+    ],
+    "dislikes": [
+      "trail"
+    ]
+  },
+  "statAppeal": [
+    "style",
+    "creativity"
+  ],
   "poly": {
     "difficulty": 20,
     "summary": "Easy. 'Babe, I have enough love to fill a stadium. Bring them.' But he won't be anyone's secret again. His last relationship hid him.",
     "notes": "Being kept secret is his wound: discovery penalties are high even though acceptance is easy. Thrives with Wren and Bree; secret history with Vivienne."
   },
-  "jealousyMultiplier": 0.8
+  "jealousyMultiplier": 0.8,
+  "meters": [
+    {
+      "var": "remy.seen",
+      "label": "Seen",
+      "color": "#c7a6ff",
+      "hiddenUntil": {
+        "flag": "remy.cracked"
+      }
+    },
+    {
+      "var": "remy.collection",
+      "label": "Collection",
+      "color": "#f48fb1",
+      "hiddenUntil": {
+        "flag": "remy.show_set",
+        "notFlag": [
+          "remy.show_done"
+        ]
+      }
+    }
+  ],
+  "daily": [
+    {
+      "when": {
+        "status": "dating",
+        "notFlag": "remy.public",
+        "seen": "remy_ev_public"
+      },
+      "fx": {
+        "add": {
+          "remy.seen": -1
+        }
+      }
+    },
+    {
+      "when": {
+        "flag": "remy.show_set",
+        "notFlag": "remy.show_done",
+        "unseenDays": 4
+      },
+      "fx": {
+        "add": {
+          "remy.seen": -2
+        }
+      }
+    },
+    {
+      "when": {
+        "flag": "remy.kiss_waited"
+      },
+      "fx": {
+        "unflag": "remy.kiss_waited"
+      }
+    }
+  ],
+  "onWitness": [
+    {
+      "when": {
+        "tierMin": "close",
+        "statusNot": "dating"
+      },
+      "queue": "witness"
+    }
+  ]
 }
