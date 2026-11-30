@@ -482,5 +482,43 @@
         "bree.shack_lost"
       ]
     }
+  },
+  {
+    "id": "dev_night",
+    "name": "Dev night with Jules",
+    "desc": "Pizza, energy drinks, and Driftwood. Every session gets her game closer to done.",
+    "time": 1,
+    "energy": 20,
+    "slots": [
+      2,
+      3
+    ],
+    "showIf": {
+      "flag": "jules.game_on",
+      "notFlag": [
+        "jules.launched",
+        "jules.missed"
+      ]
+    },
+    "req": {
+      "flag": "jules.game_on",
+      "notFlag": [
+        "jules.launched",
+        "jules.missed"
+      ]
+    },
+    "fx": {
+      "aff": {
+        "jules": 2
+      },
+      "add": {
+        "jules.game": 4,
+        "jules.spark": 1
+      },
+      "stat": {
+        "smarts": 1,
+        "creativity": 1
+      }
+    }
   }
 ]

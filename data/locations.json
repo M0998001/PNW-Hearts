@@ -295,6 +295,7 @@
     ],
     "public": true,
     "activities": [
+      "dev_night",
       "arcade"
     ],
     "shop": [

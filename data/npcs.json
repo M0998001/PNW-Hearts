@@ -237,5 +237,33 @@
       "happy",
       "growl"
     ]
+  },
+  {
+    "id": "marisol",
+    "name": "Marisol Ortega",
+    "short": "Marisol",
+    "role": "Jules's mother",
+    "color": "#c96f5a",
+    "look": "Early 50s, warm brown skin, dark hair in a neat bun with silver streaks, reading glasses on a beaded chain, a cardigan over hospital scrubs (she's an ER nurse in Salem). Jules's exact eyes.",
+    "personality": "Tough, proud, a worrier who shows love through food and questions. Came to Oregon at nineteen with nothing; her whole life is built around Jules getting the chances she didn't.",
+    "poses": [
+      "neutral",
+      "happy",
+      "disappointed"
+    ]
+  },
+  {
+    "id": "hector",
+    "name": "Héctor Ortega",
+    "short": "Héctor",
+    "role": "Jules's father",
+    "color": "#6b7f5e",
+    "look": "Mid 50s, broad and gray-mustached, a pressed work shirt from the tire shop he owns, a Beavers cap, calloused hands, reading glasses tucked in his pocket.",
+    "personality": "Quiet, stern, says ten words a day and means all of them. Framed Jules's OSU acceptance letter in the shop. Softer than he lets on.",
+    "poses": [
+      "neutral",
+      "stern",
+      "proud"
+    ]
   }
 ]
