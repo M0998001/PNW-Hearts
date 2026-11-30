@@ -112,11 +112,11 @@ If you date someone without your other partner's acceptance, that's a **secret p
 | Rox | ✅ complete: 6 endings | [routes/ROX.md](routes/ROX.md) |
 | Hannah | ✅ complete: 5 endings | [routes/HANNAH.md](routes/HANNAH.md) |
 | Wren | ✅ complete: 5 endings | [routes/WREN.md](routes/WREN.md) |
-| Others | starter scenes only | — |
+| Remy | ✅ complete: 5 endings | [routes/REMY.md](routes/REMY.md) |
 
 ## Roadmap
 
-1. **Character routes, one at a time** (Ivy done): full dialogue (dozens of talk scenes per tier, events at each milestone, date scenes per venue, gift lines, endings), plus route-specific systems (Ivy's yandere stages, Rox's heists, Jules's game, etc.)
+1. ~~**Character routes, one at a time**~~ ✅ All eight done: full dialogue (dozens of talk scenes per tier, events at each milestone, date scenes per venue, gift lines, endings), plus route-specific systems (Ivy's yandere stages, Rox's heists, Jules's game, etc.)
 2. Group hangouts for polycules (raise harmony, unlock multi-partner scenes)
 3. Random town events, holidays and seasons (fall chanterelles, winter storms)
 4. Phone texting between partners

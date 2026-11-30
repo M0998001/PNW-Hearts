@@ -787,5 +787,42 @@
         "creativity": 1
       }
     }
+  },
+  {
+    "id": "sew_remy",
+    "name": "Sewing night with Remy",
+    "desc": "Salt & Cedar's back room after closing: two machines, a steamer, a dress form named Beverly, and Remy talking to fabric like it can hear him.",
+    "time": 1,
+    "energy": 20,
+    "slots": [
+      2
+    ],
+    "showIf": {
+      "flag": "remy.show_set",
+      "notFlag": [
+        "remy.show_done",
+        "remy.gone"
+      ]
+    },
+    "req": {
+      "flag": "remy.show_set",
+      "notFlag": [
+        "remy.show_done",
+        "remy.gone"
+      ]
+    },
+    "fx": {
+      "aff": {
+        "remy": 2
+      },
+      "add": {
+        "remy.collection": 5,
+        "remy.seen": 1
+      },
+      "stat": {
+        "style": 1,
+        "creativity": 1
+      }
+    }
   }
 ]

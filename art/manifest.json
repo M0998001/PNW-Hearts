@@ -256,6 +256,11 @@
       "art/npcs/albers/neutral.png",
       "art/npcs/albers/sad.png",
       "art/npcs/albers/kind.png"
+    ],
+    "ray": [
+      "art/npcs/ray/neutral.png",
+      "art/npcs/ray/stern.png",
+      "art/npcs/ray/soft.png"
     ]
   },
   "backgrounds": [
@@ -438,6 +443,11 @@
     "art/cg/hannah_first_kiss.jpg",
     "art/cg/hannah_end_burnout.jpg",
     "art/cg/hannah_end_porch.jpg",
-    "art/cg/hannah_end_open.jpg"
+    "art/cg/hannah_end_open.jpg",
+    "art/cg/remy_first_kiss.jpg",
+    "art/cg/remy_runway.jpg",
+    "art/cg/remy_end_plain.jpg",
+    "art/cg/remy_end_frontrow.jpg",
+    "art/cg/remy_end_ensemble.jpg"
   ]
 }
