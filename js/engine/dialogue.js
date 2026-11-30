@@ -7,11 +7,47 @@ import { attemptPoly } from './romance.js';
 /** Is a scene playable right now? */
 const inGrace = sc => (G.s.vars['_grace.' + sc.id] || 0) > G.s.day;
 
+/** A crossover can't happen in person while the other character is away (hospital, treatment, jail). */
+export const partnersAway = sc => !sc.remote && (sc.needs || []).some(id => isAway(id));
+
 function eligible(sc, ctx) {
   if (sc.once && G.s.seen[sc.id]) return false;
   if (inGrace(sc)) return false;
+  if (partnersAway(sc)) return false;
   return check(sc.when, ctx);
 }
+
+/**
+ * Is a queued scene still right to deliver? 'play' | 'wait' (keep it for later) | 'drop' (obsolete).
+ * Queued items: { char, scene: <scene id | pool name>, vars, force? }.
+ */
+export function queueStatus(q) {
+  const s = G.s, c = s.chars[q.char], other = q.vars?.other;
+  if (!c || !D.chars[q.char]) return 'drop';
+  if (q.force) return 'play';
+  const sc = D.scenes[q.scene];
+  if (!sc) {
+    // pool references
+    if (q.scene === 'confront') return c.status === 'dating' && s.chars[other]?.status === 'dating' && !c.polyOK ? 'play' : 'drop';
+    if (q.scene === 'jealous') return c.status === 'dating' && c.jealousy >= 50 ? 'play' : 'drop';
+    return D.pools[q.char]?.[q.scene] ? 'play' : 'drop';
+  }
+  if (sc.once && s.seen[sc.id]) return 'drop';
+  if (inGrace(sc)) return 'wait';
+  if (other && D.chars[other] && !s.chars[other]?.met) return 'drop';
+  if (partnersAway(sc)) return 'wait';
+  if (sc.queueWhen !== undefined && !check(sc.queueWhen, { char: q.char, vars: q.vars || {} })) return 'drop';
+  return 'play';
+}
+
+/** Next deliverable queued item for a character (obsolete items are removed; waiting ones stay). */
+export function takeQueued(charId) {
+  const s = G.s;
+  s.queue = s.queue.filter(q => q.char !== charId || queueStatus(q) !== 'drop');
+  const i = s.queue.findIndex(q => q.char === charId && queueStatus(q) === 'play');
+  return i < 0 ? null : s.queue.splice(i, 1)[0];
+}
+export const hasQueued = charId => G.s.queue.some(q => q.char === charId && queueStatus(q) === 'play');
 
 function weightedPick(list) {
   const total = list.reduce((t, s) => t + (s.weight ?? 1), 0);
@@ -52,6 +88,7 @@ export function pendingStoryScene() {
       if (!owner.startsWith('_') && !G.s.chars[owner]?.met && !sc.anytime) continue;
       // characters who are away (hospital, jail, gone for good) can't turn up in person; "remote": true scenes (calls, letters) still play
       if (!owner.startsWith('_') && isAway(owner) && !sc.remote) continue;
+      if (partnersAway(sc)) continue;
       if (!storyPlayed(sc) && !inGrace(sc) && check(sc.when, ctx)) list.push({ sc, ctx });
     }
   }
@@ -142,11 +179,14 @@ export class Runner {
           const locked = o.req ? !check(o.req, this.ctx) : false;
           return { text: interpolate(o.text, this.ctx), locked, why: locked ? describeCond(o.req) : '', index };
         }).filter(Boolean);
-        this.pendingChoice = st.choice;
+        // remember exactly what was offered: selection is judged against this, so chance rolls aren't re-rolled
+        this.pendingChoice = { step: this.i - 1, list: st.choice, offered: new Set(options.filter(o => !o.locked).map(o => o.index)) };
         if (!options.some(o => !o.locked)) {
-          // Safety net: never strand the player on a choice with nothing selectable.
+          // Safety net: never strand the player on a choice with nothing selectable. Continue leaves the scene
+          // rather than falling through into whatever branch happens to follow the choice.
           console.warn(`No selectable choice in ${this.scene.id} (step ${this.i - 1}); offering Continue.`);
           options.push({ text: 'Continue', locked: false, why: '', index: -1 });
+          this.pendingChoice.offered.add(-1);
         }
         return { type: 'choice', options };
       }
@@ -165,14 +205,20 @@ export class Runner {
     return { type: 'end' };
   }
 
+  /** Returns 'ok', 'exit' (safety-net Continue: scene ends) or 'retry' (option no longer valid: the choice is shown again). */
   choose(index) {
-    const o = this.pendingChoice?.[index];
+    const pc = this.pendingChoice;
     this.pendingChoice = null;
-    if (!o) return; // the safety-net Continue (index -1) just moves on
-    // re-check at the moment of choosing: state may have changed since the options were drawn
-    if ((o.if && !check(o.if, this.ctx)) || (o.req && !check(o.req, this.ctx))) return;
+    if (!pc) return 'retry';
+    if (index === -1 && pc.offered.has(-1)) { this.i = this.steps.length; return 'exit'; }
+    const o = pc.list[index];
+    // Only an option that was actually offered, and is still valid (ignoring chance rolls, which were decided when
+    // it was offered), can be taken. Otherwise rewind to the choice so it is drawn again with current options.
+    const still = o && pc.offered.has(index) && (!o.if || check(o.if, { ...this.ctx, recheck: true })) && (!o.req || check(o.req, { ...this.ctx, recheck: true }));
+    if (!still) { this.i = pc.step; return 'retry'; }
     if (o.fx) this.fx(o.fx);
     if (o.go) this.jump(o.go);
+    return 'ok';
   }
 
   /** Stat checks: {stat:"charm", dc:30} or {stats:["charm","confidence"], dc:40}; {poly:true, penalty:n} for poly acceptance. */

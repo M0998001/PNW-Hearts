@@ -101,6 +101,32 @@ export function applyPrefs() {
 // ---------- focus helpers (modal dialogs) ----------
 const FOCUSABLE = 'button:not([disabled]), [href], input, select, textarea, summary, [tabindex]:not([tabindex="-1"])';
 /** Keep Tab / Shift+Tab inside `root` while it is open. Returns a function that removes the trap. */
+/** Modal layers (dialogue, ending, sheets) are direct children of #app. Whatever is on top is the only thing
+ *  VoiceOver, Tab and taps can reach; everything else is inert. Watching the DOM (rather than pairing open/close
+ *  calls) means a layer removed by any code path can never leave the game frozen. */
+const LAYERS = '.dlg, .ending, .sheet-wrap';
+export function watchModals(app = document.getElementById('app')) {
+  const sync = () => {
+    const kids = [...app.children];
+    const top = kids.filter(n => n.matches(LAYERS)).pop() || null;
+    for (const n of kids) {
+      const hide = !!top && n !== top;
+      if (n.inert !== hide) { n.inert = hide; if (hide) n.setAttribute('aria-hidden', 'true'); else n.removeAttribute('aria-hidden'); }
+    }
+  };
+  new MutationObserver(sync).observe(app, { childList: true });
+  sync();
+  return sync;
+}
+
+/** Make everything except `keep` unreachable (VoiceOver, Tab, taps) while a modal layer is open. Stack-safe:
+ *  only the nodes this call made inert are restored. Toasts live on <body> and stay announced. */
+export function isolate(keep, scope = document.getElementById('app')) {
+  const changed = [...scope.children].filter(n => n !== keep && !n.inert && !n.contains(keep));
+  changed.forEach(n => { n.inert = true; n.setAttribute('aria-hidden', 'true'); });
+  return () => changed.forEach(n => { n.inert = false; n.removeAttribute('aria-hidden'); });
+}
+
 export function trapFocus(root) {
   const onKey = e => {
     if (e.key !== 'Tab') return;

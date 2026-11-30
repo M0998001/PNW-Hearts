@@ -25,6 +25,8 @@ Run `node tools/check.mjs` after writing; it catches typos in poses, labels, ite
 | `script` | The steps |
 | `repeat` | `true`: an `auto` scene may play again every time its `when` becomes true |
 | `remote` | `true`: the scene can play while its character is away (a phone call, a letter). Otherwise scenes owned by an away character wait until they're back. |
+| `with` | Other character ids who are physically in the scene. While any of them is away, the scene waits. A crossover's `for` scene automatically counts its author (e.g. a Remy scene `"for": "vivienne"` needs Remy). |
+| `queueWhen` | For scenes delivered through `queue`: a condition rechecked when the player next meets the character. If it's no longer true, the queued scene is dropped instead of playing out of date. |
 | `graceAlso` | List of ending ids that the grace period after this scene's bad ending also blocks |
 
 Among eligible scenes the game prefers **unseen** ones, so write lots of `talk` scenes per tier and players will cycle through all of them before any repeats.
@@ -85,7 +87,7 @@ Anything a character file doesn't provide falls back to `_generic.json`. The goa
 
 A step can mix a visual directive (`show`, `bg`, `cg`) with `say` or `fx`: the visual change happens first, then the line. Never put `show`/`bg`/`cg` in the same step as a `choice` or `check` (the checker rejects it); give the visual its own step.
 
-If every option in a choice is hidden or locked, the game adds a **Continue** option so the player can never get stuck. The checker warns about choices where every option is conditional; always include one option without `if`/`req`.
+If every option in a choice is hidden or locked, the game adds a **Continue** option that ends the scene (it never falls into the step after the choice), so the player can never get stuck. The checker warns about choices where every option is conditional; always include one option without `if`/`req`.
 
 Labels can be any name, including `"end"`: if a label exists, `go` jumps to it. `"go": "end"` only finishes the scene when there's no label called `end`.
 
@@ -103,7 +105,7 @@ All keys must be true. They check the scene's character unless `"char": "<id>"` 
 | `tierMin`, `tierMax` | `"tierMin": "friend"` (stranger, acquaintance, friend, close, crush, devoted, soulmate) |
 | `affMin`, `affMax`, `jealousyMin`, `polyMin` | numbers |
 | `polyOK`, `exclusive` | `true`/`false` |
-| `polyHealthy` | `true`: two or more partners, **all** have agreed to poly, everyone knows about everyone, and a dating Ivy is mending. Required on every group/polycule ending. |
+| `polyHealthy` | `true`: two or more partners, **all** have agreed to poly, everyone knows about everyone, nobody is exclusive, a dating Ivy is mending, and every partner is here (not away). Use `"remote"` instead of `true` only for an ending written so an away partner takes part by phone or letter. Required on every group/polycule ending. |
 | `knows` | `"knows": "bree"`: they know you're dating Bree |
 | `flag`, `notFlag` | string or list |
 | `seen`, `notSeen` | scene ids |
@@ -154,6 +156,8 @@ A `when` can also be a **list** of condition objects that must all be true. Use 
 | `journal: [{ when, deadline, title, goal, help }]` | Shown in Phone → Journal while `when` is true. `deadline` names a `setDay` counter so the journal can show days left; `goal` says what's at stake and `help` hints at what helps (no spoilers). |
 
 Full-screen CGs (`{"cg": "id"}`) need a description in `data/cg.json`. The checker fails if one is missing.
+
+**Text variants:** when a world fact changes one line, write `{"if": X, "go": "w_name"}` … `{"go": "w_name_done"}` `{"label": "w_name"}` … `{"label": "w_name_done"}` and put any `fx` *after* `w_name_done`, so both versions grant the same rewards. The checker fails a variant whose two sides apply different effects.
 
 **Group endings:** every ending that celebrates several partners together must include `{"polyHealthy": true}` in its `when`. Characters can be linked across routes: if one route's outcome changes a fact (a crane falls, someone is disinherited, a shop closes), other routes that mention it should branch on that flag.
 

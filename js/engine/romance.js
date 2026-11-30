@@ -47,45 +47,59 @@ export function breakUp(id, { quiet = false } = {}) {
   if (!quiet) note(`You and ${D.chars[id].short} broke up. 💔`, 'bad');
 }
 
-/** Pairs (p, q) where p is dating you, hasn't agreed to an open relationship, and doesn't know you're dating q. */
-export function secretPairs() {
-  const ps = partners(), out = [];
-  for (const p of ps) {
-    if (C(p).polyOK) continue;
-    for (const q of ps) if (q !== p && !C(p).knows.includes(q)) out.push([p, q]);
-  }
-  return out;
+// ---------- agreements (single source of truth) ----------
+/**
+ * How partner p stands toward your relationship with partner q:
+ *   'secret'      p hasn't agreed to an open relationship and doesn't know about q
+ *   'known'       p knows about q but hasn't agreed (found out, or was told without consenting)
+ *   'undisclosed' p agreed to an open relationship but hasn't been told about q
+ *   'open'        p agreed and knows
+ */
+export function pairState(p, q) {
+  const c = C(p), knows = c.knows.includes(q);
+  if (!c.polyOK) return knows ? 'known' : 'secret';
+  return knows ? 'open' : 'undisclosed';
 }
+const pairsIn = state => { const ps = partners(), out = []; for (const p of ps) for (const q of ps) if (q !== p && pairState(p, q) === state) out.push([p, q]); return out; };
+/** p is dating you, hasn't agreed, and doesn't know about q. */
+export const secretPairs = () => pairsIn('secret');
+/** p knows about q but never agreed to share. */
+export const knownPairs = () => pairsIn('known');
+/** p agreed to an open relationship but hasn't been told about q yet. Softer than a secret. */
+export const undisclosedPairs = () => pairsIn('undisclosed');
 
-/** Pairs (p, q) where p agreed to an open relationship but hasn't been told about q yet. Softer than a secret. */
-export function undisclosedPairs() {
-  const ps = partners(), out = [];
-  for (const p of ps) {
-    if (!C(p).polyOK) continue;
-    for (const q of ps) if (q !== p && !C(p).knows.includes(q)) out.push([p, q]);
-  }
-  return out;
-}
-
-/** Relationship agreement with you overall: 'single' | 'exclusive' | 'dating' | 'open' | 'secret' | 'undisclosed'. */
+/** Overall: 'single' | 'exclusive' | 'dating' | 'secret' | 'known' | 'undisclosed' | 'open' (worst pair wins). */
 export function agreement() {
   const ps = partners();
   if (!ps.length) return 'single';
-  if (secretPairs().length) return 'secret';
-  if (undisclosedPairs().length) return 'undisclosed';
   if (ps.length === 1) return G.s.exclusive === ps[0] ? 'exclusive' : 'dating';
+  for (const st of ['secret', 'known', 'undisclosed']) if (pairsIn(st).length) return st;
   return 'open';
 }
 
-/** A happy group ending is only possible when every partner agreed, everyone knows about everyone,
- *  and nobody is in a dark route state (Ivy before she starts mending). */
-export function polyHealthy() {
+/** A happy group ending: two or more partners, every pair 'open', nobody in a dark route state (Ivy before
+ *  mending), and everyone actually here. `allowAway` is for endings written for remote participation. */
+export function polyHealthy({ allowAway = false } = {}) {
   const ps = partners();
   if (ps.length < 2) return false;
-  if (!ps.every(p => C(p).polyOK)) return false;
-  if (secretPairs().length || undisclosedPairs().length) return false;
+  if (agreement() !== 'open') return false;
+  if (G.s.exclusive) return false;
   if (ps.includes('ivy') && !G.s.flags['ivy.mending']) return false;
+  if (!allowAway && ps.some(p => isAway(p))) return false;
   return true;
+}
+
+/** All changes to consent and exclusivity go through these two, so the rules stay consistent. */
+export function setPolyOK(id, on) {
+  const c = C(id); if (!c) return;
+  c.polyOK = !!on;
+  if (on) { c.knows = partners().filter(p => p !== id); if (G.s.exclusive === id) G.s.exclusive = null; }
+}
+export function setExclusive(id, on = true) {
+  if (!on) { if (!id || G.s.exclusive === id) G.s.exclusive = null; return; }
+  if (!C(id) || C(id).status !== 'dating') return;
+  G.s.exclusive = id;
+  C(id).polyOK = false; // exclusive means closed: they'd have to agree to open up again
 }
 
 /** Tell a partner who agreed to an open relationship about everyone else you're seeing. */
@@ -121,9 +135,7 @@ export function attemptPoly(id, penalty = 0) {
   const c = C(id);
   const pass = polyScore(id, penalty) >= polyDifficulty(id);
   if (pass) {
-    c.polyOK = true;
-    c.knows = partners().filter(p => p !== id);
-    if (G.s.exclusive === id) G.s.exclusive = null; // opening up ends the exclusive promise
+    setPolyOK(id, true); // opening up ends the exclusive promise
     note(`${D.chars[id].short} is open to polyamory. 💞`, 'great');
   } else {
     c.poly = clamp(c.poly + cfg().romance.polyFailGain, 0, 100); // persistence always moves the needle
@@ -230,12 +242,13 @@ export function doDate(id, venueId) {
   const result = score >= 4 ? 'great' : score >= 1.5 ? 'good' : score >= 0 ? 'meh' : 'bad';
   addAff(id, { great: 8, good: 5, meh: 2, bad: -3 }[result]);
   s.location = venueId;
-  // capture the moment of the date before the clock moves: lighting and who could have seen you
-  const night = isNight(), slot = s.slot, present = charsAt(venueId);
+  // who could see you is fixed at the moment you arrive; time only moves on in finishDate(), after the scene
+  const present = charsAt(venueId);
   if (v.public) publicSighting(id, cfg().romance.secretDiscoveryPerPublicDate);
-  advance(1);
-  return { ok: true, result, venue: venueId, night, slot, present };
+  return { ok: true, result, venue: venueId, present };
 }
+/** The date took one time slot. Call after the date scene and witness checks. */
+export function finishDate() { advance(1); }
 
 /** Ask someone to be your partner. Returns 'accept' | 'reject'. */
 export function doAskOut(id) {
@@ -249,8 +262,7 @@ export function doAskOut(id) {
 }
 
 export function doExclusive(id) {
-  G.s.exclusive = id;
-  C(id).polyOK = false; // exclusive means closed: they'd have to agree to open up again
+  setExclusive(id, true);
   addAff(id, cfg().romance.exclusiveAffectionBonus);
   note(`You and ${D.chars[id].short} are exclusive.`, 'great');
 }

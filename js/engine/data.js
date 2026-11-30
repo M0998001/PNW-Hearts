@@ -59,6 +59,8 @@ export async function loadData(base = 'data/') {
     for (const sc of file.scenes || []) {
       const owner = sc.for || file.character;
       sc.owner = owner;
+      // other characters who must be physically present: the author of a crossover ("for"), plus any listed in "with"
+      sc.needs = [...new Set([...(sc.for && D.chars[file.character] ? [file.character] : []), ...[].concat(sc.with || [])])].filter(x => x !== owner);
       if (D.scenes[sc.id]) console.warn('Duplicate scene id', sc.id);
       D.scenes[sc.id] = sc;
       const pools = Array.isArray(sc.pool) ? sc.pool : [sc.pool || 'none'];

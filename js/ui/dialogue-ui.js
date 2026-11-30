@@ -5,7 +5,7 @@ import { D, who } from '../engine/data.js';
 import { G } from '../engine/state.js';
 import { Runner } from '../engine/dialogue.js';
 import { isNight, drainNotes } from '../engine/logic.js';
-import { el, esc, portraitHTML, setBg, toast, ART, trapFocus } from './dom.js';
+import { el, esc, portraitHTML, setBg, toast, ART, trapFocus, isolate } from './dom.js';
 
 export function showNotes() { for (const n of drainNotes()) toast(n.msg, n.kind); }
 
@@ -42,6 +42,7 @@ export function playScene(scene, ctx = {}) {
       </div>`);
     document.getElementById('app').appendChild(ov);
     const untrap = trapFocus(ov);
+    let unisolateLog = null; // the game behind the scene is made inert by watchModals(); the log isolates within the scene
     const bgEl = ov.querySelector('.dlg-bg'), stage = ov.querySelector('.dlg-stage'), cgEl = ov.querySelector('.dlg-cg');
     const nameEl = ov.querySelector('.dlg-name'), textEl = ov.querySelector('.dlg-text');
     const choicesEl = ov.querySelector('.dlg-choices'), nextEl = ov.querySelector('.dlg-next');
@@ -72,7 +73,7 @@ export function playScene(scene, ctx = {}) {
     function finish() {
       if (done) return; done = true;
       document.removeEventListener('keydown', onKey, true);
-      untrap();
+      untrap(); unisolateLog?.();
       ov.classList.add('out');
       setTimeout(() => { ov.remove(); showNotes(); if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true }); resolve(); }, 180);
     }
@@ -107,22 +108,28 @@ export function playScene(scene, ctx = {}) {
         choicesEl.querySelector('.choice:not([disabled])')?.focus({ preventScroll: true });
       }
     }
+    let choosing = false;
     function choose(btn) {
-      if (!btn || btn.disabled) return;
-      remember(G.s.name, '› ' + (btn.querySelector('.choice-t')?.textContent || ''), 'choice');
-      runner.choose(+btn.dataset.i);
+      if (!btn || btn.disabled || choosing || !btn.isConnected) return;
+      choosing = true;
+      choicesEl.querySelectorAll('.choice').forEach(b => { b.disabled = true; });
+      const r = runner.choose(+btn.dataset.i);
+      if (r === 'ok') remember(G.s.name, '› ' + (btn.querySelector('.choice-t')?.textContent || ''), 'choice');
+      if (r === 'retry') toast('That option is no longer available.', 'warn');
       step();
+      choosing = false;
     }
     function openLog() {
       logInner.innerHTML = history.slice(-40).map(h => `<p class="log-${h.kind}">${h.name ? `<b>${esc(h.name)}:</b> ` : ''}${esc(h.text)}</p>`).join('') || '<p class="muted">Nothing yet.</p>';
       logEl.classList.remove('hidden');
+      unisolateLog?.(); unisolateLog = isolate(logEl, logEl.parentElement); // the scene behind the log is unreachable
       logInner.scrollTop = logInner.scrollHeight;
       ov.querySelector('.dlg-log-close').focus();
     }
-    function closeLog() { logEl.classList.add('hidden'); (waiting ? nextEl : choicesEl.querySelector('.choice:not([disabled])'))?.focus(); }
+    function closeLog() { logEl.classList.add('hidden'); unisolateLog?.(); unisolateLog = null; (waiting ? nextEl : choicesEl.querySelector('.choice:not([disabled])'))?.focus(); }
 
     function onKey(e) {
-      if (done) return;
+      if (done || e.repeat) return; // holding a key down must not race through lines or choices
       if (!logEl.classList.contains('hidden')) { if (e.key === 'Escape') { e.preventDefault(); closeLog(); } return; }
       if (waiting && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight')) {
         e.preventDefault(); waiting = false; step(); return;
