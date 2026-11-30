@@ -220,8 +220,9 @@ Affinity from -50 (enemies) to +50 (inseparable). Low affinity between partners 
 - *close:* Her parents think she graduated. She didn't.
 - *crush:* Has a nearly finished indie game called 'Driftwood' on her laptop.
 - *devoted:* The nose bandage is from a bike crash the night she dropped out.
+- *soulmate:* She cares about things so much it scares her. That's why she pretends not to.
 
-**Poses (14).** `neutral`, `happy`, `laugh`, `blush`, `flirty`, `sad`, `angry`, `surprised`, `thinking`, `embarrassed`, `sleepy`, `smirk`, `gaming`, `vulnerable`
+**Poses (17).** `neutral`, `happy`, `laugh`, `blush`, `flirty`, `sad`, `angry`, `surprised`, `thinking`, `embarrassed`, `sleepy`, `smirk`, `gaming`, `vulnerable`, `coding`, `exhausted`, `proud`
 
 ---
 
@@ -435,3 +436,7 @@ Affinity from -50 (enemies) to +50 (inseparable). Low affinity between partners 
 **Nonna Castellano** (Owner, Hollow Moon Curios; Wren's grandmother). Witchy, cackling, blunt. Reads tarot for free if she likes you. Sees right through Ivy. *Look:* 80s, tiny, black lace shawl, enormous rings, cloudy eyes that see too much, a cane topped with a silver raven.
 
 **Pancake** (Bree's golden retriever). Very good boy. Excellent judge of character. Growls at exactly one person in town (guess who). *Look:* A fluffy, goofy golden retriever with a brown leather collar and a silver bone-shaped tag. Big smile, bigger tongue.
+
+**Marisol Ortega** (Jules's mother). Tough, proud, a worrier who shows love through food and questions. Came to Oregon at nineteen with nothing; her whole life is built around Jules getting the chances she didn't. *Look:* Early 50s, warm brown skin, dark hair in a neat bun with silver streaks, reading glasses on a beaded chain, a cardigan over hospital scrubs (she's an ER nurse in Salem). Jules's exact eyes.
+
+**Héctor Ortega** (Jules's father). Quiet, stern, says ten words a day and means all of them. Framed Jules's OSU acceptance letter in the shop. Softer than he lets on. *Look:* Mid 50s, broad and gray-mustached, a pressed work shirt from the tire shop he owns, a Beavers cap, calloused hands, reading glasses tucked in his pocket.

@@ -1,0 +1,426 @@
+{
+  "character": "jules",
+  "about": "Jules Ortega: story arcs. (1) The Truth: she dropped out of OSU and her parents think she graduated. (2) Driftwood: finishing her abandoned indie game before the Cascadia Indie Fest deadline (24 days) by getting jules.game to 70 through dev nights and friends' help, without burning her out. (3) Home: her parents visit; the truth comes out one way or another. Endings: Co-op Mode, Party Mode, Special Thanks, Early Access, Game Over.",
+  "scenes": [
+    {"id": "jules_ev_claw", "pool": "event", "priority": 2, "once": true, "when": {"tierMin": "acquaintance", "location": "boardwalk"}, "script": [
+      {"bg": "boardwalk"},
+      {"say": "You're staring at a sea otter plushie in the claw machine. Jules sighs, gets off her stool, and opens the machine's back panel with a key.", "who": "narr"},
+      {"say": "Don't tell the owner. I'm un-rigging it. For one try. One. Spend it wisely.", "pose": "smirk"},
+      {"check": {"stats": ["smarts", "confidence"], "dc": 10, "silent": true}, "pass": "win", "fail": "lose"},
+      {"label": "win"},
+      {"say": "The claw closes, wobbles, and drops the otter right into the chute. Jules nods, like a proud coach.", "who": "narr"},
+      {"say": "Natural. Okay. I'm re-rigging it before anyone else gets ideas.", "pose": "happy", "fx": {"aff": 3, "item": {"plushie": 1}}},
+      {"end": true},
+      {"label": "lose"},
+      {"say": "The claw grabs the otter, lifts it, and drops it a millimeter from the chute.", "who": "narr"},
+      {"say": "Pain. That's the experience I was going for, honestly. Here.", "pose": "smirk"},
+      {"say": "She reaches in through the back panel and hands you the otter anyway.", "who": "narr", "fx": {"aff": 3, "item": {"plushie": 1}}}
+    ]},
+
+    {"id": "jules_ev_truth", "pool": "event", "priority": 4, "once": true, "when": [{"tierMin": "close"}, {"any": [{"seen": "jules_talk_osu"}, {"flag": "jules.asked_job"}]}], "script": [
+      {"bg": "boardwalk"},
+      {"say": "Closing time. Jules locks the arcade door, turns off the neon, and sits on the floor with her back against the Galaga cabinet. She pats the floor next to her.", "who": "narr"},
+      {"say": "Okay. The thing. The 'went' thing. You keep not asking about it, so I'm gonna tell you.", "pose": "vulnerable"},
+      {"say": "Junior year I was taking twenty-one credits, working two jobs, and building Driftwood on the side. I stopped sleeping. Then I stopped being able to read code. The letters just... wouldn't mean anything.", "pose": "sad"},
+      {"say": "One night I rode my bike into a parked car at 3am because I forgot I was riding a bike. Broke my nose. Sat on the curb and realized I couldn't do one more day.", "pose": "vulnerable"},
+      {"say": "So I didn't. I left. Moved in with Bree. Took the arcade job. And I never told my parents. They think I graduated. They think I work in Portland. My mom tells everybody at church.", "pose": "sad"},
+      { "choice": [
+        {"text": "That wasn't quitting. That was surviving.", "fx": {"aff": 5, "add": {"jules.spark": 8}}, "go": "survive"},
+        {"text": "Jules, you have to tell them.", "fx": {"aff": 1, "add": {"jules.spark": -3}}, "go": "tell"},
+        {"text": "Thank you for telling me.", "fx": {"aff": 4, "add": {"jules.spark": 5}}, "go": "thanks"}
+      ] },
+      {"label": "survive"},
+      {"say": "...Nobody's ever put it like that. I always just called it 'the time I failed.'", "pose": "vulnerable"},
+      {"end": true},
+      {"label": "tell"},
+      {"say": "Yeah. I know. I KNOW. Every day for two years I've known. Knowing isn't the hard part.", "pose": "angry"},
+      {"end": true},
+      {"label": "thanks"},
+      {"say": "Don't thank me. It's not a gift. It's a confession. ...But okay. You're welcome, I guess.", "pose": "embarrassed"}
+    ]},
+
+    {"id": "jules_ev_game_on", "pool": "event", "priority": 5, "once": true, "when": {"tierMin": "close", "flag": "jules.saw_driftwood", "seen": "jules_ev_truth"}, "script": [
+      {"bg": "boardwalk"},
+      {"say": "Jules slides a printed flyer across the counter. CASCADIA INDIE FEST: SUBMISSIONS OPEN. Featured games get showcased in Portland.", "who": "narr"},
+      {"say": "The deadline's in like three and a half weeks. It's dumb. I'm not gonna. I just printed it. For no reason.", "pose": "embarrassed"},
+      {"if": {"flag": "ivy.hurt_jules"}, "go": "ivy"},
+      {"say": "Driftwood's like eighty percent of a game. The last twenty is the hard part. The last twenty is where I died last time.", "pose": "vulnerable"},
+      {"fx": {"set": {"jules.game": 40}}},
+      {"go": "ask"},
+      {"label": "ivy"},
+      {"if": {"seen": "ivy_m_amends"}, "go": "ivy_back"},
+      {"say": "And my laptop got drowned in a vase, remember? I've got some old builds on a thumb drive. It's like rebuilding a house from the doorknobs.", "pose": "vulnerable"},
+      {"fx": {"set": {"jules.game": 15}}},
+      {"go": "ask"},
+      {"label": "ivy_back"},
+      {"say": "Plant Lady's recovery drive got most of it back. I still have to fix a lot. But it's... most of it.", "pose": "thinking"},
+      {"fx": {"set": {"jules.game": 40}}},
+      {"label": "ask"},
+      { "choice": [
+        {"text": "Let's finish it. I'll be there for every dev night.", "fx": {"aff": 4, "add": {"jules.spark": 8}}, "go": "yes"},
+        {"text": "Only if you want to. But I think you want to.", "fx": {"aff": 4, "add": {"jules.spark": 10}}, "go": "yes"},
+        {"text": "You should, you've wasted enough time.", "fx": {"aff": -3, "add": {"jules.spark": -8}}, "go": "push"}
+      ] },
+      {"label": "push"},
+      {"say": "Wow. Okay. Yeah. Thanks for the motivational poster.", "pose": "angry"},
+      {"say": "She crumples the flyer. An hour later, you see her flattening it back out on the counter.", "who": "narr"},
+      {"go": "on"},
+      {"label": "yes"},
+      {"say": "...Okay. Okay. If I'm doing this, I'm doing it different this time. Sleep. Food. Breaks. You have to yell at me if I don't.", "pose": "thinking"},
+      {"label": "on"},
+      {"say": "THE FESTIVAL DEADLINE IS IN 24 DAYS. Get Driftwood to 70 by then. You can join her for dev nights at the arcade in the evenings, and friends around town may help. Watch her Spark: a finished game isn't worth a broken Jules.", "who": "narr", "fx": {"flag": "jules.game_on", "setDay": {"jules.deadline": 24}}}
+    ]},
+
+    {"id": "jules_x_remy", "for": "remy", "pool": "event", "priority": 3, "once": true, "when": [{"met": true, "tierMin": "acquaintance"}, {"flag": "jules.game_on", "notFlag": ["jules.launched", "jules.missed"]}], "script": [
+      {"say": "Remy is sketching furiously in a notebook covered in stickers.", "who": "narr"},
+      {"say": "Jules finally let me see Driftwood. The girl in the game wears THE SAME HOODIE in every scene. Unacceptable. I'm designing her a wardrobe.", "pose": "thinking"},
+      {"say": "Rain jacket for the storm level. A sweater for the lighthouse. Something sparkly for the ending, because she deserves it.", "pose": "happy"},
+      { "choice": [
+        {"text": "She's going to pretend to hate it and then love it.", "fx": {"aff": 2}},
+        {"text": "Remy, this is perfect.", "fx": {"aff": 2}}
+      ] },
+      {"say": "Jules does pretend to hate it, for nine seconds. Then she puts every outfit in the game.", "who": "narr", "fx": {"add": {"jules.game": 10, "jules.spark": 2}, "harmony": {"jules|remy": 5}}}
+    ]},
+
+    {"id": "jules_x_wren", "for": "wren", "pool": "event", "priority": 3, "once": true, "when": [{"met": true, "tierMin": "acquaintance"}, {"flag": "jules.game_on", "notFlag": ["jules.launched", "jules.missed"]}], "script": [
+      {"say": "Wren is sitting cross-legged on the shop counter with her bass across her lap.", "who": "narr"},
+      {"say": "Jules has been mixing our demo for free for a year and thinks I haven't noticed. So. Payback.", "pose": "deadpan"},
+      {"say": "Velvet Drowning is recording three songs for her game. The storm level. The cemetery level. And the credits. Remy's already crying about the credits one.", "pose": "smirk"},
+      {"say": "Don't tell her it's payback. Tell her it's because the game is good. Which it also is. Annoyingly.", "pose": "neutral", "fx": {"add": {"jules.game": 10, "jules.spark": 3}, "harmony": {"jules|wren": 5}}}
+    ]},
+
+    {"id": "jules_x_rox", "for": "rox", "pool": "event", "priority": 3, "once": true, "when": [{"met": true, "tierMin": "acquaintance"}, {"flag": "jules.game_on", "notFlag": ["jules.launched", "jules.missed"]}], "script": [
+      {"say": "Rox drops a heavy cardboard box on the hood of a car.", "who": "narr"},
+      {"say": "Workstation. Two monitors, a graphics card, thirty-two gigs of RAM. 'Refurbished.' Don't ask where. Seriously, don't ask.", "pose": "smirk"},
+      {"say": "Ortega's been building that game on a laptop held together by stickers. Give her this. Tell her it fell off a truck. It technically did.", "pose": "neutral"},
+      { "choice": [
+        {"text": "Is this stolen, Rox?", "fx": {"aff": 1}, "go": "stolen"},
+        {"text": "She's going to lose her mind.", "fx": {"aff": 2}, "go": "ok"}
+      ] },
+      {"label": "stolen"},
+      {"say": "It's from a tech startup in Bend that went bankrupt and left everything in a storage unit. The landlord sold it to me for forty bucks. It's the cleanest thing I own.", "pose": "laugh"},
+      {"label": "ok"},
+      {"say": "Builds that took Jules twenty minutes now take forty seconds.", "who": "narr", "fx": {"add": {"jules.game": 8}, "harmony": {"jules|rox": 5}}}
+    ]},
+
+    {"id": "jules_x_bree", "for": "bree", "pool": "event", "priority": 3, "once": true, "when": [{"met": true, "tierMin": "acquaintance"}, {"flag": "jules.game_on", "notFlag": ["jules.launched", "jules.missed"]}], "script": [
+      {"say": "Bree runs up waving a stack of paper.", "who": "narr"},
+      {"say": "I'm Jules's official playtester! I found nineteen bugs! Well, she says six were bugs and thirteen were me walking into walls on purpose to see what happens.", "pose": "excited"},
+      {"say": "Also I've been making her dinner every night so she doesn't just eat chips. She ate a VEGETABLE. A green one. On purpose!", "pose": "happy"},
+      {"say": "She works so hard when she cares about something. She just pretends not to care so nobody can see her try.", "pose": "thinking", "fx": {"add": {"jules.game": 6, "jules.spark": 4}, "harmony": {"bree|jules": 5}}}
+    ]},
+
+    {"id": "jules_x_vivienne", "for": "vivienne", "pool": "event", "priority": 3, "once": true, "when": [{"met": true, "tierMin": "friend"}, {"flag": "jules.game_on", "notFlag": ["jules.launched", "jules.missed"]}], "script": [
+      {"say": "Vivienne is sitting on a bench overlooking the bay, a laptop open on her lap, wearing headphones and a look of intense concentration. On the screen: a pixel beach. A lighthouse.", "who": "narr"},
+      {"say": "Don't look at my screen. It's... research. For a client.", "pose": "embarrassed"},
+      {"say": "That's Driftwood. Jules's game.", "who": "mc"},
+      {"say": "...You know Driftw00d? My raid partner? We've run dungeons together every Tuesday for three years. She sent me a private beta. I'm her QA. I'm very thorough.", "pose": "surprised"},
+      {"say": "Wait. Driftw00d is JULES? The arcade girl who calls me 'Your Highness'? Oh, this is horrible. This is the best thing that's ever happened to me.", "pose": "laugh"},
+      {"say": "If you tell her I'm NotAnHeiress, I will have you deported. To Idaho.", "pose": "smug"},
+      {"say": "Vivienne's bug report is forty pages long, color-coded, and devastatingly correct.", "who": "narr", "fx": {"add": {"jules.game": 10}, "flag": "jules.viv_reveal", "harmony": {"jules|vivienne": 15}}}
+    ]},
+
+    {"id": "jules_x_hannah", "for": "hannah", "pool": "event", "priority": 4, "once": true, "when": [{"met": true}, {"seen": "jules_ev_crash"}], "script": [
+      {"say": "Hannah is carrying a casserole dish and a tote bag full of pamphlets.", "who": "narr"},
+      {"say": "I heard about Jules. Bree called me crying at 5am. Sleep deprivation like that can be really dangerous.", "pose": "worried"},
+      {"say": "I'm bringing food. And I'm going to sit with her while she calls the student health line at the college. They do sliding-scale counseling for burnout. She agreed! Mostly to get me to stop talking.", "pose": "thinking"},
+      {"say": "Make sure she eats. And sleeps. And doesn't drink four of those battery drinks a day. Okay, three. I'm being realistic.", "pose": "shy", "fx": {"add": {"jules.spark": 8}, "flag": "jules.rested", "harmony": {"hannah|jules": 8}}}
+    ]},
+
+    {"id": "jules_ev_crash", "pool": "event", "priority": 6, "once": true, "when": [{"flag": "jules.game_on", "notFlag": ["jules.launched", "jules.missed", "jules.rested"]}, {"var": {"jules.game": 55}}], "script": [
+      {"bg": "boardwalk"},
+      {"cg": "jules_crash"},
+      {"say": "It's 4am. The arcade lights are still on. Jules is asleep face-down on her keyboard, surrounded by empty Riptide cans. The screen is full of the letter J.", "who": "narr"},
+      {"say": "She wakes up when you touch her shoulder and immediately starts typing again.", "who": "narr"},
+      {"say": "I'm fine. I'm fine. I just have to fix the lighthouse level. Then the save bug. Then the—", "pose": "exhausted"},
+      {"say": "When did you last sleep?", "who": "mc"},
+      {"say": "What day is it?", "pose": "exhausted"},
+      {"cg": null},
+      { "choice": [
+        {"text": "Close the laptop. Take her home. The game will be there tomorrow.", "fx": {"aff": 4, "add": {"jules.spark": 8}, "flag": "jules.rested"}, "go": "rest"},
+        {"text": "\"We're so close. Let's just push through this week.\"", "fx": {"add": {"jules.game": 10, "jules.spark": -15}, "flag": "jules.pushed"}, "go": "push"}
+      ] },
+      {"label": "rest"},
+      {"say": "She fights you for about four seconds. Then she sags against you like her strings were cut.", "who": "narr"},
+      {"say": "This is how it went last time. Exactly like this. I'm doing it again. Why am I doing it again?", "pose": "vulnerable"},
+      {"say": "Because you care. That's not the problem. The problem is caring alone at 4am.", "who": "mc"},
+      {"say": "She sleeps for fourteen hours. When she wakes up, she sets a hard stop on her laptop: midnight, every night.", "who": "narr"},
+      {"end": true},
+      {"label": "push"},
+      {"say": "Yeah. Yeah, okay. Push through. That's what I do. Right up until I don't.", "pose": "exhausted"},
+      {"say": "She cracks another can. Her hands are shaking a little.", "who": "narr"}
+    ]},
+
+    {"id": "jules_ev_parents_call", "pool": "auto", "once": true, "when": [{"flag": "jules.game_on", "tierMin": "close"}, {"pastVar": {"jules.deadline": -16}}], "script": [
+      {"say": "Your phone buzzes. Jules. She never calls. Ever.", "who": "narr"},
+      {"say": "My parents are coming. Here. In three days. My mom has a 'conference' in Portland and they're stopping in Echo Bay to see me on the way. To see my 'apartment.' And my 'work.'", "pose": "vulnerable", "style": "text"},
+      {"say": "i'm going to throw up. i'm going to throw up and then move to canada", "pose": "exhausted", "style": "text"},
+      {"say": "You have three days to figure out what Jules is going to tell her parents. You'll find her at the boardwalk when they arrive.", "who": "narr", "fx": {"flag": "jules.parents_coming", "setDay": {"jules.parents_day": 3}}}
+    ]},
+
+    {"id": "jules_ev_parents", "pool": "event", "priority": 7, "once": true, "when": [{"flag": "jules.parents_coming", "notFlag": "jules.parents_resolved", "location": "boardwalk"}, {"pastVar": {"jules.parents_day": 0}}], "script": [
+      {"bg": "boardwalk"},
+      {"say": "A dusty Ford Ranger with ORTEGA TIRE & AUTO on the door is parked outside the arcade. A woman in a cardigan and a broad man in a Beavers cap are standing on the boardwalk, looking around for their daughter's Portland tech job.", "who": "narr"},
+      {"show": "marisol", "pose": "happy"},
+      {"say": "¡Mija! Look at you! Why are you so skinny? Are they feeding you at the company? And who is this?", "who": "marisol", "pose": "happy"},
+      {"show": "hector", "pose": "neutral"},
+      {"say": "Héctor nods at you once. Then he looks past Jules at the arcade sign. LOW TIDE RECORDS & ARCADE. Her name tag. Her lanyard says EMPLOYEE.", "who": "narr"},
+      {"show": null},
+      {"say": "Jules looks at you. She's gone completely white.", "who": "narr"},
+      {"if": {"var": {"jules.spark": 55}}, "go": "tells"},
+      { "choice": [
+        {"text": "Squeeze her hand. \"Whatever you decide, I'm here.\"", "go": "beside"},
+        {"text": "Cover for her: \"She's just helping a friend at the arcade today.\"", "fx": {"add": {"jules.spark": -10}, "flag": "jules.lied"}, "go": "lie"},
+        {"text": "\"Jules has something she wants to show you.\"", "if": {"var": {"jules.game": 45}}, "go": "show"}
+      ] },
+      {"label": "beside"},
+      {"if": {"var": {"jules.spark": 40}}, "go": "tells"},
+      {"say": "Jules opens her mouth. Nothing comes out. She looks at her father's cap, at her mother's hopeful face, and you watch her lose her nerve.", "who": "narr"},
+      {"say": "I'm— I'm just covering a shift. For a friend. The Portland office lets us work remote.", "pose": "vulnerable", "fx": {"flag": "jules.lied", "add": {"jules.spark": -6}}},
+      {"go": "lied_end"},
+      {"label": "lie"},
+      {"say": "Ah, okay! So helpful. That's my girl. Always helping.", "who": "marisol", "pose": "happy"},
+      {"say": "Héctor doesn't say anything. He looks at the EMPLOYEE lanyard for a long moment, and then he looks at the ocean.", "who": "narr"},
+      {"label": "lied_end"},
+      {"say": "They take you both to lunch. Marisol tells stories about Jules as a kid. Héctor doesn't talk. When they leave, Jules goes into the arcade's back room and doesn't come out for an hour.", "who": "narr", "fx": {"flag": "jules.parents_resolved"}},
+      {"end": true},
+      {"label": "show"},
+      {"say": "Jules looks at you like you've pulled a pin on a grenade. Then she takes a breath.", "who": "narr"},
+      {"label": "tells"},
+      {"say": "Mom. Dad. I don't work in Portland. I never graduated. I dropped out junior year. I've been lying to you for two years.", "pose": "vulnerable"},
+      {"show": "marisol", "pose": "disappointed"},
+      {"say": "Marisol's hand goes to her mouth. For once, she has nothing to say.", "who": "narr"},
+      {"show": "hector", "pose": "stern"},
+      {"say": "Two years.", "who": "hector", "pose": "stern"},
+      {"show": null},
+      {"say": "I got sick. Not body sick. Head sick. I broke. I didn't know how to tell you I broke, so I didn't.", "pose": "sad"},
+      {"if": {"var": {"jules.game": 45}}, "go": "game"},
+      {"show": "marisol", "pose": "disappointed"},
+      {"say": "Marisol takes her daughter's face in both hands.", "who": "narr"},
+      {"say": "We drove two hundred miles to see you, mija. Not a job. You. Next time you break, you call your mother. Do you hear me?", "who": "marisol", "pose": "neutral"},
+      {"show": null},
+      {"say": "Héctor says nothing. But before they leave, he puts a hand on Jules's shoulder for a long second.", "who": "narr", "fx": {"flag": ["jules.parents_told", "jules.parents_resolved"], "add": {"jules.spark": 10}}},
+      {"end": true},
+      {"label": "game"},
+      {"say": "But I've been making something. Can I show you?", "pose": "vulnerable"},
+      {"cg": "jules_parents"},
+      {"say": "She sets her laptop on the Galaga cabinet. Driftwood's title screen glows. Héctor stares at it. Then, without a word, he picks up the controller.", "who": "narr"},
+      {"say": "In the second level there's a little fishing minigame. It's terrible on purpose. It's a perfect copy of the awful fishing game you used to play on Sundays.", "who": "narr"},
+      {"show": "hector", "pose": "proud"},
+      {"say": "Héctor plays it for twenty minutes. Then he hands the controller back to Jules, the way he used to when he got stuck.", "who": "narr"},
+      {"say": "You made this?", "who": "hector", "pose": "neutral"},
+      {"say": "Yeah, Papi.", "pose": "vulnerable"},
+      {"say": "...Finish it. Then come home and show your mother properly. I'll put it in the shop. Next to the letter.", "who": "hector", "pose": "proud"},
+      {"show": null},
+      {"cg": null},
+      {"say": "Jules cries. Héctor pretends not to see. Marisol cries enough for everybody.", "who": "narr", "fx": {"flag": ["jules.parents_told", "jules.parents_resolved", "jules.dad_played"], "add": {"jules.spark": 18}, "aff": 4}}
+    ]},
+
+    {"id": "jules_ev_found_out", "pool": "auto", "once": true, "priority": 6, "when": [{"flag": ["jules.lied", "jules.parents_resolved"], "notFlag": "jules.parents_told"}, {"any": [{"flag": "jules.launched"}, {"flag": "jules.missed"}]}], "script": [
+      {"say": "Your phone rings at midnight. Jules. Barely holding it together.", "who": "narr"},
+      {"say": "My mom called OSU. To order a graduation frame. They told her. They told her I left two years ago.", "pose": "exhausted", "style": "text"},
+      {"say": "she's not answering my calls. my dad won't pick up. i did this. i did all of it", "pose": "sad", "style": "text"},
+      { "choice": [
+        {"text": "Go to her. Help her write her parents an honest letter, tonight.", "fx": {"aff": 4, "add": {"jules.spark": 6}}, "go": "letter"},
+        {"text": "\"Give it time. They'll come around.\"", "fx": {"add": {"jules.spark": -6}}, "go": "wait"}
+      ] },
+      {"label": "letter"},
+      {"say": "You sit with her until 3am while she writes it. The whole truth. The bike, the curb, the gray. She sends it before she can delete it.", "who": "narr"},
+      {"say": "Two days later, a text from Marisol: 'Call me. I love you. I'm still angry. Call me.'", "who": "narr", "fx": {"flag": "jules.parents_told"}},
+      {"end": true},
+      {"label": "wait"},
+      {"say": "They don't come around. Not that week. Jules stops answering her phone too.", "who": "narr", "fx": {"flag": "jules.estranged"}}
+    ]},
+
+    {"id": "jules_ev_launch", "pool": "auto", "once": true, "priority": 8, "when": [{"flag": "jules.game_on", "notFlag": ["jules.launched", "jules.missed"]}, {"pastVar": {"jules.deadline": 0}}], "script": [
+      {"bg": "boardwalk"},
+      {"say": "Festival deadline. Jules is at the arcade, cursor hovering over SUBMIT.", "who": "narr"},
+      {"if": {"var": {"jules.game": 70}}, "go": "ready"},
+      {"say": "It's not done. The last level crashes. The ending is a placeholder that says ENDING GOES HERE.", "who": "narr"},
+      {"say": "It's not ready. It's not good enough. I'm not submitting a broken thing with my name on it.", "pose": "sad"},
+      { "choice": [
+        {"text": "\"Then it's not done yet. That's different from never.\"", "fx": {"aff": 3, "add": {"jules.spark": 5}}},
+        {"text": "Hold her while the deadline passes.", "fx": {"aff": 3, "add": {"jules.spark": 3}}}
+      ] },
+      {"say": "The deadline passes at midnight. Jules closes the laptop. She doesn't delete anything.", "who": "narr", "fx": {"flag": "jules.missed"}},
+      {"end": true},
+      {"label": "ready"},
+      {"say": "She hesitates. Her finger hovers. Then she looks at you.", "who": "narr"},
+      {"say": "Do it with me. Like the co-op boss. Two players.", "pose": "vulnerable"},
+      {"say": "You put your hand over hers. You click it together.", "who": "narr", "fx": {"flag": "jules.submitted"}},
+      {"say": "Two weeks later, an email: DRIFTWOOD has been selected as a Cascadia Indie Fest Featured Game. It will be playable at the festival and on the main stage stream.", "who": "narr"},
+      {"cg": "jules_launch"},
+      {"say": "The arcade throws a launch party. A Driftwood cabinet sits in the middle of the floor, a line of people around the block. Bree is crying. Remy is filming. Pancake is wearing a party hat.", "who": "narr"},
+      {"say": "People are playing it. Right now. Strangers. They're laughing at the crab. Someone just cried at the lighthouse. I made a thing that makes people feel stuff.", "pose": "proud"},
+      {"cg": null},
+      {"if": {"status": "dating"}, "go": "done"},
+      {"say": "After the crowd thins out, Jules sits on the Galaga cabinet next to you.", "who": "narr"},
+      {"say": "So, uh. Credits. I have to finish the credits. You're in them. I don't know what to put. What are we?", "pose": "embarrassed"},
+      { "choice": [
+        {"text": "\"Put 'Player 2.'\"", "fx": {"aff": 3, "flag": "jules.wants_more"}, "go": "more"},
+        {"text": "\"Put 'Best Friend.'\"", "fx": {"aff": 2, "flag": "jules.friend_path"}, "go": "friend"}
+      ] },
+      {"label": "more"},
+      {"say": "Player 2. Okay. That's... yeah. Ask me out properly sometime. I'll try not to combust.", "pose": "blush"},
+      {"go": "done"},
+      {"label": "friend"},
+      {"say": "Best Friend. In the credits. Forever. You can't undo credits. That's legally binding.", "pose": "happy"},
+      {"label": "done"},
+      {"fx": {"flag": "jules.launched", "add": {"jules.spark": 12}, "aff": 5}}
+    ]},
+
+    {"id": "jules_ev_player2", "pool": "event", "priority": 5, "once": true, "when": {"tierMin": "crush", "status": "none"}, "script": [
+      {"bg": "boardwalk"},
+      {"say": "Jules slides something across the counter without looking at you: a controller. Someone has stuck a sticker on it in neat handwriting: P2.", "who": "narr"},
+      {"say": "So. Uh. I've been single-player my whole life. On purpose. It's easier. Nobody to let down.", "pose": "embarrassed"},
+      {"say": "But I keep wanting to hand you the controller. For everything. And that's... that's a lot, for me. So.", "pose": "vulnerable"},
+      {"say": "Player 2 has entered the game. If you want. No pressure. Actually a lot of pressure. Sorry.", "pose": "blush"},
+      { "choice": [
+        {"text": "Pick up the controller. \"Player 2, ready.\"", "fx": {"status": "dating", "aff": 8, "flag": "jules.confessed", "add": {"jules.spark": 8}}, "go": "yes"},
+        {"text": "\"Can we take it slow? I really like you.\"", "fx": {"aff": 2, "flag": "jules.confessed"}, "go": "slow"},
+        {"text": "\"I don't feel that way, Jules. I'm sorry.\"", "fx": {"aff": -6, "flag": ["jules.confessed", "jules.turned_down"], "add": {"jules.spark": -6}}, "go": "no"}
+      ] },
+      {"label": "yes"},
+      {"say": "She doesn't say anything. She just nods, very fast, and turns bright red, and sticks a P1 sticker on her own chest.", "who": "narr"},
+      {"say": "Co-op mode unlocked. I'm gonna go scream into a beanbag. Be right back.", "pose": "happy"},
+      {"end": true},
+      {"label": "slow"},
+      {"say": "Slow. Yeah. Slow's good. I'm the queen of slow. Keep the controller, though. It's yours either way.", "pose": "embarrassed"},
+      {"end": true},
+      {"label": "no"},
+      {"say": "Cool. Cool cool cool. That's fine. That's totally fine. Keep the controller. Friends can have controllers.", "pose": "neutral"},
+      {"say": "She puts her headphones on. She doesn't take them off for a while. But the next day she sends you a raccoon meme at 3am, like always.", "who": "narr"}
+    ]},
+
+    {"id": "jules_ev_first_kiss", "pool": "event", "priority": 4, "when": {"status": "dating", "location": "boardwalk", "slot": ["Evening", "Night"], "notFlag": ["jules.first_kiss", "jules.kiss_waited"]}, "script": [
+      {"bg": "boardwalk"},
+      {"say": "After closing. Jules has turned off every light in the arcade except the claw machine, which glows pink and blue.", "who": "narr"},
+      {"say": "I un-rigged it. Permanently. For tonight. It felt... romantic? Is that romantic? I don't know what romantic is.", "pose": "embarrassed"},
+      {"say": "She's standing very close. She's looking at your mouth and then very hard at the claw machine.", "who": "narr"},
+      { "choice": [
+        {"text": "Kiss her.", "fx": {"aff": 5, "flag": "jules.first_kiss"}, "go": "kiss"},
+        {"text": "\"Not yet. Can we just play?\"", "fx": {"aff": 2, "flag": "jules.kiss_waited"}, "go": "wait"}
+      ] },
+      {"label": "wait"},
+      {"say": "Oh thank god. Yes. Playing is my comfort zone.", "pose": "happy"},
+      {"say": "You win three plushies. She keeps all three. She lines them up on the counter like a jury.", "who": "narr"},
+      {"end": true},
+      {"label": "kiss"},
+      {"cg": "jules_arcade_kiss"},
+      {"say": "She kisses you back like she's been thinking about it for a long, long time. Behind you, the claw machine plays its victory jingle at nobody.", "who": "narr"},
+      {"cg": null},
+      {"say": "...New high score.", "pose": "blush"}
+    ]},
+
+    {"id": "jules_ev_bree_question", "pool": "event", "priority": 3, "once": true, "when": [{"status": "dating", "flag": "jules.admitted_bree", "notFlag": "bree.cottage"}, {"notDating": "bree"}, {"char": "bree", "met": true}], "script": [
+      {"say": "Jules is chewing on a lollipop stick so hard it's bending.", "who": "narr"},
+      {"say": "Can I say something weird? I love you. Or, like, the respawn thing. And I still have feelings for Bree. Both. At once. Is that allowed? Am I broken?", "pose": "vulnerable"},
+      { "choice": [
+        {"text": "\"You're not broken. Hearts can hold more than one person.\"", "fx": {"aff": 3, "add": {"jules.spark": 3, "poly": 5}, "flag": "jules.may_tell_bree"}, "go": "ok"},
+        {"text": "\"I need it to be just us. Can you live with that?\"", "fx": {"aff": 1}, "go": "us"}
+      ] },
+      {"label": "ok"},
+      {"say": "...Okay. Okay. I'm not gonna do anything about it. Probably. But it's nice to know it's not a bug.", "pose": "thinking"},
+      {"end": true},
+      {"label": "us"},
+      {"say": "Yeah. I can. I've been not saying it for four years. I'm a professional at not saying it.", "pose": "sad"}
+    ]},
+
+    {"id": "jules_end_coop", "pool": "event", "priority": 10, "once": true, "when": [{"flag": ["jules.launched", "jules.parents_told"], "status": "dating", "tierMin": "soulmate", "partnersMax": 1}, {"var": {"jules.spark": 70}}], "script": [
+      {"bg": "cottage"},
+      {"cg": "jules_end_coop"},
+      {"say": "Sunday. Rain on the roof. Two controllers, one couch, one bowl of bowl chips.", "who": "narr"},
+      {"say": "Jules is working on her second game. Slowly. She stops at midnight every night now. Hannah checks.", "who": "narr"},
+      {"say": "You know what I figured out? I wasn't scared of failing. I was scared of trying, and wanting it, and having it matter.", "pose": "thinking"},
+      {"say": "Now stuff matters. You matter. It's awful. I love it.", "pose": "blush"},
+      {"say": "On the shelf above the TV: a framed photo from the festival, and next to it, a picture Héctor texted of the shop wall. The OSU letter. And beside it, a boxed copy of Driftwood.", "who": "narr"},
+      {"say": "Player 2, you ready?", "pose": "happy", "fx": {"flag": "jules.ending_good", "ending": {"id": "jules_coop_mode", "char": "jules", "kind": "good", "title": "Co-op Mode", "text": "Jules finished the thing she quit, told the truth she'd been hiding, and learned that caring isn't the same as breaking. Her second game is due next spring. She stops at midnight every night. Player 2 makes sure of it."}}}
+    ]},
+
+    {"id": "jules_end_party", "pool": "event", "priority": 10, "once": true, "when": [{"flag": "jules.launched", "status": "dating", "polyOK": true, "partnersMin": 2, "tierMin": "devoted"}, {"var": {"jules.spark": 60}}, {"any": [{"notFlag": "bree.cottage"}, {"partnersMin": 3}]}], "script": [
+      {"bg": "cottage"},
+      {"cg": "jules_end_party"},
+      {"say": "LAN party at the cottage. Every laptop in Echo Bay, a tangle of extension cords that's definitely a fire hazard, and twelve pizzas.", "who": "narr"},
+      {"if": {"dating": "bree"}, "go": "bree"},
+      {"label": "bree_done"},
+      {"if": {"dating": "vivienne"}, "go": "viv"},
+      {"label": "viv_done"},
+      {"if": {"dating": "wren"}, "go": "wren"},
+      {"label": "wren_done"},
+      {"if": {"dating": "remy"}, "go": "remy"},
+      {"label": "remy_done"},
+      {"if": {"dating": "rox"}, "go": "rox"},
+      {"label": "rox_done"},
+      {"if": {"dating": "hannah"}, "go": "hannah"},
+      {"label": "hannah_done"},
+      {"if": {"dating": "ivy"}, "go": "ivy"},
+      {"label": "ivy_done"},
+      {"go": "fin"},
+      {"label": "bree"},
+      {"say": "Bree is playing Driftwood for the fortieth time and still cries at the lighthouse.", "who": "narr"},
+      {"go": "bree_done"},
+      {"label": "viv"},
+      {"say": "Vivienne is in a hoodie and glasses with a headset on, screaming tactical commands. Jules has known she's NotAnHeiress for months and has said nothing. It's her favorite secret.", "who": "narr"},
+      {"go": "viv_done"},
+      {"label": "wren"},
+      {"say": "Wren is on the couch with her bass, playing the Driftwood credits theme over and over because Jules asked once.", "who": "narr"},
+      {"go": "wren_done"},
+      {"label": "remy"},
+      {"say": "Remy has cosplayed the girl from Driftwood, in all three outfits he designed, changing between rounds.", "who": "narr"},
+      {"go": "remy_done"},
+      {"label": "rox"},
+      {"say": "Rox is under the desk, fixing the power strip everyone else broke, muttering about amperage.", "who": "narr"},
+      {"go": "rox_done"},
+      {"label": "hannah"},
+      {"say": "Hannah is enforcing a mandatory water break every hour. Nobody fights her. Nobody would dare.", "who": "narr"},
+      {"go": "hannah_done"},
+      {"label": "ivy"},
+      {"say": "Ivy brought succulents for every desk and is quietly, genuinely terrible at every game. She laughs about it now.", "who": "narr"},
+      {"go": "ivy_done"},
+      {"label": "fin"},
+      {"say": "Jules climbs onto the couch and holds up a controller like a toast.", "who": "narr"},
+      {"say": "I was single-player my whole life. Now it's a party. Max players. No AFK. I love you all. I'm never saying that again. Somebody record it.", "pose": "proud", "fx": {"flag": "jules.ending_good", "ending": {"id": "jules_party_mode", "char": "jules", "kind": "good", "title": "Party Mode", "text": "The girl who used to play alone now has a house full of people, a game with her name in the credits, and a standing LAN party every other Friday. She still naps through half of it. Nobody minds."}}}
+    ]},
+
+    {"id": "jules_end_special_thanks", "pool": "event", "priority": 9, "once": true, "when": [{"flag": ["jules.launched", "jules.friend_path"], "statusNot": "dating", "tierMin": "close"}, {"var": {"jules.spark": 70}}], "script": [
+      {"bg": "boardwalk"},
+      {"cg": "jules_end_special_thanks"},
+      {"say": "Jules waves you over to the Driftwood cabinet. 'Watch the credits. All the way.'", "who": "narr"},
+      {"say": "Code, art, and music by Julieta Ortega. Outfits by Remy Laurent. Songs by Velvet Drowning. QA by NotAnHeiress.", "who": "narr"},
+      {"say": "And at the very end, alone on the screen: SPECIAL THANKS TO {player}. FOR SITTING ON THE FLOOR WITH ME.", "who": "narr"},
+      {"say": "Don't. Don't look at me. I'm not crying. The cabinet's dusty.", "pose": "blush"},
+      {"say": "Best friend. In the credits. Can't undo credits.", "pose": "happy", "fx": {"flag": "jules.ending_friend", "ending": {"id": "jules_special_thanks", "char": "jules", "kind": "good", "title": "Special Thanks", "text": "Not every love story is a romance. Jules finished her game, found her way back to her family, and put your name at the end of the credits where only the people who stay to the very end will see it."}}}
+    ]},
+
+    {"id": "jules_end_early_access", "pool": "event", "priority": 9, "once": true, "when": [{"flag": "jules.missed", "status": "dating", "tierMin": "devoted"}, {"var": {"jules.spark": 50}}, {"pastVar": {"jules.deadline": 5}}], "script": [
+      {"bg": "cottage"},
+      {"say": "Jules spins her laptop around. A storefront page. DRIFTWOOD: EARLY ACCESS. Price: whatever you want to pay.", "who": "narr"},
+      {"say": "Missed the festival. Doesn't matter. I'm putting it out unfinished. On purpose. With a note that says 'I'm still working on it.'", "pose": "thinking"},
+      {"say": "Old me would've deleted it. New me is letting people see it when it's not perfect. That's the scariest thing I've ever done. Including asking you out.", "pose": "vulnerable"},
+      {"say": "She clicks PUBLISH. Within an hour, three people have bought it. One of them paid fifty dollars and left a note: 'Take your time.'", "who": "narr", "fx": {"flag": "jules.ending_good", "ending": {"id": "jules_early_access", "char": "jules", "kind": "neutral", "title": "Early Access", "text": "Driftwood isn't finished. Neither is Jules. But both of them are out in the world now, getting a little better every week, and neither of them is hiding anymore."}}}
+    ]},
+
+    {"id": "jules_end_gameover", "pool": "auto", "once": true, "priority": 9, "when": [{"flag": "jules.game_on", "notFlag": "jules.stayed"}, {"any": [{"flag": "jules.estranged"}, {"flag": ["jules.missed", "jules.pushed"]}]}, {"varMax": {"jules.spark": 15}}, {"pastVar": {"jules.deadline": 3}}], "script": [
+      {"bg": "boardwalk"},
+      {"say": "The arcade is dark in the middle of the afternoon. The sign on the door says CLOSED in Jules's handwriting.", "who": "narr"},
+      {"say": "Inside, Jules is sitting on the floor with her laptop open. On the screen: DELETE PROJECT 'DRIFTWOOD'? THIS CANNOT BE UNDONE.", "who": "narr"},
+      {"say": "I'm going home. To Salem. My uncle needs someone at the tire shop. It's fine. I'm good with my hands. I'm not good at... this.", "pose": "exhausted"},
+      {"say": "I tried again. I broke again. Same curb, different year. I'm just not built for wanting stuff.", "pose": "sad"},
+      { "choice": [
+        {"text": "Close the laptop gently. \"Don't delete it. Not today. Stay, and let's get you help.\"", "if": {"tierMin": "close"}, "go": "plead"},
+        {"text": "Let her decide.", "go": "leave"}
+      ] },
+      {"label": "plead"},
+      {"check": {"stats": ["charm", "smarts"], "dc": 35}, "pass": "stay", "fail": "leave"},
+      {"label": "stay"},
+      {"say": "She stares at your hand on the lid. Then she slumps against you, all her bones gone soft.", "who": "narr"},
+      {"say": "...Not today. Okay. Not today. Can you make the call with me? The counseling one? I can't dial. My hands won't.", "pose": "vulnerable"},
+      {"say": "You dial. She talks. Driftwood stays on the drive, untouched, waiting.", "who": "narr", "fx": {"flag": ["jules.stayed", "jules.rested"], "add": {"jules.spark": 25}, "aff": 4}},
+      {"end": true},
+      {"label": "leave"},
+      {"cg": "jules_end_gameover"},
+      {"say": "She clicks YES. The progress bar fills. Two years of work, gone in four seconds.", "who": "narr"},
+      {"say": "A week later, Low Tide has a new clerk. The high scores still say JUL. Nobody beats them.", "who": "narr", "fx": {"flag": "jules.gone", "away": {"jules": 9999}, "breakup": "$char", "ending": {"id": "jules_game_over", "char": "jules", "kind": "bad", "title": "Game Over", "text": "Jules went back to Salem and the tire shop and a life where nothing matters enough to hurt. Driftwood is gone. Sometimes, late at night, someone in Echo Bay plays the haunted pinball machine and thinks they see a JUL at the top of the board."}}}
+    ]}
+  ]
+}

@@ -1,62 +1,494 @@
 {
   "character": "jules",
-  "about": "Jules Ortega — Slacker. Starter scenes only; full route to be written.",
+  "about": "Jules Ortega: everyday conversations (intro, talk at every tier and stage, flirting, gifts). Counters: jules.spark (starts 25) is her willingness to want things again; it rises when you treat her effort as worth something without pressuring her, and falls under pressure, guilt, or neglect. jules.game (0-100) tracks finishing her indie game 'Driftwood'. See jules_story.json and docs/routes/JULES.md.",
   "scenes": [
-    { "id": "jules_intro", "pool": "intro", "script": [
-      { "say": "Low Tide Records & Arcade is all neon and dust. Behind the counter, a girl in a beanie is asleep sitting up, a lollipop stick in her mouth.", "who": "narr" },
+    {"id": "jules_intro", "pool": "intro", "fx": {"set": {"jules.spark": 25}}, "script": [
+      {"bg": "boardwalk"},
+      {"say": "Low Tide Records & Arcade is all neon and dust. Behind the counter, a girl in a beanie is asleep sitting up, a lollipop stick in her mouth.", "who": "narr"},
       { "choice": [
-        { "text": "Clear your throat.", "go": "a" },
-        { "text": "Ding the little bell.", "go": "b" },
-        { "text": "Wait patiently.", "fx": { "aff": 2 }, "go": "c" }
-      ]},
-      { "label": "a" },
-      { "say": "Mm. No. We're closed.", "pose": "sleepy" },
-      { "say": "The sign says open.", "who": "mc" },
-      { "say": "The sign is a liar. ...Fine. What.", "pose": "neutral" },
-      { "go": "d" },
-      { "label": "b" },
-      { "say": "She jolts upright. The lollipop falls out of her mouth.", "who": "narr" },
-      { "say": "Dude. Who rings the bell. Nobody rings the bell. That bell is decorative.", "pose": "surprised" },
-      { "go": "d" },
-      { "label": "c" },
-      { "say": "After a full minute she cracks one eye open.", "who": "narr" },
-      { "say": "...Huh. You didn't ring the bell. Respect.", "pose": "smirk" },
-      { "label": "d" },
-      { "say": "I'm Jules. I 'work' here. Tokens are a buck, records are whatever the sticker says, and the claw machine is rigged.", "pose": "neutral" },
+        {"text": "Clear your throat.", "go": "a"},
+        {"text": "Ding the little bell.", "go": "b"},
+        {"text": "Wait patiently.", "fx": {"aff": 2}, "go": "c"}
+      ] },
+      {"label": "a"},
+      {"say": "Mm. No. We're closed.", "pose": "sleepy"},
+      {"say": "The sign says open.", "who": "mc"},
+      {"say": "The sign is a liar. ...Fine. What.", "pose": "neutral"},
+      {"go": "d"},
+      {"label": "b"},
+      {"say": "She jolts upright. The lollipop falls out of her mouth.", "who": "narr"},
+      {"say": "Dude. Who rings the bell. Nobody rings the bell. That bell is decorative.", "pose": "surprised"},
+      {"go": "d"},
+      {"label": "c"},
+      {"say": "After a full minute she cracks one eye open.", "who": "narr"},
+      {"say": "...Huh. You didn't ring the bell. Respect.", "pose": "smirk"},
+      {"label": "d"},
+      {"say": "I'm Jules. I 'work' here. Tokens are a buck, records are whatever the sticker says, and the claw machine is rigged.", "pose": "neutral"},
       { "choice": [
-        { "text": "Rigged? Says who?", "fx": { "aff": 2 }, "go": "rig" },
-        { "text": "Got any good records?", "fx": { "aff": 1 }, "go": "rec" }
-      ]},
-      { "label": "rig" },
-      { "say": "Says me. I reprogrammed it. Owner wanted it 'more profitable.' I made it impossible, out of spite.", "pose": "smirk" },
-      { "end": true },
-      { "label": "rec" },
-      { "say": "Bottom crate on the left. Stuff nobody wants. Best stuff in the store.", "pose": "happy" }
+        {"text": "Rigged? Says who?", "fx": {"aff": 2}, "go": "rig"},
+        {"text": "Got any good records?", "fx": {"aff": 1}, "go": "rec"}
+      ] },
+      {"label": "rig"},
+      {"say": "Says me. I reprogrammed it. Owner wanted it 'more profitable.' I made it impossible, out of spite.", "pose": "smirk"},
+      {"end": true},
+      {"label": "rec"},
+      {"say": "Bottom crate on the left. Stuff nobody wants. Best stuff in the store.", "pose": "happy"}
     ]},
 
-    { "id": "jules_talk_effort", "pool": "talk", "when": { "tierMax": "friend" }, "script": [
-      { "say": "You ever just... want to lie on the floor? Not sad. Just horizontal.", "pose": "sleepy" },
+    {"id": "jules_talk_effort", "pool": "talk", "when": {"tierMax": "friend"}, "script": [
+      {"say": "You ever just... want to lie on the floor? Not sad. Just horizontal.", "pose": "sleepy"},
       { "choice": [
-        { "text": "Every day of my life.", "fx": { "aff": 3 }, "go": "same" },
-        { "text": "You should get more sleep.", "fx": { "aff": -1 }, "go": "mom" }
-      ]},
-      { "label": "same" },
-      { "say": "See, you get it. Floor buddies. That's a sacred bond.", "pose": "smirk" },
-      { "end": true },
-      { "label": "mom" },
-      { "say": "Okay, Hannah. Thanks, Hannah.", "pose": "neutral" }
+        {"text": "Every day of my life.", "fx": {"aff": 3}, "go": "same"},
+        {"text": "You should get more sleep.", "fx": {"aff": -1}, "go": "mom"}
+      ] },
+      {"label": "same"},
+      {"say": "See, you get it. Floor buddies. That's a sacred bond.", "pose": "smirk"},
+      {"end": true},
+      {"label": "mom"},
+      {"say": "Okay, Hannah. Thanks, Hannah.", "pose": "neutral"}
     ]},
 
-    { "id": "jules_talk_code", "pool": "talk", "when": { "tierMin": "friend" }, "once": true, "script": [
-      { "say": "You find Jules staring at an old laptop covered in stickers. A pixel-art beach scene glows on the screen.", "who": "narr" },
-      { "say": "Don't look at that.", "pose": "embarrassed" },
+    {"id": "jules_talk_initials", "pool": "talk", "when": {"tierMax": "acquaintance"}, "script": [
+      {"say": "Every high score on every cabinet in here says JUL. Pac-Man, Galaga, the haunted pinball machine.", "who": "narr"},
+      {"say": "It's not a flex. It's a lifestyle. Also I have the keys and nothing else to do.", "pose": "smirk"},
       { "choice": [
-        { "text": "Did you make this? It's beautiful.", "fx": { "aff": 4, "flag": "jules.saw_driftwood" } },
-        { "text": "[Smarts] Is that a custom engine?", "req": { "stat": { "smarts": 30 } }, "fx": { "aff": 6, "flag": "jules.saw_driftwood" } },
-        { "text": "Sorry. Didn't mean to snoop.", "fx": { "aff": 1 } }
-      ]},
-      { "say": "...It's nothing. A thing I was making. Was. Past tense.", "pose": "vulnerable" },
-      { "say": "She snaps the laptop shut.", "who": "narr" }
+        {"text": "Challenge her to Galaga.", "fx": {"aff": 3}, "go": "galaga"},
+        {"text": "That's a lot of free time.", "fx": {"aff": 1}, "go": "time"}
+      ] },
+      {"label": "galaga"},
+      {"say": "She destroys you without looking at the screen. She's eating a lollipop the whole time.", "who": "narr"},
+      {"say": "Skill issue. Come back when you've suffered more.", "pose": "gaming"},
+      {"end": true},
+      {"label": "time"},
+      {"say": "Free time is the only kind of time I believe in.", "pose": "sleepy"}
+    ]},
+
+    {"id": "jules_talk_crates", "pool": "talk", "when": {"tierMax": "acquaintance"}, "script": [
+      {"say": "Jules hands you a record without looking up. A band called Saltwater Funeral. The cover is a seagull in sunglasses.", "who": "narr"},
+      {"say": "Portland, 1994. Released one album, broke up over a parking spot. Track four will change your life. Or it won't. No refunds.", "pose": "neutral"},
+      { "choice": [
+        {"text": "Buy it on her recommendation.", "fx": {"aff": 3, "money": -12, "stat": {"creativity": 1}}, "req": {"moneyMin": 12}},
+        {"text": "What's track four about?", "fx": {"aff": 2}}
+      ] },
+      {"say": "It's about a guy who misses the ferry and decides that's fine. It's the most relatable song ever written.", "pose": "smirk"}
+    ]},
+
+    {"id": "jules_talk_lollipop", "pool": "talk", "when": {"tierMax": "acquaintance"}, "script": [
+      {"say": "Why the lollipops?", "who": "mc"},
+      {"say": "Quit vaping. Needed something to do with my mouth that wasn't talking to people.", "pose": "neutral"},
+      {"say": "She holds out a lollipop from her hoodie pocket. Root beer. It's a little linty.", "who": "narr"},
+      { "choice": [
+        {"text": "Take it.", "fx": {"aff": 3}},
+        {"text": "Proud of you for quitting.", "fx": {"aff": 2, "add": {"jules.spark": 2}}}
+      ] },
+      {"say": "Don't make it a whole thing. It's just candy.", "pose": "embarrassed"}
+    ]},
+
+    {"id": "jules_talk_riptide", "pool": "talk", "when": {"tierMax": "friend"}, "script": [
+      {"say": "Jules cracks her third can of Riptide Energy of the shift.", "who": "narr"},
+      {"say": "It tastes like a battery that went to Cancún. I can't stop. It's my whole personality.", "pose": "sleepy"},
+      { "choice": [
+        {"text": "Steal a sip.", "fx": {"aff": 2, "energy": 5}},
+        {"text": "Have you tried water?", "fx": {"aff": -1}}
+      ] },
+      {"say": "Water is for people who've given up on joy.", "pose": "smirk"}
+    ]},
+
+    {"id": "jules_talk_bree_roomie", "pool": "talk", "when": {"tierMax": "friend"}, "once": true, "script": [
+      {"say": "I live with Bree. The surf girl. You've probably been hugged by her already. Everyone has.", "pose": "neutral"},
+      {"say": "She does the dishes, I fix the wifi. She wakes up at 5 to surf, I go to sleep at 5. We pass in the hallway like ships.", "pose": "smirk"},
+      {"say": "Something softens in her face when she says Bree's name. It's gone a second later.", "who": "narr"},
+      { "choice": [
+        {"text": "Sounds like a good team.", "fx": {"aff": 2}},
+        {"text": "You two seem close.", "fx": {"aff": 1, "flag": "jules.noticed_bree"}}
+      ] },
+      {"say": "She's... yeah. She's the best person I know. Don't tell her. She'll cry.", "pose": "embarrassed"}
+    ]},
+
+    {"id": "jules_talk_nap", "pool": "talk", "when": {"tierMax": "acquaintance"}, "script": [
+      {"say": "There's a spot behind the pinball machines where the AC vent blows warm. Best nap in the county. I'll show you someday if you earn it.", "pose": "sleepy"},
+      { "choice": [
+        {"text": "How do I earn it?", "fx": {"aff": 2}},
+        {"text": "I'm honored to even know it exists.", "fx": {"aff": 3}}
+      ] },
+      {"say": "You don't earn it. It chooses you. Like a sword in a stone. A warm stone.", "pose": "smirk"}
+    ]},
+
+    {"id": "jules_talk_code", "pool": "talk", "when": {"tierMin": "friend"}, "once": true, "script": [
+      {"say": "You find Jules staring at an old laptop covered in stickers. A pixel-art beach scene glows on the screen.", "who": "narr"},
+      {"say": "Don't look at that.", "pose": "embarrassed"},
+      { "choice": [
+        {"text": "Did you make this? It's beautiful.", "fx": {"aff": 4, "flag": "jules.saw_driftwood", "add": {"jules.spark": 5}}},
+        {"text": "[Smarts] Is that a custom engine?", "req": {"stat": {"smarts": 30}}, "fx": {"aff": 6, "flag": "jules.saw_driftwood", "add": {"jules.spark": 6}}},
+        {"text": "Sorry. Didn't mean to snoop.", "fx": {"aff": 1, "flag": "jules.saw_driftwood"}}
+      ] },
+      {"say": "...It's nothing. A thing I was making. Was. Past tense.", "pose": "vulnerable"},
+      {"say": "She snaps the laptop shut. But she leaves it on the counter instead of putting it away.", "who": "narr"}
+    ]},
+
+    {"id": "jules_talk_osu", "pool": "talk", "when": {"tierMin": "friend"}, "once": true, "script": [
+      {"say": "I went to Oregon State. Computer science. Full ride. First person in my family to go to college.", "pose": "neutral"},
+      {"say": "My dad framed my acceptance letter and hung it in his tire shop. It's still there. Next to the calendar with the girls in bikinis on tractors.", "pose": "smirk"},
+      { "choice": [
+        {"text": "That's huge, Jules.", "fx": {"aff": 2}, "go": "huge"},
+        {"text": "\"Went\"?", "fx": {"aff": 2, "add": {"jules.spark": 2}}, "go": "went"}
+      ] },
+      {"label": "huge"},
+      {"say": "Yeah. It was.", "pose": "vulnerable"},
+      {"say": "She changes the subject to the haunted pinball machine and doesn't come back to it.", "who": "narr"},
+      {"end": true},
+      {"label": "went"},
+      {"say": "...You listen too well. It's annoying.", "pose": "embarrassed"},
+      {"say": "Went. Past tense. I'll tell you about it when I'm drunker. Or never. Probably never.", "pose": "neutral"}
+    ]},
+
+    {"id": "jules_talk_bandage", "pool": "talk", "when": {"tierMin": "friend"}, "script": [
+      {"say": "What's with the bandage on your nose?", "who": "mc"},
+      {"if": {"seen": "jules_ev_truth"}, "go": "known"},
+      {"say": "Fight with a bear. You should see the bear. Actually the bear's fine. The bear's thriving.", "pose": "smirk"},
+      {"end": true},
+      {"label": "known"},
+      {"say": "Habit, mostly. The cut healed two years ago. I just... keep it there. So I remember what happens when I try too hard.", "pose": "vulnerable"},
+      {"if": {"var": {"jules.spark": 60}}, "go": "off"},
+      {"end": true},
+      {"label": "off"},
+      {"say": "...Maybe I don't need the reminder anymore.", "pose": "thinking"},
+      {"say": "She peels it off and flicks it into the trash. There's a thin pale scar underneath. She doesn't cover it.", "who": "narr", "fx": {"flag": "jules.bandage_off", "add": {"jules.spark": 3}}}
+    ]},
+
+    {"id": "jules_talk_dad_console", "pool": "talk", "when": {"tierMin": "friend"}, "once": true, "script": [
+      {"say": "First game I ever played was on my dad's old console. He found it at a swap meet. Every Sunday after church we'd play this awful fishing game for like four hours.", "pose": "happy"},
+      {"say": "He never said much. Still doesn't. But he'd hand me the controller when he got stuck. That was the whole conversation.", "pose": "thinking"},
+      { "choice": [
+        {"text": "Sounds like he was saying a lot.", "fx": {"aff": 3, "add": {"jules.spark": 3}}},
+        {"text": "Do you still play together?", "fx": {"aff": 2}}
+      ] },
+      {"say": "Haven't been home in a while. It's... complicated. Lies are complicated. Forget it.", "pose": "vulnerable"}
+    ]},
+
+    {"id": "jules_talk_demo", "pool": "talk", "when": [{"tierMin": "friend"}, {"char": "wren", "met": true}], "once": true, "script": [
+      {"say": "I'm mixing Velvet Drowning's demo. For free. Don't tell Wren I said 'for free,' she'll try to pay me and it'll be weird.", "pose": "neutral"},
+      {"say": "She holds out one earbud. You hear Remy's voice, ghostly, over Wren's bass, and under it a synth line that sounds like rain on a window.", "who": "narr"},
+      { "choice": [
+        {"text": "Is the synth yours?", "fx": {"aff": 3, "add": {"jules.spark": 3}}},
+        {"text": "That's gorgeous.", "fx": {"aff": 2}}
+      ] },
+      {"say": "...Yeah. The synth's mine. I used to write music for my game. Old habit.", "pose": "embarrassed"}
+    ]},
+
+    {"id": "jules_talk_salem", "pool": "talk", "when": {"tierMin": "friend"}, "script": [
+      {"say": "My mom texted. 'How's the job, mija?' With the praying hands emoji. She thinks the praying hands are a high five.", "pose": "neutral"},
+      {"say": "She types something, deletes it, types something else, deletes that.", "who": "narr"},
+      { "choice": [
+        {"text": "What job does she think you have?", "fx": {"aff": 1, "flag": "jules.asked_job"}, "go": "job"},
+        {"text": "Leave it alone.", "fx": {"aff": 1}, "go": "leave"}
+      ] },
+      {"label": "job"},
+      {"say": "...A tech job. In Portland. Benefits. A 401k. A lanyard. She tells all the ladies at church.", "pose": "vulnerable"},
+      {"say": "Don't. I know. I know.", "pose": "sad"},
+      {"end": true},
+      {"label": "leave"},
+      {"say": "She sends a thumbs up. Then she puts her phone face down and doesn't look at it for an hour.", "who": "narr"}
+    ]},
+
+    {"id": "jules_talk_gray", "pool": "talk", "when": {"tierMin": "friend"}, "once": true, "script": [
+      {"say": "You ever get the gray? Like... everything's fine, nothing's wrong, but everything's gray. Like a TV on a dead channel.", "pose": "sleepy"},
+      {"say": "Junior year it got really gray. I stopped being able to start things. Then I stopped being able to want to start things.", "pose": "vulnerable"},
+      { "choice": [
+        {"text": "That sounds like burnout. Or depression. Have you talked to anyone?", "fx": {"aff": 2, "add": {"jules.spark": 3}, "flag": "jules.named_it"}, "go": "named"},
+        {"text": "Sit with her. Say nothing.", "fx": {"aff": 3, "add": {"jules.spark": 2}}, "go": "sit"}
+      ] },
+      {"label": "named"},
+      {"say": "I'm talking to you. That's, like, a personal record. Don't push it.", "pose": "neutral"},
+      {"say": "...But yeah. Maybe. Hannah keeps leaving pamphlets on our porch. I thought they were for Bree.", "pose": "thinking"},
+      {"end": true},
+      {"label": "sit"},
+      {"say": "You sit on the floor of the arcade together while the machines blink. After a while she leans her shoulder against yours. It's less gray.", "who": "narr"}
+    ]},
+
+    {"id": "jules_talk_memes", "pool": "talk", "when": {"tierMin": "friend"}, "script": [
+      {"say": "Did you see the thing I sent you at 3am?", "pose": "smirk"},
+      {"say": "It's a photo of a raccoon in a trash can with the caption 'me at the function.'", "who": "narr"},
+      { "choice": [
+        {"text": "Send her a worse meme back.", "fx": {"aff": 3, "stat": {"creativity": 1}}},
+        {"text": "Why are you awake at 3am?", "fx": {"aff": 1}}
+      ] },
+      {"say": "This is the friendship. This is the whole thing. Memes at inhuman hours.", "pose": "laugh"}
+    ]},
+
+    {"id": "jules_talk_phone", "pool": "talk", "when": {"tierMin": "close", "statusNot": "dating"}, "script": [
+      {"say": "Give me your phone. Your battery dies at 40%. It's been bugging me for weeks.", "pose": "neutral"},
+      {"say": "Ten minutes later she hands it back. It's faster. Your home screen is organized. There's a new app icon: a little pixel raccoon.", "who": "narr"},
+      { "choice": [
+        {"text": "What's the raccoon?", "fx": {"aff": 2}, "go": "raccoon"},
+        {"text": "You didn't have to do that.", "fx": {"aff": 3}, "go": "had"}
+      ] },
+      {"label": "raccoon"},
+      {"say": "It texts me when your battery's low. So I can yell at you. It's for your own good. Mostly mine.", "pose": "embarrassed"},
+      {"end": true},
+      {"label": "had"},
+      {"say": "I know. That's why it counts.", "pose": "smirk"}
+    ]},
+
+    {"id": "jules_talk_coop", "pool": "talk", "when": {"tierMin": "close"}, "script": [
+      {"say": "There's a co-op game I've never finished. You can't solo it. The last boss needs two people.", "pose": "neutral"},
+      {"say": "Bree tried. She mostly ran into walls and apologized to the enemies.", "pose": "smirk"},
+      { "choice": [
+        {"text": "Player 2, reporting for duty.", "fx": {"aff": 4}},
+        {"text": "I'm terrible at games.", "fx": {"aff": 2}}
+      ] },
+      {"say": "You play until 2am. You beat the boss on the fourteenth try. Jules doesn't cheer. She just quietly fist-bumps you and doesn't let go of your hand for a second.", "who": "narr"}
+    ]},
+
+    {"id": "jules_talk_track", "pool": "talk", "when": {"tierMin": "close"}, "once": true, "script": [
+      {"say": "I made a thing. It's for the game. Or it was. It's the song that plays when you reach the lighthouse.", "pose": "embarrassed"},
+      {"say": "She plays it on her laptop's tiny speakers. Piano, a slow synth swell, waves sampled from Echo Bay Beach. It's the saddest, kindest thing you've ever heard.", "who": "narr"},
+      { "choice": [
+        {"text": "Jules, that's incredible.", "fx": {"aff": 3, "add": {"jules.spark": 5}}},
+        {"text": "Say nothing. Just ask her to play it again.", "fx": {"aff": 4, "add": {"jules.spark": 6}}}
+      ] },
+      {"say": "She plays it again. Then a third time. She doesn't say anything, but she's smiling at the keyboard.", "who": "narr"}
+    ]},
+
+    {"id": "jules_talk_rain", "pool": "talk", "when": {"tierMin": "close"}, "script": [
+      {"say": "It's pouring. The arcade is empty. Jules has dragged two beanbags behind the counter and is listening to the rain hit the tin roof.", "who": "narr"},
+      {"say": "Best sound in the world. Get in the beanbag. Don't talk. This is a no-talking zone.", "pose": "sleepy"},
+      {"say": "You lie there for an hour. At some point her hand finds yours between the beanbags. Neither of you mentions it.", "who": "narr", "fx": {"aff": 3}}
+    ]},
+
+    {"id": "jules_talk_tireshop", "pool": "talk", "when": {"tierMin": "close"}, "script": [
+      {"say": "My dad wanted me to take over the tire shop. I said no, I'm gonna be a computer scientist. He didn't talk to me for a week.", "pose": "neutral"},
+      {"say": "Then he framed the acceptance letter. That was his apology. Ortegas don't do words.", "pose": "vulnerable"},
+      { "choice": [
+        {"text": "So you'd have to tell him without words, too?", "fx": {"aff": 2, "add": {"jules.spark": 2}}},
+        {"text": "He'd want to know the truth.", "fx": {"aff": 1}}
+      ] },
+      {"say": "If I showed up with the game finished... maybe that'd say it. 'I didn't quit. I just took the long way.'", "pose": "thinking"}
+    ]},
+
+    {"id": "jules_talk_bree_hint", "pool": "talk", "when": {"tierMin": "close", "statusNot": "dating", "notFlag": "bree.cottage"}, "once": true, "script": [
+      {"say": "Bree left a note on the fridge this morning. 'Have a good day!!! :) :) :)' Three smiley faces. Every day. For four years.", "pose": "vulnerable"},
+      {"say": "I keep them. All of them. In a drawer. That's... normal roommate behavior.", "pose": "embarrassed"},
+      { "choice": [
+        {"text": "Jules. Do you have feelings for Bree?", "fx": {"aff": 2, "flag": "jules.admitted_bree"}, "go": "ask"},
+        {"text": "Very normal. Totally normal.", "fx": {"aff": 2}, "go": "normal"}
+      ] },
+      {"label": "ask"},
+      {"say": "...No comment. Pleading the fifth. My lawyer is the floor. I'm going to go lie on him.", "pose": "embarrassed"},
+      {"end": true},
+      {"label": "normal"},
+      {"say": "See? You get it. Unlike me.", "pose": "smirk"}
+    ]},
+
+    {"id": "jules_talk_d_sunday", "pool": "talk", "when": {"status": "dating"}, "script": [
+      {"say": "It's Sunday. I've decided we're doing nothing. Professionally. Like a sport.", "pose": "sleepy"},
+      {"say": "You spend the afternoon on her beanbag, her head on your stomach, a co-op game on pause that neither of you unpauses.", "who": "narr", "fx": {"aff": 2}}
+    ]},
+
+    {"id": "jules_talk_d_labels", "pool": "talk", "when": {"status": "dating"}, "once": true, "script": [
+      {"say": "Bree asked if you're my girlfriend. Boyfriend. Whatever. Partner. I panicked and said 'we're in a guild.'", "pose": "embarrassed"},
+      {"say": "Labels make me itchy. Like, once it has a name, it can break. Unnamed stuff can't break. That's science.", "pose": "vulnerable"},
+      { "choice": [
+        {"text": "We can be a guild. I'm good with a guild.", "fx": {"aff": 4, "add": {"jules.spark": 3}}, "go": "guild"},
+        {"text": "I'd like to call you my girlfriend, if you'll let me.", "fx": {"aff": 2}, "go": "girl"}
+      ] },
+      {"label": "guild"},
+      {"say": "Okay. Guild. Best guild. Two-person guild. Highest ranked.", "pose": "happy"},
+      {"end": true},
+      {"label": "girl"},
+      {"say": "...Ugh. Fine. But only you can say it. Out loud, in public, I'm calling you my raid partner.", "pose": "blush"}
+    ]},
+
+    {"id": "jules_talk_d_hoodie", "pool": "talk", "when": {"status": "dating"}, "script": [
+      {"say": "Jules is wearing your hoodie. You did not give her your hoodie.", "who": "narr"},
+      {"say": "What? It was on the floor. Floor stuff is communal. That's the law of the floor.", "pose": "smirk"},
+      {"say": "It's three sizes too big. She looks extremely smug about it.", "who": "narr", "fx": {"aff": 2}}
+    ]},
+
+    {"id": "jules_talk_d_snacks", "pool": "talk", "when": {"status": "dating"}, "script": [
+      {"say": "I made you a dinner. It's chips. In a bowl. I put them in a bowl. That's cooking.", "pose": "proud"},
+      { "choice": [
+        {"text": "Best dinner I've ever had.", "fx": {"aff": 3}},
+        {"text": "Let me cook for you sometime.", "fx": {"aff": 2}}
+      ] },
+      {"say": "Bowl chips are an art form. You'll understand someday.", "pose": "smirk"}
+    ]},
+
+    {"id": "jules_talk_d_quiet", "pool": "talk", "when": {"status": "dating"}, "script": [
+      {"say": "You sit together at the counter. She's coding, you're reading. Nobody talks for forty minutes.", "who": "narr"},
+      {"say": "This is my favorite thing. Being in the same room, doing separate stuff, together. Parallel play. Like toddlers. Hot toddlers.", "pose": "coding", "fx": {"aff": 2}}
+    ]},
+
+    {"id": "jules_talk_d_feature", "pool": "talk", "when": {"status": "dating", "tierMin": "devoted"}, "script": [
+      {"say": "You know in code, when something weird happens that you didn't plan, but it turns out good? We call it 'a feature, not a bug.'", "pose": "thinking"},
+      {"say": "You were not in my plans. You're a feature.", "pose": "blush", "fx": {"aff": 3}}
+    ]},
+
+    {"id": "jules_talk_d_wanting", "pool": "talk", "when": {"status": "dating", "tierMin": "devoted"}, "once": true, "script": [
+      {"say": "Can I say a scary thing? I want stuff now. Like, I want next year. I want to know what you look like at forty. I haven't wanted anything in two years.", "pose": "vulnerable"},
+      {"say": "Wanting stuff means you can lose it. It's terrifying. 0/10. Would not recommend.", "pose": "embarrassed"},
+      { "choice": [
+        {"text": "I want next year too. With you.", "fx": {"aff": 4, "add": {"jules.spark": 6}}},
+        {"text": "Wanting things is brave.", "fx": {"aff": 3, "add": {"jules.spark": 5}}}
+      ] },
+      {"say": "...Okay. Okay. Brave. Gross. Okay.", "pose": "blush"}
+    ]},
+
+    {"id": "jules_talk_d_respawn", "pool": "talk", "when": {"status": "dating", "tierMin": "soulmate"}, "once": true, "script": [
+      {"say": "In games, there's a respawn point. Where you come back after you die. Where it's safe.", "pose": "thinking"},
+      {"say": "You're mine. That's... that's my version of saying it. Don't make me say it the normal way. I will combust.", "pose": "blush"},
+      { "choice": [
+        {"text": "\"You're my respawn point too.\"", "fx": {"aff": 4, "flag": "jules.respawn"}},
+        {"text": "\"I love you too, Jules.\"", "fx": {"aff": 4, "flag": "jules.respawn"}}
+      ] },
+      {"say": "She hides her face in your shoulder and makes a noise like a kettle.", "who": "narr"}
+    ]},
+
+    {"id": "jules_talk_g_progress", "pool": "talk", "when": {"flag": "jules.game_on", "notFlag": ["jules.launched", "jules.missed"]}, "priority": 1, "script": [
+      {"say": "Jules spins her laptop around. The main menu of Driftwood glows: a pixel beach at dusk, the lighthouse turning, a title in hand-drawn letters.", "who": "narr"},
+      {"say": "Fixed the save system. Fixed the crab AI. The crabs were becoming sentient. It was a problem.", "pose": "coding"},
+      { "choice": [
+        {"text": "[Smarts] Help her untangle the next bug.", "req": {"stat": {"smarts": 30}}, "fx": {"aff": 3, "add": {"jules.game": 4, "jules.spark": 2}}},
+        {"text": "Tell her it's looking amazing.", "fx": {"aff": 2, "add": {"jules.spark": 3}}},
+        {"text": "Ask when it'll be done.", "fx": {"add": {"jules.spark": -3}}}
+      ] },
+      {"say": "She turns back to the screen. Her shoulders are a little less hunched than they used to be.", "who": "narr"}
+    ]},
+
+    {"id": "jules_talk_g_art", "pool": "talk", "when": {"flag": "jules.game_on", "notFlag": ["jules.launched", "jules.missed"]}, "script": [
+      {"say": "I need a sprite for the ghost lighthouse keeper. Every version I draw looks like a sad mop.", "pose": "thinking"},
+      { "choice": [
+        {"text": "[Creativity] Sketch one with her.", "req": {"stat": {"creativity": 25}}, "fx": {"aff": 3, "add": {"jules.game": 4, "jules.spark": 2}}},
+        {"text": "Sad mop is a valid aesthetic.", "fx": {"aff": 2}}
+      ] },
+      {"say": "The keeper ends up with a little lantern and very expressive eyebrows. Jules insists he's 'emotionally complex.'", "who": "narr"}
+    ]},
+
+    {"id": "jules_talk_g_playtest", "pool": "talk", "when": {"flag": "jules.game_on", "notFlag": ["jules.launched", "jules.missed"]}, "script": [
+      {"say": "Playtest. Go. Don't be nice. Nice is useless. Tell me where it's bad.", "pose": "neutral"},
+      {"say": "You play the first twenty minutes. You walk a pixel girl along a pixel beach, collecting messages in bottles. One says 'you're allowed to rest.'", "who": "narr"},
+      { "choice": [
+        {"text": "Give honest, specific feedback.", "fx": {"aff": 3, "add": {"jules.game": 3}}},
+        {"text": "\"The bottle message got me.\"", "fx": {"aff": 3, "add": {"jules.spark": 3}}}
+      ] },
+      {"say": "...Yeah. That one's for me. I wrote it for me. Don't tell anyone.", "pose": "vulnerable"}
+    ]},
+
+    {"id": "jules_talk_g_dread", "pool": "talk", "when": {"flag": "jules.game_on", "notFlag": ["jules.launched", "jules.missed"], "var": {"jules.game": 40}}, "script": [
+      {"say": "What if I finish it and it's bad? Like, what if it's done, and people play it, and it's just... mid?", "pose": "vulnerable"},
+      {"say": "As long as it's unfinished, it could be amazing. Unfinished is safe.", "pose": "sad"},
+      { "choice": [
+        {"text": "Finished and mid beats unfinished and perfect.", "fx": {"aff": 2, "add": {"jules.spark": 4}}},
+        {"text": "It's already good. I've played it.", "fx": {"aff": 3, "add": {"jules.spark": 3}}},
+        {"text": "Then don't finish it. No pressure.", "fx": {"aff": 1, "add": {"jules.spark": -4}}}
+      ] },
+      {"say": "She looks at the screen for a long time. Then she cracks a Riptide and keeps typing.", "who": "narr"}
+    ]},
+
+    {"id": "jules_talk_low_spark", "pool": "talk", "when": {"varMax": {"jules.spark": 15}, "flag": "jules.saw_driftwood"}, "priority": 2, "script": [
+      {"say": "Jules is lying on the floor behind the counter. Not napping. Just lying there, staring at the ceiling fan.", "who": "narr"},
+      {"say": "Hey. Don't. I'm fine. It's just gray today. Really gray.", "pose": "exhausted"},
+      { "choice": [
+        {"text": "Lie down on the floor next to her.", "fx": {"aff": 3, "add": {"jules.spark": 5}}},
+        {"text": "Bring her food and water, and just stay.", "fx": {"aff": 3, "add": {"jules.spark": 5}}},
+        {"text": "Come on, get up. You'll feel better if you do something.", "fx": {"add": {"jules.spark": -3}}}
+      ] },
+      {"say": "The fan turns. The machines blink. Eventually she says, 'Thanks for not making it a thing.'", "who": "narr"}
+    ]},
+
+    {"id": "jules_talk_parents_after", "pool": "talk", "when": {"flag": "jules.parents_told"}, "priority": 1, "once": true, "script": [
+      {"say": "My mom texts me every day now. Not 'how's the job.' Just stuff. Pictures of her lunch. A cat she saw. It's weird. It's nice.", "pose": "happy"},
+      {"say": "My dad sent one text. It just said 'proud.' No punctuation. I've read it like four hundred times.", "pose": "blush", "fx": {"add": {"jules.spark": 3}}}
+    ]},
+
+    {"id": "jules_talk_launched", "pool": "talk", "when": {"flag": "jules.launched"}, "priority": 1, "script": [
+      {"say": "Someone in Finland left a review. 'This game made me call my sister.' Someone in Japan made fan art of the crab.", "pose": "proud"},
+      {"say": "People are playing it. Right now. While we're standing here. That's insane. I made a thing and it's out there doing stuff without me.", "pose": "happy", "fx": {"aff": 2, "add": {"jules.spark": 2}}}
+    ]},
+
+    {"id": "jules_talk_missed", "pool": "talk", "when": {"flag": "jules.missed"}, "priority": 1, "script": [
+      {"say": "Missed the festival. Whatever. Festivals are a construct.", "pose": "neutral"},
+      {"say": "...I'm still working on it, though. Like, every night. That's new. Before, I'd have deleted it.", "pose": "thinking"},
+      { "choice": [
+        {"text": "That's the part that matters.", "fx": {"aff": 3, "add": {"jules.spark": 4}}},
+        {"text": "There'll be another festival.", "fx": {"aff": 2, "add": {"jules.spark": 2}}}
+      ] }
+    ]},
+
+    {"id": "jules_flirt_ok_1", "pool": "flirt_success", "script": [
+      {"say": "You tell Jules her high scores are the second most impressive thing about her.", "who": "narr"},
+      {"say": "What's the first? No. Don't answer that. My face is doing something. Stop looking at my face.", "pose": "blush"}
+    ]},
+
+    {"id": "jules_flirt_ok_2", "pool": "flirt_success", "script": [
+      {"say": "You steal the lollipop out of her mouth and put it in yours.", "who": "narr"},
+      {"say": "...That was a war crime. That was a war crime and I'm into it. Give it back.", "pose": "flirty"}
+    ]},
+
+    {"id": "jules_flirt_ok_3", "pool": "flirt_success", "when": {"status": "dating"}, "script": [
+      {"say": "You pull her beanie down over her eyes and kiss her nose bandage.", "who": "narr"},
+      {"say": "Unfair. I can't see. I'm vulnerable. Do it again.", "pose": "blush"}
+    ]},
+
+    {"id": "jules_flirt_fail_1", "pool": "flirt_fail", "script": [
+      {"say": "You try a pickup line about her being the high score of your heart.", "who": "narr"},
+      {"say": "...Bro. I'm gonna need you to never say that again. I'm writing it down so I can mock you forever.", "pose": "smirk"}
+    ]},
+
+    {"id": "jules_flirt_fail_2", "pool": "flirt_fail", "script": [
+      {"say": "You lean on the claw machine to look cool. It plays its loud 'TRY AGAIN!' jingle directly into your ear.", "who": "narr"},
+      {"say": "Jules laughs so hard she has to put her head on the counter.", "who": "narr", "fx": {"aff": 1}}
+    ]},
+
+    {"id": "jules_flirt_fail_3", "pool": "flirt_fail", "script": [
+      {"say": "You go to flirt and she's asleep. Sitting up. With her eyes open. You're not sure how.", "who": "narr"}
+    ]},
+
+    {"id": "jules_gift_cartridge", "pool": "gift_love", "when": {"giftItem": "game_cartridge"}, "priority": 1, "script": [
+      {"say": "She turns the cartridge over in her hands. Then she blows in the slot, the old-school way, even though it's mint condition.", "who": "narr"},
+      {"say": "Dude. DUDE. This is the one with the misprinted label. There's like forty of these. Where did you— no. Don't tell me. Let me have the mystery.", "pose": "surprised"},
+      {"say": "I'm putting this on the shelf above my bed. That's the holy shelf. Only three things are on the holy shelf.", "pose": "happy"}
+    ]},
+
+    {"id": "jules_gift_energy", "pool": "gift_love", "when": {"giftItem": "energy_drink"}, "priority": 1, "script": [
+      {"say": "You know me. You KNOW me. Battery flavor. My one true love.", "pose": "happy"},
+      {"if": {"flag": "jules.rested"}, "go": "rested"},
+      {"end": true},
+      {"label": "rested"},
+      {"say": "I'm gonna drink this at a normal hour, though. Hannah's rules. Hannah's very scary about rules.", "pose": "smirk"}
+    ]},
+
+    {"id": "jules_gift_snacks", "pool": "gift_love", "when": {"giftItem": "snack_pack"}, "priority": 1, "script": [
+      {"say": "The orange peanut butter crackers. The forbidden crackers. You understand me on a molecular level.", "pose": "happy"}
+    ]},
+
+    {"id": "jules_gift_love", "pool": "gift_love", "script": [
+      {"say": "{item}? For me? ...Okay, this is actually really good. I'm annoyed at how good this is.", "pose": "happy"}
+    ]},
+
+    {"id": "jules_gift_like", "pool": "gift_like", "script": [
+      {"say": "Oh, {item}. Nice. Thanks. I'll, uh. Use it. Probably at 4am.", "pose": "smirk"}
+    ]},
+
+    {"id": "jules_gift_neutral", "pool": "gift_neutral", "script": [
+      {"say": "{item}. Huh. Okay. That's a thing. Thanks.", "pose": "neutral"}
+    ]},
+
+    {"id": "jules_gift_flowers", "pool": "gift_dislike", "when": {"giftItem": ["roses", "wildflowers", "sunflowers", "black_dahlias"]}, "priority": 1, "script": [
+      {"say": "Flowers. What do I do with these? Water them? Every day? Dude, I can't keep myself watered.", "pose": "embarrassed"},
+      {"say": "...I'll give them to Bree. She'll name them. She names everything.", "pose": "smirk"}
+    ]},
+
+    {"id": "jules_gift_dislike", "pool": "gift_dislike", "script": [
+      {"say": "{item}. Thanks. I'm gonna be honest, I don't know what to do with this. But it's the thought. The thought was... a thought.", "pose": "neutral"}
+    ]},
+
+    {"id": "jules_gift_shake", "pool": "gift_hate", "when": {"giftItem": "protein_shake"}, "priority": 1, "script": [
+      {"say": "Is this a hint? Are you telling me to go to the gym? I'm reporting you to the authorities. The authorities is Bree.", "pose": "angry"}
+    ]},
+
+    {"id": "jules_gift_hate", "pool": "gift_hate", "script": [
+      {"say": "{item}? Dude. This is so bougie. I'd feel like I have to sell it to pay rent. Take it back. Please.", "pose": "angry"}
     ]}
   ]
 }

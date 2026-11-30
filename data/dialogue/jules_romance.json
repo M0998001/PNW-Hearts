@@ -1,0 +1,219 @@
+{
+  "character": "jules",
+  "about": "Jules Ortega: romance pools. Ask-out, exclusivity (labels make her itchy), breakup, the poly talk (easy, as long as nothing becomes a chore), jealousy (rare, quiet), discovery/confrontation, witness reactions, and dates at every venue.",
+  "scenes": [
+    {"id": "jules_askout_yes", "pool": "askout_accept", "script": [
+      {"say": "You ask Jules if she wants to be together. Officially.", "who": "narr"},
+      {"say": "Officially. Like, with paperwork? Do I have to fill out a form? I'm bad at forms.", "pose": "embarrassed"},
+      {"say": "...Yeah. Yes. Obviously yes. I was gonna ask you in, like, three to five business years.", "pose": "blush", "fx": {"flag": "jules.confessed", "add": {"jules.spark": 4}}}
+    ]},
+
+    {"id": "jules_askout_no", "pool": "askout_reject", "script": [
+      {"say": "I— okay. I like you. A lot. That's the problem. I'm not in a place where I can be anybody's anything right now. I'd let you down.", "pose": "vulnerable"},
+      {"say": "Ask me again when I'm less of a mess? If you still want to?", "pose": "sad"}
+    ]},
+
+    {"id": "jules_exclusive", "pool": "exclusive", "script": [
+      {"say": "You ask Jules if she wants it to be just the two of you.", "who": "narr"},
+      {"say": "Just us. Two-player mode. No drop-ins.", "pose": "thinking"},
+      {"say": "...Yeah. I'm good with that. I'm bad at sharing my snacks anyway.", "pose": "blush", "fx": {"flag": "jules.exclusive", "add": {"jules.spark": 3}}}
+    ]},
+
+    {"id": "jules_breakup", "pool": "breakup", "script": [
+      {"say": "You tell Jules it's over.", "who": "narr"},
+      {"say": "Yeah. Okay. I figured. Things that are good don't, like, stay. Not for me.", "pose": "neutral", "fx": {"add": {"jules.spark": -12}}},
+      { "choice": [
+        {"text": "It's not because you're not enough, Jules.", "fx": {"add": {"jules.spark": 6}}, "go": "enough"},
+        {"text": "I'm sorry.", "go": "sorry"}
+      ] },
+      {"label": "enough"},
+      {"say": "...Thanks. I'll try to file that somewhere I can find it later.", "pose": "vulnerable"},
+      {"end": true},
+      {"label": "sorry"},
+      {"say": "She nods, puts her headphones on, and turns the music up until she can't hear anything else.", "who": "narr"}
+    ]},
+
+    {"id": "jules_poly_talk", "pool": "poly_talk", "script": [
+      {"say": "You bring it up: whether she'd be open to you seeing other people too, out in the open.", "who": "narr"},
+      {"say": "Honestly? Less pressure on me. You'd have other people to text at 3am. I'd get to sleep.", "pose": "smirk"},
+      {"check": {"poly": true}, "pass": "yes", "fail": "no"},
+      {"label": "yes"},
+      {"say": "Rules: no calendars, no group chats with mandatory replies, and don't make me go to brunch. I'm in.", "pose": "neutral"},
+      {"if": {"flag": "jules.admitted_bree"}, "go": "bree"},
+      {"end": true},
+      {"label": "bree"},
+      {"say": "...Also, hypothetically, if I ever had feelings for someone else too. Hypothetically. That'd be... allowed?", "pose": "embarrassed"},
+      {"say": "She very clearly means Bree. You both very clearly know it.", "who": "narr", "fx": {"flag": "jules.poly_bree_ok"}},
+      {"end": true},
+      {"label": "no"},
+      {"say": "I think I'd be fine with it on paper. But right now, if you were off with someone else, my brain would make it a whole sad movie. Can we come back to it?", "pose": "vulnerable"}
+    ]},
+
+    {"id": "jules_jealous", "pool": "jealous", "script": [
+      {"say": "Jules doesn't text you for two days. When you find her, she's gaming with her headphones on and doesn't take them off.", "who": "narr"},
+      {"say": "It's fine. You're busy. Everybody's busy. I get it. I'm a low-maintenance unit.", "pose": "neutral"},
+      { "choice": [
+        {"text": "Take one earcup off and say: \"You're not a unit. I miss you.\"", "fx": {"jealousy": -40, "aff": 3}},
+        {"text": "Sit down, pick up the second controller, and play.", "fx": {"jealousy": -35, "aff": 3}},
+        {"text": "\"You said you were fine with this.\"", "fx": {"jealousy": 5, "aff": -3, "add": {"jules.spark": -3}}}
+      ] },
+      {"say": "She takes the headphones off. Eventually.", "who": "narr"}
+    ]},
+
+    {"id": "jules_confront", "pool": "confront", "script": [
+      {"say": "Jules is sitting on the boardwalk railing, scrolling her phone without looking at it.", "who": "narr"},
+      {"say": "So. You and {other}. Saw it. Didn't love finding out from my own eyes instead of your mouth.", "pose": "neutral"},
+      {"say": "I'm not mad that there's someone else. I'm mad that you made me the last to know. I'm always the last to know stuff.", "pose": "vulnerable"},
+      { "choice": [
+        {"text": "You're right. I should've told you first. Can we do this openly?", "go": "ask"},
+        {"text": "I'll end it with {other}.", "fx": {"breakup": "$other", "jealousy": -20}, "go": "ended"},
+        {"text": "It's not what you think.", "go": "lie"}
+      ] },
+      {"label": "ask"},
+      {"check": {"poly": true, "penalty": 10}, "pass": "yes", "fail": "no"},
+      {"label": "yes"},
+      {"say": "...Yeah. Okay. Just tell me stuff. Even dumb stuff. Especially dumb stuff.", "pose": "neutral", "fx": {"jealousy": -20}},
+      {"end": true},
+      {"label": "no"},
+      {"say": "I can't right now. I need to go lie on a floor for like a week. I'll text you. Maybe.", "pose": "sad", "fx": {"aff": -5, "add": {"jules.spark": -5}}},
+      {"end": true},
+      {"label": "ended"},
+      {"say": "You didn't have to do that. I wasn't asking you to. I was asking you to talk to me.", "pose": "vulnerable"},
+      {"end": true},
+      {"label": "lie"},
+      {"say": "Bro. I literally read people's code for a living. I can tell when something's spaghetti.", "pose": "angry", "fx": {"aff": -12, "add": {"jules.spark": -8}}},
+      {"say": "Come back when you're ready to be honest. I'll be here. I'm always here. That's my whole problem.", "pose": "sad", "fx": {"breakup": "$char"}}
+    ]},
+
+    {"id": "jules_witness", "pool": "witness", "script": [
+      {"say": "Saw you with {other} earlier. Cool. Very cool.", "pose": "neutral"},
+      {"say": "She takes her headphones off. Puts them back on. Takes them off again.", "who": "narr"},
+      { "choice": [
+        {"text": "\"Does that bother you?\"", "go": "bother"},
+        {"text": "\"We're just friends.\"", "fx": {"aff": 1}, "go": "friends"}
+      ] },
+      {"label": "bother"},
+      {"say": "No. Maybe. I don't know. I didn't think I'd care. I care a weird amount. Pretend I didn't say that.", "pose": "embarrassed", "fx": {"aff": 2}},
+      {"end": true},
+      {"label": "friends"},
+      {"say": "Cool. I wasn't asking. I was just... informing you that I saw. With my eyes. Okay bye.", "pose": "embarrassed"}
+    ]},
+
+    {"id": "jules_date_boardwalk", "pool": "date", "when": {"venue": "boardwalk"}, "script": [
+      {"bg": "boardwalk"},
+      {"say": "Jules gets you into the arcade after hours. She unlocks every cabinet and puts them all on free play.", "who": "narr"},
+      {"say": "Owner's privilege. Well, employee's privilege. Well, crime. Mild crime.", "pose": "smirk"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "You get stuck on the haunted pinball machine for an hour. It wins. It always wins.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "You set a new high score on Galaga together, one ship each. She enters the initials: JUL + you. It's the first time she's ever shared a slot.", "who": "narr"},
+      {"say": "That's permanent now. That's on the board forever. No take-backs.", "pose": "blush"}
+    ]},
+
+    {"id": "jules_date_home", "pool": "date", "when": {"venue": "home"}, "script": [
+      {"bg": "home"},
+      {"say": "Jules arrives at your place with a backpack full of snacks and a console she 'borrowed' from the arcade.", "who": "narr"},
+      {"if": {"unlock": "games"}, "go": "own"},
+      {"say": "Your TV setup is a crime. Don't worry. I've got cables. I always have cables.", "pose": "neutral"},
+      {"go": "res"},
+      {"label": "own"},
+      {"say": "Oh, you have a console. Okay. Okay. You're dateable. That's been confirmed.", "pose": "smirk"},
+      {"label": "res"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "She falls asleep forty minutes in, controller still in her hand. You let her.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "You play co-op until 3am, then lie on your floor eating cereal out of the box and talking about nothing. It's perfect.", "who": "narr"}
+    ]},
+
+    {"id": "jules_date_beach", "pool": "date", "when": {"venue": "beach"}, "script": [
+      {"bg": "beach"},
+      {"say": "Jules agrees to the beach on the condition that she gets to lie down the entire time.", "who": "narr"},
+      {"say": "This is a nap date. We're napping. Near the ocean. That's the activity.", "pose": "sleepy"},
+      {"if": {"slot": ["Evening", "Night"]}, "go": "night"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "She gets sunburned on exactly one side of her face. She blames you.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "She falls asleep on your shoulder. When she wakes up, she pretends she wasn't asleep, badly.", "who": "narr"},
+      {"end": true},
+      {"label": "night"},
+      {"say": "After dark she's awake, actually awake. She names fake constellations. 'That's the Big Router. That one's Orion's Lost Charger.'", "who": "narr"}
+    ]},
+
+    {"id": "jules_date_bar", "pool": "date", "when": {"venue": "bar"}, "script": [
+      {"bg": "bar"},
+      {"say": "Jules orders a beer and a basket of fries and claims the booth in the corner like it's a fortress.", "who": "narr"},
+      {"if": {"char": "wren", "met": true}, "go": "band"},
+      {"go": "res"},
+      {"label": "band"},
+      {"say": "On the tiny stage, Velvet Drowning is soundchecking. Wren glares at the crowd. Jules quietly mouths along to the synth line she wrote.", "who": "narr"},
+      {"label": "res"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "A guy tries to talk to her about crypto. She stares at him until he leaves. It takes four minutes.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "You beat two fishermen at pool. Jules sinks the eight ball without looking and doesn't even celebrate. You fall a little more in love with her.", "who": "narr"}
+    ]},
+
+    {"id": "jules_date_cemetery", "pool": "date", "when": {"venue": "cemetery"}, "script": [
+      {"bg": "cemetery"},
+      {"say": "Jules likes the cemetery at night. 'It's quiet and nobody expects anything from you. Same as the arcade.'", "who": "narr"},
+      {"say": "If I die, put 'she meant to finish it' on my headstone. Actually don't. That's too real.", "pose": "smirk"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "A raccoon knocks over a vase and you both scream. Jules screams louder. She denies it.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "You sit on a bench under the fog and she tells you the whole plot of Driftwood, start to end. She's never told anyone the ending.", "who": "narr"}
+    ]},
+
+    {"id": "jules_date_cafe", "pool": "date", "when": {"venue": "cafe"}, "script": [
+      {"bg": "cafe"},
+      {"say": "Jules orders a drink that's mostly whipped cream and calls it coffee.", "who": "narr"},
+      {"if": {"char": "remy", "met": true}, "go": "remy"},
+      {"go": "res"},
+      {"label": "remy"},
+      {"say": "Remy draws a little pixel heart in the foam. Jules threatens his life. Remy blows her a kiss.", "who": "narr"},
+      {"label": "res"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "It's daytime and there are people. She survives. Barely.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "She sketches you on a napkin in pixel art: sixteen by sixteen pixels. It's somehow exactly you.", "who": "narr"}
+    ]},
+
+    {"id": "jules_date_lighthouse", "pool": "date", "when": {"venue": "lighthouse"}, "script": [
+      {"bg": "lighthouse"},
+      {"say": "Gull Point. Jules stares at the lighthouse for a long time.", "who": "narr"},
+      {"say": "This is the last level of Driftwood. The girl walks the whole beach, and at the end there's the lighthouse, and the light's on, and someone's waiting.", "pose": "thinking"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "It's cold and windy and she's in a hoodie. She complains the whole walk back, happily.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "You ask who's waiting at the lighthouse in the game. She doesn't answer. She just looks at you a beat too long.", "who": "narr"}
+    ]},
+
+    {"id": "jules_date_trail", "pool": "date", "when": {"venue": "trail"}, "script": [
+      {"bg": "trail"},
+      {"say": "You talk Jules into a hike. She treats it like a hostage situation.", "who": "narr"},
+      {"say": "Nature is just outside with no wifi. Why is there so much UP.", "pose": "angry"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "She sits down on a log at the first switchback and refuses to move. You eat trail mix there instead. It's honestly fine.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "At the top, under the redwoods, she goes quiet. 'Okay. This is... okay. This is a really good texture pack.'", "who": "narr"}
+    ]},
+
+    {"id": "jules_date_bistro", "pool": "date", "when": {"venue": "bistro"}, "script": [
+      {"bg": "bistro"},
+      {"say": "Tidewater Bistro. Jules is wearing her one button-up shirt, buttoned wrong.", "who": "narr"},
+      {"say": "Why are there four forks. Who needs four forks. I have two hands.", "pose": "surprised"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "She spends the whole dinner looking like she's waiting to be thrown out for impersonating a rich person.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "She makes the snootiest waiter laugh by asking for 'the cheapest wine, but with confidence.' He brings the second cheapest. She's thrilled.", "who": "narr"}
+    ]}
+  ]
+}

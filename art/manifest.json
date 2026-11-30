@@ -56,7 +56,10 @@
       "art/characters/jules/sleepy.png",
       "art/characters/jules/smirk.png",
       "art/characters/jules/gaming.png",
-      "art/characters/jules/vulnerable.png"
+      "art/characters/jules/vulnerable.png",
+      "art/characters/jules/coding.png",
+      "art/characters/jules/exhausted.png",
+      "art/characters/jules/proud.png"
     ],
     "vivienne": [
       "art/characters/vivienne/neutral.png",
@@ -225,6 +228,16 @@
       "art/npcs/pancake/neutral.png",
       "art/npcs/pancake/happy.png",
       "art/npcs/pancake/growl.png"
+    ],
+    "marisol": [
+      "art/npcs/marisol/neutral.png",
+      "art/npcs/marisol/happy.png",
+      "art/npcs/marisol/disappointed.png"
+    ],
+    "hector": [
+      "art/npcs/hector/neutral.png",
+      "art/npcs/hector/stern.png",
+      "art/npcs/hector/proud.png"
     ]
   },
   "backgrounds": [
@@ -369,6 +382,14 @@
     "art/cg/bree_end_sunrise.jpg",
     "art/cg/bree_end_bonfire.jpg",
     "art/cg/bree_end_cottage.jpg",
-    "art/cg/bree_end_riptide.jpg"
+    "art/cg/bree_end_riptide.jpg",
+    "art/cg/jules_crash.jpg",
+    "art/cg/jules_parents.jpg",
+    "art/cg/jules_launch.jpg",
+    "art/cg/jules_arcade_kiss.jpg",
+    "art/cg/jules_end_coop.jpg",
+    "art/cg/jules_end_party.jpg",
+    "art/cg/jules_end_special_thanks.jpg",
+    "art/cg/jules_end_gameover.jpg"
   ]
 }

@@ -107,6 +107,7 @@ If you date someone without your other partner's acceptance, that's a **secret p
 |---|---|---|
 | Ivy | ✅ complete: 9 endings | [routes/IVY.md](routes/IVY.md) |
 | Bree | ✅ complete: 6 endings | [routes/BREE.md](routes/BREE.md) |
+| Jules | ✅ complete: 5 endings | [routes/JULES.md](routes/JULES.md) |
 | Others | starter scenes only | — |
 
 ## Roadmap
