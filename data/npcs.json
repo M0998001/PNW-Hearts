@@ -293,5 +293,19 @@
       "laughing",
       "tired"
     ]
+  },
+  {
+    "id": "albers",
+    "name": "Walter Albers",
+    "short": "Mr. Albers",
+    "role": "Retired keeper, Gull Point Lighthouse",
+    "color": "#78909c",
+    "look": "81, tall and stooped, a faded navy Coast Guard cap, a brown cardigan over a flannel shirt, thick glasses, big weathered hands that shake a little, carrying a heavy flashlight and a dented thermos.",
+    "personality": "Gentle, quiet, haunted. Kept the Gull Point light for thirty years. Missed the beacon alarm the night Felix Castellano drowned, and has lit the decommissioned lamp every night since, at 11:14, so someone would answer.",
+    "poses": [
+      "neutral",
+      "sad",
+      "kind"
+    ]
   }
 ]

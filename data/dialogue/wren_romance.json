@@ -1,0 +1,219 @@
+{
+  "character": "wren",
+  "about": "Wren Castellano: romance pools. Ask-out, exclusivity, breakup, the poly talk (moderate-easy: 'Monogamy is a social construct. So is Tuesday.' She needs honesty and space; Ivy fascinates rather than threatens her, and Remy in the mix is easy), jealousy (low, quiet, and it shows up as distance), discovery/confrontation, witness reactions, and dates at every venue.",
+  "scenes": [
+    {"id": "wren_askout_yes", "pool": "askout_accept", "script": [
+      {"say": "You ask Wren if she'd like to be together.", "who": "narr"},
+      {"say": "She looks at you for a long time with both her mismatched eyes, like she's developing a photograph in her head.", "who": "narr"},
+      {"say": "...Yes. I've been waiting for you to ask for about three weeks. I was going to give it one more week and then curse you. Lightly.", "pose": "blush"},
+      {"say": "Come here. I want to see what you look like up close when you're happy.", "pose": "flirty", "fx": {"flag": "wren.confessed", "add": {"wren.voice": 4}}}
+    ]},
+
+    {"id": "wren_askout_no", "pool": "askout_reject", "script": [
+      {"say": "Not yet. Not because of you. I'm still half underwater. I don't want you to be the thing I hold on to so I don't have to swim.", "pose": "sad"},
+      {"say": "Ask me when I'm a little more on land. I'll tell you if it's a yes. I don't lie about the important things.", "pose": "neutral"}
+    ]},
+
+    {"id": "wren_exclusive", "pool": "exclusive", "script": [
+      {"say": "You ask Wren if she wants it to be just the two of you.", "who": "narr"},
+      {"say": "Just us. Hm. Monogamy is a social construct. So is Tuesday. I still show up on Tuesdays.", "pose": "deadpan"},
+      {"say": "Yes. Just us. I think I'd like being somebody's only. I've been half of something before. Being the whole of something sounds nice.", "pose": "blush", "fx": {"flag": "wren.exclusive", "add": {"wren.voice": 3}}}
+    ]},
+
+    {"id": "wren_breakup", "pool": "breakup", "script": [
+      {"say": "You tell Wren it's over.", "who": "narr"},
+      {"say": "She nods slowly. She doesn't look surprised. She looks like someone who's been expecting a wave.", "who": "narr"},
+      {"say": "Okay. Everyone leaves. I just thought it would take longer with you.", "pose": "sad", "fx": {"add": {"wren.voice": -8}}},
+      { "choice": [
+        {"text": "\"I'm not leaving your life. Just this part.\"", "fx": {"add": {"wren.voice": 3}}, "go": "not"},
+        {"text": "\"I'm sorry, Wren.\"", "go": "sorry"}
+      ] },
+      {"label": "not"},
+      {"say": "We'll see. Come by the shop sometime. Reginald will miss you. He won't say so.", "pose": "neutral"},
+      {"end": true},
+      {"label": "sorry"},
+      {"say": "Don't be. Sorry is for things you can't help. You could help this. You chose. That's fine. I'll write about it.", "pose": "deadpan"}
+    ]},
+
+    {"id": "wren_poly_talk", "pool": "poly_talk", "script": [
+      {"say": "You bring it up: whether she'd be open to you seeing other people too, out in the open.", "who": "narr"},
+      {"say": "Monogamy is a social construct. So is Tuesday. I'm open. In theory.", "pose": "deadpan"},
+      {"if": {"dating": "ivy"}, "go": "ivy"},
+      {"if": {"dating": "remy"}, "go": "remy"},
+      {"check": {"poly": true}, "pass": "yes", "fail": "no"},
+      {"label": "ivy"},
+      {"say": "The florist. Of course. She leaves flowers on my brother's grave and threatens me in the same note. She's the most interesting person in this town.", "pose": "thinking"},
+      {"say": "I'm not scared of her. I think she's scared of everyone. That makes two of us. Three, counting you.", "pose": "neutral"},
+      {"check": {"poly": true, "penalty": -15}, "pass": "yes", "fail": "no"},
+      {"label": "remy"},
+      {"say": "Remy? You're with Remy? Oh, he's going to be unbearable about this. He's going to want us to coordinate outfits. For the band.", "pose": "laugh"},
+      {"check": {"poly": true, "penalty": -10}, "pass": "yes", "fail": "no"},
+      {"label": "yes"},
+      {"say": "Okay. In practice too. Two rules: tell me the truth, and let me disappear sometimes without it meaning anything.", "pose": "neutral"},
+      {"say": "I don't need all of you. I just need the true parts.", "pose": "blush", "fx": {"add": {"wren.voice": 3}}},
+      {"end": true},
+      {"label": "no"},
+      {"say": "Not right now. I'm not jealous, I just... I already share my head with a ghost. I don't have room for a crowd.", "pose": "sad"},
+      {"say": "Ask me again when it's quieter in here.", "pose": "neutral"}
+    ]},
+
+    {"id": "wren_jealous", "pool": "jealous", "script": [
+      {"say": "Wren doesn't get angry. She gets far away. Her texts get shorter. Then they stop. The shop has a CLOSED sign during business hours.", "who": "narr"},
+      {"say": "When you find her at the cemetery, she's photographing a stone she's photographed a hundred times before.", "who": "narr"},
+      {"say": "I'm fine. I'm just here. It's quieter. The people here don't go anywhere.", "pose": "neutral"},
+      { "choice": [
+        {"text": "Sit down next to her and stay until it's dark.", "fx": {"jealousy": -40, "aff": 3}},
+        {"text": "\"I'm not going anywhere either.\"", "fx": {"jealousy": -30, "aff": 2, "add": {"wren.voice": 2}}},
+        {"text": "\"You can't just disappear on me.\"", "fx": {"jealousy": 10, "aff": -3, "add": {"wren.voice": -3}}}
+      ] },
+      {"say": "Eventually she leans on your shoulder. Just a little. Just enough.", "who": "narr"}
+    ]},
+
+    {"id": "wren_confront", "pool": "confront", "script": [
+      {"say": "Wren is waiting at the shop with the lights off. Only candles.", "who": "narr"},
+      {"say": "You and {other}. I'm not jealous. I'm a lot of things. Not that. But you didn't tell me.", "pose": "neutral"},
+      {"say": "I lost someone once without getting to know the whole story. I don't do half-stories anymore.", "pose": "sad"},
+      { "choice": [
+        {"text": "\"You're right. Here's all of it.\" Tell her everything.", "go": "ask"},
+        {"text": "\"I'll end it with {other}.\"", "fx": {"breakup": "$other", "jealousy": -25}, "go": "ended"},
+        {"text": "\"There's nothing to tell.\"", "go": "lie"}
+      ] },
+      {"label": "ask"},
+      {"check": {"poly": true}, "pass": "yes", "fail": "no"},
+      {"label": "yes"},
+      {"say": "...Okay. That's the whole story? Then okay. I can live in a whole story. It's the gaps I can't do.", "pose": "neutral", "fx": {"jealousy": -25, "add": {"wren.voice": 2}}},
+      {"end": true},
+      {"label": "no"},
+      {"say": "I believe you. I still can't right now. I need to be somewhere with no one in it for a while.", "pose": "sad", "fx": {"aff": -5}},
+      {"end": true},
+      {"label": "ended"},
+      {"say": "You didn't have to do that. I didn't ask you to. ...But I'm not going to pretend I'm not glad.", "pose": "blush"},
+      {"end": true},
+      {"label": "lie"},
+      {"say": "She blows out the nearest candle. Then the next one.", "who": "narr"},
+      {"say": "I can see you lying. You have a tell. You look to the left, at the door, like you're already leaving. So leave.", "pose": "angry", "fx": {"aff": -12, "add": {"wren.voice": -8}, "breakup": "$char"}}
+    ]},
+
+    {"id": "wren_witness", "pool": "witness", "script": [
+      {"say": "I saw you with {other}. At the lighthouse. You both looked very alive.", "pose": "neutral"},
+      {"say": "That's not a complaint. It's an observation. I observe things. It's sort of my whole personality.", "pose": "deadpan"},
+      { "choice": [
+        {"text": "\"Did it bother you?\"", "go": "bother"},
+        {"text": "\"We're just friends.\"", "fx": {"aff": 1}, "go": "friends"}
+      ] },
+      {"label": "bother"},
+      {"say": "A little. In a way I don't have a word for yet. I'll find one. I'll put it in a poem and you'll never know which one.", "pose": "blush", "fx": {"aff": 2}},
+      {"end": true},
+      {"label": "friends"},
+      {"say": "Okay. I wasn't asking. I was haunting. There's a difference.", "pose": "smirk"}
+    ]},
+
+    {"id": "wren_date_cemetery", "pool": "date", "when": {"venue": "cemetery"}, "script": [
+      {"bg": "cemetery"},
+      {"say": "Old Pioneer Cemetery, near dusk. Wren brought a thermos of black tea, two cups, and a deck of cards. 'We're playing poker with Eliza. She cheats.'", "who": "narr"},
+      {"if": {"char": "ivy", "met": true}, "go": "ivy"},
+      {"go": "res"},
+      {"label": "ivy"},
+      {"say": "Across the rows, Ivy is tending peonies on her mother's grave. Wren lifts a hand. After a moment, Ivy lifts one back.", "who": "narr"},
+      {"label": "res"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "It gets too cold too fast. You end up in the caretaker's shed playing cards by flashlight. Still good.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "She shows you the stones she loves: a sea captain, a child named Hope, a dog named Bartholomew with a better headstone than most of the humans. She knows all their stories. She tells them like they're friends.", "who": "narr", "fx": {"add": {"wren.voice": 2}}}
+    ]},
+
+    {"id": "wren_date_lighthouse", "pool": "date", "when": {"venue": "lighthouse"}, "script": [
+      {"bg": "lighthouse"},
+      {"say": "Gull Point. The wind is screaming. Wren's black hair whips across her face like a flag.", "who": "narr"},
+      {"say": "Felix used to say the lighthouse was the only building in town that didn't lie. It just says 'here are the rocks.' No pretending.", "pose": "sad"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "She goes quiet and stays quiet. You don't push. It's not a bad date, just a heavy one.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "She takes your hand on the gallery and doesn't let go, even when the wind picks up. 'Thank you for coming up here with me. I usually come alone. It's different with someone.'", "who": "narr", "fx": {"add": {"wren.voice": 3}}}
+    ]},
+
+    {"id": "wren_date_bar", "pool": "date", "when": {"venue": "bar"}, "script": [
+      {"bg": "bar"},
+      {"say": "The Salty Anchor. Wren orders an absinthe Gus definitely isn't licensed to sell. He sells it anyway.", "who": "narr"},
+      {"if": {"char": "remy", "met": true}, "go": "remy"},
+      {"go": "res"},
+      {"label": "remy"},
+      {"say": "Remy waves frantically from the stage, mid-soundcheck, and mouths 'IS THIS A DATE?' Wren gives him the finger with love.", "who": "narr"},
+      {"label": "res"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "Karaoke night. Wren watches a fisherman murder a power ballad and whispers a eulogy for the song.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "You play pool. She's terrible on purpose, then sinks four in a row the moment you start feeling sorry for her. 'Never trust a goth with a cue. We have nothing to lose.'", "who": "narr", "fx": {"add": {"wren.voice": 1}}}
+    ]},
+
+    {"id": "wren_date_home", "pool": "date", "when": {"venue": "home"}, "script": [
+      {"bg": "home"},
+      {"say": "Wren shows up with a stack of horror DVDs and a bag of candy shaped like teeth.", "who": "narr"},
+      {"if": {"comfortMin": 40}, "go": "nice"},
+      {"say": "Your apartment is very... empty. Like a set from a movie about a man who's about to find out a terrible secret.", "pose": "deadpan"},
+      {"go": "res"},
+      {"label": "nice"},
+      {"say": "Oh, it's nice here. Warm. Too much light. I'll fix that.", "pose": "happy"},
+      {"label": "res"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "She falls asleep twenty minutes into the first movie. She'll deny it forever.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "She turns off every light, lights four candles, and narrates the horror movie's historical inaccuracies. You laugh so hard you miss the twist. She's delighted.", "who": "narr", "fx": {"add": {"wren.voice": 2}}}
+    ]},
+
+    {"id": "wren_date_cafe", "pool": "date", "when": {"venue": "cafe"}, "script": [
+      {"bg": "cafe"},
+      {"say": "The Foggy Bean. Wren orders a black coffee with a shot of black coffee in it.", "who": "narr"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "Someone at the next table is having a very loud breakup. Wren takes notes. 'For a poem. Sorry. Not sorry.'", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "You write exquisite-corpse poems on napkins, one line each, folding them so the other can't see. The last one is unexpectedly beautiful. She keeps it in her wallet.", "who": "narr", "fx": {"add": {"wren.voice": 2}}}
+    ]},
+
+    {"id": "wren_date_trail", "pool": "date", "when": {"venue": "trail"}, "script": [
+      {"bg": "trail"},
+      {"say": "Echo Ridge. Wren photographs fungus. Lots of fungus. 'Fungi are the undertakers of the forest. Very underappreciated.'", "who": "narr"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "Her platform boots are not hiking boots. She makes it a mile on pride alone.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "In a hollow redwood, she takes your photo: the first living person she's photographed in years. She doesn't tell you that. You find out later.", "who": "narr", "fx": {"add": {"wren.voice": 2}}}
+    ]},
+
+    {"id": "wren_date_bistro", "pool": "date", "when": {"venue": "bistro"}, "script": [
+      {"bg": "bistro"},
+      {"say": "Tidewater Bistro. Wren in head-to-toe black lace looks either like a Victorian widow or the most fashionable person in the room. Possibly both.", "who": "narr"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "The waiter calls her 'ma'am' four times. She tips him in tarot cards.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "She orders oysters and tells you, in loving detail, how every oyster on the plate died. You've never been so charmed by something so upsetting.", "who": "narr", "fx": {"add": {"wren.voice": 1}}}
+    ]},
+
+    {"id": "wren_date_beach", "pool": "date", "when": {"venue": "beach"}, "script": [
+      {"bg": "beach"},
+      {"say": "The beach. Wren stops at the edge of the dry sand and doesn't go any further.", "who": "narr"},
+      {"say": "I don't go near the water. Not since. You probably guessed.", "pose": "neutral"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "She sits on the seawall in her coat the whole time, watching the waves like they owe her something. You sit with her.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "At sunset, holding your hand, she walks down to where the foam reaches the sand. She stands there with the water just touching the toes of her boots. She doesn't say anything. She doesn't need to.", "who": "narr", "fx": {"add": {"wren.voice": 4}}}
+    ]},
+
+    {"id": "wren_date_boardwalk", "pool": "date", "when": {"venue": "boardwalk"}, "script": [
+      {"bg": "boardwalk"},
+      {"say": "The boardwalk is very bright. Wren puts on sunglasses. It's overcast.", "who": "narr"},
+      {"if": {"result": ["great", "good"]}, "go": "good"},
+      {"say": "A child asks if she's a vampire. She says yes. The child's mother is not amused.", "who": "narr"},
+      {"end": true},
+      {"label": "good"},
+      {"say": "She finds the fortune-teller machine at the back of the arcade, MADAME ESMERALDA SEES ALL, and feeds it quarters for twenty minutes, critiquing its technique. Its last card says 'A STRANGER WILL CHANGE YOUR LIFE.' She looks at you and doesn't say anything.", "who": "narr", "fx": {"add": {"wren.voice": 1}}}
+    ]}
+  ]
+}

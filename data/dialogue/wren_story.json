@@ -1,0 +1,515 @@
+{
+  "character": "wren",
+  "about": "Wren Castellano: story arcs. (1) Voice: whether Wren can say her grief out loud (wren.voice). (2) The Light: the decommissioned Gull Point lighthouse flashes long-short-short at 11:14 most nights, the signal Wren and her twin Felix used as kids. Wren thinks it's Felix. Investigate with night watches and the town's help (wren.light). The truth leads to Walter Albers, the old keeper whose beacon failed the night Felix drowned. If Hannah lost Mr. Albers on her hospital rotation, he's already dead, and the light still turns. (3) The Tenth: ten years since Felix drowned, 21 days after you first see the light. Velvet Drowning plays the Anchor; Wren either reads her poems on stage (Voice 60) or goes to wait at the lighthouse. Endings: Open Mic, Encore, Two Rows Over, Afterimage, Still Life.",
+  "scenes": [
+    {"id": "wren_ev_nonna", "pool": "event", "priority": 2, "once": true, "when": {"tierMin": "acquaintance", "location": "curios"}, "script": [
+      {"bg": "curios"},
+      {"say": "Before Wren can stop her, a tiny old woman in a black lace shawl hooks your elbow with a raven-headed cane and steers you to a velvet-draped table in the back.", "who": "narr"},
+      {"show": "nonna", "pose": "cackling"},
+      {"say": "Sit, sit. Free reading. I only charge people I don't like. Shuffle. Not like that. Like you mean it.", "who": "nonna", "pose": "cackling"},
+      {"say": "She flips three cards. The Moon. The Star. Death.", "who": "narr"},
+      {"say": "Death. Don't make that face. Death is a door, not a wall. Something ends, something gets to begin. Very boring card, actually. Overrated.", "who": "nonna", "pose": "neutral"},
+      {"say": "She taps the Moon, and her cloudy eyes go somewhere far off.", "who": "narr"},
+      {"say": "A light that's lit for the living, not the dead. Remember that, busy aura. You'll need it.", "who": "nonna", "pose": "ominous"},
+      {"show": null},
+      {"say": "Nonna. Stop doing the voice. You're scaring the customer.", "pose": "deadpan"},
+      {"show": "nonna", "pose": "cackling"},
+      {"say": "The customer is fine. The customer likes you. Look at the customer's face.", "who": "nonna", "pose": "cackling"},
+      {"show": null},
+      {"say": "Wren goes very pink behind her bangs and disappears into the stockroom for ten minutes.", "who": "narr", "fx": {"flag": "wren.met_nonna", "aff": 2}}
+    ]},
+
+    {"id": "wren_ev_gig", "pool": "event", "priority": 3, "once": true, "when": {"tierMin": "acquaintance", "location": "bar", "slot": "Evening"}, "script": [
+      {"bg": "bar"},
+      {"say": "Saturday night at the Salty Anchor. Fourteen people tonight, which Wren will later describe as 'a stadium.'", "who": "narr"},
+      {"cg": "wren_band"},
+      {"say": "Velvet Drowning takes the tiny stage. A boy in a mesh top and glitter eyeliner sings like he's dying beautifully. A man named Teddy coaxes noises out of a drum machine. And Wren, in the shadows at the edge of the stage, plays bass with her hair over her face and her eyes closed.", "who": "narr"},
+      {"say": "She's good. She's really good. Low, steady, a heartbeat under everything. She doesn't look up once.", "who": "narr"},
+      {"cg": null},
+      {"say": "Afterward, she finds you at the bar. She's flushed under the white makeup.", "who": "narr"},
+      {"say": "You came. Number fourteen. Was it awful? Don't answer. Was it?", "pose": "embarrassed"},
+      { "choice": [
+        {"text": "\"You were the best thing on that stage.\"", "fx": {"aff": 4, "add": {"wren.voice": 2}}, "go": "best"},
+        {"text": "\"Why don't you ever look at the crowd?\"", "fx": {"aff": 2, "add": {"wren.voice": 2}}, "go": "look"}
+      ] },
+      {"label": "best"},
+      {"say": "Don't tell Remy. He'll fight you. Then he'll agree with you. Then he'll make me a cape.", "pose": "blush"},
+      {"end": true},
+      {"label": "look"},
+      {"say": "Because if I look at them, they can look back. Bass players are supposed to be furniture. Furniture doesn't get looked at.", "pose": "neutral"},
+      {"say": "...You were looking, though. I could feel it. It wasn't terrible.", "pose": "blush"}
+    ]},
+
+    {"id": "wren_ev_stone", "pool": "event", "priority": 3, "once": true, "when": {"tierMin": "friend"}, "script": [
+      {"bg": "cemetery"},
+      {"say": "Wren asks you to come to the cemetery. Not to photograph anything. Just to come.", "who": "narr"},
+      {"say": "She walks you to the back fence, where the hill drops toward the sea. A plain gray stone, facing the water instead of the path.", "who": "narr"},
+      {"say": "FELIX MATTEO CASTELLANO. BELOVED SON, BROTHER, MENACE. And under it, smaller: THE SEA KEEPS WHAT IT'S GIVEN.", "who": "narr"},
+      {"say": "There's nobody under it. They never found him. So the stone faces the water, so he can see it. That was Nonna's idea. Mom couldn't decide anything that year.", "pose": "sad"},
+      {"say": "'Menace' was mine. I was fifteen. Everyone was furious. Felix would've loved it.", "pose": "smirk"},
+      { "choice": [
+        {"text": "\"It's perfect.\"", "fx": {"aff": 3, "add": {"wren.voice": 3}}, "go": "perfect"},
+        {"text": "\"Do you talk to him?\"", "fx": {"aff": 3, "add": {"wren.voice": 4}}, "go": "talk"}
+      ] },
+      {"label": "perfect"},
+      {"say": "It's the only perfect thing I've ever made. Everything since has been practice.", "pose": "neutral"},
+      {"go": "fin"},
+      {"label": "talk"},
+      {"say": "Every day. He never says anything back. Which, honestly, is the most un-Felix thing about this whole situation.", "pose": "smirk"},
+      {"label": "fin"},
+      {"say": "Nobody else has been here with me. Not even Remy. Remy waits at the gate. He says the stone looks at him funny.", "pose": "thinking", "fx": {"flag": "wren.opened"}},
+      {"say": "Thank you for standing here. That's all. Just for standing here.", "pose": "blush"}
+    ]},
+
+    {"id": "wren_ev_light", "pool": "event", "priority": 5, "once": true, "when": {"tierMin": "close", "flag": "wren.opened"}, "script": [
+      {"bg": "lighthouse"},
+      {"say": "11:02 pm. A text from Wren: 'gull point. now. please.' She has never once said please.", "who": "narr"},
+      {"say": "You find her at the base of the lighthouse, coat pulled tight, staring up at the dark lamp room. The light was decommissioned years ago. It's an automated buoy out in the bay now.", "who": "narr"},
+      {"say": "Watch. Just watch. Don't say anything. 11:14.", "pose": "thinking"},
+      {"say": "11:13. Nothing. Wind, waves, the bell buoy clanging.", "who": "narr"},
+      {"say": "11:14. The lamp room flares. A long beam swings out over the water. Then it cuts out. Then two short flashes. Then dark.", "who": "narr"},
+      {"say": "Long, short, short. That's ours. Felix and me, with flashlights, bedroom windows across the hall. It meant 'come outside.' Nobody else in the world knew that.", "pose": "surprised"},
+      {"say": "It started this spring. Most nights. Always 11:14. That's when the Coast Guard log says they lost sight of him.", "pose": "sad"},
+      { "choice": [
+        {"text": "\"Maybe it's him.\"", "fx": {"aff": 3, "add": {"wren.voice": 4}}, "go": "him"},
+        {"text": "\"Then let's find out who's up there.\"", "fx": {"aff": 2, "add": {"wren.light": 5}}, "go": "find"},
+        {"text": "\"Wren, ghosts aren't real.\"", "fx": {"aff": -3, "add": {"wren.voice": -6}}, "go": "real"}
+      ] },
+      {"label": "real"},
+      {"say": "I know what's real. I've been to a funeral with no body in the coffin. Don't tell me what's real.", "pose": "angry"},
+      {"say": "...Sorry. I know you're trying. Just don't try like that.", "pose": "sad"},
+      {"go": "fin"},
+      {"label": "him"},
+      {"say": "She looks at you like she expected to be laughed at and has no idea what to do with not being laughed at.", "who": "narr"},
+      {"say": "Maybe. Maybe. That's the most anyone's ever given me. Maybe.", "pose": "blush"},
+      {"go": "fin"},
+      {"label": "find"},
+      {"say": "Find out. Yeah. I've been too scared to. If it's a person, it's a person. If it's not...", "pose": "thinking"},
+      {"say": "I don't know which answer I'm more scared of.", "pose": "sad"},
+      {"label": "fin"},
+      {"say": "In three weeks it'll be ten years. The tenth. Remy wants the band to play that night. I want to be up there, at 11:14. I don't know what I want.", "pose": "neutral", "fx": {"flag": "wren.light_seen", "setDay": {"wren.tenth": 21}, "add": {"wren.light": 5}}},
+      {"say": "THE TENTH ANNIVERSARY OF FELIX'S DEATH IS IN 21 DAYS. Investigate the light with night watches at Gull Point and by asking around town. Help Wren find her Voice (60) by the tenth, so she can choose the stage over the cliff.", "who": "narr"}
+    ]},
+
+    {"id": "wren_ev_nonna_talk", "pool": "event", "priority": 4, "once": true, "when": {"tierMin": "close", "flag": ["wren.met_nonna", "wren.opened"], "location": "curios"}, "script": [
+      {"bg": "curios"},
+      {"say": "Wren is out on a delivery. Nonna beckons you into the back room with one ringed finger and pours you a tea that smells like licorice and something older.", "who": "narr"},
+      {"show": "nonna", "pose": "neutral"},
+      {"say": "She hasn't cried. Not once. Not at the funeral, not at the stone, not in ten years. My granddaughter is a dam.", "who": "nonna", "pose": "neutral"},
+      {"say": "You know why? She thinks if she grieves him properly, he'll be gone. All the way. That the grief is the last thread. So she holds it, and holds it, and it's drowning her on dry land.", "who": "nonna", "pose": "ominous"},
+      {"say": "I can't make her let go. I'm her Nonna. I'm part of the thread. You're new. You're not tangled in it.", "who": "nonna", "pose": "neutral"},
+      { "choice": [
+        {"text": "\"I won't make her let go. I'll just be there when she does.\"", "fx": {"aff": 2, "add": {"wren.voice": 3}}, "go": "good"},
+        {"text": "\"What should I do?\"", "fx": {"aff": 1}, "go": "what"}
+      ] },
+      {"label": "what"},
+      {"say": "Nothing. Doing is the problem. Everyone keeps doing. Just be the kind of quiet she can talk into.", "who": "nonna", "pose": "neutral"},
+      {"go": "fin"},
+      {"label": "good"},
+      {"say": "Good answer. You pass. I'd have put a little curse on you otherwise. A small one. Hiccups.", "who": "nonna", "pose": "cackling"},
+      {"label": "fin"},
+      {"show": null},
+      {"fx": {"flag": "wren.nonna_talk"}}
+    ]},
+
+    {"id": "wren_ev_darkroom", "pool": "event", "priority": 4, "once": true, "when": [{"tierMin": "close", "flag": "wren.opened"}, {"var": {"wren.voice": 25}}], "script": [
+      {"bg": "curios"},
+      {"say": "The darkroom behind Hollow Moon is a converted pantry: red safelight, three trays, a clothesline of drying prints. Gravestones, mostly. Hundreds of them.", "who": "narr"},
+      {"say": "Don't touch anything. Stand there. Watch this one.", "pose": "neutral"},
+      {"cg": "wren_darkroom"},
+      {"say": "She slides a blank sheet into the developer and rocks the tray. Slowly, in the red light, an image swims up out of nothing: you, laughing at something off-camera, on the bluff by the lighthouse.", "who": "narr"},
+      {"say": "First living person I've printed in four years. I took it when you weren't looking. I'm sorry. I'm not sorry. It came out good.", "pose": "embarrassed"},
+      {"say": "Graves hold still. They don't leave. People leave. I didn't want to have pictures of people who left.", "pose": "sad"},
+      { "choice": [
+        {"text": "\"I'm not planning on leaving.\"", "fx": {"aff": 4, "add": {"wren.voice": 5}}},
+        {"text": "\"Take another one. On purpose this time.\"", "fx": {"aff": 4, "add": {"wren.voice": 6}}}
+      ] },
+      {"cg": null},
+      {"say": "She clips the print to the line, right in the middle of all the gravestones. It looks very alive there.", "who": "narr", "fx": {"flag": "wren.darkroom"}}
+    ]},
+
+    {"id": "wren_ev_poem", "pool": "event", "priority": 4, "once": true, "when": [{"tierMin": "crush"}, {"var": {"wren.voice": 40}}], "script": [
+      {"say": "Wren pushes her notebook across the counter, open to a page, and then turns around and faces the wall.", "who": "narr"},
+      {"say": "Read it. Don't read it out loud. Don't say anything after. If you say 'that's beautiful' I'll put you in the raccoon's top hat.", "pose": "embarrassed"},
+      {"say": "GULL POINT, 11:14 / The sea keeps what it's given / and gives back only salt. / I have been standing on this beach / for ten years / with my hand out. / Long, short, short: / come outside. / I am outside, Felix. / I have been outside the whole time. / It's you who won't come in.", "who": "narr"},
+      { "choice": [
+        {"text": "Say nothing. Close the notebook. Put your hand on her back.", "fx": {"aff": 4, "add": {"wren.voice": 8}}, "go": "quiet"},
+        {"text": "\"Read it to me. Out loud. Please.\"", "fx": {"aff": 3, "add": {"wren.voice": 6}}, "go": "loud"}
+      ] },
+      {"label": "loud"},
+      {"say": "She turns around slowly. She takes the notebook. She gets through four lines before her voice goes. She stops. She doesn't cry. But it's close. It's the closest she's been in ten years.", "who": "narr"},
+      {"say": "That's further than I've ever gotten. Four lines. Huh.", "pose": "surprised"},
+      {"go": "fin"},
+      {"label": "quiet"},
+      {"say": "Her shoulders are shaking under your hand. When she turns around, her eyeliner is perfect and her eyes are very bright.", "who": "narr"},
+      {"say": "Thank you for not saying it was beautiful. I know it is. That's the problem.", "pose": "sad"},
+      {"label": "fin"},
+      {"fx": {"flag": "wren.poem_read"}}
+    ]},
+
+    {"id": "wren_ev_agnes", "pool": "event", "priority": 4, "once": true, "when": {"flag": "wren.light_seen", "notFlag": ["wren.clue_gazette", "wren.tenth_done"]}, "script": [
+      {"bg": "books"},
+      {"say": "Tidepool Books. Wren has never once been inside. 'Agnes knows things. I don't like people who know things about me.'", "who": "narr"},
+      {"show": "agnes", "pose": "knowing"},
+      {"say": "Castellano. I wondered when you'd come. Ten years next month, isn't it. Sit. Mind the cat. That's not a cushion, that's Horace.", "who": "agnes", "pose": "knowing"},
+      {"say": "Agnes pulls a bound volume of the Echo Bay Gazette off a high shelf without needing to look. She opens it to the right week on the first try.", "who": "narr"},
+      {"say": "Page six. Nobody read page six. Everybody read page one, which was your brother.", "who": "agnes", "pose": "neutral"},
+      {"say": "GULL POINT BEACON DARK DURING DROWNING. The automated light had failed that evening. The keeper on call, Walter Albers, was 'unreachable for several hours.' He was suspended. He retired a year later. It's three paragraphs long.", "who": "narr"},
+      {"show": null},
+      {"say": "The light was out. That night. It was out.", "pose": "surprised"},
+      {"say": "Wren reads the three paragraphs four times. She doesn't say anything all the way home.", "who": "narr", "fx": {"flag": "wren.clue_gazette", "add": {"wren.light": 15}}}
+    ]},
+
+    {"id": "wren_ev_dale", "pool": "event", "priority": 4, "once": true, "when": [{"flag": "wren.light_seen", "notFlag": ["wren.clue_keys", "wren.tenth_done"]}, {"var": {"wren.light": 15}}], "script": [
+      {"bg": "lighthouse"},
+      {"say": "Ranger Dale is at Gull Point replacing a trail sign. He listens to Wren's question with his whole mustache.", "who": "narr"},
+      {"show": "dale", "pose": "concerned"},
+      {"say": "Decommissioned in 2016. Coast Guard kept one key to the lamp room. The state kept one. That's two.", "who": "dale", "pose": "neutral"},
+      {"say": "Then there's old Walt Albers. Kept that light thirty years. Never turned his key in. Said he lost it. Nobody pushed. Felt bad for him, after... well. After.", "who": "dale", "pose": "concerned"},
+      {"show": null},
+      {"say": "Albers. Same name as the newspaper.", "pose": "thinking", "fx": {"flag": "wren.clue_keys", "add": {"wren.light": 12}}}
+    ]},
+
+    {"id": "wren_ev_logbook", "pool": "event", "priority": 5, "once": true, "when": [{"flag": "wren.light_seen", "notFlag": ["wren.albers_known", "wren.tenth_done"]}, {"var": {"wren.light": 40}}, {"any": [{"flag": "wren.clue_keys"}, {"flag": "wren.clue_gazette"}]}], "script": [
+      {"bg": "lighthouse"},
+      {"say": "Afternoon. The lamp room door at the top of Gull Point's spiral stairs is locked, but the padlock is old and the hasp is older. Wren looks at you. You look at the hasp.", "who": "narr"},
+      {"say": "Inside: dust everywhere except a clean path to the lamp. A folding chair. A thermos. A clipboard on a nail.", "who": "narr"},
+      {"say": "The clipboard holds a ledger in shaky blue ballpoint. Every line is the same. A date. '11:14. Lit for the boy. W.A.' Page after page. Wren flips back. And back. It goes back ten years.", "who": "narr"},
+      {"if": {"flag": "hannah.opened"}, "go": "dead"},
+      {"say": "The last entry is from last night.", "who": "narr"},
+      {"say": "It's a person. It's a real person. An old man with a thermos.", "pose": "sad"},
+      {"say": "She sits down in the folding chair. She doesn't seem to know if she's relieved or devastated. She's both. You can see her being both.", "who": "narr", "fx": {"flag": "wren.albers_known", "add": {"wren.light": 20, "wren.voice": 3}}},
+      {"end": true},
+      {"label": "dead"},
+      {"say": "The last entry is three weeks ago. The handwriting is very weak. '11:14. Lit for the boy. Tired tonight. W.A.'", "who": "narr"},
+      {"say": "Three weeks. Hannah's patient. The old lighthouse keeper who told her about storms. Walter Albers died three weeks ago at Coastal General.", "who": "narr"},
+      {"say": "Wren looks at the date. She looks at you. Her face has gone white under the white.", "who": "narr"},
+      {"say": "Then who turned it on last night?", "pose": "surprised", "fx": {"flag": ["wren.albers_known", "wren.albers_dead"], "add": {"wren.light": 20, "wren.voice": 2}}}
+    ]},
+
+    {"id": "wren_ev_albers", "pool": "event", "priority": 5, "once": true, "when": {"flag": "wren.albers_known", "notFlag": ["wren.albers_dead", "wren.albers_met", "wren.tenth_done"]}, "script": [
+      {"bg": "lighthouse"},
+      {"say": "11:05 pm. You and Wren wait in the dark at the bottom of the lighthouse stairs. Headlights on Gull Point Road. A truck door. A flashlight beam, wobbling.", "who": "narr"},
+      {"show": "albers", "pose": "neutral"},
+      {"say": "An old man in a Coast Guard cap and a cardigan stops on the first step when the flashlight finds you. He looks at Wren's face for a long time.", "who": "narr"},
+      {"say": "You've got his eyes. Backwards, though. He had the green on the other side.", "who": "albers", "pose": "sad"},
+      {"say": "I was supposed to be on call that night. The beacon failed at nine. The alarm went to my phone. I was at the Anchor. I'd had four whiskeys. I didn't hear it till midnight.", "who": "albers", "pose": "sad"},
+      {"say": "Coast Guard said it wouldn't have mattered. Waves like that, a boy that size. Wouldn't have mattered. I've never once believed them.", "who": "albers", "pose": "neutral"},
+      {"say": "So I light it. Every night. 11:14. Long, short, short. I saw you two do it from your windows, years ago. Thought it was some kids' code. I figured... if he's out there... he'd know someone stayed up.", "who": "albers", "pose": "kind"},
+      {"show": null},
+      {"say": "Wren is very still. Then she isn't.", "who": "narr"},
+      { "choice": [
+        {"text": "Stand close to Wren. Let her decide.", "fx": {"add": {"wren.voice": 4}}, "go": "her"},
+        {"text": "\"It wasn't your fault, Mr. Albers.\"", "fx": {"add": {"wren.voice": 1}}, "go": "him"}
+      ] },
+      {"label": "him"},
+      {"say": "Don't. Don't tell him that. You don't get to. That's mine to say or not say.", "pose": "angry"},
+      {"label": "her"},
+      {"say": "For ten years I thought it was my fault. That I didn't reach far enough. Then I thought it was the sea's fault. Then I thought he was haunting me because I didn't reach far enough.", "pose": "sad"},
+      {"say": "And the whole time you were up here. Thinking it was yours.", "pose": "thinking"},
+      {"say": "She climbs three steps. She takes the old man's flashlight out of his shaking hand.", "who": "narr"},
+      {"say": "Show me how to do it. The light. I want to do it tonight. Together. And then you can stop. You've done enough. You did ten years. That's enough.", "pose": "neutral"},
+      {"say": "At 11:14, Walter Albers and Wren Castellano turn the light at Gull Point together. Long. Short. Short. When it's done, the old man sits down on the stairs and cries like he's been waiting a decade to. Wren sits down next to him. She doesn't cry. But she holds his hand.", "who": "narr", "fx": {"flag": "wren.albers_met", "add": {"wren.voice": 8, "wren.light": 10}, "aff": 4}}
+    ]},
+
+    {"id": "wren_x_hannah", "for": "hannah", "pool": "event", "priority": 3, "once": true, "when": [{"met": true, "tierMin": "acquaintance"}, {"flag": ["wren.light_seen", "hannah.opened"], "notFlag": "wren.tenth_done"}], "script": [
+      {"say": "You mention Gull Point, and the light, and Wren. Hannah goes still.", "who": "narr"},
+      {"say": "Mr. Albers. My patient. The one who died. He was the lighthouse keeper. Did I tell you that?", "pose": "thinking"},
+      {"say": "The night before he passed, he was confused. He kept asking me what time it was. He kept saying he had to get to the light by eleven. 'The boy's sister still watches. Somebody has to answer.'", "pose": "sad"},
+      {"say": "I thought it was the morphine. I wrote it in my notes as 'agitated, confused.' Oh gosh. Oh, Wren.", "pose": "worried"},
+      {"say": "Tell her he was thinking about them. Right at the end. Tell her that. She should have that.", "pose": "sad", "fx": {"add": {"wren.light": 15, "wren.voice": 3}, "flag": "wren.hannah_told", "harmony": {"wren|hannah": 6}}}
+    ]},
+
+    {"id": "wren_x_rox", "for": "rox", "pool": "event", "priority": 3, "once": true, "when": [{"met": true, "tierMin": "acquaintance"}, {"flag": "wren.light_seen", "notFlag": ["wren.tenth_done", "rox.gone"]}], "script": [
+      {"say": "Rox is under a rusted-out Ford pickup with a Coast Guard sticker on the bumper.", "who": "narr"},
+      {"say": "The lighthouse? Wren's thing? Yeah, I've seen it. I see it from the cemetery on Sundays. Two rows from her. We don't talk about it. We don't talk about anything. It's great.", "pose": "neutral"},
+      {"if": {"flag": "hannah.opened"}, "go": "dead"},
+      {"say": "This truck? Walt Albers. Old guy. Brings it in every month because the headlights keep dying. Drives up Gull Point Road every night around eleven. I always figured he was going up there to drink.", "pose": "thinking"},
+      {"say": "Maybe I figured wrong.", "pose": "neutral", "fx": {"add": {"wren.light": 10}, "harmony": {"rox|wren": 5}}},
+      {"end": true},
+      {"label": "dead"},
+      {"say": "This truck? Walt Albers. He died a few weeks back. Nobody's come to claim it. He used to drive up Gull Point Road every night around eleven like clockwork.", "pose": "thinking"},
+      {"say": "Weird thing. Somebody moved it last week. Ten feet. Keys were still in my lockbox.", "pose": "neutral"},
+      {"say": "...I'm not saying anything. I'm just saying.", "pose": "embarrassed", "fx": {"add": {"wren.light": 10}, "harmony": {"rox|wren": 5}}}
+    ]},
+
+    {"id": "wren_x_jules", "for": "jules", "pool": "event", "priority": 3, "once": true, "when": [{"met": true, "tierMin": "acquaintance"}, {"flag": "wren.light_seen", "notFlag": ["wren.tenth_done", "jules.gone"]}], "script": [
+      {"bg": "boardwalk"},
+      {"say": "Jules hands you a cheap trail camera with a dented casing.", "who": "narr"},
+      {"say": "I strapped this to a fence post at Gull Point for four nights. Motion trigger plus a time-lapse every ten seconds. Because Wren's my friend and also because I'm nosy.", "pose": "neutral"},
+      {"say": "She scrubs through the footage on her laptop. The lighthouse in grainy night vision. 11:14. The light flares: long, short, short.", "who": "narr"},
+      {"say": "Nobody on the path. Not before, not after. Motion sensor didn't trip once. Which means somebody came up the service road on the other side, probably. Probably.", "pose": "thinking"},
+      {"say": "I'm a rational person. I don't believe in ghosts. I also watched this forty times at 3 a.m. with all the lights on.", "pose": "embarrassed", "fx": {"add": {"wren.light": 8}, "harmony": {"jules|wren": 5}}}
+    ]},
+
+    {"id": "wren_x_ivy", "for": "ivy", "pool": "event", "priority": 4, "once": true, "when": [{"met": true}, {"flag": "wren.light_seen", "notFlag": ["wren.tenth_done", "ivy.gone"]}, {"any": [{"flag": "ivy.wren_ally"}, {"flag": "ivy.opened_up"}, {"flag": "ivy.mending"}]}], "script": [
+      {"bg": "florist"},
+      {"say": "Ivy is wrapping a small bundle of forget-me-nots in brown paper. She doesn't look up when you come in.", "who": "narr"},
+      {"say": "For Felix. For the tenth. Wren doesn't have to know they're from me. Well. She'll know. She always knows.", "pose": "calm_blush"},
+      {"say": "You can see Gull Point from my mother's grave. I've watched that light every Saturday night this spring. 11:14. I thought I was imagining it. I thought I was finally losing it.", "pose": "calm"},
+      {"say": "When she told me it was their signal, I cried in the cemetery for an hour. Not for Felix. For the idea that somebody would keep answering. For that long. For someone who's gone.", "pose": "calm_sad"},
+      {"say": "Tell her I'll be at the Anchor on the tenth. In the back. If she wants me there.", "pose": "calm", "fx": {"add": {"wren.voice": 5, "wren.light": 5}, "flag": "wren.ivy_flowers", "harmony": {"ivy|wren": 8}}}
+    ]},
+
+    {"id": "wren_x_bree", "for": "bree", "pool": "event", "priority": 3, "once": true, "when": [{"met": true, "tierMin": "acquaintance"}, {"flag": "wren.opened", "notFlag": ["wren.tenth_done", "bree.gone", "wren.bree_story"]}], "script": [
+      {"bg": "beach"},
+      {"say": "Bree is waxing her board, uncharacteristically quiet.", "who": "narr"},
+      {"say": "Did you know I knew Felix? Wren's brother? He taught me to bodyboard. I was twelve. He was fourteen. He was SO bad at it. He was so bad at it that it made me brave.", "pose": "thinking"},
+      {"say": "One time he wiped out so hard his swim trunks came off and a seagull took them. A SEAGULL. He walked home in a towel shaped like a hot dog. He waved at everyone.", "pose": "laugh"},
+      {"say": "I never told Wren that story. I always thought it'd make her sad. But it's not a sad story. It's the funniest thing that ever happened on this beach.", "pose": "sad"},
+      {"say": "That night, you tell Wren. She laughs so hard she has to sit down on the floor of the shop. Then she asks you to tell it again. Then a third time.", "who": "narr", "fx": {"add": {"wren.voice": 6}, "flag": "wren.bree_story", "harmony": {"bree|wren": 5}}}
+    ]},
+
+    {"id": "wren_x_remy", "for": "remy", "pool": "event", "priority": 4, "once": true, "when": [{"met": true, "tierMin": "acquaintance"}, {"flag": "wren.light_seen", "notFlag": ["wren.tenth_done", "wren.remy_song"]}], "script": [
+      {"bg": "cafe"},
+      {"say": "Remy grabs you at the Foggy Bean, apron askew, eyes enormous.", "who": "narr"},
+      {"say": "Okay, I need help. I'm writing a song. For the tenth. For Felix. And I need Wren to write the words, and Wren won't write the words, because she says her words are 'for the drawer.'", "pose": "pouty"},
+      {"say": "I have the music. It's called 'Long, Short, Short.' It's the best thing I've ever written. And it's empty in the middle. It needs her.", "pose": "thinking"},
+      { "choice": [
+        {"text": "\"Leave a blank verse. Let her decide on the night.\"", "fx": {"add": {"wren.voice": 4}}, "go": "blank"},
+        {"text": "\"I'll talk to her.\"", "fx": {"add": {"wren.voice": 3}}, "go": "talk"}
+      ] },
+      {"label": "blank"},
+      {"say": "A blank verse. Oh. Oh, that's... that's terrifying and perfect. If she doesn't fill it, it's an instrumental. If she does...", "pose": "happy"},
+      {"go": "fin"},
+      {"label": "talk"},
+      {"say": "Tell her I'm not asking for the drawer stuff. I'm asking for one line. Just one. Everything else I'll carry.", "pose": "neutral"},
+      {"label": "fin"},
+      {"say": "He was my best friend too. Nobody remembers that. Everyone looks at her, and they should, but. He was mine too.", "pose": "sad", "fx": {"flag": "wren.remy_song", "add": {"wren.voice": 2}, "harmony": {"wren|remy": 6}}}
+    ]},
+
+    {"id": "wren_x_vivienne", "for": "vivienne", "pool": "event", "priority": 3, "once": true, "when": [{"met": true, "tierMin": "acquaintance"}, {"flag": "wren.opened", "notFlag": ["wren.tenth_done", "wren.viv_chapbook", "vivienne.gone"]}], "script": [
+      {"say": "Vivienne finds you outside Hollow Moon. She's holding a stack of Grave Goods back issues, all fourteen, in plastic sleeves.", "who": "narr"},
+      {"say": "I'd like to publish her. Properly. A chapbook. Letterpress, cotton paper, a print run of three hundred. I have a printer in Portland who weeps over paper.", "pose": "thinking"},
+      {"say": "I asked her. She said no. She said 'no name.' I said fine, no name. She said 'no.' I said I'd wait.", "pose": "neutral"},
+      {"say": "Tell her the offer doesn't expire. Ashcrofts don't usually wait for anything. I'd like to be bad at it for her.", "pose": "smug", "fx": {"flag": "wren.viv_chapbook", "add": {"wren.voice": 4}, "harmony": {"vivienne|wren": 5}}}
+    ]},
+
+    {"id": "wren_ev_more", "pool": "event", "priority": 5, "once": true, "when": {"tierMin": "crush", "status": "none"}, "script": [
+      {"bg": "curios"},
+      {"say": "Wren hands you an envelope. Inside: the darkroom print of you laughing on the bluff. On the back, in her spiky capitals:", "who": "narr"},
+      {"say": "I DON'T PHOTOGRAPH THINGS THAT LEAVE. PLEASE DON'T MAKE ME A LIAR.", "who": "narr"},
+      {"say": "I'm bad at saying things. So I wrote it. It's a question. You have to figure out what the question is. That's the test.", "pose": "embarrassed"},
+      { "choice": [
+        {"text": "\"Yes. I'm staying. With you.\"", "fx": {"status": "dating", "aff": 8, "flag": "wren.confessed", "add": {"wren.voice": 8}}, "go": "yes"},
+        {"text": "\"Can we go slow? I'm not going anywhere.\"", "fx": {"aff": 2, "flag": "wren.confessed", "add": {"wren.voice": 3}}, "go": "slow"},
+        {"text": "\"Wren, I'm sorry. I don't feel that way.\"", "fx": {"aff": -5, "flag": ["wren.confessed", "wren.turned_down"], "add": {"wren.voice": -5}}, "go": "no"}
+      ] },
+      {"label": "yes"},
+      {"say": "You passed the test. Obviously. I wouldn't have given it to you if I thought you'd fail. I'm not a monster. I'm a goth. Different thing.", "pose": "happy"},
+      {"end": true},
+      {"label": "slow"},
+      {"say": "Slow is good. Slow is how film develops. Keep the picture.", "pose": "blush"},
+      {"end": true},
+      {"label": "no"},
+      {"say": "Okay. That's an answer. Answers are good. I like knowing.", "pose": "neutral"},
+      {"say": "She takes the photo back. A week later, it's still clipped to the line in the darkroom, right in the middle of all the gravestones. She didn't take it down.", "who": "narr"}
+    ]},
+
+    {"id": "wren_ev_first_kiss", "pool": "event", "priority": 4, "when": {"status": "dating", "slot": ["Evening", "Night"], "notFlag": ["wren.first_kiss", "wren.kiss_waited"]}, "script": [
+      {"bg": "curios"},
+      {"say": "The darkroom again. Red light. The quiet tick of the timer. Wren is clipping a wet print to the line and you're very close to her in a very small room.", "who": "narr"},
+      {"say": "Thirty seconds left on the fixer. If you're going to do something, there's a window.", "pose": "flirty"},
+      { "choice": [
+        {"text": "Kiss her.", "fx": {"aff": 5, "flag": "wren.first_kiss", "add": {"wren.voice": 3}}, "go": "kiss"},
+        {"text": "\"Let it develop.\"", "fx": {"aff": 2, "flag": "wren.kiss_waited"}, "go": "wait"}
+      ] },
+      {"label": "wait"},
+      {"say": "...That was a very good line. I'm annoyed by how good that line was. Fine. It'll develop.", "pose": "blush"},
+      {"end": true},
+      {"label": "kiss"},
+      {"cg": "wren_first_kiss"},
+      {"say": "Her mouth tastes like clove and black coffee. Her rings are cold on your jaw. The timer goes off and neither of you does anything about it.", "who": "narr"},
+      {"cg": null},
+      {"say": "...I ruined a print. A good one. Worth it. Do it again; I've got more paper.", "pose": "flirty"}
+    ]},
+
+    {"id": "wren_ev_tenth", "pool": "auto", "priority": 8, "once": true, "when": [{"flag": "wren.light_seen", "notFlag": ["wren.tenth_done", "wren.gone"]}, {"pastVar": {"wren.tenth": 0}}], "script": [
+      {"bg": "bar"},
+      {"say": "The tenth. The Salty Anchor is packed: forty people, which Wren will later call 'the end of civilization.' A photo of Felix at fifteen, grinning, a towel shaped like a hot dog over his shoulders, is taped to the front of the stage.", "who": "narr"},
+      {"if": {"flag": "wren.ivy_flowers"}, "go": "ivy"},
+      {"label": "ivy_done"},
+      {"if": {"flag": "wren.remy_song"}, "go": "song"},
+      {"say": "Velvet Drowning plays a set. Wren plays bass with her hair over her face and her eyes closed. Then Remy says into the mic: 'We left a spot. For anybody who wants to say something.' He looks at Wren.", "who": "narr"},
+      {"go": "choose"},
+      {"label": "ivy"},
+      {"say": "In the back, by the door, Ivy is standing with a small bundle of forget-me-nots. Wren sees her. Wren nods.", "who": "narr"},
+      {"go": "ivy_done"},
+      {"label": "song"},
+      {"say": "Velvet Drowning plays 'Long, Short, Short' for the first time. Remy sings the first verse. The second verse is blank. The band keeps playing the changes, around and around, waiting. Remy looks at Wren.", "who": "narr"},
+      {"label": "choose"},
+      {"say": "It's 10:40. Gull Point is a fifteen-minute drive. Wren's hand is on the neck of her bass. You can see her doing the math.", "who": "narr"},
+      {"if": {"var": {"wren.voice": 60}}, "go": "read"},
+      {"if": {"var": {"wren.voice": 45}}, "go": "close"},
+      {"say": "Wren unplugs her bass, very carefully, and sets it down. She walks off the stage, past you, out the door, toward the cliff road.", "who": "narr"},
+      {"go": "waited"},
+      {"label": "close"},
+      {"say": "Wren takes a step toward the mic. Stops. Her hand is shaking on the neck of the bass.", "who": "narr"},
+      { "choice": [
+        {"text": "[Creativity] Walk up and stand beside her at the mic. Hold the notebook.", "req": {"stat": {"creativity": 35}}, "go": "read"},
+        {"text": "Let her go to Gull Point.", "go": "waited"}
+      ] },
+      {"label": "read"},
+      {"cg": "wren_reading"},
+      {"say": "Wren steps up to the mic. She's never stood in the middle of a stage before. The light is very bright. She doesn't close her eyes.", "who": "narr"},
+      {"say": "This is for my brother. He was the funny one. This isn't funny. Sorry, Felix.", "pose": "neutral"},
+      {"say": "WHAT THE LIGHTHOUSE SAYS / It doesn't say come back. / It never did. / It says: here are the rocks. / It says: someone is awake. / It says: go home, go home, / you are not the only one / who stayed up for this.", "who": "narr"},
+      {"say": "On the last line her voice breaks open and she keeps going anyway, and then she's crying, really crying, at a microphone, in front of forty people, for the first time in ten years. Nobody in the Salty Anchor makes a sound. Then Gus starts clapping. Then everyone.", "who": "narr"},
+      {"cg": null},
+      {"bg": "lighthouse"},
+      {"say": "At 11:05, forty people walk up Gull Point Road in the dark with phone flashlights: the band, Nonna on Remy's arm, half of Echo Bay. You and Wren at the front. Her hand is crushing yours.", "who": "narr"},
+      {"if": {"flag": "wren.albers_met"}, "go": "alive"},
+      {"if": {"flag": "wren.albers_dead"}, "go": "dead"},
+      {"say": "11:14. The lamp room flares. Long. Short. Short.", "who": "narr"},
+      {"say": "I don't know who that is. I don't need to know. Somebody's awake. That's enough.", "pose": "happy"},
+      {"go": "after"},
+      {"label": "alive"},
+      {"say": "Walter Albers is standing in the crowd beside you, Coast Guard cap in his hands. He promised Wren he'd stop. He's here, with everyone. Nobody is up in the lamp room.", "who": "narr"},
+      {"say": "11:14. The lamp room flares. Long. Short. Short.", "who": "narr"},
+      {"say": "The old man turns and looks at Wren. Wren looks at him. Neither of them says anything. Neither of them needs to.", "who": "narr"},
+      {"go": "after"},
+      {"label": "dead"},
+      {"say": "The man who lit this light for ten years has been dead for six weeks. The lamp room is padlocked. You checked it yourself this afternoon.", "who": "narr"},
+      {"say": "11:14. The lamp room flares. Long. Short. Short.", "who": "narr"},
+      {"label": "after"},
+      {"say": "Wren lifts her own phone flashlight toward the tower, and answers. Long. Short. Short. Then she lowers it, and leans into you, and cries until it stops being sad.", "who": "narr"},
+      {"say": "Okay. I'm outside, Felix. I came out. Now you can go in.", "pose": "sad", "fx": {"flag": ["wren.read", "wren.tenth_done"], "add": {"wren.voice": 12}, "aff": 5}},
+      {"go": "us"},
+      {"label": "waited"},
+      {"bg": "lighthouse"},
+      {"say": "Gull Point. Wren is sitting on the gallery of the lighthouse with her knees pulled up, alone in the wind.", "who": "narr"},
+      { "choice": [
+        {"text": "Climb up and sit beside her.", "if": {"tierMin": "close"}, "fx": {"add": {"wren.voice": 2}}, "go": "sit"},
+        {"text": "Let her have this alone.", "fx": {"add": {"wren.voice": -10}}, "go": "alone"}
+      ] },
+      {"label": "sit"},
+      {"say": "You sit. 11:13. 11:14. 11:15.", "who": "narr"},
+      {"say": "The light doesn't turn. For the first time since spring, it stays dark.", "who": "narr"},
+      {"say": "He didn't come. Maybe he was never coming. Maybe he finally went. I don't know which is worse.", "pose": "sad"},
+      {"say": "She doesn't cry. She leans into you and stares at the dark lamp room until the sky gets gray.", "who": "narr", "fx": {"flag": ["wren.waited", "wren.tenth_done"]}},
+      {"go": "us"},
+      {"label": "alone"},
+      {"say": "From the parking lot, you watch the dark tower. At 11:14, it stays dark. At dawn, Wren walks back down alone and doesn't answer her phone for three days.", "who": "narr", "fx": {"flag": ["wren.waited", "wren.tenth_done"]}},
+      {"end": true},
+      {"label": "us"},
+      {"if": {"status": "dating"}, "go": "end"},
+      {"if": {"tierMax": "friend"}, "go": "end"},
+      {"say": "At the bottom of the cliff road, in the gray dawn, Wren stops you.", "who": "narr"},
+      {"say": "You stood next to me for all of it. Ten years of it in three weeks. I need to know what you are. I don't do half-stories.", "pose": "embarrassed"},
+      { "choice": [
+        {"text": "\"Someone who wants to stay for the next song. With you.\"", "fx": {"aff": 3, "flag": "wren.wants_more"}, "go": "more"},
+        {"text": "\"Two rows over. Every Sunday. Always.\"", "fx": {"aff": 2, "flag": "wren.friend_path"}, "go": "friend"}
+      ] },
+      {"label": "more"},
+      {"say": "...Then ask me. Properly. Soon. Before I write a poem about it instead.", "pose": "blush"},
+      {"end": true},
+      {"label": "friend"},
+      {"say": "Two rows over. Like Rox. But you'll actually talk. ...Okay. Yes. That's a whole story. I like it.", "pose": "happy"},
+      {"label": "end"}
+    ]},
+
+    {"id": "wren_ev_still_life", "pool": "auto", "priority": 9, "once": true, "when": [{"flag": "wren.waited", "notFlag": ["wren.read", "wren.saved", "wren.gone"]}, {"varMax": {"wren.voice": 20}}, {"pastVar": {"wren.tenth": 3}}], "script": [
+      {"bg": "curios"},
+      {"say": "Hollow Moon has a CLOSED sign in the window at two in the afternoon. Inside, Wren is boxing up the darkroom.", "who": "narr"},
+      {"say": "Velvet Drowning has a new bassist. Grave Goods #15 never came out. She's stopped photographing anything at all.", "who": "narr"},
+      {"say": "I'm fine. I'm just quieter. I've decided the dead are better company. They don't need anything from you. They don't leave. They're already gone.", "pose": "neutral"},
+      { "choice": [
+        {"text": "Go get Nonna.", "if": {"flag": "wren.nonna_talk"}, "go": "nonna"},
+        {"text": "[Creativity + Smarts] Recite her own poem back to her, from memory.", "if": {"flag": "wren.poem_read"}, "go": "poem"},
+        {"text": "Leave her be.", "go": "end"}
+      ] },
+      {"label": "poem"},
+      {"check": {"stats": ["creativity", "smarts"], "dc": 40}, "pass": "saved", "fail": "end"},
+      {"label": "nonna"},
+      {"show": "nonna", "pose": "ominous"},
+      {"say": "Nonna comes through the bead curtain, takes the box of prints out of Wren's arms, and sets it on the counter with a bang.", "who": "narr"},
+      {"say": "No. I buried a grandson. I am not burying a granddaughter who's still breathing. You come back up, Wren Castellano. You come back up right now.", "who": "nonna", "pose": "ominous"},
+      {"show": null},
+      {"label": "saved"},
+      {"say": "Wren stares. Then her face folds in on itself, and she cries. Really cries. In the middle of the shop, with Reginald the raccoon watching, for the second time in ten years. It doesn't stop for a long time.", "who": "narr"},
+      {"say": "The following Saturday she signs up for the open mic at the Anchor. Seven people come. She reads. Her voice shakes the whole time. She gets through every line.", "who": "narr"},
+      {"say": "...That was horrible. I'm doing it again next week.", "pose": "sad", "fx": {"flag": ["wren.saved", "wren.read"], "unflag": "wren.waited", "add": {"wren.voice": 30}, "aff": 4}},
+      {"end": true},
+      {"label": "end"},
+      {"cg": "wren_end_still"},
+      {"say": "By winter, Hollow Moon is mostly Nonna's again. Wren comes in twice a week and stands at the register and doesn't look up. She still goes to Gull Point every night at 11:14. The light never turns again.", "who": "narr"},
+      {"say": "She doesn't play anymore. She doesn't write anymore. When you see her in the street, she nods at you the way she nods at headstones: politely, from a long way away.", "who": "narr", "fx": {"flag": "wren.gone", "breakup": "$char", "ending": {"id": "wren_still_life", "char": "wren", "kind": "bad", "title": "Still Life", "text": "Wren decided the dead were easier company, and slowly became one of the quiet things she used to photograph. She's still in Echo Bay. She still keeps vigil at Gull Point every night. In a drawer at Hollow Moon, under the tarot decks, there's a notebook full of poems that nobody will ever hear out loud."}}}
+    ]},
+
+    {"id": "wren_end_open_mic", "pool": "event", "priority": 10, "once": true, "when": [{"flag": "wren.read", "status": "dating", "tierMin": "soulmate", "partnersMax": 1}, {"var": {"wren.voice": 70}}], "script": [
+      {"bg": "lighthouse"},
+      {"cg": "wren_end_light"},
+      {"say": "A year later. The gallery of Gull Point Lighthouse, 11:10 pm. Wren has a key now: the state gave it to her when she started the volunteer restoration society. She has a clipboard. She has a thermos. She has you.", "who": "narr"},
+      {"say": "Her chapbook, WHAT THE LIGHTHOUSE SAYS, by Wren Castellano (name on the cover), is in its second printing. Vivienne cried at the launch. Agnes sold out in a week. Remy wore a cape.", "who": "narr"},
+      {"say": "We don't light it for anyone anymore. We just come up here. That's allowed, right? Just coming up here?", "pose": "neutral"},
+      {"say": "11:14. Wren turns her own flashlight toward the town. Long. Short. Short. Come outside.", "who": "narr"},
+      {"say": "Down in Echo Bay, in the window of a Driftwood apartment, a light blinks back. And another, from the harbor. And one from the cliffs. People have learned the signal. People answer now.", "who": "narr"},
+      {"say": "I used to think the only person who'd ever answer was gone. Turns out there's a whole town. Turns out there's you.", "pose": "happy"},
+      {"say": "I love you. Out loud. In the wind. Where it can't be taken back. Don't make that face. I know it's beautiful. That's the point now.", "pose": "blush", "fx": {"flag": "wren.ending_good", "ending": {"id": "wren_open_mic", "char": "wren", "kind": "good", "title": "Open Mic", "text": "Wren Castellano reads at the Salty Anchor on the first Saturday of every month, under her own name, with her eyes open. She still photographs graves. She also photographs you, constantly, badly lit, holding still for once. Every night at 11:14, the two of you send a light out over Echo Bay, and every night, somebody answers."}}}
+    ]},
+
+    {"id": "wren_end_encore", "pool": "event", "priority": 10, "once": true, "when": [{"flag": "wren.read", "status": "dating", "polyOK": true, "partnersMin": 2, "tierMin": "devoted"}, {"var": {"wren.voice": 60}}], "script": [
+      {"bg": "bar"},
+      {"cg": "wren_end_encore"},
+      {"say": "The Salty Anchor, a year later. Velvet Drowning's anniversary show. Sixty people. Wren calls it 'an apocalypse.' She's smiling.", "who": "narr"},
+      {"say": "Wren is at the front of the stage now. She plays bass and, on three songs, she sings. Badly. Fiercely. With her eyes open.", "who": "narr"},
+      {"if": {"dating": "remy"}, "go": "remy"},
+      {"label": "remy_done"},
+      {"if": {"dating": "ivy"}, "go": "ivy"},
+      {"label": "ivy_done"},
+      {"if": {"dating": "rox"}, "go": "rox"},
+      {"label": "rox_done"},
+      {"if": {"dating": "hannah"}, "go": "hannah"},
+      {"label": "hannah_done"},
+      {"if": {"dating": "bree"}, "go": "bree"},
+      {"label": "bree_done"},
+      {"if": {"dating": "jules"}, "go": "jules"},
+      {"label": "jules_done"},
+      {"if": {"dating": "vivienne"}, "go": "viv"},
+      {"label": "viv_done"},
+      {"go": "fin"},
+      {"label": "remy"},
+      {"say": "Remy is beside her at the mic in a cape he made for the occasion, harmonizing, bumping her shoulder between verses like they're eight years old again.", "who": "narr"},
+      {"go": "remy_done"},
+      {"label": "ivy"},
+      {"say": "Ivy is in the front row with a bouquet of black dahlias she grew herself, and she's mouthing every word, and she is, unbelievably, smiling.", "who": "narr"},
+      {"go": "ivy_done"},
+      {"label": "rox"},
+      {"say": "Rox is running the sound board, which she rebuilt from parts, and yelling 'TURN THE BASS UP' at nobody, because she's the one running it.", "who": "narr"},
+      {"go": "rox_done"},
+      {"label": "hannah"},
+      {"say": "Hannah brought cookies shaped like tiny tombstones. They're delicious. They say R.I.P. in icing. She's very proud.", "who": "narr"},
+      {"go": "hannah_done"},
+      {"label": "bree"},
+      {"say": "Bree is crowd-surfing. At a darkwave show. Nobody knows how she got up there. Nobody stops her.", "who": "narr"},
+      {"go": "bree_done"},
+      {"label": "jules"},
+      {"say": "Jules made the projections: slow black-and-white footage of Gull Point, the light turning, over and over. She's in the back, pretending not to watch, watching.", "who": "narr"},
+      {"go": "jules_done"},
+      {"label": "viv"},
+      {"say": "Vivienne is selling chapbooks at the merch table and absolutely refusing to give anyone change.", "who": "narr"},
+      {"go": "viv_done"},
+      {"label": "fin"},
+      {"say": "Between songs, Wren leans into the mic.", "who": "narr"},
+      {"say": "I used to be half of something. I thought that was the only shape I could be. Turns out I can be part of a much bigger, much weirder thing. This one's for the people who stayed up.", "pose": "happy"},
+      {"say": "The last song is 'Long, Short, Short.' She sings the second verse herself.", "who": "narr", "fx": {"flag": "wren.ending_good", "ending": {"id": "wren_encore", "char": "wren", "kind": "good", "title": "Encore", "text": "Wren found out she isn't half of anything. She's the bassist, the poet, the one at the front of the stage now, with a crowd of people who love her in the front row and a brother she finally lets herself miss out loud. Velvet Drowning plays the Anchor every Saturday. Sixty people come. She calls it the end of the world. She means it as a compliment."}}}
+    ]},
+
+    {"id": "wren_end_two_rows", "pool": "event", "priority": 9, "once": true, "when": [{"flag": ["wren.read", "wren.friend_path"], "statusNot": "dating", "tierMin": "close"}, {"var": {"wren.voice": 70}}], "script": [
+      {"bg": "cemetery"},
+      {"say": "Sunday morning, in the fog. Old Pioneer Cemetery. Wren at Felix's stone with a thermos. You two rows over with a second thermos. Rox, three rows further, pretending she's alone.", "who": "narr"},
+      {"say": "Wren has brought something new: a small brass plaque, screwed into the bottom of Felix's stone. It says: AND HIS SISTER, WHO READ IT OUT LOUD.", "who": "narr"},
+      {"say": "Nonna said it was tacky. Then she cried. Then she said it was the least tacky thing she'd ever seen.", "pose": "smirk"},
+      {"say": "You're my two-rows-over. Do you know how rare that is? Someone who'll sit in the fog with you, at a grave, every Sunday, and not need it to mean anything but this?", "pose": "neutral"},
+      {"say": "I didn't have a word for it before. 'Friend' felt too small. I'll write one. You'll be in the dedication. Don't argue. I already sent it to the printer.", "pose": "happy", "fx": {"flag": "wren.ending_good", "ending": {"id": "wren_two_rows", "char": "wren", "kind": "good", "title": "Two Rows Over", "text": "Every Sunday, in the fog, at Old Pioneer Cemetery, there's a goth girl with a thermos at a stone that faces the sea, and two rows over, there's you. You don't always talk. You don't need to. Her chapbook has your name on the dedication page, right under her brother's."}}}
+    ]},
+
+    {"id": "wren_end_afterimage", "pool": "event", "priority": 9, "once": true, "when": [{"flag": "wren.waited", "notFlag": "wren.read", "status": "dating", "tierMin": "devoted"}, {"var": {"wren.voice": 21}}, {"pastVar": {"wren.tenth": 5}}], "script": [
+      {"bg": "lighthouse"},
+      {"say": "Every night at 11:00, Wren puts on her coat and drives to Gull Point. Every night, you go with her.", "who": "narr"},
+      {"say": "You sit on the gallery. You hold her hand. At 11:14 you both watch the dark lamp room. It never turns. She never stops coming.", "who": "narr"},
+      {"say": "I know. I know it's not coming back. Thank you for sitting here anyway. You're the only living thing I've let into this.", "pose": "sad"},
+      {"say": "She loves you. You know that. She just loves you with half of herself, and the other half is still standing on a beach ten years ago with her hand out.", "who": "narr", "fx": {"ending": {"id": "wren_afterimage", "char": "wren", "kind": "neutral", "title": "Afterimage", "text": "Wren let you in, but never let him go. You share her bed, her darkroom, and her nightly vigil at a light that never turns anymore. Some nights she almost talks about Felix out loud. The notebook stays in the drawer. You stay on the gallery beside her. Some love is just keeping someone company in the dark."}}}
+    ]}
+  ]
+}

@@ -111,6 +111,7 @@ If you date someone without your other partner's acceptance, that's a **secret p
 | Vivienne | ✅ complete: 6 endings | [routes/VIVIENNE.md](routes/VIVIENNE.md) |
 | Rox | ✅ complete: 6 endings | [routes/ROX.md](routes/ROX.md) |
 | Hannah | ✅ complete: 5 endings | [routes/HANNAH.md](routes/HANNAH.md) |
+| Wren | ✅ complete: 5 endings | [routes/WREN.md](routes/WREN.md) |
 | Others | starter scenes only | — |
 
 ## Roadmap

@@ -1,56 +1,285 @@
 {
   "character": "wren",
-  "about": "Wren Castellano — Goth. Starter scenes only; full route to be written.",
+  "about": "Wren Castellano: everyday conversations (intro, talk at every tier and story stage, flirting, gifts). Counter: wren.voice ('Voice', starts 5) is how much of what she feels she can say out loud. It rises with real talk, patience, and taking her grief seriously without pushing; it falls with small talk, cheap death jokes, pressure, and telling her what to feel about Felix or the light. wren.light belongs to the Gull Point mystery (see wren_story).",
   "scenes": [
-    { "id": "wren_intro", "pool": "intro", "script": [
-      { "say": "Hollow Moon Curios smells like sage, dust, and something you can't place. A girl in black lace sits behind the counter, writing in a notebook. She doesn't look up.", "who": "narr" },
-      { "say": "If you touch the taxidermy raccoon, you've bought the taxidermy raccoon.", "pose": "deadpan" },
+    {"id": "wren_intro", "pool": "intro", "script": [
+      {"say": "Hollow Moon Curios smells like sage, dust, and something you can't place. A girl in black lace sits behind the counter, writing in a notebook. She doesn't look up.", "who": "narr", "fx": {"set": {"wren.voice": 5}}},
+      {"say": "If you touch the taxidermy raccoon, you've bought the taxidermy raccoon.", "pose": "deadpan"},
       { "choice": [
-        { "text": "Wasn't planning on it.", "fx": { "aff": 1 }, "go": "a" },
-        { "text": "What's his name?", "fx": { "aff": 3 }, "go": "b" },
-        { "text": "Cool shop. Very... dead.", "fx": { "aff": 2 }, "go": "c" }
-      ]},
-      { "label": "a" },
-      { "say": "Everyone says that. Then they touch the raccoon.", "pose": "deadpan" },
-      { "go": "end" },
-      { "label": "b" },
-      { "say": "She finally looks up. Her eyes don't match: one gray, one green.", "who": "narr" },
-      { "say": "...Bartholomew. Nobody's ever asked.", "pose": "surprised" },
-      { "go": "end" },
-      { "label": "c" },
-      { "say": "Thank you. That's the vibe. My grandmother says we're 'curating the threshold.' I say we sell candles to tourists.", "pose": "smirk" },
-      { "label": "end" },
-      { "say": "Wren. I'm here most afternoons, and in the cemetery most nights. Don't make it weird.", "pose": "neutral" },
-      { "say": "That's where you'd find me if you wanted to. Which you don't. Probably.", "pose": "deadpan" }
+        {"text": "I wasn't going to touch the raccoon.", "fx": {"aff": 1}, "go": "a"},
+        {"text": "What's his name?", "fx": {"aff": 3}, "go": "b"},
+        {"text": "[Creativity] Ask what she's writing.", "req": {"stat": {"creativity": 15}}, "fx": {"aff": 2, "add": {"wren.voice": 1}}, "go": "c"}
+      ] },
+      {"label": "a"},
+      {"say": "Everyone says that. Then they touch the raccoon.", "pose": "neutral"},
+      {"go": "end"},
+      {"label": "b"},
+      {"say": "She finally looks up. One gray eye, one green. A beat.", "who": "narr"},
+      {"say": "...Reginald. Nobody's ever asked. He died in 1974. Allegedly of natural causes.", "pose": "smirk"},
+      {"go": "end"},
+      {"label": "c"},
+      {"say": "She closes the notebook immediately.", "who": "narr"},
+      {"say": "A grocery list. For a very sad grocery store.", "pose": "deadpan"},
+      {"label": "end"},
+      {"say": "Wren. Welcome to Hollow Moon. We have crystals, tarot, and things that were alive once. Browse respectfully.", "pose": "neutral"}
     ]},
 
-    { "id": "wren_talk_death", "pool": "talk", "when": { "tierMax": "friend" }, "script": [
-      { "say": "Did you know the oldest grave in Pioneer Cemetery is a sea captain who 'drowned in a bathtub'? 1854. Nobody believes it.", "pose": "thinking" },
+    {"id": "wren_talk_death", "pool": "talk", "when": {"tierMax": "friend"}, "script": [
+      {"say": "Did you know the oldest grave in Pioneer Cemetery is a sea captain who 'drowned in a bathtub'? 1854. Nobody believes it.", "pose": "thinking"},
       { "choice": [
-        { "text": "Murder?", "fx": { "aff": 2 }, "go": "m" },
-        { "text": "That's horrifying.", "fx": { "aff": 1 }, "go": "h" },
-        { "text": "[Creativity] Or the ghost of a jealous mermaid.", "req": { "stat": { "creativity": 15 } }, "fx": { "aff": 4 }, "go": "g" }
-      ]},
-      { "label": "m" },
-      { "say": "Obviously murder. His first mate married his widow a month later. Small towns.", "pose": "smirk" },
-      { "end": true },
-      { "label": "h" },
-      { "say": "Yeah. That's what makes it interesting.", "pose": "deadpan" },
-      { "end": true },
-      { "label": "g" },
-      { "say": "...", "pose": "surprised" },
-      { "say": "Okay. That's going in a poem. You don't get credit.", "pose": "happy" }
+        {"text": "Sounds like murder.", "fx": {"aff": 3}, "go": "m"},
+        {"text": "That's... dark.", "fx": {"aff": 0}, "go": "d"}
+      ] },
+      {"label": "m"},
+      {"say": "Obviously murder. His first mate married his widow a month later. Small towns.", "pose": "smirk"},
+      {"end": true},
+      {"label": "d"},
+      {"say": "Most true things are.", "pose": "deadpan"}
     ]},
 
-    { "id": "wren_talk_felix", "pool": "talk", "when": { "tierMin": "close" }, "once": true, "script": [
-      { "say": "You find Wren staring out toward Gull Point, camera forgotten in her lap.", "who": "narr" },
-      { "say": "I had a twin. Felix. He was the funny one. Can you imagine? A funnier version of me.", "pose": "sad" },
+    {"id": "wren_talk_felix", "pool": "talk", "once": true, "when": {"tierMin": "close"}, "script": [
+      {"say": "You find Wren staring out toward Gull Point, camera forgotten in her lap.", "who": "narr"},
+      {"say": "I had a twin. Felix. He was the funny one. Can you imagine? A funnier version of me.", "pose": "sad"},
+      {"say": "The water happened. We were fifteen. I was on the beach.", "pose": "sad"},
       { "choice": [
-        { "text": "Sit beside her quietly.", "fx": { "aff": 4 } },
-        { "text": "What happened to him?", "fx": { "aff": 2 } }
-      ]},
-      { "say": "The water happened. We were fifteen. I was on the beach.", "pose": "sad" },
-      { "say": "...Thanks for not saying 'everything happens for a reason.' Everyone says that.", "pose": "neutral" }
+        {"text": "Say nothing. Sit with her.", "fx": {"aff": 5, "add": {"wren.voice": 4}}},
+        {"text": "I'm so sorry, Wren.", "fx": {"aff": 3, "add": {"wren.voice": 2}}}
+      ] },
+      {"say": "...Thanks for not saying 'everything happens for a reason.' Everyone says that.", "pose": "neutral"}
+    ]},
+
+    {"id": "wren_talk_raccoon", "pool": "talk", "when": {"tierMax": "acquaintance", "location": "curios"}, "script": [
+      {"say": "Reginald the raccoon is wearing a tiny black top hat today.", "who": "narr"},
+      {"say": "Nonna says he's in mourning. For whom, she won't say. She gets cagey about Reginald's personal life.", "pose": "deadpan"}
+    ]},
+
+    {"id": "wren_talk_smalltalk", "pool": "talk", "when": {"tierMax": "acquaintance"}, "script": [
+      { "choice": [
+        {"text": "\"Nice weather today.\"", "fx": {"aff": -1}, "go": "weather"},
+        {"text": "\"What's the worst thing you've ever sold here?\"", "fx": {"aff": 3}, "go": "worst"}
+      ] },
+      {"label": "weather"},
+      {"say": "It's fog. It's always fog. Do you also want to talk about traffic? I'll get a chair.", "pose": "deadpan"},
+      {"end": true},
+      {"label": "worst"},
+      {"say": "A Victorian hair wreath made from three generations of one family. A woman bought it as a 'boho wall piece.' I think about those three generations a lot.", "pose": "smirk"}
+    ]},
+
+    {"id": "wren_talk_band", "pool": "talk", "when": {"tierMin": "acquaintance", "tierMax": "close"}, "script": [
+      {"say": "Velvet Drowning. Darkwave. Remy sings, I play bass, a guy named Teddy plays a drum machine he refers to as 'Mother.'", "pose": "neutral"},
+      {"say": "We play the Anchor on weekends. Eleven people come. Six of them are Remy's exes. It's very intimate.", "pose": "smirk"},
+      { "choice": [
+        {"text": "\"Do you ever sing?\"", "fx": {"aff": 1, "add": {"wren.voice": 1}}, "go": "sing"},
+        {"text": "\"I'll come. I'll be number twelve.\"", "fx": {"aff": 3}, "go": "come"}
+      ] },
+      {"label": "sing"},
+      {"say": "No. Bass players don't sing. It's in the contract. The contract is with myself.", "pose": "deadpan"},
+      {"end": true},
+      {"label": "come"},
+      {"say": "Twelve. A dangerous number. Wear black so you don't scare the regulars.", "pose": "happy"}
+    ]},
+
+    {"id": "wren_talk_camera", "pool": "talk", "when": {"tierMin": "acquaintance"}, "script": [
+      {"say": "Wren raises her film camera and points it at you. Then she lowers it without taking the picture.", "who": "narr"},
+      {"say": "Not yet. I only photograph things that hold still. You keep moving.", "pose": "camera"},
+      {"say": "That's a compliment, by the way. Mostly.", "pose": "neutral"}
+    ]},
+
+    {"id": "wren_talk_nonna", "pool": "talk", "when": {"tierMin": "acquaintance", "location": "curios"}, "script": [
+      {"say": "From the back room, a cackle. A tiny old woman in a lace shawl leans out, points a raven-headed cane at you, and disappears again.", "who": "narr"},
+      {"say": "That was Nonna. She says you have 'a busy aura.' That's not good or bad. That's just a warning to the rest of us.", "pose": "deadpan"}
+    ]},
+
+    {"id": "wren_talk_tarot", "pool": "talk", "when": {"tierMin": "friend", "location": "curios"}, "script": [
+      {"say": "Wren shuffles a deck with one hand, very fast, without looking.", "who": "narr"},
+      {"say": "Pick one. Don't think. Thinking ruins it.", "pose": "neutral"},
+      { "choice": [
+        {"text": "Pick the top card.", "fx": {"aff": 2}, "go": "tower"},
+        {"text": "Pick one from the middle.", "fx": {"aff": 2}, "go": "star"}
+      ] },
+      {"label": "tower"},
+      {"say": "The Tower. Everything you built falls down. Very exciting. Don't plan any picnics.", "pose": "smirk"},
+      {"end": true},
+      {"label": "star"},
+      {"say": "The Star. Hope after disaster. Ugh. You get the nice one. Typical.", "pose": "deadpan"},
+      {"say": "She looks at the card for a second too long before she puts it back.", "who": "narr"}
+    ]},
+
+    {"id": "wren_talk_remy", "pool": "talk", "when": [{"tierMin": "acquaintance"}, {"char": "remy", "met": true}], "script": [
+      {"say": "Remy and I have been best friends since second grade, when he punched a kid for calling me 'Wednesday.'", "pose": "neutral"},
+      {"say": "Then he spent the whole recess explaining Wednesday Addams was a style icon and the kid should be honored. That's Remy. Violence, then a lecture on fashion.", "pose": "smirk"},
+      {"say": "He's the only one who stayed after Felix. Everyone else got weird. He just kept showing up with eyeliner and snacks.", "pose": "sad", "fx": {"add": {"wren.voice": 1}}}
+    ]},
+
+    {"id": "wren_talk_ivy_curious", "pool": "talk", "once": true, "when": {"flag": "wren.curious_about_ivy", "tierMin": "acquaintance", "notFlag": "ivy.mending"}, "script": [
+      {"say": "The florist left another pressed forget-me-not on Felix's stone. With a note that was technically a threat.", "pose": "thinking"},
+      {"say": "I should be scared. I'm mostly fascinated. She grieves exactly like I do. Ferociously, and at the wrong things.", "pose": "neutral"},
+      {"say": "Don't tell her I said that. Actually, don't tell anyone. That's a weird sentence to have said out loud.", "pose": "embarrassed"}
+    ]},
+
+    {"id": "wren_talk_cemetery_night", "pool": "talk", "when": {"tierMin": "friend", "location": "cemetery", "slot": "Night"}, "script": [
+      {"say": "Wren is lying on her back on a flat granite slab, looking at the few stars the fog allows. Her camera is on her stomach.", "who": "narr"},
+      {"say": "This is Eliza Thornbury, 1881 to 1902. She doesn't mind. I asked.", "pose": "deadpan"},
+      { "choice": [
+        {"text": "Lie down on the next slab over.", "fx": {"aff": 3, "add": {"wren.voice": 2}}, "go": "lie"},
+        {"text": "\"Should we be doing this?\"", "fx": {"aff": 1}, "go": "should"}
+      ] },
+      {"label": "lie"},
+      {"say": "You lie down on Josiah Pike, 1844 to 1890. The granite is cold. Neither of you says anything for a long time, and it's the most comfortable silence you've had in Echo Bay.", "who": "narr"},
+      {"end": true},
+      {"label": "should"},
+      {"say": "Probably not. But Eliza was twenty-one and she never got to lie on anything she wanted. I think she'd want company.", "pose": "neutral"}
+    ]},
+
+    {"id": "wren_talk_close_eyes", "pool": "talk", "once": true, "when": {"tierMin": "close"}, "script": [
+      {"say": "You're looking at my eyes. Everybody does. Heterochromia. One's Mom's, one's Dad's.", "pose": "neutral"},
+      {"say": "Felix had the same thing. But backwards. When we stood side by side, our eyes matched across. Gray, green, green, gray. Like a pattern.", "pose": "sad"},
+      {"say": "Now there's just half a pattern. It doesn't repeat. It's just... a mistake.", "pose": "sad"},
+      { "choice": [
+        {"text": "\"It's not a mistake. It's yours.\"", "fx": {"aff": 3, "add": {"wren.voice": 3}}},
+        {"text": "\"Tell me about him.\"", "fx": {"aff": 3, "add": {"wren.voice": 4}}}
+      ] },
+      {"say": "...He laughed with his whole body. He did impressions of our teachers that got him suspended twice. He was afraid of moths. A seven-foot wave? Fine. A moth? Screaming.", "pose": "happy"},
+      {"say": "I haven't said that many things about him in a row in ten years. Huh.", "pose": "surprised"}
+    ]},
+
+    {"id": "wren_talk_close_rain", "pool": "talk", "when": {"tierMin": "close"}, "script": [
+      {"say": "It's raining. Wren doesn't own an umbrella on principle. She stands in it, head tipped back, eyes closed.", "who": "narr"},
+      {"say": "Rain's the only time it's okay for your face to be wet in public. Did you know that? It's a loophole.", "pose": "neutral"},
+      {"say": "You stand next to her in the rain. She doesn't say whether it's only rain on her face. You don't ask.", "who": "narr", "fx": {"add": {"wren.voice": 2}}}
+    ]},
+
+    {"id": "wren_talk_close_mixtape", "pool": "talk", "when": {"tierMin": "close"}, "script": [
+      {"say": "Wren slides a cassette tape across the counter. The label, in her spiky handwriting: FOR SOMEONE WHO KEEPS MOVING.", "who": "narr"},
+      {"say": "It's a mixtape. On an actual tape. Do you own a tape player? No. Nobody does. Nonna has one. You'll have to come back. That's the point.", "pose": "blush"},
+      { "choice": [
+        {"text": "\"Then I'll come back.\"", "fx": {"aff": 4, "add": {"wren.voice": 2}}},
+        {"text": "\"Is track six a love song?\"", "fx": {"aff": 3}}
+      ] },
+      {"say": "Track six is a song about a lighthouse keeper's ghost. It's also a love song. Most of them are, if you're paying attention.", "pose": "smirk"}
+    ]},
+
+    {"id": "wren_talk_light", "pool": "talk", "priority": 1, "when": {"flag": "wren.light_seen", "notFlag": "wren.tenth_done"}, "script": [
+      {"if": {"var": {"wren.light": 60}}, "go": "high"},
+      {"if": {"var": {"wren.light": 30}}, "go": "mid"},
+      {"say": "Twice last week. 11:14 both times. A long flash, then two short. That was our signal, Felix and me, with flashlights from our bedroom windows. Long, short, short. 'Come outside.'", "pose": "thinking"},
+      {"say": "I know what it sounds like. I don't need you to believe it. I just need you to not laugh.", "pose": "neutral"},
+      {"end": true},
+      {"label": "mid"},
+      {"say": "Somebody living could be doing it. I know that. I'm not stupid. I just don't know if I want to find out.", "pose": "sad"},
+      {"end": true},
+      {"label": "high"},
+      {"say": "We know too much now. Knowing doesn't make it stop. It still turns. I still go out to see it. What does that make me?", "pose": "thinking"}
+    ]},
+
+    {"id": "wren_talk_tenth", "pool": "talk", "priority": 1, "when": [{"flag": "wren.light_seen", "notFlag": "wren.tenth_done"}, {"pastVar": {"wren.tenth": -7}}], "script": [
+      {"say": "Ten years. Next week. Remy wants us to play the Anchor that night. 'For Felix.' Nonna wants to light candles. I want to be on the gallery at Gull Point at 11:14.", "pose": "sad"},
+      {"say": "I can't do all three. I don't know which one is grieving and which one is hiding.", "pose": "thinking"}
+    ]},
+
+    {"id": "wren_talk_d_rules", "pool": "talk", "once": true, "when": {"status": "dating"}, "script": [
+      {"say": "So. We're doing this. I have conditions.", "pose": "neutral"},
+      {"say": "No pet names unless they're Victorian. No 'what are you thinking about.' I'm always thinking about death, it's not a fun answer. And if I go quiet for a day, it's not you. It's never you. I just go under sometimes.", "pose": "deadpan"},
+      {"say": "...And you can call me 'dearest.' That's Victorian. I'd allow it. Once a week.", "pose": "blush", "fx": {"add": {"wren.voice": 2}}}
+    ]},
+
+    {"id": "wren_talk_d_lipstick", "pool": "talk", "when": {"status": "dating"}, "script": [
+      {"say": "There's plum lipstick on your collar. Wren notices before you do.", "who": "narr"},
+      {"say": "I've marked you. It's very gothic. You're mine now in the eyes of the old gods and the dry cleaner.", "pose": "smirk"}
+    ]},
+
+    {"id": "wren_talk_d_photo", "pool": "talk", "when": {"status": "dating", "flag": "wren.darkroom"}, "script": [
+      {"say": "Wren hands you a black-and-white print: you, asleep on her grandmother's velvet couch, a cat you didn't know was there sleeping on your legs.", "who": "narr"},
+      {"say": "You held still for once. I took advantage. I've taken eleven of you. I'm stopping at a hundred. Probably.", "pose": "blush"}
+    ]},
+
+    {"id": "wren_talk_d_say", "pool": "talk", "once": true, "when": {"status": "dating", "tierMin": "soulmate"}, "script": [
+      {"say": "Wren doesn't say it. She writes it on the inside of your wrist with a black ballpoint while you're half asleep: three words, in her spiky capitals.", "who": "narr"},
+      {"say": "Don't wash it off. Okay, wash it off eventually. You'll get ink poisoning. That's not how I want this to go.", "pose": "embarrassed"},
+      { "choice": [
+        {"text": "Take the pen and write it back on hers.", "fx": {"aff": 4, "add": {"wren.voice": 4}}},
+        {"text": "\"Say it out loud. Just once.\"", "fx": {"aff": 3, "add": {"wren.voice": 5}}}
+      ] },
+      {"say": "...I love you. There. Out loud. In the air. Where it can't be taken back. That's the scariest thing I've ever done, and I've been inside a mausoleum at midnight.", "pose": "happy"}
+    ]},
+
+    {"id": "wren_talk_after_read", "pool": "talk", "priority": 1, "when": {"flag": "wren.read"}, "script": [
+      {"say": "Agnes asked if she could stock a chapbook. Of my poems. With my name on it. Not anonymous.", "pose": "surprised"},
+      {"say": "I said yes before I could think. I'm learning that's how the good things get through. Before I can think.", "pose": "happy"}
+    ]},
+
+    {"id": "wren_talk_after_waited", "pool": "talk", "priority": 1, "when": {"flag": "wren.waited", "notFlag": "wren.read"}, "script": [
+      {"say": "I still go up to the light. Every night. I know. I know what you're going to say. Don't say it.", "pose": "neutral"}
+    ]},
+
+    {"id": "wren_flirt_ok_1", "pool": "flirt_success", "script": [
+      {"say": "That was... adequately charming. Don't let it go to your head.", "pose": "blush"},
+      {"say": "She hides the lower half of her face in her scarf. You can hear her smiling.", "who": "narr"}
+    ]},
+
+    {"id": "wren_flirt_ok_2", "pool": "flirt_success", "script": [
+      {"say": "She leans across the counter and traces one black fingernail along your jaw.", "who": "narr"},
+      {"say": "Careful. Girls like me keep things. Pressed flowers. Locks of hair. People.", "pose": "flirty"}
+    ]},
+
+    {"id": "wren_flirt_ok_3", "pool": "flirt_success", "when": {"status": "dating"}, "script": [
+      {"say": "If you keep saying things like that I'm going to write a poem about you. A bad one. With rhymes. You'll deserve it.", "pose": "flirty"}
+    ]},
+
+    {"id": "wren_flirt_fail_1", "pool": "flirt_fail", "script": [
+      {"say": "Did you get that from a fortune cookie? I sell better fortunes. Two dollars.", "pose": "deadpan"}
+    ]},
+
+    {"id": "wren_flirt_fail_2", "pool": "flirt_fail", "when": {"outfitTag": "cheerful"}, "script": [
+      {"say": "You're flirting with me in a shirt with a pineapple on it. I respect the courage. I reject the pineapple.", "pose": "deadpan"}
+    ]},
+
+    {"id": "wren_flirt_fail_3", "pool": "flirt_fail", "script": [
+      {"say": "Reginald the raccoon has more game than that. And he's been dead since 1974.", "pose": "smirk"}
+    ]},
+
+    {"id": "wren_gift_dahlias", "pool": "gift_love", "priority": 1, "when": {"giftItem": "black_dahlias"}, "script": [
+      {"say": "Black dahlias. You understand me. That's alarming.", "pose": "surprised"},
+      {"say": "She puts them in a jar on the counter next to Reginald. You notice she keeps touching the petals all afternoon.", "who": "narr"}
+    ]},
+
+    {"id": "wren_gift_poetry", "pool": "gift_love", "priority": 1, "when": {"giftItem": "poetry_book"}, "script": [
+      {"say": "She opens it to a random page and reads silently for a long time. Then she closes it very gently.", "who": "narr"},
+      {"say": "I'm going to underline this whole thing. In pencil. So I can pretend I didn't.", "pose": "blush", "fx": {"add": {"wren.voice": 2}}}
+    ]},
+
+    {"id": "wren_gift_tarot", "pool": "gift_love", "priority": 1, "when": {"giftItem": "tarot_deck"}, "script": [
+      {"say": "A new deck. Unopened. You have to sleep with it under your pillow for a week before you read with it, or it gets cranky.", "pose": "happy"},
+      {"say": "...I'll do that. Tonight. Don't tell Nonna. She'll be insufferable about it.", "pose": "embarrassed"}
+    ]},
+
+    {"id": "wren_gift_love", "pool": "gift_love", "script": [
+      {"say": "Oh. Oh, this is good. You have taste. Dark, morbid, excellent taste.", "pose": "happy"}
+    ]},
+
+    {"id": "wren_gift_vinyl", "pool": "gift_like", "priority": 1, "when": {"giftItem": "vinyl_record"}, "script": [
+      {"say": "She checks the sleeve. Then the B-side. Then she nods once, slowly, like a judge.", "who": "narr"},
+      {"say": "Acceptable. Better than acceptable. Felix had this one. I lost it in a move. You didn't know that. That's the eerie part.", "pose": "surprised"}
+    ]},
+
+    {"id": "wren_gift_like", "pool": "gift_like", "script": [
+      {"say": "Thanks. I'll keep it somewhere dark and appropriate.", "pose": "neutral"}
+    ]},
+
+    {"id": "wren_gift_neutral", "pool": "gift_neutral", "script": [
+      {"say": "...Thank you. It'll go with the other things I've been given.", "pose": "deadpan"}
+    ]},
+
+    {"id": "wren_gift_dislike", "pool": "gift_dislike", "script": [
+      {"say": "It's very... bright. Like looking at the sun. I'll keep it in a drawer so it doesn't hurt anyone.", "pose": "deadpan"}
+    ]},
+
+    {"id": "wren_gift_sunflowers", "pool": "gift_hate", "priority": 1, "when": {"giftItem": "sunflowers"}, "script": [
+      {"say": "Sunflowers. The golden retrievers of flowers. They're so happy. They want to be friends with everyone. I can't trust anything that cheerful.", "pose": "angry"}
+    ]},
+
+    {"id": "wren_gift_hate", "pool": "gift_hate", "script": [
+      {"say": "Do you know me at all?", "pose": "angry"}
     ]}
   ]
 }
