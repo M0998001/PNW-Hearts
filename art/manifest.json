@@ -251,6 +251,11 @@
       "art/npcs/diane/neutral.png",
       "art/npcs/diane/laughing.png",
       "art/npcs/diane/tired.png"
+    ],
+    "albers": [
+      "art/npcs/albers/neutral.png",
+      "art/npcs/albers/sad.png",
+      "art/npcs/albers/kind.png"
     ]
   },
   "backgrounds": [
@@ -422,6 +427,13 @@
     "art/cg/rox_end_clean.jpg",
     "art/cg/rox_end_roadtrip.jpg",
     "art/cg/rox_end_crew.jpg",
+    "art/cg/wren_band.jpg",
+    "art/cg/wren_darkroom.jpg",
+    "art/cg/wren_first_kiss.jpg",
+    "art/cg/wren_reading.jpg",
+    "art/cg/wren_end_still.jpg",
+    "art/cg/wren_end_light.jpg",
+    "art/cg/wren_end_encore.jpg",
     "art/cg/hannah_pie.jpg",
     "art/cg/hannah_first_kiss.jpg",
     "art/cg/hannah_end_burnout.jpg",

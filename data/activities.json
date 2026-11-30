@@ -717,5 +717,75 @@
         "fitness": 1
       }
     }
+  },
+  {
+    "id": "night_watch",
+    "name": "Night watch at Gull Point",
+    "desc": "A thermos, two folding chairs, and the dark lamp room overhead. Watch the light at 11:14 and log everything.",
+    "time": 1,
+    "energy": 20,
+    "slots": [
+      3
+    ],
+    "showIf": {
+      "flag": "wren.light_seen",
+      "notFlag": [
+        "wren.tenth_done",
+        "wren.gone"
+      ]
+    },
+    "req": {
+      "flag": "wren.light_seen",
+      "notFlag": [
+        "wren.tenth_done",
+        "wren.gone"
+      ]
+    },
+    "fx": {
+      "aff": {
+        "wren": 2
+      },
+      "add": {
+        "wren.light": 6,
+        "wren.voice": 1
+      },
+      "stat": {
+        "smarts": 1
+      }
+    }
+  },
+  {
+    "id": "write_with_wren",
+    "name": "Write with Wren",
+    "desc": "The back room of Hollow Moon, two notebooks, and a rule: nobody reads anybody else's page unless they're asked.",
+    "time": 1,
+    "energy": 15,
+    "slots": [
+      2,
+      3
+    ],
+    "showIf": {
+      "flag": "wren.opened",
+      "notFlag": [
+        "wren.gone"
+      ]
+    },
+    "req": {
+      "flag": "wren.opened",
+      "notFlag": [
+        "wren.gone"
+      ]
+    },
+    "fx": {
+      "aff": {
+        "wren": 1
+      },
+      "add": {
+        "wren.voice": 4
+      },
+      "stat": {
+        "creativity": 1
+      }
+    }
   }
 ]

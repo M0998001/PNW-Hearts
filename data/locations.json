@@ -167,7 +167,8 @@
     ],
     "public": true,
     "activities": [
-      "tarot_reading"
+      "tarot_reading",
+      "write_with_wren"
     ],
     "shop": [
       "tarot_deck",
@@ -414,7 +415,8 @@
     ],
     "public": false,
     "activities": [
-      "photography"
+      "photography",
+      "night_watch"
     ],
     "date": {
       "cost": 10,
