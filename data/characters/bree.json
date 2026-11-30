@@ -251,5 +251,20 @@
       },
       "queue": "witness"
     }
+  ],
+  "journal": [
+    {
+      "when": {
+        "flag": "bree.shack_open",
+        "notFlag": [
+          "bree.shack_saved",
+          "bree.shack_lost"
+        ]
+      },
+      "deadline": "bree.deadline",
+      "title": "Save the Surf Shack",
+      "goal": "The eviction hearing decides the Shack's future.",
+      "help": "Help at the Shack (Beach, morning or afternoon). Ask around town for support."
+    }
   ]
 }

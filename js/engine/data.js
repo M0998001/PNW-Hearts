@@ -14,11 +14,17 @@ export const D = {
   pairs: {},          // relationship matrix, key "a|b" (sorted lookup via pairKey)
   scenes: {},         // every dialogue scene by id
   pools: {},          // pools[ownerId][poolName] = [scene, ...]
+  endings: [],        // every distinct ending declared anywhere: { id, title, kind, char }
 };
 
-async function getJSON(path) {
-  const res = await fetch(path, { cache: 'no-cache' });
-  if (!res.ok) throw new Error(`Could not load ${path} (${res.status})`);
+async function getJSON(path, tries = 3) {
+  let res;
+  for (let i = 0; i < tries; i++) {
+    try { res = await fetch(path, { cache: 'no-cache' }); if (res.ok) break; }
+    catch (e) { if (i === tries - 1) throw new Error(`Could not reach ${path}. Check your connection and try again.`); }
+    await new Promise(r => setTimeout(r, 400 * (i + 1))); // short back-off before retrying a flaky connection
+  }
+  if (!res?.ok) throw new Error(`Could not load ${path} (${res?.status ?? 'offline'})`);
   try { return await res.json(); }
   catch (e) { throw new Error(`Bad JSON in ${path}: ${e.message}`); }
 }
@@ -62,6 +68,14 @@ export async function loadData(base = 'data/') {
       }
     }
   });
+
+  // Collect every ending (they live in fx.ending on steps and choices). Shared endings count once.
+  const seenEnd = new Set();
+  const scanFx = fx => { for (const f of [].concat(fx || [])) if (f?.ending && !seenEnd.has(f.ending.id)) { seenEnd.add(f.ending.id); D.endings.push({ id: f.ending.id, title: f.ending.title, kind: f.ending.kind, char: f.ending.char }); } };
+  for (const sc of Object.values(D.scenes)) {
+    scanFx(sc.fx);
+    for (const st of sc.script || []) { if (st && typeof st === 'object') { scanFx(st.fx); (st.choice || []).forEach(o => scanFx(o.fx)); } }
+  }
   return D;
 }
 

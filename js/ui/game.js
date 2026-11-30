@@ -4,13 +4,26 @@ import { G, saveGame, loadGame, saveMeta, deleteSave, SAVE_SLOTS } from '../engi
 import * as L from '../engine/logic.js';
 import * as R from '../engine/romance.js';
 import { pickScene, resolveScene, pendingStoryScene, markStoryPlayed } from '../engine/dialogue.js';
-import { $, el, esc, portraitHTML, itemIconHTML, setBg, sheet, closeSheet, confirmSheet, bar, toast } from './dom.js';
-import { playScene, showNotes } from './dialogue-ui.js';
+import { $, el, esc, portraitHTML, itemIconHTML, setBg, sheet, closeSheet, confirmSheet, bar, toast, prefs, setPref } from './dom.js';
+import { playScene, showNotes, dialogueHistory } from './dialogue-ui.js';
 
 let tab = 'here';
-let phoneTab = 'stats';
+let phoneTab = 'journal';
 let onQuit = () => {};
 let busy = false;
+let checkpoint = null;      // JSON snapshot taken before each action: last-resort recovery if the autosave can't be read
+let saveWarned = false;
+
+/** Snapshot the state before an action changes it. */
+function takeCheckpoint() { try { checkpoint = JSON.stringify(G.s); } catch { checkpoint = null; } }
+
+/** Autosave, and tell the player once if the browser refuses (private mode, storage full). */
+function autosave() {
+  const ok = saveGame('auto');
+  if (!ok && !saveWarned) { saveWarned = true; toast("Couldn't autosave: this browser's storage is full or blocked (private mode?). Export a backup from Phone → System.", 'bad'); }
+  if (ok) saveWarned = false;
+  return ok;
+}
 
 export function startGame({ quit }) {
   onQuit = quit;
@@ -32,6 +45,7 @@ export function startGame({ quit }) {
     if (b) { tab = b.dataset.tab; render(); $('.view').scrollTop = 0; }
   });
   app.querySelector('.view').addEventListener('click', onViewClick);
+  takeCheckpoint();
   after();
 }
 
@@ -44,52 +58,97 @@ async function after() {
     let p;
     while (!G.s.pendingEnding && (p = pendingStoryScene())) { markStoryPlayed(p.sc); await playScene(p.sc, p.ctx); }
   } finally { busy = false; }
-  if (G.s.pendingEnding) return showEnding(G.s.pendingEnding);
-  saveGame('auto'); // autosave after every action: iOS can kill background tabs at any time
+  if (G.s.pendingEnding) return showEnding(G.s.pendingEnding); // never autosave a half-applied terminal branch
+  warnDeadlines();
+  autosave(); // autosave after every action: iOS can kill background tabs at any time
   render();
 }
 
 async function run(fn) {
   if (busy) return;
+  takeCheckpoint();
   busy = true;
   try { await fn(); } catch (e) { console.error(e); toast('Something went wrong: ' + e.message, 'bad'); }
   finally { busy = false; }
   after();
 }
 
+// ---------- journal: deadlines and commitments ----------
+/** Active route deadlines from each character's "journal" data, soonest first. */
+export function activeDeadlines() {
+  const s = G.s, out = [];
+  for (const id of D.romanceIds) {
+    if (!s.chars[id].met) continue;
+    for (const j of D.chars[id].journal || []) {
+      if (!L.check(j.when, { char: id }) || !(j.deadline in s.vars)) continue;
+      out.push({ char: id, ...j, days: s.vars[j.deadline] - s.day });
+    }
+  }
+  return out.sort((a, b) => a.days - b.days);
+}
+function daysUntilRent() {
+  const due = D.config.rent.dueWeekday, today = L.weekdayIdx();
+  return (due - today + 7) % 7 || 7; // rent is taken first thing on the due morning, so on that day the next one is a week away
+}
+/** One heads-up per day when something is due today or tomorrow. */
+function warnDeadlines() {
+  const s = G.s;
+  for (const d of activeDeadlines()) {
+    if (d.days > 1 || d.days < 0) continue;
+    const key = `_warned.${d.deadline}`;
+    if (s.vars[key] === s.day) continue;
+    s.vars[key] = s.day;
+    toast(`⏰ ${d.title}: ${d.days === 0 ? 'today' : 'tomorrow'}. See Phone → Journal.`, 'warn');
+  }
+}
+
 // ---------- endings ----------
 const ENDKEY = 'pnwh.endings';
 export function endingsFound() { try { return JSON.parse(localStorage.getItem(ENDKEY)) || {}; } catch { return {}; } }
 
+const KIND_LABEL = { good: 'GOOD ENDING', neutral: 'NEUTRAL ENDING', bad: 'BAD ENDING' };
+
+/** Restore the state from before the fatal action: the autosave if it reads cleanly, else the in-memory checkpoint. */
+function recoverFromEnding() {
+  if (loadGame('auto') && !G.s.pendingEnding) return 'auto';
+  if (checkpoint) { try { const s = JSON.parse(checkpoint); s.pendingEnding = null; G.s = s; return 'checkpoint'; } catch {} }
+  return null;
+}
+
 function showEnding(e) {
   const found = endingsFound();
-  found[e.id] = { title: e.title, kind: e.kind, char: e.char, at: Date.now() };
+  if (!found[e.id]) found[e.id] = { title: e.title, kind: e.kind, char: e.char, at: Date.now() };
   try { localStorage.setItem(ENDKEY, JSON.stringify(found)); } catch {}
   const bad = e.kind === 'bad';
-  const ov = el(`<div class="ending ${esc(e.kind)}">
+  const ov = el(`<div class="ending ${esc(e.kind)}" role="dialog" aria-modal="true" aria-labelledby="ending-title">
     <div class="ending-card">
-      <div class="ending-kind">${bad ? 'BAD ENDING' : e.kind === 'good' ? 'ENDING' : 'ENDING'}</div>
-      <h1>${esc(e.title)}</h1>
+      <div class="ending-kind">${KIND_LABEL[e.kind] || 'ENDING'}</div>
+      <h1 id="ending-title" tabindex="-1">${esc(e.title)}</h1>
       <p>${esc(e.text || '')}</p>
-      <p class="tiny muted">Endings found: ${Object.keys(found).length}</p>
+      <p class="tiny muted">Endings found: ${Object.keys(found).length} of ${D.endings.length}</p>
       ${bad ? '<p class="tiny muted">Loading your autosave gives you two days to change course before this can happen again.</p>' : ''}
       ${bad
         ? '<button class="btn wide" data-e="load">Load last autosave</button><button class="btn wide ghost" data-e="title">Title screen</button>'
         : '<button class="btn wide" data-e="continue">Keep living in Echo Bay</button><button class="btn wide ghost" data-e="title">Title screen</button>'}
     </div></div>`);
   document.getElementById('app').appendChild(ov);
+  ov.querySelector('h1').focus();
   ov.addEventListener('click', ev => {
     const a = ev.target.closest('[data-e]')?.dataset.e;
     if (!a) return;
     ov.remove();
-    if (a === 'title') { if (!bad) { G.s.pendingEnding = null; saveGame('auto'); } return onQuit(); }
+    if (a === 'title') { if (!bad) { G.s.pendingEnding = null; autosave(); } return onQuit(); }
     if (a === 'load') {
-      loadGame('auto'); G.s.pendingEnding = null; tab = 'here';
-      // grace period: the ending that just played can't fire again for 2 in-game days, so the player can change course
-      if (e.scene) G.s.vars['_grace.' + e.scene] = G.s.day + 2;
+      const from = recoverFromEnding();
+      if (!from) { toast("Couldn't find a save to go back to. Returning to the title screen; your manual saves are untouched.", 'bad'); return onQuit(); }
+      if (from === 'checkpoint') toast('The autosave was unreadable, so you went back to just before that choice.', 'warn');
+      G.s.pendingEnding = null; tab = 'here';
+      // grace period: the ending that just played (and any linked crisis scenes) can't fire again for 2 in-game days
+      for (const id of [e.scene, ...(D.scenes[e.scene]?.graceAlso || [])].filter(Boolean)) G.s.vars['_grace.' + id] = G.s.day + 2;
+      autosave();
       return after();
     }
-    G.s.pendingEnding = null; saveGame('auto'); render();
+    G.s.pendingEnding = null; autosave(); render();
   });
 }
 
@@ -200,12 +259,47 @@ function viewMap() {
 }
 
 // ---------- phone ----------
-const PHONE_TABS = [['stats', '📊', 'Stats'], ['contacts', '💌', 'Contacts'], ['jobs', '💼', 'Jobs'], ['bag', '🎒', 'Bag'], ['home', '🛋️', 'Home'], ['saves', '💾', 'System']];
+const PHONE_TABS = [['journal', '📓', 'Journal'], ['stats', '📊', 'Stats'], ['contacts', '💌', 'People'], ['jobs', '💼', 'Jobs'], ['bag', '🎒', 'Bag'], ['home', '🛋️', 'Home'], ['saves', '💾', 'System']];
 
 function viewPhone() {
-  const tabs = `<div class="phone-tabs">${PHONE_TABS.map(([id, ic, n]) => `<button class="${phoneTab === id ? 'on' : ''}" data-act="ptab" data-id="${id}"><span>${ic}</span>${n}</button>`).join('')}</div>`;
-  const body = { stats: phStats, contacts: phContacts, jobs: phJobs, bag: phBag, home: phHome, saves: phSaves }[phoneTab]();
+  const tabs = `<div class="phone-tabs" role="tablist">${PHONE_TABS.map(([id, ic, n]) => `<button role="tab" aria-selected="${phoneTab === id}" class="${phoneTab === id ? 'on' : ''}" data-act="ptab" data-id="${id}"><span aria-hidden="true">${ic}</span>${n}</button>`).join('')}</div>`;
+  const body = { journal: phJournal, stats: phStats, contacts: phContacts, jobs: phJobs, bag: phBag, home: phHome, saves: phSaves }[phoneTab]();
   return tabs + body;
+}
+
+function phJournal() {
+  const s = G.s, cfg = D.config;
+  const dl = activeDeadlines();
+  let h = `<section class="card"><h3>Coming up</h3>`;
+  h += dl.length ? dl.map(d => {
+    const ch = D.chars[d.char];
+    const when = d.days < 0 ? 'any time now' : d.days === 0 ? 'today' : d.days === 1 ? 'tomorrow' : `in ${d.days} days`;
+    return `<div class="jr" style="--c:${ch.color}"><div class="jr-top"><b>${esc(d.title)}</b><span class="chip ${d.days <= 3 ? 'bad' : d.days <= 7 ? 'warn' : ''}">${esc(when)}</span></div>
+      <div class="tiny muted">${esc(ch.short)} · ${esc(d.goal || '')}</div><div class="tiny">${esc(d.help || '')}</div></div>`;
+  }).join('') : '<p class="muted tiny">No deadlines right now. Get to know people; stories will find you.</p>';
+  const rd = daysUntilRent();
+  h += `<div class="jr"><div class="jr-top"><b>Rent: $${cfg.rent.amount}</b><span class="chip ${rd <= 1 && s.money < cfg.rent.amount ? 'bad' : ''}">${rd === 0 ? 'today' : rd === 1 ? 'tomorrow' : `in ${rd} days`}</span></div><div class="tiny muted">Due ${cfg.weekdays[cfg.rent.dueWeekday]} morning. You have $${s.money.toLocaleString()}.</div></div></section>`;
+
+  // today's work
+  const shifts = Object.keys(s.jobs).filter(j => L.shiftAvailability(j).ok);
+  if (Object.keys(s.jobs).length) h += `<section class="card"><h3>Work</h3>${Object.keys(s.jobs).map(j => { const job = D.job[j]; return `<div class="kv"><span>${esc(job.employer)}</span><b class="${shifts.includes(j) ? 'good' : 'muted'}">${shifts.includes(j) ? 'Shift open now' : job.days.map(i => cfg.weekdays[i].slice(0, 3)).join(' ') + ' · ' + job.slots.map(i => cfg.slots[i]).join('/')}</b></div>`; }).join('')}</section>`;
+
+  // people: partners, who's away, who hasn't been told
+  const ps = R.partners();
+  const away = D.romanceIds.filter(id => s.chars[id].met && L.isAway(id));
+  const untold = R.undisclosedPairs();
+  if (ps.length || away.length) {
+    h += `<section class="card"><h3>People</h3>`;
+    h += ps.map(p => {
+      const ago = s.day - s.chars[p].lastSeen;
+      const late = ago > cfg.affection.neglectDaysBeforeDecay;
+      return `<div class="kv"><span>💗 ${esc(D.chars[p].short)}</span><b class="${late ? 'warn' : 'muted'}">${ago <= 0 ? 'seen today' : `last seen ${ago} day${ago > 1 ? 's' : ''} ago`}</b></div>`;
+    }).join('');
+    h += away.map(id => { const back = s.away[id] - s.day; return `<div class="kv"><span>${esc(D.chars[id].short)}</span><b class="muted">${back > 365 ? 'has left Echo Bay' : `away, back in ${back} day${back > 1 ? 's' : ''}`}</b></div>`; }).join('');
+    if (untold.length) h += `<p class="tiny warn">${[...new Set(untold.map(x => x[0]))].map(p => D.chars[p].short).join(', ')} agreed to an open relationship but hasn't been told about everyone yet. Tell them yourself (Talk menu) before they hear it from someone else.</p>`;
+    h += `</section>`;
+  }
+  return h;
 }
 
 function phStats() {
@@ -231,7 +325,7 @@ function relSummary() {
   if (!ps.length) return '<p class="muted">Single. For now.</p>';
   const names = ps.map(p => D.chars[p].short).join(', ');
   const secrets = R.secretPairs();
-  let mode = ps.length === 1 ? (s.exclusive ? 'Exclusive 💍' : 'Dating') : (secrets.length ? 'Seeing multiple people — secretly ⚠️' : 'Polyamorous 💞');
+  const mode = { exclusive: 'Exclusive 💍', dating: 'Dating', open: 'Polyamorous, everyone knows 💞', secret: 'Seeing multiple people, secretly ⚠️', undisclosed: "Open, but someone hasn't been told yet ⚠️" }[R.agreement()];
   return `<p><b>${esc(mode)}</b>: ${esc(names)}</p>${secrets.length ? `<p class="warn tiny">${[...new Set(secrets.map(x => x[0]))].map(p => D.chars[p].short).join(', ')} ${secrets.length > 1 ? "don't" : "doesn't"} know everything. Secrets come out eventually.</p>` : ''}`;
 }
 
@@ -300,9 +394,70 @@ function phSaves() {
     const label = slot === 'auto' ? 'Autosave' : `Slot ${slot}`;
     return `<div class="save-row"><div><b>${label}</b><div class="tiny muted">${m ? `${esc(m.name)} · Day ${m.day} · $${m.money} · ${new Date(m.at).toLocaleString()}` : 'Empty'}</div></div>
       <div class="row gap">${slot !== 'auto' ? `<button class="btn small" data-act="save" data-id="${slot}">Save</button>` : ''}${m ? `<button class="btn small ghost" data-act="load" data-id="${slot}">Load</button>` : ''}</div></div>`;
-  }).join('')}<p class="tiny muted">The game autosaves after everything you do. Saves live in this browser on this device. Add the game to your Home Screen for the best experience.</p></section>
-  <section class="card"><h3>Endings found</h3>${Object.values(endingsFound()).map(e => `<div class="kv"><span>${esc(e.title)}</span><b class="${e.kind === 'bad' ? 'warn' : 'good'}">${e.kind === 'bad' ? 'Bad' : 'Ending'}</b></div>`).join('') || '<p class="muted tiny">None yet.</p>'}</section>
+  }).join('')}<p class="tiny muted">The game autosaves after everything you do. Saves live in this browser on this device, so back them up before clearing Safari data or switching phones.</p>
+    <div class="row gap"><button class="btn small ghost" data-act="export">Export backup</button><button class="btn small ghost" data-act="import">Import backup</button></div></section>
+  ${galleryHTML()}
+  <section class="card"><h3>Settings</h3>
+    <div class="kv"><span>Text size</span><button class="btn small ghost" data-act="textsize">${prefs().text === 'large' ? 'Large' : 'Normal'}</button></div>
+    <div class="kv"><span>Reduce motion</span><button class="btn small ghost" data-act="motion" aria-pressed="${!!prefs().reduceMotion}">${prefs().reduceMotion ? 'On' : 'Off'}</button></div>
+    <p class="tiny muted">Pinch to zoom works anywhere. In dialogue, tap, press Space/Enter, or use the Next button; number keys pick choices. "Log" shows recent lines.</p></section>
   <section class="card"><button class="btn wide ghost" data-act="quitgame">Quit to title</button></section>`;
+}
+
+const KIND_NAME = { good: 'Good', neutral: 'Neutral', bad: 'Bad' };
+function galleryHTML() {
+  const found = endingsFound(), spoil = !!prefs().spoilers;
+  const byChar = {};
+  for (const e of D.endings) (byChar[e.char] ??= []).push(e);
+  const total = D.endings.length, have = D.endings.filter(e => found[e.id]).length;
+  return `<section class="card"><h3>Endings ${have}/${total}</h3>
+    <div class="kv"><span class="tiny muted">Show titles of endings you haven't found</span><button class="btn small ghost" data-act="spoilers" aria-pressed="${spoil}">${spoil ? 'Shown' : 'Hidden'}</button></div>
+    ${Object.entries(byChar).map(([c, list]) => {
+      const n = list.filter(e => found[e.id]).length;
+      return `<details class="gal"><summary><b>${esc(D.chars[c]?.short || c)}</b> <span class="muted tiny">${n}/${list.length}</span></summary>${list.map(e => {
+        const got = !!found[e.id];
+        return `<div class="kv"><span>${got || spoil ? esc(e.title) : '???'}</span><b class="${e.kind === 'bad' ? 'warn' : e.kind === 'good' ? 'good' : 'muted'}">${KIND_NAME[e.kind] || ''}${got ? ' ✓' : ''}</b></div>`;
+      }).join('')}</details>`;
+    }).join('')}</section>`;
+}
+
+// ---------- save backup (export / import) ----------
+function exportSave() {
+  autosave();
+  const blob = new Blob([JSON.stringify({ app: 'pnw-hearts', exported: new Date().toISOString(), state: G.s }, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `pnw-hearts-${G.s.name}-day${G.s.day}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast('Backup exported. Keep it somewhere safe (Files, iCloud, email).', 'good');
+}
+/** Basic shape check so a random JSON file can't replace a save. */
+function validState(st) {
+  return st && typeof st.name === 'string' && Number.isFinite(st.day) && st.day >= 1 && typeof st.chars === 'object' && typeof st.stats === 'object' && D.loc[st.location];
+}
+function importSave() {
+  const inp = el('<input type="file" accept="application/json,.json" hidden>');
+  document.body.appendChild(inp);
+  inp.onchange = async () => {
+    const f = inp.files[0]; inp.remove();
+    if (!f) return;
+    let parsed;
+    try { parsed = JSON.parse(await f.text()); } catch { return toast("That file isn't a PNW Hearts backup.", 'bad'); }
+    const st = parsed?.state ?? parsed;
+    if (!validState(st)) return toast("That file isn't a valid PNW Hearts save.", 'bad');
+    const slot = ['1', '2', '3'].find(x => !saveMeta(x)) || '3';
+    const ok = await confirmSheet(`Import ${st.name}'s save (Day ${st.day}) into slot ${slot}${saveMeta(slot) ? ', replacing what is there' : ''}?`, 'Import');
+    if (!ok) return;
+    const before = G.s;
+    G.s = st;
+    const saved = saveGame(slot);
+    G.s = before;
+    if (!saved) return toast("Couldn't write the save: browser storage is full or blocked.", 'bad');
+    toast(`Imported into slot ${slot}. Load it from the list above.`, 'good');
+    render();
+  };
+  inp.click();
 }
 
 // ---------- clicks ----------
@@ -314,8 +469,10 @@ function onViewClick(e) {
   }
   const { act, id } = b.dataset;
   const s = G.s;
+  const stateChanging = !['ptab', 'phone', 'profile', 'shop', 'export', 'import', 'textsize', 'motion', 'spoilers'].includes(act);
+  if (busy && stateChanging) return; // a scene or action is still resolving: ignore double taps
   switch (act) {
-    case 'travel': s.location = id; tab = 'here'; after(); $('.view').scrollTop = 0; break;
+    case 'travel': takeCheckpoint(); s.location = id; tab = 'here'; after(); $('.view').scrollTop = 0; break;
     case 'ptab': phoneTab = id; render(); break;
     case 'phone': tab = 'phone'; phoneTab = id; render(); break;
     case 'activity': run(async () => { L.doActivity(id); }); break;
@@ -335,8 +492,23 @@ function onViewClick(e) {
     case 'equip': L.equipOutfit(id); after(); break;
     case 'place': L.placeFurniture(id); after(); break;
     case 'item': if (D.item[id].use) { L.useItem(id); after(); } else toast(D.item[id].desc); break;
-    case 'save': if (saveGame(id)) toast(`Saved to slot ${id}.`, 'good'); render(); break;
-    case 'load': confirmSheet('Load this save? Unsaved progress will be lost.', 'Load').then(ok => { if (ok && loadGame(id)) { toast('Loaded.', 'good'); tab = 'here'; after(); } }); break;
+    case 'save': (saveMeta(id) ? confirmSheet(`Overwrite slot ${id}?`, 'Overwrite') : Promise.resolve(true)).then(ok => {
+      if (!ok) return;
+      if (saveGame(id)) toast(`Saved to slot ${id}.`, 'good');
+      else toast("Couldn't save: this browser's storage is full or blocked. Try Export backup instead.", 'bad');
+      render();
+    }); break;
+    case 'load': confirmSheet('Load this save? Unsaved progress will be lost.', 'Load').then(ok => {
+      if (!ok) return;
+      const before = G.s;
+      if (loadGame(id)) { toast('Loaded.', 'good'); tab = 'here'; takeCheckpoint(); after(); }
+      else { G.s = before; toast("That save couldn't be read. It may be damaged; your current game is unchanged.", 'bad'); }
+    }); break;
+    case 'export': exportSave(); break;
+    case 'import': importSave(); break;
+    case 'textsize': setPref('text', prefs().text === 'large' ? 'normal' : 'large'); render(); break;
+    case 'motion': setPref('reduceMotion', !prefs().reduceMotion); render(); break;
+    case 'spoilers': setPref('spoilers', !prefs().spoilers); render(); break;
     case 'quitgame': confirmSheet('Quit to the title screen? Your progress is autosaved.', 'Quit').then(ok => ok && onQuit()); break;
   }
 }
@@ -411,6 +583,7 @@ function interact(id, o) {
     case 'askout': return run(async () => { const r = R.doAskOut(id); await playScene(pickScene(id, 'askout_' + r, ctx), ctx); });
     case 'poly': return run(async () => { R.markInteract(id); await playScene(pickScene(id, 'poly_talk', ctx), ctx); });
     case 'exclusive': return run(async () => { R.doExclusive(id); await playScene(pickScene(id, 'exclusive', ctx), ctx); });
+    case 'disclose': return run(async () => { R.disclose(id); });
     case 'breakup': return confirmSheet(`Break up with ${D.chars[id].short}?`, 'Break up').then(ok => ok && run(async () => {
       await playScene(pickScene(id, 'breakup', ctx), ctx); R.breakUp(id);
     }));
@@ -443,9 +616,9 @@ function openDatePicker(id) {
     run(async () => {
       const r = R.doDate(id, v);
       if (!r.ok) return toast(r.why, 'warn');
-      const ctx = { char: id, venue: v, result: r.result, vars: { venue: v } };
+      const ctx = { char: id, venue: v, result: r.result, vars: { venue: v }, night: r.night, slot: r.slot };
       await playScene(pickScene(id, 'date', ctx), ctx);
-      R.witness(id);
+      R.witness(id, r.present); // only people who were actually there when the date happened
     });
   });
 }

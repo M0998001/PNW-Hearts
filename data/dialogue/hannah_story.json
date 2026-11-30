@@ -209,7 +209,12 @@
       {"say": "Bree has commandeered a beach wheelchair, the kind with giant balloon tires, from the county parks office. 'I just asked! They said yes! People always say yes if you ask nice and have a dog!'", "pose": "excited"},
       {"say": "She wheels Diane straight down to the water. Diane, who hasn't been on the sand in four years, is shouting and laughing as the first wave washes over the tires and her bare feet.", "who": "narr"},
       {"say": "Pancake runs in circles around the chair barking with joy. Hannah stands at the tideline with her hands over her mouth.", "who": "narr"},
-      {"say": "I'm gonna take her every Thursday! Thursdays are slow at the Shack! Hannah, you have to go do something for YOU on Thursdays. That's the rule. I just made it up. It's a real rule now.", "pose": "happy", "fx": {"add": {"hannah.net": 1, "hannah.strain": -8, "hannah.self": 2}, "flag": "hannah.bree_beach", "harmony": {"bree|hannah": 6}}}
+      {"if": {"flag": "bree.shack_lost"}, "go": "w_cart"},
+      {"say": "I'm gonna take her every Thursday! Thursdays are slow at the Shack! Hannah, you have to go do something for YOU on Thursdays. That's the rule. I just made it up. It's a real rule now.", "pose": "happy", "fx": {"add": {"hannah.net": 1, "hannah.strain": -8, "hannah.self": 2}, "flag": "hannah.bree_beach", "harmony": {"bree|hannah": 6}}},
+      {"go": "w_cart_done"},
+      {"label": "w_cart"},
+      {"say": "I'm gonna take her every Thursday! Thursdays are slow for the cart! Hannah, you have to go do something for YOU on Thursdays. That's the rule. I just made it up. It's a real rule now.", "pose": "happy"},
+      {"label": "w_cart_done"}
     ]},
 
     {"id": "hannah_x_jules", "for": "jules", "pool": "event", "priority": 3, "once": true, "when": [{"met": true, "tierMin": "acquaintance"}, {"flag": "hannah.diane_moved", "notFlag": ["hannah.decided", "jules.gone"]}], "script": [
@@ -395,7 +400,7 @@
       {"say": "I used to think I'd be the one waiting on the porch for everyone to come home. I like this better. I like coming home to you.", "pose": "blush", "fx": {"flag": "hannah.ending_good", "ending": {"id": "hannah_porch_light", "char": "hannah", "kind": "good", "title": "Porch Light", "text": "Hannah Brooks is a NICU nurse in Portland three days a week and the girl across the hall the other four. Her mom is well looked after by half the town. Her grandmother's recipe box has her handwriting in it now. And every Thursday night there's a porch light on in Echo Bay, and someone waiting under it with tea, just for her."}}}
     ]},
 
-    {"id": "hannah_end_open_house", "pool": "event", "priority": 10, "once": true, "when": [{"flag": "hannah.went", "status": "dating", "polyOK": true, "partnersMin": 2, "tierMin": "devoted"}, {"var": {"hannah.self": 60}}], "script": [
+    {"id": "hannah_end_open_house", "pool": "event", "priority": 10, "once": true, "when": [{"flag": "hannah.went", "status": "dating", "polyOK": true, "partnersMin": 2, "tierMin": "devoted"}, {"var": {"hannah.self": 60}}, {"polyHealthy": true}], "script": [
       {"bg": "home"},
       {"cg": "hannah_end_open"},
       {"say": "The little blue house on Spruce Street, Diane's old house, with Rox's ramp out front and every room full. Hannah's idea. 'If I have more than one person to come home to, I need more than one room.'", "who": "narr"},

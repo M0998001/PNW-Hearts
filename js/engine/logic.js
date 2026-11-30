@@ -343,6 +343,9 @@ export function check(c, ctx = {}) {
       case 'pastVar': for (const [vk, n] of Object.entries(v)) if (!(vk in s.vars) || s.day < s.vars[vk] + n) return false; break;
       case 'unseenDays': if (s.day - (cs?.lastSeen ?? 0) < v) return false; break;
       case 'away': if (toArr(v).some(x => !isAway(x)) ) return false; break;
+      // Every current partner has agreed to an open relationship and knows about everyone else (no secrets),
+      // and no partner is in a route state that makes a happy group impossible (an un-mended Ivy).
+      case 'polyHealthy': if (R.polyHealthy() !== v) return false; break;
       default: console.warn('Unknown condition key', k);
     }
   }
@@ -389,7 +392,11 @@ export function apply(fx, ctx = {}) {
       case 'met': if (ctx.char) s.chars[ctx.char].met = !!v; break;
       case 'status': R.setStatus(ctx.char, v); break;
       case 'breakup': R.breakUp(resolveId(v, ctx), { quiet: false }); break;
-      case 'polyOK': if (ctx.char) { s.chars[ctx.char].polyOK = !!v; if (v) s.chars[ctx.char].knows = R.partners().filter(p => p !== ctx.char); } break;
+      case 'polyOK': {
+        // true/false for this scene's character, or { id: true, ... } when several people agree at once (e.g. a triad)
+        const set = (id, on) => { const c = s.chars[id]; if (!c) return; c.polyOK = !!on; if (on) { c.knows = R.partners().filter(p => p !== id); if (s.exclusive === id) s.exclusive = null; } };
+        if (typeof v === 'object') for (const [id, on] of Object.entries(v)) set(resolveId(id, ctx), on); else if (ctx.char) set(ctx.char, v);
+      } break;
       case 'forget': if (ctx.char) { const c = s.chars[ctx.char]; c.knows = c.knows.filter(x => x !== resolveId(v, ctx)); } break;
       case 'exclusive': s.exclusive = v ? ctx.char : null; break;
       case 'queue': toArr(v).forEach(q => {
@@ -404,7 +411,11 @@ export function apply(fx, ctx = {}) {
       case 'add': for (const [vk, n] of Object.entries(v)) s.vars[vk] = clamp((s.vars[vk] || 0) + n, 0, 100); break;
       case 'set': for (const [vk, n] of Object.entries(v)) s.vars[vk] = n; break;
       case 'setDay': for (const [vk, n] of Object.entries(v)) s.vars[vk] = s.day + n; break;
-      case 'away': for (const [id, n] of Object.entries(v)) s.away[resolveId(id, ctx)] = s.day + n; break;
+      case 'away': for (const [id, n] of Object.entries(v)) {
+        const who_ = resolveId(id, ctx); s.away[who_] = s.day + n;
+        // leaving for good: drop anything still queued for them so they don't reappear
+        if (n >= 365) s.queue = s.queue.filter(q => q.char !== who_);
+      } break;
       case 'ending': s.pendingEnding = v; break;
       default: console.warn('Unknown effect key', k);
     }

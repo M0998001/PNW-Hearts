@@ -228,7 +228,7 @@
       {"say": "I used to think love meant holding on so tight nothing could leave. Now I think it's this: you could go anywhere, and you keep choosing here.", "pose": "calm_happy", "fx": {"flag": "ivy.ending_good", "ending": {"id": "ivy_perennial", "char": "ivy", "kind": "good", "title": "Perennial", "text": "Ivy faced the night at Gull Point and the seven years that followed it, and she learned to love with open hands. The shop is hers now. So is a life she chose, and so is the person who kept choosing her back."}}}
     ]},
 
-    {"id": "ivy_end_meadow", "pool": "event", "priority": 10, "once": true, "when": [{"flag": "ivy.mending", "status": "dating", "polyOK": true, "partnersMin": 2, "tierMin": "devoted", "seen": "ivy_m_shop"}, {"var": {"ivy.stability": 80}}, {"any": [{"seen": "ivy_m_amends"}, {"notFlag": ["ivy.hurt_hannah", "ivy.hurt_vivienne", "ivy.hurt_rox", "ivy.hurt_bree", "ivy.hurt_jules", "ivy.hurt_remy", "ivy.hurt_wren"]}]}], "script": [
+    {"id": "ivy_end_meadow", "pool": "event", "priority": 10, "once": true, "when": [{"flag": "ivy.mending", "status": "dating", "polyOK": true, "partnersMin": 2, "tierMin": "devoted", "seen": "ivy_m_shop"}, {"var": {"ivy.stability": 80}}, {"any": [{"seen": "ivy_m_amends"}, {"notFlag": ["ivy.hurt_hannah", "ivy.hurt_vivienne", "ivy.hurt_rox", "ivy.hurt_bree", "ivy.hurt_jules", "ivy.hurt_remy", "ivy.hurt_wren"]}]}, {"polyHealthy": true}], "script": [
       {"bg": "lighthouse"},
       {"cg": "ivy_end_meadow"},
       {"say": "Ivy organizes a picnic in the meadow below Gull Point. The lighthouse doesn't frighten her anymore. She says it's just a light now. A light that says 'still here.'", "who": "narr"},

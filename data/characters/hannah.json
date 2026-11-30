@@ -220,5 +220,20 @@
       },
       "queue": "witness"
     }
+  ],
+  "journal": [
+    {
+      "when": {
+        "flag": "hannah.letter",
+        "notFlag": [
+          "hannah.decided",
+          "hannah.gone"
+        ]
+      },
+      "deadline": "hannah.decide",
+      "title": "Hannah's answer to Portland",
+      "goal": "She has to accept or decline the residency.",
+      "help": "Sit with Diane (Driftwood) or cover her market shifts so she can breathe. Ask around town."
+    }
   ]
 }

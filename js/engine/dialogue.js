@@ -1,7 +1,7 @@
 // Dialogue engine. Scenes are arrays of steps (see docs/WRITING_GUIDE.md).
 import { D, who } from './data.js';
 import { G } from './state.js';
-import { check, apply, statVal, rand, resolveId, describeCond, note } from './logic.js';
+import { check, apply, statVal, rand, resolveId, describeCond, note, isAway } from './logic.js';
 import { attemptPoly } from './romance.js';
 
 /** Is a scene playable right now? */
@@ -50,6 +50,8 @@ export function pendingStoryScene() {
     for (const sc of pools.auto || []) {
       const ctx = owner.startsWith('_') ? {} : { char: owner };
       if (!owner.startsWith('_') && !G.s.chars[owner]?.met && !sc.anytime) continue;
+      // characters who are away (hospital, jail, gone for good) can't turn up in person; "remote": true scenes (calls, letters) still play
+      if (!owner.startsWith('_') && isAway(owner) && !sc.remote) continue;
       if (!storyPlayed(sc) && !inGrace(sc) && check(sc.when, ctx)) list.push({ sc, ctx });
     }
   }
@@ -122,6 +124,12 @@ export class Runner {
         return { type: 'say', who: w, pose: this.poses[w] || 'neutral', text: interpolate(st, this.ctx) };
       }
       if (st.label !== undefined) continue;
+      // Visual directives (show/bg/cg) run first, even when the same step also speaks or applies effects.
+      const hasVisual = st.show !== undefined || st.bg !== undefined || st.cg !== undefined;
+      if (hasVisual) {
+        if (st.show && st.pose) this.poses[resolveId(st.show, this.ctx)] = st.pose;
+        this.onVisual({ show: st.show === undefined ? undefined : resolveId(st.show, this.ctx), pose: st.show !== undefined ? st.pose : undefined, bg: st.bg, cg: st.cg });
+      }
       if (st.say !== undefined) {
         const w = this.speaker(st);
         if (st.pose) this.poses[w] = st.pose;
@@ -135,6 +143,11 @@ export class Runner {
           return { text: interpolate(o.text, this.ctx), locked, why: locked ? describeCond(o.req) : '', index };
         }).filter(Boolean);
         this.pendingChoice = st.choice;
+        if (!options.some(o => !o.locked)) {
+          // Safety net: never strand the player on a choice with nothing selectable.
+          console.warn(`No selectable choice in ${this.scene.id} (step ${this.i - 1}); offering Continue.`);
+          options.push({ text: 'Continue', locked: false, why: '', index: -1 });
+        }
         return { type: 'choice', options };
       }
       if (st.if !== undefined) {
@@ -146,11 +159,7 @@ export class Runner {
       if (st.end) { this.i = this.steps.length; break; }
       if (st.fx) { this.fx(st.fx); continue; }
       if (st.check) { this.jump(this.roll(st.check) ? st.pass : st.fail); continue; }
-      if (st.show !== undefined || st.bg !== undefined || st.cg !== undefined) {
-        if (st.show && st.pose) this.poses[resolveId(st.show, this.ctx)] = st.pose;
-        this.onVisual({ show: st.show === undefined ? undefined : resolveId(st.show, this.ctx), pose: st.pose, bg: st.bg, cg: st.cg });
-        continue;
-      }
+      if (hasVisual) continue;
       console.warn('Unknown step', st);
     }
     return { type: 'end' };
@@ -159,7 +168,9 @@ export class Runner {
   choose(index) {
     const o = this.pendingChoice?.[index];
     this.pendingChoice = null;
-    if (!o) return;
+    if (!o) return; // the safety-net Continue (index -1) just moves on
+    // re-check at the moment of choosing: state may have changed since the options were drawn
+    if ((o.if && !check(o.if, this.ctx)) || (o.req && !check(o.req, this.ctx))) return;
     if (o.fx) this.fx(o.fx);
     if (o.go) this.jump(o.go);
   }

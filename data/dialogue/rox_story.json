@@ -71,7 +71,12 @@
       {"say": "You're at the garage, handing Rox tools, when a black Lincoln pulls in and blocks the bay door. A man in a camel coat gets out of the back. The driver stays at the wheel, arm out the window, smiling at Rox like an old friend.", "who": "narr"},
       {"show": "crane", "pose": "smile"},
       {"say": "Roxanne. And a new friend. How nice. Your father always had friends too.", "who": "crane", "pose": "smile"},
+      {"if": {"flag": "vivienne.ceo"}, "go": "w_investors"},
       {"say": "I'll be brief, because you have work to do. My employer has plans for the harbor. Plans that don't include a garage with a balance on it.", "who": "crane", "pose": "neutral"},
+      {"go": "w_investors_done"},
+      {"label": "w_investors"},
+      {"say": "I'll be brief. My former employer's daughter has made things... complicated, at Ashcroft Timber. I've found new investors for the harbor. They don't want a garage with a balance on it either.", "who": "crane", "pose": "neutral"},
+      {"label": "w_investors_done"},
       {"say": "Thirty days. The full sixty-two. Or I take the deed, the tools, and the sign, and you work for me for free until I get bored of you.", "who": "crane", "pose": "threatening"},
       {"show": null},
       {"say": "He drops a toothpick on the floor of the garage and leaves. The Lincoln's driver gives Rox a little two-finger wave as they pull out.", "who": "narr"},
@@ -565,7 +570,7 @@
       {"say": "Ride or die, huh? Turns out I'd rather ride. With you. That's the whole thing. Don't make me say it again. Hand me a fry.", "pose": "flirty", "fx": {"flag": "rox.ending_good", "ending": {"id": "rox_last_job", "char": "rox", "kind": "good", "title": "Last Job", "text": "Rox paid off her father's debt the only way she knew how, and then she stopped. The garage is hers. The Chevelle is finished. Every summer, the two of you drive south until the road runs out, and every time she pulls into a gas station she leaves the keys in her own pocket."}}}
     ]},
 
-    {"id": "rox_end_whole_crew", "pool": "event", "priority": 10, "once": true, "when": [{"status": "dating", "polyOK": true, "partnersMin": 2, "tierMin": "devoted"}, {"var": {"rox.trust": 60}}, {"any": [{"flag": "rox.crane_down"}, {"flag": "rox.free"}]}], "script": [
+    {"id": "rox_end_whole_crew", "pool": "event", "priority": 10, "once": true, "when": [{"status": "dating", "polyOK": true, "partnersMin": 2, "tierMin": "devoted"}, {"var": {"rox.trust": 60}}, {"any": [{"flag": "rox.crane_down"}, {"flag": "rox.free"}]}, {"polyHealthy": true}], "script": [
       {"bg": "harbor"},
       {"cg": "rox_end_crew"},
       {"say": "Saturday night car meet at the harbor. Rox's idea. Folding chairs, a grill made from a brake drum, a cooler, and every car in Echo Bay that runs, plus some that don't.", "who": "narr"},
@@ -588,7 +593,12 @@
       {"say": "Hannah is running the grill and making everyone eat a vegetable. Rox keeps an eye on everyone who talks to her. Old habits.", "who": "narr"},
       {"go": "hannah_done"},
       {"label": "viv"},
+      {"if": {"flag": "vivienne.disinherited"}, "go": "w_corolla"},
       {"say": "Vivienne showed up in a brand-new Porsche and parked it directly in front of Rox's truck. Rox has been 'admiring the engine' for an hour. They've been arguing the whole time. Nobody believes either of them.", "who": "narr"},
+      {"go": "w_corolla_done"},
+      {"label": "w_corolla"},
+      {"say": "Vivienne showed up in a borrowed Corolla and parked it directly in front of Rox's truck like it was a Porsche. Rox has been 'admiring the engine' for an hour. They've been arguing the whole time. Nobody believes either of them.", "who": "narr"},
+      {"label": "w_corolla_done"},
       {"go": "viv_done"},
       {"label": "bree"},
       {"say": "Bree brought a smoothie for every car owner and Pancake, who is sitting in the driver's seat of the Chevelle like he owns it.", "who": "narr"},

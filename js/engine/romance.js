@@ -1,7 +1,7 @@
 // Affection, dating, gifts, dates, jealousy, secret-discovery and polyamory.
 import { D, pairKey } from './data.js';
 import { G } from './state.js';
-import { clamp, rand, note, statVal, comfort, furnitureBonus, check, tierOf, tierIdx, addEnergy, itemCount, addItem, advance, apply, charsAt } from './logic.js';
+import { clamp, rand, note, statVal, comfort, furnitureBonus, check, tierOf, tierIdx, addEnergy, itemCount, addItem, advance, apply, charsAt, isAway, isNight } from './logic.js';
 
 const cfg = () => D.config;
 const C = id => G.s.chars[id];
@@ -47,7 +47,7 @@ export function breakUp(id, { quiet = false } = {}) {
   if (!quiet) note(`You and ${D.chars[id].short} broke up. 💔`, 'bad');
 }
 
-/** Pairs (p, q) where p is dating you and doesn't know or accept that you're dating q. */
+/** Pairs (p, q) where p is dating you, hasn't agreed to an open relationship, and doesn't know you're dating q. */
 export function secretPairs() {
   const ps = partners(), out = [];
   for (const p of ps) {
@@ -55,6 +55,47 @@ export function secretPairs() {
     for (const q of ps) if (q !== p && !C(p).knows.includes(q)) out.push([p, q]);
   }
   return out;
+}
+
+/** Pairs (p, q) where p agreed to an open relationship but hasn't been told about q yet. Softer than a secret. */
+export function undisclosedPairs() {
+  const ps = partners(), out = [];
+  for (const p of ps) {
+    if (!C(p).polyOK) continue;
+    for (const q of ps) if (q !== p && !C(p).knows.includes(q)) out.push([p, q]);
+  }
+  return out;
+}
+
+/** Relationship agreement with you overall: 'single' | 'exclusive' | 'dating' | 'open' | 'secret' | 'undisclosed'. */
+export function agreement() {
+  const ps = partners();
+  if (!ps.length) return 'single';
+  if (secretPairs().length) return 'secret';
+  if (undisclosedPairs().length) return 'undisclosed';
+  if (ps.length === 1) return G.s.exclusive === ps[0] ? 'exclusive' : 'dating';
+  return 'open';
+}
+
+/** A happy group ending is only possible when every partner agreed, everyone knows about everyone,
+ *  and nobody is in a dark route state (Ivy before she starts mending). */
+export function polyHealthy() {
+  const ps = partners();
+  if (ps.length < 2) return false;
+  if (!ps.every(p => C(p).polyOK)) return false;
+  if (secretPairs().length || undisclosedPairs().length) return false;
+  if (ps.includes('ivy') && !G.s.flags['ivy.mending']) return false;
+  return true;
+}
+
+/** Tell a partner who agreed to an open relationship about everyone else you're seeing. */
+export function disclose(id) {
+  const c = C(id);
+  const told = partners().filter(q => q !== id && !c.knows.includes(q));
+  c.knows.push(...told);
+  markInteract(id);
+  if (told.length) note(`You told ${D.chars[id].short} about ${told.map(q => D.chars[q].short).join(' and ')}. They're glad you did.`, 'good');
+  return told;
 }
 
 // ---------- polyamory ----------
@@ -82,6 +123,7 @@ export function attemptPoly(id, penalty = 0) {
   if (pass) {
     c.polyOK = true;
     c.knows = partners().filter(p => p !== id);
+    if (G.s.exclusive === id) G.s.exclusive = null; // opening up ends the exclusive promise
     note(`${D.chars[id].short} is open to polyamory. 💞`, 'great');
   } else {
     c.poly = clamp(c.poly + cfg().romance.polyFailGain, 0, 100); // persistence always moves the needle
@@ -104,6 +146,10 @@ export function interactions(id) {
   if (c.status === 'dating') {
     const others = partners().filter(p => p !== id);
     if (!c.polyOK) { const a = canAskPoly(id); opts.push({ id: 'poly', label: 'Talk about seeing others', ok: a.ok, why: a.why }); }
+    else {
+      const untold = others.filter(q => !c.knows.includes(q));
+      if (untold.length) opts.push({ id: 'disclose', label: `Tell ${ch.short} about ${untold.map(q => D.chars[q].short).join(' & ')}`, ok: true });
+    }
     if (!others.length && s.exclusive !== id && tierIdx(tierOf(c.aff).id) >= tierIdx('crush')) opts.push({ id: 'exclusive', label: 'Ask to be exclusive', ok: true });
     opts.push({ id: 'breakup', label: 'Break up', ok: true, danger: true });
   }
@@ -184,9 +230,11 @@ export function doDate(id, venueId) {
   const result = score >= 4 ? 'great' : score >= 1.5 ? 'good' : score >= 0 ? 'meh' : 'bad';
   addAff(id, { great: 8, good: 5, meh: 2, bad: -3 }[result]);
   s.location = venueId;
+  // capture the moment of the date before the clock moves: lighting and who could have seen you
+  const night = isNight(), slot = s.slot, present = charsAt(venueId);
   if (v.public) publicSighting(id, cfg().romance.secretDiscoveryPerPublicDate);
   advance(1);
-  return { ok: true, result, venue: venueId };
+  return { ok: true, result, venue: venueId, night, slot, present };
 }
 
 /** Ask someone to be your partner. Returns 'accept' | 'reject'. */
@@ -202,19 +250,20 @@ export function doAskOut(id) {
 
 export function doExclusive(id) {
   G.s.exclusive = id;
+  C(id).polyOK = false; // exclusive means closed: they'd have to agree to open up again
   addAff(id, cfg().romance.exclusiveAffectionBonus);
   note(`You and ${D.chars[id].short} are exclusive.`, 'great');
 }
 
 // ---------- witnesses ----------
 /** Someone present at your location sees you being close with `target`. Data: "onWitness": { when, fx, queue }. */
-export function witness(target) {
+export function witness(target, present = charsAt(G.s.location)) {
   const s = G.s;
-  for (const y of charsAt(s.location)) {
+  for (const y of present) {
     if (y === target || !C(y).met || C(y).daily.witnessed) continue;
     const ctx = { char: y, vars: { other: target } };
     const rule = [].concat(D.chars[y].onWitness || []).find(r => check(r.when, ctx));
-    if (C(y).status === 'dating' && C(target).status === 'dating' && !C(y).polyOK && !C(y).knows.includes(target)) { C(y).daily.witnessed = true; discover(y, target); continue; }
+    if (C(y).status === 'dating' && C(target).status === 'dating' && !C(y).knows.includes(target)) { C(y).daily.witnessed = true; discover(y, target); continue; }
     if (!rule) continue;
     C(y).daily.witnessed = true;
     apply(rule.fx, ctx);
@@ -233,6 +282,13 @@ export function discover(p, q) {
   const c = C(p), mult = D.chars[p].jealousyMultiplier ?? 1;
   if (c.knows.includes(q)) return;
   c.knows.push(q);
+  if (c.polyOK) {
+    // they agreed to an open relationship, they just weren't told: it stings, but it isn't a betrayal
+    c.jealousy = clamp(c.jealousy + 10 * mult, 0, 100);
+    addAff(p, -3);
+    note(`${D.chars[p].short} found out about ${D.chars[q].short} from someone else. They wish you'd told them.`, 'warn');
+    return;
+  }
   c.jealousy = clamp(c.jealousy + 30 * mult, 0, 100);
   addAff(p, -Math.round(10 * mult));
   G.s.queue.push({ char: p, scene: 'confront', vars: { other: q } });
@@ -244,6 +300,7 @@ export function dailyRomanceTick() {
   for (const id of D.romanceIds) {
     const c = C(id);
     c.daily = {};
+    if (isAway(id)) { c.lastSeen = Math.max(c.lastSeen, s.day - 1); continue; } // away: no neglect, no jealousy build-up
     // neglect
     if (c.status === 'dating' && s.day - c.lastSeen > a.neglectDaysBeforeDecay) addAff(id, -a.neglectDecayPerDay);
     // jealousy: partners who know about others and clash with them get jealous; everyone cools off over time
@@ -260,11 +317,12 @@ export function dailyRomanceTick() {
   for (const id of D.romanceIds) {
     if (!C(id).met) continue;
     for (const rule of D.chars[id].daily || []) {
+      if (isAway(id) && !rule.remote) continue;
       if (!check(rule.when, { char: id })) continue;
       apply(rule.fx, { char: id });
       if (rule.queue && !s.queue.some(q => q.char === id && q.scene === rule.queue)) s.queue.push({ char: id, scene: rule.queue });
     }
   }
-  // background chance of secrets coming out
-  for (const [p, q] of secretPairs()) if (rand() < r.secretDiscoveryBase) discover(p, q);
+  // background chance of secrets (and undisclosed partners) coming out
+  for (const [p, q] of [...secretPairs(), ...undisclosedPairs()]) if (!isAway(p) && rand() < r.secretDiscoveryBase) discover(p, q);
 }
