@@ -1,50 +1,309 @@
 {
   "character": "hannah",
-  "about": "Hannah Brooks — Girl Next Door. Starter scenes only; full route to be written.",
+  "about": "Hannah Brooks: everyday conversations (intro, talk at every tier and story stage, flirting, gifts). Counter: hannah.self ('For Herself', starts 10) is how much she lets herself want things, rest, and say no. It rises when you tell her she's allowed and mean it; it falls when you lean on her, take her for granted, or treat her as 'the nice one.' hannah.strain, hannah.net and hannah.diane belong to the Diane/Portland arc (see hannah_story).",
   "scenes": [
-    { "id": "hannah_intro", "pool": "intro", "script": [
-      { "say": "The door across the hall opens just as you're stepping out. A girl in navy scrubs and an oversized cardigan nearly walks into you, juggling a textbook, a travel mug, and a plate covered in foil.", "who": "narr" },
-      { "say": "Oh! Oh gosh, sorry! Hi! You must be 2B!", "pose": "surprised" },
-      { "say": "I'm Hannah. 2C. I, um, made you cookies? Welcome cookies. Is that weird? Walt said you were moving in, and I bake when I'm stressed, and I have an anatomy exam, so...", "pose": "shy" },
+    {"id": "hannah_intro", "pool": "intro", "script": [
+      {"say": "The door across the hall opens just as you're stepping out. A girl in navy scrubs and an oversized cardigan nearly walks into you, juggling a textbook, a travel mug, and a plate covered in foil.", "who": "narr", "fx": {"set": {"hannah.self": 10}}},
+      {"say": "Oh! Oh gosh, sorry! Hi! You must be 2B!", "pose": "surprised"},
+      {"say": "I'm Hannah. 2C. I, um, made you cookies? Welcome cookies. Is that weird? Walt said you were moving in, and I bake when I'm stressed, and I have an anatomy exam, so...", "pose": "shy"},
       { "choice": [
-        { "text": "That's not weird at all. Thank you.", "fx": { "aff": 3 }, "go": "a" },
-        { "text": "Cookies? Marry me.", "req": { "stat": { "charm": 10 } }, "fx": { "aff": 4 }, "go": "b" },
-        { "text": "I'm {player}. Good luck on the exam.", "fx": { "aff": 2 }, "go": "c" }
-      ]},
-      { "label": "a" },
-      { "say": "Oh good. Okay. Phew. They're oatmeal chocolate chip. My grandma's recipe. Kind of.", "pose": "happy" },
-      { "go": "end" },
-      { "label": "b" },
-      { "say": "She turns bright red and nearly drops her mug.", "who": "narr" },
-      { "say": "Ha! Wow! Okay! At least try them first. They might be terrible!", "pose": "embarrassed" },
-      { "go": "end" },
-      { "label": "c" },
-      { "say": "Thank you! I'm going to need it. The brachial plexus is my nemesis.", "pose": "worried" },
-      { "label": "end" },
-      { "fx": { "item": { "homemade_cookies": 1 } } },
-      { "say": "If you need anything — sugar, a band-aid, someone to tell you which neighbors to avoid — just knock. I'm always home. That's kind of my whole problem.", "pose": "laugh" }
+        {"text": "That's not weird at all. Thank you.", "fx": {"aff": 3}, "go": "a"},
+        {"text": "Cookies? Marry me.", "req": {"stat": {"charm": 10}}, "fx": {"aff": 4}, "go": "b"},
+        {"text": "I'm {player}. Good luck on the exam.", "fx": {"aff": 2}, "go": "c"}
+      ] },
+      {"label": "a"},
+      {"say": "Oh good. Okay. Phew. They're oatmeal chocolate chip. My grandma's recipe. Kind of.", "pose": "happy"},
+      {"go": "end"},
+      {"label": "b"},
+      {"say": "She turns bright red and nearly drops her mug.", "who": "narr"},
+      {"say": "Ha! Wow! Okay! At least try them first. They might be terrible!", "pose": "embarrassed"},
+      {"go": "end"},
+      {"label": "c"},
+      {"say": "Thank you! I'm going to need it. The brachial plexus is my nemesis.", "pose": "worried"},
+      {"label": "end"},
+      {"fx": {"item": {"homemade_cookies": 1}}},
+      {"say": "If you need anything (sugar, a band-aid, someone to tell you which neighbors to avoid), just knock. I'm always home. That's kind of my whole problem.", "pose": "laugh"}
     ]},
 
-    { "id": "hannah_talk_tired", "pool": "talk", "when": { "tierMax": "friend" }, "script": [
-      { "say": "Hannah is sitting on the courtyard steps with flashcards, looking exhausted.", "who": "narr" },
-      { "say": "Hey, {player}. Sorry, I'm a zombie. Twelve-hour clinical, then a shift at the market.", "pose": "worried" },
+    {"id": "hannah_talk_tired", "pool": "talk", "when": {"tierMax": "friend"}, "script": [
+      {"say": "Hannah is sitting on the courtyard steps with flashcards, looking exhausted.", "who": "narr"},
+      {"say": "Hey, {player}. Sorry, I'm a zombie. Twelve-hour clinical, then a shift at the market.", "pose": "worried"},
       { "choice": [
-        { "text": "Want me to quiz you?", "fx": { "aff": 3, "stat": { "smarts": 1 } }, "go": "quiz" },
-        { "text": "You need to take a break.", "fx": { "aff": 2 }, "go": "break" }
-      ]},
-      { "label": "quiz" },
-      { "say": "Would you? Oh my gosh. Okay. Don't laugh when I get them wrong.", "pose": "happy" },
-      { "say": "She gets every single one right. She seems shocked.", "who": "narr" },
-      { "end": true },
-      { "label": "break" },
-      { "say": "Ha. A break. I've heard of those.", "pose": "laugh" },
-      { "say": "...Thanks, though. Nobody really says that to me.", "pose": "blush" }
+        {"text": "Want me to quiz you?", "fx": {"aff": 3, "stat": {"smarts": 1}}, "go": "quiz"},
+        {"text": "You need to take a break.", "fx": {"aff": 2, "add": {"hannah.self": 2}}, "go": "break"}
+      ] },
+      {"label": "quiz"},
+      {"say": "Would you? Oh my gosh. Okay. Don't laugh when I get them wrong.", "pose": "happy"},
+      {"say": "She gets every single one right. She seems shocked.", "who": "narr"},
+      {"end": true},
+      {"label": "break"},
+      {"say": "Ha. A break. I've heard of those.", "pose": "laugh"},
+      {"say": "...Thanks, though. Nobody really says that to me.", "pose": "blush"}
     ]},
 
-    { "id": "hannah_talk_rox", "pool": "talk", "when": { "tierMin": "acquaintance", "met": true }, "once": true, "script": [
-      { "say": "Have you met my cousin Rox yet? She runs the garage at the harbor.", "pose": "neutral" },
-      { "say": "If she threatened you, that means she likes you. If she didn't threaten you... run.", "pose": "laugh" },
-      { "say": "She's been through a lot. She's the best person I know. Don't tell her I said that.", "pose": "happy" }
+    {"id": "hannah_talk_rox", "pool": "talk", "once": true, "when": [{"tierMin": "acquaintance"}, {"char": "rox", "met": true}], "script": [
+      {"say": "So you've met my cousin Rox. She runs the garage at the harbor.", "pose": "neutral"},
+      {"say": "If she threatened you, that means she likes you. If she didn't threaten you... run.", "pose": "laugh"},
+      {"say": "She's been through a lot. She's the best person I know. Don't tell her I said that.", "pose": "happy"}
+    ]},
+
+    {"id": "hannah_talk_boring", "pool": "talk", "when": {"tierMax": "acquaintance"}, "script": [
+      {"say": "You're going to meet so many more interesting people in Echo Bay. There's a goth poet and a girl who stole a Porsche and an actual heiress.", "pose": "neutral"},
+      {"say": "I'm the one who knows where the good parking is. I'm the boring one. Every friend group has one.", "pose": "laugh"},
+      { "choice": [
+        {"text": "\"Knowing where the parking is is a superpower.\"", "fx": {"aff": 2}, "go": "park"},
+        {"text": "\"I don't think you're boring at all.\"", "fx": {"aff": 3, "add": {"hannah.self": 2}}, "go": "not"}
+      ] },
+      {"label": "park"},
+      {"say": "It is! Behind the post office. Nobody knows. Don't tell anyone.", "pose": "happy"},
+      {"end": true},
+      {"label": "not"},
+      {"say": "Oh. Ha. You don't know me well enough yet.", "pose": "blush"},
+      {"say": "...But thank you. I'm going to think about that way too much tonight.", "pose": "shy"}
+    ]},
+
+    {"id": "hannah_talk_market", "pool": "talk", "when": {"tierMax": "friend", "location": "market"}, "script": [
+      {"say": "Hannah is behind the register at Bayside Market in a green apron, bagging groceries for a man who is telling her about his gout in detail.", "who": "narr"},
+      {"say": "Mm-hm. Mm-hm. No, you should definitely mention that to your doctor, Mr. Haskell. And maybe ease up on the shellfish. Okay. Bye now!", "pose": "neutral"},
+      {"say": "She turns to you and whispers: 'Every Tuesday. Every Tuesday for two years. I know his uric acid levels better than his wife does.'", "who": "narr"},
+      {"say": "Do you need anything? I'll give you my employee discount. Don't tell Earl. Earl doesn't work here. I just feel like I'd get in trouble with someone.", "pose": "laugh"}
+    ]},
+
+    {"id": "hannah_talk_baking", "pool": "talk", "when": {"tierMin": "acquaintance", "location": "driftwood", "slot": ["Evening", "Night"]}, "script": [
+      {"say": "The whole hallway smells like brown butter. Hannah's door is propped open with a stand mixer box.", "who": "narr"},
+      {"say": "Pharmacology exam tomorrow. So: snickerdoodles. And a coffee cake. And I'm considering bread.", "pose": "baking"},
+      { "choice": [
+        {"text": "\"Can I help?\"", "fx": {"aff": 3, "stat": {"creativity": 1}}, "go": "help"},
+        {"text": "\"How many exams is that per batch?\"", "fx": {"aff": 2}, "go": "math"}
+      ] },
+      {"label": "help"},
+      {"say": "You roll dough into balls and coat them in cinnamon sugar while she quizzes herself on beta blockers out loud. You learn more about beta blockers than you ever wanted to.", "who": "narr"},
+      {"say": "Metoprolol, atenolol, propranolol. Lots of -olols. Thank you. This is nicer with company.", "pose": "happy"},
+      {"end": true},
+      {"label": "math"},
+      {"say": "About one batch per three chapters. Walt gets most of them. He pretends he doesn't like sweets. He's lying.", "pose": "laugh"}
+    ]},
+
+    {"id": "hannah_talk_church", "pool": "talk", "when": {"tierMax": "friend", "slot": "Morning"}, "script": [
+      {"say": "Hannah is in a sundress with a casserole dish, heading out.", "who": "narr"},
+      {"say": "Church potluck. I don't actually go to church much anymore. But Mrs. Petrakis asked me to bring my potato thing, and you can't say no to Mrs. Petrakis.", "pose": "neutral"},
+      {"say": "Well. You can. I can't. I can't say no to anybody. It's a known issue.", "pose": "embarrassed"}
+    ]},
+
+    {"id": "hannah_talk_clinical", "pool": "talk", "when": {"tierMin": "acquaintance", "tierMax": "close"}, "script": [
+      {"say": "I started my pediatrics rotation. I'm not supposed to have favorites, but there's a four-year-old named Miguel who calls me 'Nurse Banana' because of my hair clip, and I would die for him.", "pose": "happy"},
+      {"say": "I think I want to work with kids. Babies, maybe. The really tiny ones. The NICU.", "pose": "thinking"},
+      {"say": "...That's silly. Coastal General doesn't even have a NICU. Anyway.", "pose": "neutral", "fx": {"flag": "hannah.nicu_dream"}}
+    ]},
+
+    {"id": "hannah_talk_cardigan", "pool": "talk", "when": {"tierMin": "acquaintance"}, "script": [
+      {"say": "Hannah is wearing a cardigan with a hole in the elbow that she's patched with a heart-shaped iron-on.", "who": "narr"},
+      {"say": "It was my grandma's. The hole is from when I was six and I hugged her too hard with a fork in my hand. Long story. Mostly the fork's fault.", "pose": "laugh"}
+    ]},
+
+    {"id": "hannah_talk_vivienne", "pool": "talk", "once": true, "when": [{"tierMin": "crush", "notFlag": "vivienne.hannah_reconciled"}, {"char": "vivienne", "met": true}], "script": [
+      {"say": "Vivienne Ashcroft drove past the market today. She slowed down. She always slows down. She never stops.", "pose": "sad"},
+      {"say": "We were best friends when we were eleven. Then she just... stopped coming. I saved her a jar of marionberry jam all summer. It's still in Mom's pantry. Isn't that pathetic?", "pose": "embarrassed"},
+      { "choice": [
+        {"text": "\"It's not pathetic. It's loyal.\"", "fx": {"aff": 3, "add": {"hannah.self": 2}}},
+        {"text": "\"Maybe she's waiting for you to wave her down.\"", "fx": {"aff": 2}}
+      ] },
+      {"say": "Maybe. I don't know. I'm not the one who left. Why do I always feel like I'm the one who should fix it?", "pose": "thinking", "fx": {"add": {"hannah.self": 1}}}
+    ]},
+
+    {"id": "hannah_talk_ivy_hurt", "pool": "talk", "once": true, "when": {"flag": "ivy.hurt_hannah", "tierMin": "acquaintance"}, "script": [
+      {"say": "Hannah's wrist is in a cast covered in signatures. Rox's is just a skull. Walt's says 'GET WELL. NO RUNNING ON STAIRS.'", "who": "narr"},
+      {"say": "Everyone keeps saying I fell. I've gone up and down those stairs ten thousand times. I didn't fall. Something was on the step. Something slippery. And then it wasn't there when Walt checked.", "pose": "worried"},
+      {"say": "I'm a nurse. I know what a concussion does to memory. I also know what I saw.", "pose": "angry"},
+      {"say": "I'm not going to stop living my life because I'm scared. That's... that's a new thing for me, actually. Saying that.", "pose": "thinking", "fx": {"add": {"hannah.self": 3}}}
+    ]},
+
+    {"id": "hannah_talk_close_list", "pool": "talk", "once": true, "when": {"tierMin": "close"}, "script": [
+      {"say": "Hannah has a planner open on her knees. Every hour of every day is filled in, color-coded. There are no blank spaces.", "who": "narr"},
+      {"say": "Green is school. Blue is the market. Purple is Mom. Pink is people who asked me for something. There's a lot of pink.", "pose": "thinking"},
+      { "choice": [
+        {"text": "Take her pen and draw a big yellow block on Sunday. \"That's yours.\"", "fx": {"aff": 4, "add": {"hannah.self": 5}}, "go": "yellow"},
+        {"text": "\"Where's the color for you?\"", "fx": {"aff": 3, "add": {"hannah.self": 3}}, "go": "where"},
+        {"text": "\"Could you add me to the pink? I need help moving a couch.\"", "fx": {"aff": -1, "add": {"hannah.self": -4}}, "go": "couch"}
+      ] },
+      {"label": "yellow"},
+      {"say": "She stares at it. Two hours. Sunday afternoon. 'YOURS' in your handwriting.", "who": "narr"},
+      {"say": "I don't... I don't know what I'd even do with it.", "pose": "surprised"},
+      {"say": "Find out. That's the whole point.", "who": "mc"},
+      {"say": "...Okay. I'll keep it. I'll try. Don't check on me. I'll just end up doing something for you.", "pose": "blush"},
+      {"end": true},
+      {"label": "where"},
+      {"say": "Oh. I... There isn't one. I never thought there should be.", "pose": "sad"},
+      {"say": "Huh. That's kind of awful when you say it out loud, isn't it.", "pose": "thinking"},
+      {"end": true},
+      {"label": "couch"},
+      {"say": "Oh! Sure! Of course! Saturday? I can move my shift.", "pose": "happy"},
+      {"say": "She writes you in. Pink. She doesn't even hesitate.", "who": "narr"}
+    ]},
+
+    {"id": "hannah_talk_close_porch", "pool": "talk", "when": {"tierMin": "close", "slot": ["Evening", "Night"]}, "script": [
+      {"say": "You find Hannah on the front steps of Driftwood with two mugs of tea, one already poured for whoever came out next. It's you.", "who": "narr"},
+      {"say": "I always make two. Just in case. Usually Walt comes out. Tonight I'm glad it's you.", "pose": "blush"},
+      {"say": "You sit and drink tea and watch the fog roll down Harbor Street. She doesn't ask you for anything. You don't ask her for anything. It's the easiest hour of the week.", "who": "narr", "fx": {"add": {"hannah.self": 1}}}
+    ]},
+
+    {"id": "hannah_talk_close_want", "pool": "talk", "when": {"tierMin": "close"}, "script": [
+      {"say": "Okay. Practice. You said I should practice wanting things. Out loud.", "pose": "thinking"},
+      {"say": "I want... the last cinnamon roll at the café. Even though Mr. Haskell always gets it.", "pose": "embarrassed"},
+      { "choice": [
+        {"text": "\"Then go get it. I'll run interference on Mr. Haskell.\"", "fx": {"aff": 3, "add": {"hannah.self": 3}}, "go": "get"},
+        {"text": "\"That's a start. What else?\"", "fx": {"aff": 2, "add": {"hannah.self": 2}}, "go": "else"}
+      ] },
+      {"label": "get"},
+      {"say": "She gets it. She eats it on the sidewalk while Mr. Haskell glares through the window. She's shaking with laughter and maybe a little adrenaline.", "who": "narr"},
+      {"say": "I'm a criminal now. Tell Rox. She'll be so proud.", "pose": "laugh"},
+      {"end": true},
+      {"label": "else"},
+      {"say": "Um. A real vacation. Nine hours of sleep. To see the redwoods in California. To... never mind. That one's too big.", "pose": "shy"}
+    ]},
+
+    {"id": "hannah_talk_diane_funny", "pool": "talk", "when": {"flag": "hannah.met_diane", "tierMin": "friend"}, "script": [
+      {"say": "Mom asked about you again. She asked if you're 'the tall one or the one with the nice teeth.' I said both. She said 'good, lock it down.'", "pose": "embarrassed"},
+      {"say": "I'm going to move to another state. I'm going to change my name.", "pose": "laugh"}
+    ]},
+
+    {"id": "hannah_talk_strain", "pool": "talk", "priority": 1, "when": [{"flag": "hannah.diane_moved", "notFlag": "hannah.decided"}, {"var": {"hannah.strain": 70}}], "script": [
+      {"say": "Hannah is asleep standing up in the hallway, forehead against her own door, keys in her hand.", "who": "narr"},
+      {"say": "Hm? Oh. I'm fine. I'm just resting my eyes. Vertically. It's very efficient.", "pose": "worried"},
+      {"say": "Mom needed help at two. And four. And I have clinicals at six. And then the market. It's fine. It's fine. I can do it.", "pose": "sad"},
+      { "choice": [
+        {"text": "\"Give me your keys. Go to bed. I'll sit with your mom.\"", "fx": {"aff": 3, "add": {"hannah.strain": -6, "hannah.diane": 1}}, "go": "sit"},
+        {"text": "\"You're amazing. I don't know how you do it.\"", "fx": {"aff": 1, "add": {"hannah.self": -2}}, "go": "amazing"}
+      ] },
+      {"label": "sit"},
+      {"say": "She hands them over without arguing. That's how you know how tired she is.", "who": "narr"},
+      {"end": true},
+      {"label": "amazing"},
+      {"say": "Ha. Me neither. I just keep doing it. That's all amazing is. Not stopping.", "pose": "neutral"}
+    ]},
+
+    {"id": "hannah_talk_portland", "pool": "talk", "priority": 1, "when": {"flag": "hannah.told", "notFlag": "hannah.decided"}, "script": [
+      {"if": {"var": {"hannah.self": 55}}, "go": "hope"},
+      {"say": "I keep reading the letter. 'We are pleased to offer you a position.' Pleased. They were pleased. About me.", "pose": "thinking"},
+      {"say": "It doesn't matter. I can't go. Mom can't do stairs. Mom can't do mornings. Who'd do Mom's mornings?", "pose": "sad"},
+      {"end": true},
+      {"label": "hope"},
+      {"say": "I looked at apartments in Portland. Just looked! On my phone. At one in the morning. There's one near the hospital with a window seat.", "pose": "embarrassed"},
+      {"say": "Twelve-hour shifts, three days a week. Two and a half hours each way. I could be home four days a week. People do that. Nurses do that all the time.", "pose": "thinking"},
+      {"say": "Is it terrible that I want it this much?", "pose": "worried"}
+    ]},
+
+    {"id": "hannah_talk_d_firsts", "pool": "talk", "once": true, "when": {"status": "dating"}, "script": [
+      {"say": "So I've never... dated someone who lives across the hall. That's new. What's the etiquette? Do I knock? Do I text 'I'm about to knock'?", "pose": "embarrassed"},
+      {"say": "Okay. New rule. You can knock anytime. Even at two in the morning. Especially at two in the morning. That's when I'm usually awake anyway.", "pose": "blush"}
+    ]},
+
+    {"id": "hannah_talk_d_morning", "pool": "talk", "when": {"status": "dating", "slot": "Morning"}, "script": [
+      {"say": "There's a sticky note on your door in Hannah's round handwriting: 'Coffee's on. Door's open. Don't let Walt see you in pajamas.'", "who": "narr"},
+      {"say": "Inside 2C, she's in a giant sweater, hair in a bun skewered with a pencil, reading a nursing journal with her glasses on top of her head while she looks for her glasses.", "who": "narr"},
+      { "choice": [
+        {"text": "Take the glasses off her head and put them on her nose.", "fx": {"aff": 3}},
+        {"text": "Let her look a little longer. It's cute.", "fx": {"aff": 2}}
+      ] },
+      {"say": "Oh my gosh. Every time. Every single time. Good morning.", "pose": "laugh"}
+    ]},
+
+    {"id": "hannah_talk_d_ask", "pool": "talk", "when": {"status": "dating"}, "script": [
+      {"say": "Can I ask you for something? For me? Not for Mom, not for school.", "pose": "shy"},
+      {"say": "Can we just lie on the floor and do nothing? Like, really nothing. For an hour. I want to know what that feels like.", "pose": "blush"},
+      {"say": "You lie on her living room rug and do nothing. Twenty minutes in, she's asleep on your shoulder, and she sleeps until the sun goes down.", "who": "narr", "fx": {"add": {"hannah.self": 2, "hannah.strain": -3}}}
+    ]},
+
+    {"id": "hannah_talk_d_future", "pool": "talk", "once": true, "when": {"status": "dating", "tierMin": "devoted"}, "script": [
+      {"say": "I always pictured it, you know. My future. A little house. A dog. Someone who'd come home and I'd have dinner ready.", "pose": "thinking"},
+      {"say": "I never pictured what I'd be doing all day. Isn't that weird? In my head I was always just... waiting for everyone else to get home.", "pose": "sad"},
+      {"say": "I want to be the one who comes home late sometimes. And someone has dinner ready for me.", "pose": "blush", "fx": {"add": {"hannah.self": 4}}}
+    ]},
+
+    {"id": "hannah_talk_d_love", "pool": "talk", "once": true, "when": {"status": "dating", "tierMin": "soulmate"}, "script": [
+      {"say": "Hannah is quiet on the porch steps. She keeps opening her mouth and closing it.", "who": "narr"},
+      {"say": "I love you. I've been practicing that for three weeks. In the mirror. To Walt's cat. I'm so relieved I finally said it to the right person.", "pose": "embarrassed"},
+      { "choice": [
+        {"text": "\"I love you too, Hannah.\"", "fx": {"aff": 4, "add": {"hannah.self": 3}}},
+        {"text": "Pull her into a hug and don't let go.", "fx": {"aff": 4, "add": {"hannah.self": 2}}}
+      ] },
+      {"say": "Okay. Okay. Good. I'm going to cry now. Happy crying. It's a whole different kind.", "pose": "happy"}
+    ]},
+
+    {"id": "hannah_talk_after_went", "pool": "talk", "priority": 1, "when": {"flag": "hannah.went"}, "script": [
+      {"say": "Hannah, back from three twelve-hour shifts in Portland, falls through her own front door and lies face-down on the couch in her scrubs.", "who": "narr"},
+      {"say": "I held a baby that weighed less than a pound of butter today. She held my finger. She's going to be okay. I'm going to be okay.", "pose": "scrubs"},
+      {"say": "Mom says I talk about the NICU like Rox talks about engines. I didn't know I could love a job. I thought jobs were just for paying for things.", "pose": "happy"}
+    ]},
+
+    {"id": "hannah_talk_after_stayed", "pool": "talk", "priority": 1, "when": {"flag": "hannah.stayed"}, "script": [
+      {"say": "I got a full-time position at Coastal General. Med-surg. It's good. It's close to Mom. It's good.", "pose": "neutral"},
+      {"say": "Don't look at me like that. It's good. I said it three times. That makes it true.", "pose": "sad"}
+    ]},
+
+    {"id": "hannah_flirt_ok_1", "pool": "flirt_success", "script": [
+      {"say": "Oh. Oh! Was that... are you flirting with me? I'm going to need a minute.", "pose": "blush"},
+      {"say": "She takes the minute. She's smiling the whole time.", "who": "narr"}
+    ]},
+
+    {"id": "hannah_flirt_ok_2", "pool": "flirt_success", "script": [
+      {"say": "She fiddles with her grandmother's cross necklace and looks up at you through her lashes.", "who": "narr"},
+      {"say": "You know you can't say things like that to a girl who lives across the hall. Now I'm going to think about it every time I hear your door.", "pose": "flirty"}
+    ]},
+
+    {"id": "hannah_flirt_ok_3", "pool": "flirt_success", "when": {"status": "dating"}, "script": [
+      {"say": "Keep that up and I'm going to make you a whole pie. Just for you. Don't test me.", "pose": "flirty"}
+    ]},
+
+    {"id": "hannah_flirt_fail_1", "pool": "flirt_fail", "script": [
+      {"say": "Ha! You're funny. You're like my brother. If I had a brother.", "pose": "laugh"},
+      {"say": "...Oh no, did I just friend-zone you out loud? I'm so sorry. I'm bad at this.", "pose": "embarrassed"}
+    ]},
+
+    {"id": "hannah_flirt_fail_2", "pool": "flirt_fail", "script": [
+      {"say": "She misses it entirely and starts telling you about a sale on chicken thighs.", "who": "narr"}
+    ]},
+
+    {"id": "hannah_gift_cookbook", "pool": "gift_love", "priority": 1, "when": {"giftItem": "cookbook"}, "script": [
+      {"say": "A cookbook! Pacific Northwest baking! Oh my gosh, there's a whole chapter on marionberries!", "pose": "happy"},
+      {"say": "She's already reading it. She's going to be reading it for days. She dog-ears page 112 while you're still standing there.", "who": "narr"}
+    ]},
+
+    {"id": "hannah_gift_wildflowers", "pool": "gift_love", "priority": 1, "when": {"giftItem": "wildflowers"}, "script": [
+      {"say": "Wildflowers. Lupine and foxtail and... is that paintbrush? You picked these?", "pose": "blush"},
+      {"say": "Nobody's given me flowers since prom. And that was Rox. Out of pity. Oh gosh, I'm going to put these in Grandma's milk jug.", "pose": "happy"}
+    ]},
+
+    {"id": "hannah_gift_candles", "pool": "gift_love", "priority": 1, "when": {"giftItem": "candle_set"}, "script": [
+      {"say": "Candles! 'Rainy Cabin' and 'Fresh Linen'! These are the expensive ones from Timberline!", "pose": "happy"},
+      {"say": "I'm going to light one tonight and take a bath. A whole bath. For no reason. Who even am I?", "pose": "laugh", "fx": {"add": {"hannah.self": 2}}}
+    ]},
+
+    {"id": "hannah_gift_love", "pool": "gift_love", "script": [
+      {"say": "For me? Really? You didn't have to. Oh, I love it. I really love it.", "pose": "happy"}
+    ]},
+
+    {"id": "hannah_gift_like", "pool": "gift_like", "script": [
+      {"say": "Oh, that's so thoughtful! Thank you!", "pose": "happy"}
+    ]},
+
+    {"id": "hannah_gift_neutral", "pool": "gift_neutral", "script": [
+      {"say": "Aw, thank you! That's really sweet of you.", "pose": "neutral"},
+      {"say": "She means it. She means everything. It's a little exhausting for her, honestly.", "who": "narr"}
+    ]},
+
+    {"id": "hannah_gift_dislike", "pool": "gift_dislike", "script": [
+      {"say": "Oh! It's... very... I'll find a spot for it! Thank you!", "pose": "embarrassed"},
+      {"say": "She will find a spot for it. That spot will be under the bed.", "who": "narr"}
+    ]},
+
+    {"id": "hannah_gift_lockpick", "pool": "gift_hate", "priority": 1, "when": {"giftItem": "lockpick_set"}, "script": [
+      {"say": "Are these... lockpicks? Did Rox put you up to this?", "pose": "angry"},
+      {"say": "I am going to have a very long, very calm talk with my cousin.", "pose": "angry"}
+    ]},
+
+    {"id": "hannah_gift_hate", "pool": "gift_hate", "script": [
+      {"say": "Oh. Um. Oh. That's... I don't really... that's kind of creepy, actually?", "pose": "worried"}
     ]}
   ]
 }

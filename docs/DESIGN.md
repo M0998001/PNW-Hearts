@@ -110,6 +110,7 @@ If you date someone without your other partner's acceptance, that's a **secret p
 | Jules | ✅ complete: 5 endings | [routes/JULES.md](routes/JULES.md) |
 | Vivienne | ✅ complete: 6 endings | [routes/VIVIENNE.md](routes/VIVIENNE.md) |
 | Rox | ✅ complete: 6 endings | [routes/ROX.md](routes/ROX.md) |
+| Hannah | ✅ complete: 5 endings | [routes/HANNAH.md](routes/HANNAH.md) |
 | Others | starter scenes only | — |
 
 ## Roadmap

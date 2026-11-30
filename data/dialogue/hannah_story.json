@@ -1,0 +1,463 @@
+{
+  "character": "hannah",
+  "about": "Hannah Brooks: story arcs. (1) For Herself: learning she's allowed to want things (hannah.self). (2) Diane: her mom's MS gets worse; after a fall, Diane moves into 2C and Hannah carries everything (hannah.strain rises 4/day; sitting with Diane and covering Hannah's market shifts bring it down; at 100 she collapses). (3) Portland: Hannah has been offered a NICU nurse residency in Portland and plans to turn it down for her mom. Diane tells you, and Hannah must answer in 21 days. She goes if For Herself is 60, or 45 with three or more people in town helping (hannah.net). Endings: Porch Light, Open House, Next Door, Stay, Burnout.",
+  "scenes": [
+    {"id": "hannah_ev_hallway", "pool": "event", "priority": 3, "once": true, "when": {"tierMin": "acquaintance", "location": "driftwood", "slot": "Evening"}, "script": [
+      {"bg": "driftwood"},
+      {"say": "Late. The hallway light is buzzing. Hannah is sitting on the floor with her back against her own door, still in scrubs, her shoes beside her. She's crying very quietly, the way people do when they've had a lot of practice not being heard.", "who": "narr"},
+      {"say": "Oh. Hi. Sorry. I'm fine. I'm just... I'll move. I'm in the way.", "pose": "sad"},
+      { "choice": [
+        {"text": "Sit down on the floor next to her.", "fx": {"aff": 4, "add": {"hannah.self": 3}}, "go": "sit"},
+        {"text": "\"You're not in the way. What happened?\"", "fx": {"aff": 3, "add": {"hannah.self": 2}}, "go": "what"}
+      ] },
+      {"label": "sit"},
+      {"say": "You sit. The floor is cold. Neither of you says anything for a while. Then she does.", "who": "narr"},
+      {"label": "what"},
+      {"say": "We lost a patient today. Mr. Albers. He was eighty-one. He used to be a lighthouse keeper. He told me about storms.", "pose": "sad"},
+      {"say": "It was expected. Everybody said it was expected. I held his hand because his daughter couldn't get here from Medford in time. And then I went and did three more patients and a med pass and smiled at all of them.", "pose": "thinking"},
+      {"say": "And then I sat down here and I couldn't get up. I'm going to be a nurse. I'm supposed to be able to get up.", "pose": "worried"},
+      { "choice": [
+        {"text": "\"Getting up is optional tonight. I'll sit with you.\"", "fx": {"aff": 3, "add": {"hannah.self": 3}}, "go": "stay"},
+        {"text": "\"He wasn't alone because of you.\"", "fx": {"aff": 3, "add": {"hannah.self": 2}}, "go": "alone"}
+      ] },
+      {"label": "alone"},
+      {"say": "She presses her lips together hard. Then she nods.", "who": "narr"},
+      {"say": "He wasn't alone. Yeah. That's... yeah. I'm going to hold onto that.", "pose": "sad"},
+      {"go": "fin"},
+      {"label": "stay"},
+      {"say": "She laughs, wet and surprised. 'Optional.' She leans her head back against the door and closes her eyes.", "who": "narr"},
+      {"label": "fin"},
+      {"say": "Eventually she gets up. She doesn't apologize. That feels like a big deal for Hannah.", "who": "narr", "fx": {"flag": "hannah.opened"}},
+      {"say": "Thank you, {player}. I'm usually the one doing the sitting. It's nice to be sat with.", "pose": "blush"}
+    ]},
+
+    {"id": "hannah_ev_diane", "pool": "event", "priority": 3, "once": true, "when": {"tierMin": "friend"}, "script": [
+      {"say": "Hannah asks if you'd come with her to her mom's place on Spruce Street. 'She keeps asking about my neighbor. I'm sorry in advance. For everything she's going to say.'", "who": "narr"},
+      {"say": "A small blue house with a ramp made of plywood and good intentions. Inside, a woman in her fifties with Hannah's dimple and a cane hooked over her chair arm looks you up and down.", "who": "narr"},
+      {"show": "diane", "pose": "neutral"},
+      {"say": "So you're 2B. She talks about you. She says your name like she's tasting it.", "who": "diane", "pose": "laughing"},
+      {"show": null},
+      {"say": "MOM.", "pose": "embarrassed"},
+      {"show": "diane", "pose": "neutral"},
+      {"say": "What? I've got MS, honey, not amnesia. I'm allowed to notice things. Sit down, 2B. Do you play cribbage? Everyone she brings home is terrible at cribbage.", "who": "diane", "pose": "laughing"},
+      { "choice": [
+        {"text": "\"I've never played. Teach me.\"", "fx": {"aff": 2, "add": {"hannah.diane": 1}}, "go": "crib"},
+        {"text": "\"Everyone she brings home?\"", "fx": {"aff": 1}, "go": "who"}
+      ] },
+      {"label": "who"},
+      {"say": "Rox. Rox is everyone. Rox cheats.", "who": "diane", "pose": "neutral"},
+      {"label": "crib"},
+      {"say": "Diane destroys you at cribbage in forty minutes, narrating every move. Hannah does the dishes, checks the pill organizer, refills the water filter, takes out the trash, and refolds a blanket that was already folded.", "who": "narr"},
+      {"say": "Hannah. Sit down. You're making me tired watching you.", "who": "diane", "pose": "tired"},
+      {"say": "She's done this since she was nine. I got diagnosed, and she just... picked it all up. Nobody asked her to. I wish someone had told her to put some of it down.", "who": "diane", "pose": "tired"},
+      {"show": null},
+      {"say": "On the shelf above the kitchen table there's a battered tin recipe box with 'RUTH' painted on the lid in faded red. Hannah's eyes go to it, and then quickly away.", "who": "narr", "fx": {"flag": "hannah.met_diane", "add": {"hannah.self": 2}}}
+    ]},
+
+    {"id": "hannah_ev_no", "pool": "event", "priority": 4, "once": true, "when": [{"tierMin": "close", "flag": "hannah.opened"}, {"var": {"hannah.self": 35}}], "script": [
+      {"bg": "market"},
+      {"say": "Bayside Market. Hannah's manager, a harried man named Doug, catches her at the end of her shift.", "who": "narr"},
+      {"say": "Doug needs someone to work a double on Saturday. 'Hannah, you're a lifesaver, I already put you down. You don't mind, right? You never mind.'", "who": "narr"},
+      {"say": "Hannah opens her mouth to say 'of course.' You can see it forming. Then she looks at you.", "who": "narr"},
+      { "choice": [
+        {"text": "Raise your eyebrows. Just slightly.", "fx": {"add": {"hannah.self": 2}}, "go": "no"},
+        {"text": "Say nothing. It has to be hers.", "fx": {"add": {"hannah.self": 3}}, "go": "no"}
+      ] },
+      {"label": "no"},
+      {"say": "Actually, Doug, I... I can't. I have plans on Saturday.", "pose": "worried"},
+      {"say": "Doug blinks. 'Plans? What plans?'", "who": "narr"},
+      {"say": "Mine. They're mine. I'm sorry. No. I mean: no. I'm not sorry. No.", "pose": "surprised"},
+      {"say": "Doug walks away looking like the floor moved. Hannah grabs your arm and drags you out the back door into the loading dock, where she bursts into hysterical laughter.", "who": "narr"},
+      {"say": "I said NO. Out loud! To a person! My heart is going so fast. Is this what Rox feels like all the time? How does she survive?", "pose": "laugh"},
+      {"say": "What are my plans, by the way? I didn't have any. I made them up. Can my plans be you?", "pose": "blush", "fx": {"add": {"hannah.self": 8}, "aff": 3}}
+    ]},
+
+    {"id": "hannah_ev_fall", "pool": "event", "priority": 5, "once": true, "when": {"tierMin": "close", "flag": "hannah.met_diane"}, "script": [
+      {"say": "3:14 am. Pounding on your door.", "who": "narr"},
+      {"say": "Hannah is in the hallway in pajamas and a coat, keys in one hand, phone in the other, perfectly calm in the way people are when they're about to fall apart.", "who": "narr"},
+      {"say": "Mom fell. In the bathroom. She pushed her medical alert button. They're taking her to Coastal General. I can't... my hands won't... can you drive?", "pose": "worried"},
+      {"say": "You drive. In the ER waiting room, Hannah is a different person: she knows the triage nurse by name, she asks about imaging, she uses words like 'contraindicated.' She's magnificent. She doesn't sit down once.", "who": "narr"},
+      {"say": "Diane has a fractured wrist and a bad sprain and, the doctor says carefully, she shouldn't be living alone anymore. Not with the stairs. Not with the way the MS has been progressing.", "who": "narr"},
+      {"say": "In the parking lot at dawn, Hannah finally stops. She puts both hands on the hood of your car and her shoulders start shaking.", "who": "narr"},
+      { "choice": [
+        {"text": "Hold her. Let her fall apart.", "fx": {"aff": 4, "add": {"hannah.self": 3}}, "go": "hold"},
+        {"text": "\"Tell me what needs doing. I'll do half.\"", "fx": {"aff": 3, "add": {"hannah.self": 2}}, "go": "half"}
+      ] },
+      {"label": "hold"},
+      {"say": "She grabs your coat in both fists and cries into your shoulder for a long time. The sun comes up over the harbor. You don't let go first.", "who": "narr"},
+      {"go": "fin"},
+      {"label": "half"},
+      {"say": "She stares at you. 'Half.' Like it's a word in a foreign language. 'Nobody's ever offered half.'", "who": "narr"},
+      {"label": "fin"},
+      {"bg": "driftwood"},
+      {"say": "By the end of the week, Diane has moved into 2C. Hannah sleeps on the couch. Her days are clinicals, the market, and her mother; her nights are her mother. You can hear her through the wall at 2 am and 4 am.", "who": "narr"},
+      {"say": "HANNAH IS CARRYING EVERYTHING. Her Strain will climb every day. Sit with Diane at Driftwood or cover Hannah's shifts at the market to help. If it reaches 100, she'll break.", "who": "narr", "fx": {"flag": "hannah.diane_moved", "set": {"hannah.strain": 45}}}
+    ]},
+
+    {"id": "hannah_ev_letter", "pool": "event", "priority": 5, "once": true, "when": {"flag": "hannah.diane_moved", "location": "driftwood"}, "script": [
+      {"bg": "driftwood"},
+      {"say": "You knock on 2C. Diane answers from her wheelchair, wrist in a cast. Hannah's at clinicals.", "who": "narr"},
+      {"show": "diane", "pose": "neutral"},
+      {"say": "Good. It's you. Come in, close the door, I need a co-conspirator and Rox can't keep a secret from Hannah to save her life.", "who": "diane", "pose": "neutral"},
+      {"say": "She pulls a crumpled envelope out from under the couch cushion: Oregon Health & Science University. Doernbecher Children's Hospital. Neonatal Intensive Care Nurse Residency Program.", "who": "narr"},
+      {"say": "She got in. Sixty applicants for four spots. The NICU, in Portland. It's the only thing she's ever wanted for herself, and she's never said it out loud, not once.", "who": "diane", "pose": "tired"},
+      {"say": "She has twenty-one days to accept. She's going to say no. Because of me. Because of the stairs, and the mornings, and the button around my neck.", "who": "diane", "pose": "tired"},
+      {"say": "I found it in the recycling, 2B. The recycling. She threw away her whole life so I'd never have to feel guilty about it.", "who": "diane", "pose": "neutral"},
+      {"say": "I am not going to be the reason my daughter didn't live. Help me. Please.", "who": "diane", "pose": "tired"},
+      {"show": null},
+      { "choice": [
+        {"text": "\"I'll talk to her.\"", "fx": {"flag": "hannah.letter"}, "go": "talk"},
+        {"text": "\"I'll wait until she tells me herself. She needs to want it out loud.\"", "fx": {"flag": ["hannah.letter", "hannah.wait"]}, "go": "wait"}
+      ] },
+      {"label": "talk"},
+      {"say": "Good. Don't tell her I told you. Actually, tell her. She should know her mother is a sneak.", "who": "diane", "pose": "laughing"},
+      {"go": "fin"},
+      {"label": "wait"},
+      {"say": "Hm. You're smarter than you look. She does need to say it. If she says it to you, she'll mean it.", "who": "diane", "pose": "neutral"},
+      {"label": "fin"},
+      {"fx": {"setDay": {"hannah.decide": 21}}},
+      {"say": "HANNAH HAS 21 DAYS TO ANSWER THE RESIDENCY. She'll take it if she's learned to want things for herself (For Herself 60), or close to it (45) with enough people in Echo Bay ready to help with Diane. Ask around. This town owes Hannah Brooks about a thousand favors.", "who": "narr"}
+    ]},
+
+    {"id": "hannah_ev_tells", "pool": "event", "priority": 5, "once": true, "when": [{"flag": "hannah.letter", "notFlag": ["hannah.told", "hannah.decided"]}, {"var": {"hannah.self": 40}}], "script": [
+      {"bg": "driftwood"},
+      {"say": "Hannah sits down next to you on the front steps of Driftwood with two mugs of tea and the envelope, smoothed flat. You can see where it was crumpled.", "who": "narr"},
+      {"say": "I need to tell someone something, and I need you to not be nice about it right away. Just listen. Okay?", "pose": "worried"},
+      {"say": "I got into a NICU residency in Portland. At Doernbecher. I applied in March on a night when I couldn't sleep. I didn't think I'd get it. I didn't think I'd even get an interview.", "pose": "thinking"},
+      {"say": "And I want it. I want it so much I feel sick. I want to hold babies who weigh less than a pound and help them live. I want to be good at the thing I'm good at, somewhere it matters this much.", "pose": "sad"},
+      {"say": "There. I said it. I want something. For me. And it's the most selfish thing I've ever said in my life.", "pose": "embarrassed"},
+      {"if": {"flag": "hannah.wait"}, "go": "knew"},
+      { "choice": [
+        {"text": "\"It's not selfish. It's yours.\"", "fx": {"aff": 3, "add": {"hannah.self": 5}}},
+        {"text": "\"Say it again. Louder.\"", "fx": {"aff": 3, "add": {"hannah.self": 6}}}
+      ] },
+      {"say": "...I want it. I WANT it. Oh my gosh, Walt just opened his window. Hi, Walt! I want something!", "pose": "laugh", "fx": {"flag": "hannah.told"}},
+      {"end": true},
+      {"label": "knew"},
+      {"say": "You tell her the truth: Diane told you weeks ago. You were waiting for her.", "who": "narr"},
+      {"say": "You knew. And you waited. You let me get here on my own.", "pose": "surprised"},
+      {"say": "She sets down her tea very carefully and then hugs you so hard you both nearly go off the step.", "who": "narr"},
+      {"say": "That's... nobody's ever given me time to get somewhere. Thank you. And my mother is a SNEAK.", "pose": "happy", "fx": {"flag": "hannah.told", "add": {"hannah.self": 8}, "aff": 4}}
+    ]},
+
+    {"id": "hannah_ev_recipe", "pool": "event", "priority": 4, "once": true, "when": [{"tierMin": "crush", "flag": "hannah.met_diane"}, {"var": {"hannah.self": 45}}], "script": [
+      {"bg": "home"},
+      {"say": "Hannah knocks with the tin box under her arm. RUTH, in faded red.", "who": "narr"},
+      {"say": "Grandma's recipes. I've never baked from them. Not once. What if I get it wrong? Then they're not hers anymore. They're just my mistakes.", "pose": "worried"},
+      {"say": "But I want to. So. Will you make her marionberry pie with me? In your kitchen. Mine has my mom in it, and if my mom watches, I'll quit.", "pose": "shy"},
+      {"say": "The card is soft as cloth from handling. Half of it says things like 'butter, enough' and 'bake till it smells right.'", "who": "narr"},
+      {"cg": "hannah_pie"},
+      { "choice": [
+        {"text": "[Creativity] Wing the crust. Trust your hands.", "req": {"stat": {"creativity": 25}}, "fx": {"aff": 3}, "go": "good"},
+        {"text": "Follow her lead, even when she's guessing.", "fx": {"aff": 3, "add": {"hannah.self": 2}}, "go": "guess"}
+      ] },
+      {"label": "good"},
+      {"say": "The crust comes out golden and flaky and a little lopsided. The filling bubbles purple through the lattice. The whole building smells like summer.", "who": "narr"},
+      {"go": "fin"},
+      {"label": "guess"},
+      {"say": "It comes out of the oven slightly burnt on one edge and runny in the middle. 'Enough' butter, it turns out, was a lot of butter.", "who": "narr"},
+      {"label": "fin"},
+      {"cg": null},
+      {"say": "Hannah takes a bite. Then she sits down on your kitchen floor and laughs and cries at the same time.", "who": "narr"},
+      {"say": "It's not right. It's not exactly hers. It's... it's mine. It's mine and it's good. It's okay that it's mine.", "pose": "happy"},
+      {"say": "She writes on the back of the card, under Ruth's handwriting, in her own: 'More lemon. — H.'", "who": "narr", "fx": {"flag": "hannah.recipe", "add": {"hannah.self": 8}, "aff": 4}}
+    ]},
+
+    {"id": "hannah_ev_collapse", "pool": "auto", "priority": 7, "repeat": true, "when": [{"flag": "hannah.diane_moved", "notFlag": ["hannah.decided", "hannah.gone"]}, {"var": {"hannah.strain": 100}}], "script": [
+      {"say": "Your phone. Rox. 'Han passed out at clinicals. Hit her head on a med cart. She's okay. She's NOT okay. Coastal General. Come.'", "who": "narr"},
+      {"say": "Hannah is in a hospital bed in her own scrubs, an IV in her arm. Dehydration, exhaustion, a lump on her forehead. She looks very small.", "who": "narr"},
+      {"say": "I'm fine. I'm so embarrassed. My clinical instructor had to catch me. Who's with Mom? Is someone with Mom? I have to—", "pose": "worried"},
+      {"say": "She tries to sit up. The nurse, who she trained with, pushes her gently back down and gives you a look that says: you. Make her stay.", "who": "narr"},
+      { "choice": [
+        {"text": "\"Rox is with your mom. You're staying here. That's not a question.\"", "fx": {"aff": 2, "add": {"hannah.self": 2}}},
+        {"text": "Take her hand. \"Rest. I've got it.\"", "fx": {"aff": 3, "add": {"hannah.self": 1}}}
+      ] },
+      {"say": "Hannah is kept for observation and ordered off her feet for two days. Everyone in town hears about it by dinnertime.", "who": "narr", "fx": {"away": {"hannah": 2}, "set": {"hannah.strain": 65}, "add": {"hannah.collapses": 1, "hannah.self": -5}}}
+    ]},
+
+    {"id": "hannah_x_rox", "for": "rox", "pool": "event", "priority": 4, "once": true, "when": [{"met": true, "tierMin": "acquaintance"}, {"flag": "hannah.diane_moved", "notFlag": ["hannah.decided", "rox.gone"]}], "script": [
+      {"bg": "driftwood"},
+      {"say": "You come home to the sound of a circular saw in the Driftwood parking lot. Rox, safety glasses on, is building a ramp up to the front door out of real lumber. Walt is supervising, which means holding a coffee and saying 'careful' every few minutes.", "who": "narr"},
+      {"say": "Plywood ramp at Aunt Diane's was a joke. This one's to code. ADA slope. Handrails. Walt's paying for half. Walt doesn't know that yet.", "pose": "neutral"},
+      {"if": {"flag": "hannah.letter"}, "go": "port"},
+      {"say": "Han won't ask for help. Never has. So I don't wait to be asked. That's the deal with us.", "pose": "smirk"},
+      {"go": "fin"},
+      {"label": "port"},
+      {"say": "Aunt Diane told me about Portland. Han thinks nobody knows. Everybody knows.", "pose": "neutral"},
+      {"say": "Tell her I said go. Tell her I'll check on her mom every single day and be extremely annoying about it. Tell her if she stays here for me or for anybody, I'm stealing her car and driving it to Portland myself.", "pose": "threatening"},
+      {"label": "fin"},
+      {"say": "Hannah comes home to the finished ramp, stops dead in the parking lot, and cries in Rox's arms while Rox pats her back like she's burping a baby and looks deeply uncomfortable and deeply happy.", "who": "narr", "fx": {"add": {"hannah.net": 1, "hannah.strain": -10, "hannah.self": 4}, "flag": "hannah.rox_ramp", "harmony": {"rox|hannah": 5}}}
+    ]},
+
+    {"id": "hannah_x_vivienne", "for": "vivienne", "pool": "event", "priority": 4, "once": true, "when": [{"met": true}, {"flag": ["hannah.diane_moved", "vivienne.hannah_reconciled"], "notFlag": ["hannah.decided", "vivienne.gone"]}], "script": [
+      {"bg": "driftwood"},
+      {"say": "Vivienne Ashcroft is standing outside 2C in a cashmere coat, holding a folder and visibly rehearsing something under her breath.", "who": "narr"},
+      {"say": "Don't say anything. I'm doing this properly. I've been practicing on Remy.", "pose": "embarrassed"},
+      {"say": "Hannah opens the door. Vivienne holds out the folder with both hands, like a diploma.", "who": "narr"},
+      {"say": "Hannah. I am asking, not buying. I'd like to pay for a home health aide for your mother. Three days a week. Someone named Graciela, who is wonderful and has references and plays cribbage.", "pose": "vulnerable"},
+      {"say": "You can say no. If you say no, I'll go away and I won't do it anyway behind your back, which, for the record, is extremely difficult for me.", "pose": "neutral"},
+      {"say": "Hannah looks at the folder for a very long time. Diane, from inside, yells: 'SAY YES, HANNAH.'", "who": "narr"},
+      {"say": "Hannah laughs, and something in her face gives way.", "who": "narr"},
+      {"show": "hannah", "pose": "blush"},
+      {"say": "...Yes. Thank you, Vivi. Yes.", "who": "hannah", "pose": "blush"},
+      {"show": null},
+      {"say": "Vivienne makes a small noise like a kettle and immediately puts on her sunglasses indoors.", "who": "narr", "fx": {"add": {"hannah.net": 1, "hannah.strain": -15, "hannah.self": 4}, "flag": "hannah.viv_aide", "harmony": {"vivienne|hannah": 8}}}
+    ]},
+
+    {"id": "hannah_x_bree", "for": "bree", "pool": "event", "priority": 3, "once": true, "when": [{"met": true, "tierMin": "acquaintance"}, {"flag": ["hannah.diane_moved", "hannah.met_diane"], "notFlag": ["hannah.decided", "bree.gone"]}], "script": [
+      {"bg": "beach"},
+      {"say": "Bree has commandeered a beach wheelchair, the kind with giant balloon tires, from the county parks office. 'I just asked! They said yes! People always say yes if you ask nice and have a dog!'", "pose": "excited"},
+      {"say": "She wheels Diane straight down to the water. Diane, who hasn't been on the sand in four years, is shouting and laughing as the first wave washes over the tires and her bare feet.", "who": "narr"},
+      {"say": "Pancake runs in circles around the chair barking with joy. Hannah stands at the tideline with her hands over her mouth.", "who": "narr"},
+      {"say": "I'm gonna take her every Thursday! Thursdays are slow at the Shack! Hannah, you have to go do something for YOU on Thursdays. That's the rule. I just made it up. It's a real rule now.", "pose": "happy", "fx": {"add": {"hannah.net": 1, "hannah.strain": -8, "hannah.self": 2}, "flag": "hannah.bree_beach", "harmony": {"bree|hannah": 6}}}
+    ]},
+
+    {"id": "hannah_x_jules", "for": "jules", "pool": "event", "priority": 3, "once": true, "when": [{"met": true, "tierMin": "acquaintance"}, {"flag": "hannah.diane_moved", "notFlag": ["hannah.decided", "jules.gone"]}], "script": [
+      {"bg": "driftwood"},
+      {"say": "Jules is on the floor of 2C, surrounded by cables, installing something behind Diane's TV with a headlamp on.", "who": "narr"},
+      {"say": "Okay. Smart speaker in every room, so she can call for help by voice. Fall sensor on the bathroom floor. And this tablet does video calls if she just says 'call Hannah.' Big buttons. No menus.", "pose": "thinking"},
+      {"say": "So, like... hypothetically, if Hannah were somewhere else. Hypothetically. Two and a half hours away. She could see her mom any time. In one tap.", "pose": "neutral"},
+      {"say": "Diane says 'call Hannah' to test it. Hannah's phone rings in her pocket from across the room. Diane cackles. Hannah looks at the tablet like it's a door she didn't know was there.", "who": "narr"},
+      {"say": "Hannah brought me soup when I was a mess. Like, a lot of soup. This is basically soup. Tech soup.", "pose": "embarrassed", "fx": {"add": {"hannah.net": 1, "hannah.self": 5, "hannah.strain": -3}, "flag": "hannah.jules_tablet", "harmony": {"hannah|jules": 6}}}
+    ]},
+
+    {"id": "hannah_x_wren", "for": "wren", "pool": "event", "priority": 3, "once": true, "when": [{"met": true, "tierMin": "acquaintance"}, {"flag": ["hannah.diane_moved", "hannah.met_diane"], "notFlag": ["hannah.decided", "wren.gone"]}], "script": [
+      {"bg": "driftwood"},
+      {"say": "Wren is sitting with Diane in 2C on a Tuesday afternoon. Nobody asked her to. She just started showing up.", "who": "narr"},
+      {"say": "Diane asked me if I'm afraid of dying. I said no, I'm afraid of being boring at my own funeral. She said finally, someone who doesn't whisper around me.", "pose": "neutral"},
+      {"say": "She's going to help me plan an extremely inappropriate memorial for myself. I'm going to read her poems that would make a priest leave the room. It's the best afternoon I've had in a year.", "pose": "smirk"},
+      {"say": "Tell Hannah I'm taking Tuesdays. She doesn't get a vote. Diane and I already decided.", "pose": "deadpan", "fx": {"add": {"hannah.net": 1, "hannah.strain": -5}, "flag": "hannah.wren_tuesdays", "harmony": {"wren|hannah": 6}}}
+    ]},
+
+    {"id": "hannah_x_remy", "for": "remy", "pool": "event", "priority": 3, "once": true, "when": [{"met": true, "tierMin": "acquaintance"}, {"flag": "hannah.diane_moved", "notFlag": ["hannah.decided", "remy.gone"]}], "script": [
+      {"bg": "driftwood"},
+      {"say": "2C has been turned into a salon. Remy has set up a ring light, a folding table of nail polish, and a playlist called 'MAIN CHARACTER ENERGY (MOMS)'.", "who": "narr"},
+      {"say": "Spa day. Non-negotiable. Diane gets a manicure, a scalp massage, and the gossip from the café, which I have been saving all week.", "pose": "happy"},
+      {"say": "And Hannah, you get THIS.", "pose": "teasing"},
+      {"say": "He unzips a garment bag: a camel wool coat, cut perfectly, lined in deep green silk.", "who": "narr"},
+      {"say": "It rains in Portland nine months a year. You can't walk into a hospital that important in a cardigan with a fork hole in it. Even a sentimental fork hole.", "pose": "teasing"},
+      {"say": "Hannah puts it on. She stands in front of Diane's mirror for a long time. She looks like someone who's going somewhere.", "who": "narr", "fx": {"add": {"hannah.net": 1, "hannah.self": 4}, "flag": "hannah.remy_coat", "harmony": {"hannah|remy": 6}}}
+    ]},
+
+    {"id": "hannah_ev_more", "pool": "event", "priority": 5, "once": true, "when": {"tierMin": "crush", "status": "none"}, "script": [
+      {"bg": "driftwood"},
+      {"say": "2 am. A very quiet knock on your door. Hannah is standing in the hallway in pajamas, holding a pie with both hands.", "who": "narr"},
+      {"say": "I made you a pie. It's apple. I couldn't sleep. I've made four pies this week. I need to stop making pies.", "pose": "shy"},
+      {"say": "Okay. I'm going to say it, and you can say no, and I'll still be your neighbor and I'll still bring you cookies and it will only be weird for, like, a year.", "pose": "worried"},
+      {"say": "I like you. I really, really like you. I want to go on dates with you. Real ones. That's what the pie means. It's a dating pie.", "pose": "blush"},
+      { "choice": [
+        {"text": "Take the pie. \"Yes. To the pie and to you.\"", "fx": {"status": "dating", "aff": 8, "flag": "hannah.confessed", "add": {"hannah.self": 8}}, "go": "yes"},
+        {"text": "\"Can we take it slow? I like you too.\"", "fx": {"aff": 2, "flag": "hannah.confessed", "add": {"hannah.self": 3}}, "go": "slow"},
+        {"text": "\"Hannah, I'm sorry. I don't feel that way.\"", "fx": {"aff": -6, "flag": ["hannah.confessed", "hannah.turned_down"], "add": {"hannah.self": -4}}, "go": "no"}
+      ] },
+      {"label": "yes"},
+      {"say": "Oh thank God. My arms were getting tired. This pie is heavy. I put a lot of feelings in it.", "pose": "happy"},
+      {"end": true},
+      {"label": "slow"},
+      {"say": "Slow is good. I'm good at slow. Keep the pie. It's still a dating pie. It's just a patient dating pie.", "pose": "blush"},
+      {"end": true},
+      {"label": "no"},
+      {"say": "Okay. That's okay. Thank you for being honest. Keep the pie anyway. It's a neighbor pie now.", "pose": "sad"},
+      {"say": "Her door closes very softly. You eat a slice standing up in your kitchen. It's the best pie you've ever had, and you feel terrible.", "who": "narr"}
+    ]},
+
+    {"id": "hannah_ev_first_kiss", "pool": "event", "priority": 4, "when": {"status": "dating", "slot": ["Evening", "Night"], "notFlag": ["hannah.first_kiss", "hannah.kiss_waited"]}, "script": [
+      {"bg": "driftwood"},
+      {"say": "You walk Hannah home after dinner, which is a joke, because home is across the hall. You stop between your two doors. 2B. 2C. Four feet of hallway carpet.", "who": "narr"},
+      {"say": "This is the shortest walk home in history. I wanted it to be longer. Is that silly?", "pose": "blush"},
+      { "choice": [
+        {"text": "Kiss her.", "fx": {"aff": 5, "flag": "hannah.first_kiss", "add": {"hannah.self": 3}}, "go": "kiss"},
+        {"text": "\"Let's walk around the block. Make it longer.\"", "fx": {"aff": 2, "flag": "hannah.kiss_waited"}, "go": "wait"}
+      ] },
+      {"label": "wait"},
+      {"say": "You walk around the block. Then around it again. Walt watches you pass his window three times and shakes his head.", "who": "narr"},
+      {"end": true},
+      {"label": "kiss"},
+      {"cg": "hannah_first_kiss"},
+      {"say": "She goes up on her toes. Her glasses bump your face and she laughs into the kiss and doesn't stop kissing you. Behind her, Walt's door opens an inch and very quickly closes.", "who": "narr"},
+      {"cg": null},
+      {"say": "...Okay. Wow. Okay. I'm going to go inside now and lie on the floor for an hour. Goodnight. Good NIGHT.", "pose": "flirty"}
+    ]},
+
+    {"id": "hannah_ev_decide", "pool": "auto", "priority": 8, "once": true, "when": [{"flag": "hannah.letter", "notFlag": ["hannah.decided", "hannah.gone"]}, {"pastVar": {"hannah.decide": 0}}], "script": [
+      {"bg": "driftwood"},
+      {"say": "The deadline. Hannah is at her kitchen table with her laptop open to the residency portal. Two buttons: ACCEPT and DECLINE. Diane is in her wheelchair across the table. You're on the couch.", "who": "narr"},
+      {"if": {"flag": "hannah.told"}, "go": "list"},
+      {"say": "Oh. Hi. I'm just... there's this thing I have to decline. It's nothing. A residency. In Portland. It doesn't matter. I never told anybody because it doesn't matter.", "pose": "neutral"},
+      {"label": "list"},
+      {"if": {"var": {"hannah.diane": 3}}, "go": "blessing"},
+      {"label": "blessing_done"},
+      {"if": {"flag": "hannah.rox_ramp"}, "go": "n_rox"},
+      {"label": "n_rox_done"},
+      {"if": {"flag": "hannah.viv_aide"}, "go": "n_viv"},
+      {"label": "n_viv_done"},
+      {"if": {"flag": "hannah.bree_beach"}, "go": "n_bree"},
+      {"label": "n_bree_done"},
+      {"if": {"flag": "hannah.jules_tablet"}, "go": "n_jules"},
+      {"label": "n_jules_done"},
+      {"if": {"flag": "hannah.wren_tuesdays"}, "go": "n_wren"},
+      {"label": "n_wren_done"},
+      {"go": "weigh"},
+      {"label": "blessing"},
+      {"show": "diane", "pose": "neutral"},
+      {"say": "Hannah Ruth Brooks. Look at me. I have watched you carry me since you were nine years old. You were so good at it that I let you. That's on me, not you.", "who": "diane", "pose": "neutral"},
+      {"say": "Put me down, baby. I'm heavy. Go be a nurse in the place you dreamed about. I will be so mad at you if you don't.", "who": "diane", "pose": "tired"},
+      {"show": null},
+      {"say": "Hannah's eyes fill. She doesn't look away from her mother.", "who": "narr", "fx": {"add": {"hannah.self": 10}}},
+      {"go": "blessing_done"},
+      {"label": "n_rox"},
+      {"say": "Rox's ramp is out front. Rox has already put 'check on Aunt Di' as a daily alarm on her phone. It's labeled 'ANNOYING.'", "who": "narr"},
+      {"go": "n_rox_done"},
+      {"label": "n_viv"},
+      {"say": "Graciela the aide comes three days a week, courtesy of a woman who asked instead of bought.", "who": "narr"},
+      {"go": "n_viv_done"},
+      {"label": "n_bree"},
+      {"say": "Thursdays are beach days. Bree has made a laminated schedule. Pancake is on it.", "who": "narr"},
+      {"go": "n_bree_done"},
+      {"label": "n_jules"},
+      {"say": "The tablet in the corner says 'Call Hannah' in big letters.", "who": "narr"},
+      {"go": "n_jules_done"},
+      {"label": "n_wren"},
+      {"say": "Tuesdays are Wren's. Diane is halfway through planning her own deeply inappropriate funeral.", "who": "narr"},
+      {"go": "n_wren_done"},
+      {"label": "weigh"},
+      {"if": {"var": {"hannah.self": 60}}, "go": "accept"},
+      {"if": {"var": {"hannah.self": 45, "hannah.net": 3}}, "go": "accept"},
+      {"say": "Hannah's cursor hovers. It drifts toward DECLINE.", "who": "narr"},
+      { "choice": [
+        {"text": "[Charm] \"You're not leaving her alone. Look around. Look at all of us.\"", "req": {"stat": {"charm": 40}}, "if": {"var": {"hannah.net": 2}}, "go": "accept"},
+        {"text": "\"Whatever you choose, I'm here.\"", "go": "decline"},
+        {"text": "\"Your mom does need you here.\"", "fx": {"add": {"hannah.self": -8}}, "go": "decline"}
+      ] },
+      {"label": "decline"},
+      {"say": "She clicks DECLINE. The page says THANK YOU FOR YOUR RESPONSE. She closes the laptop very gently.", "who": "narr"},
+      {"say": "Diane closes her eyes.", "who": "narr"},
+      {"say": "It's okay. It's the right thing. Coastal General has openings. I'll be close. It's okay. Everybody stop looking at me like that.", "pose": "sad", "fx": {"flag": ["hannah.stayed", "hannah.decided"], "add": {"hannah.self": -10}}},
+      {"go": "us"},
+      {"label": "accept"},
+      {"say": "Hannah's hand is shaking. She looks at her mom. At you. At the ramp outside the window.", "who": "narr"},
+      {"say": "She clicks ACCEPT.", "who": "narr"},
+      {"say": "Then she screams. A real scream, the kind she has never once let out in her life. Walt bangs on the ceiling. Diane is laughing so hard she has to hold her cast.", "who": "narr"},
+      {"say": "I did it. I did it! Three twelves a week in Portland, four days home. I want it and I took it and I'm not sorry. I'm not even a little sorry!", "pose": "laugh", "fx": {"flag": ["hannah.went", "hannah.decided"], "add": {"hannah.self": 12}, "set": {"hannah.strain": 20}, "aff": 5}},
+      {"label": "us"},
+      {"if": {"status": "dating"}, "go": "end"},
+      {"if": {"tierMax": "friend"}, "go": "end"},
+      {"say": "Later, on the front steps with the tea, she bumps your shoulder with hers.", "who": "narr"},
+      {"say": "So. You've been here through all of it. The hallway. The ER. The pie. What are we? I'm asking because I'm practicing asking for things.", "pose": "shy"},
+      { "choice": [
+        {"text": "\"I'll keep your porch light on. Every night you're home.\"", "fx": {"aff": 3, "flag": "hannah.wants_more"}, "go": "more"},
+        {"text": "\"Your 3 am call. Always. Wherever you are.\"", "fx": {"aff": 2, "flag": "hannah.friend_path"}, "go": "friend"}
+      ] },
+      {"label": "more"},
+      {"say": "Oh. Okay. Then... ask me properly? Soon? I'll make another pie. I'll make a celebration pie.", "pose": "blush"},
+      {"end": true},
+      {"label": "friend"},
+      {"say": "My 3 am call. I've never had one. I've always BEEN one. Okay. Yes. Thank you.", "pose": "happy"},
+      {"label": "end"}
+    ]},
+
+    {"id": "hannah_ev_burnout", "pool": "auto", "priority": 9, "once": true, "when": [{"notFlag": ["hannah.saved", "hannah.gone", "hannah.went"]}, {"any": [{"var": {"hannah.collapses": 2}}, [{"flag": "hannah.stayed"}, {"varMax": {"hannah.self": 20}}, {"pastVar": {"hannah.decide": 3}}]]}], "script": [
+      {"bg": "driftwood"},
+      {"say": "Hannah doesn't bake anymore. You notice it before anything else. The hallway smells like nothing.", "who": "narr"},
+      {"say": "She's dropped her last semester of nursing school 'for now.' She's working doubles at the market and nights caring for Diane. The light under her door is on at all hours. When she smiles at you in the hall it's perfect and empty, like a picture of a smile.", "who": "narr"},
+      {"say": "I'm fine. Really. This is just what life is. Everybody's tired. I'm just tired in a more organized way.", "pose": "neutral"},
+      { "choice": [
+        {"text": "Knock on 2C and get Diane.", "if": {"var": {"hannah.diane": 3}}, "go": "diane"},
+        {"text": "[Charm + Smarts] Sit her down and make her listen.", "if": {"tierMin": "friend"}, "go": "talk"},
+        {"text": "Leave her be.", "go": "end"}
+      ] },
+      {"label": "talk"},
+      {"check": {"stats": ["charm", "smarts"], "dc": 40}, "pass": "saved", "fail": "end"},
+      {"label": "diane"},
+      {"show": "diane", "pose": "neutral"},
+      {"say": "Diane wheels herself across the hall, right up the new ramp, into the middle of Hannah's kitchen, and takes the dish towel out of her daughter's hands.", "who": "narr"},
+      {"say": "Enough. You hear me? Enough. I didn't raise a martyr. I raised a nurse. Sit down.", "who": "diane", "pose": "neutral"},
+      {"show": null},
+      {"label": "saved"},
+      {"say": "Hannah sits. Then she cries, the real kind, for the first time in weeks. Afterward she calls the nursing program and asks to re-enroll. Then she calls Portland, voice shaking, and asks if the residency will take her in the next cycle.", "who": "narr"},
+      {"say": "They say yes. Of course they say yes. They wanted her the first time.", "who": "narr"},
+      {"say": "I'm going to bake something. I don't know what. Something with too much butter.", "pose": "sad", "fx": {"flag": ["hannah.saved", "hannah.went", "hannah.decided"], "unflag": "hannah.stayed", "set": {"hannah.strain": 30}, "add": {"hannah.self": 25}, "aff": 4}},
+      {"end": true},
+      {"label": "end"},
+      {"cg": "hannah_end_burnout"},
+      {"say": "Seasons pass. Hannah Brooks never goes back to school. She runs the morning shift at Bayside Market, and she is very, very good at it. She knows everyone's prescriptions and everyone's birthdays. She never says no.", "who": "narr"},
+      {"say": "The tin recipe box goes back on the shelf. The Portland letter goes back in the recycling. Across the hall, the light stays on.", "who": "narr", "fx": {"flag": "hannah.gone", "breakup": "$char", "ending": {"id": "hannah_burnout", "char": "hannah", "kind": "bad", "title": "Burnout", "text": "Hannah gave everything she had to everyone who asked, and then a little more. She's still across the hall. She still brings you cookies, store-bought now. She still smiles. Somewhere in Portland, a NICU hired someone else, and nobody in Echo Bay ever found out how good a nurse Hannah Brooks would have been."}}}
+    ]},
+
+    {"id": "hannah_end_porch_light", "pool": "event", "priority": 10, "once": true, "when": [{"flag": "hannah.went", "status": "dating", "tierMin": "soulmate", "partnersMax": 1}, {"var": {"hannah.self": 70}}], "script": [
+      {"bg": "driftwood"},
+      {"cg": "hannah_end_porch"},
+      {"say": "Thursday, 9:40 pm. Headlights turn into the Driftwood lot. Hannah's car, two and a half hours from Portland, the camel coat on the passenger seat, three twelve-hour shifts behind her.", "who": "narr"},
+      {"say": "The porch light is on. It's always on, Thursday nights. You're on the steps with two mugs of tea, one already poured.", "who": "narr"},
+      {"say": "She drops her bag on the step, sits down next to you, and puts her head on your shoulder without saying anything for a whole minute.", "who": "narr"},
+      {"say": "A baby went home today. Twenty-six weeks when she was born. She weighed one pound, four ounces. Today she went home in a car seat with a hat on. I held her the whole first week.", "pose": "scrubs"},
+      {"say": "Mom's asleep. Graciela says she won at cribbage twice. There's pie in your fridge, I made it Sunday and hid it.", "pose": "happy"},
+      {"say": "I used to think I'd be the one waiting on the porch for everyone to come home. I like this better. I like coming home to you.", "pose": "blush", "fx": {"flag": "hannah.ending_good", "ending": {"id": "hannah_porch_light", "char": "hannah", "kind": "good", "title": "Porch Light", "text": "Hannah Brooks is a NICU nurse in Portland three days a week and the girl across the hall the other four. Her mom is well looked after by half the town. Her grandmother's recipe box has her handwriting in it now. And every Thursday night there's a porch light on in Echo Bay, and someone waiting under it with tea, just for her."}}}
+    ]},
+
+    {"id": "hannah_end_open_house", "pool": "event", "priority": 10, "once": true, "when": [{"flag": "hannah.went", "status": "dating", "polyOK": true, "partnersMin": 2, "tierMin": "devoted"}, {"var": {"hannah.self": 60}}], "script": [
+      {"bg": "home"},
+      {"cg": "hannah_end_open"},
+      {"say": "The little blue house on Spruce Street, Diane's old house, with Rox's ramp out front and every room full. Hannah's idea. 'If I have more than one person to come home to, I need more than one room.'", "who": "narr"},
+      {"say": "Sunday dinner. Hannah made Ruth's pot roast with more garlic, and three pies, because she can't help herself.", "who": "narr"},
+      {"if": {"dating": "rox"}, "go": "rox"},
+      {"label": "rox_done"},
+      {"if": {"dating": "vivienne"}, "go": "viv"},
+      {"label": "viv_done"},
+      {"if": {"dating": "bree"}, "go": "bree"},
+      {"label": "bree_done"},
+      {"if": {"dating": "jules"}, "go": "jules"},
+      {"label": "jules_done"},
+      {"if": {"dating": "wren"}, "go": "wren"},
+      {"label": "wren_done"},
+      {"if": {"dating": "remy"}, "go": "remy"},
+      {"label": "remy_done"},
+      {"if": {"dating": "ivy"}, "go": "ivy"},
+      {"label": "ivy_done"},
+      {"go": "fin"},
+      {"label": "rox"},
+      {"say": "Rox is fixing the garbage disposal, which isn't broken, because she can't sit still at a dinner table. Hannah throws a dish towel at her. Rox catches it without looking.", "who": "narr"},
+      {"go": "rox_done"},
+      {"label": "viv"},
+      {"say": "Vivienne is helping Diane make change for the cribbage pot, very seriously, exactly like the jam stall when they were eleven.", "who": "narr"},
+      {"go": "viv_done"},
+      {"label": "bree"},
+      {"say": "Bree is teaching Diane a card game she clearly made up. Pancake is under the table being fed pot roast by everyone and pretending he isn't.", "who": "narr"},
+      {"go": "bree_done"},
+      {"label": "jules"},
+      {"say": "Jules is asleep on the couch with a plate on her stomach. Hannah put a blanket on her an hour ago. Nobody's waking her.", "who": "narr"},
+      {"go": "jules_done"},
+      {"label": "wren"},
+      {"say": "Wren is at Diane's elbow, finalizing Diane's funeral playlist. It has gotten more inappropriate. Diane is thrilled.", "who": "narr"},
+      {"go": "wren_done"},
+      {"label": "remy"},
+      {"say": "Remy has dressed the table like a magazine shoot and is photographing the pies from four angles before anyone's allowed to cut them.", "who": "narr"},
+      {"go": "remy_done"},
+      {"label": "ivy"},
+      {"say": "Ivy brought the centerpiece: sweet peas and rosemary, from her own garden. She and Hannah stood in the kitchen for a long time before dinner, talking quietly. Whatever they said, they're both still here.", "who": "narr"},
+      {"go": "ivy_done"},
+      {"label": "fin"},
+      {"say": "Hannah sits down last, the way she always used to, and then catches herself, and laughs, and makes someone else get up for the salt.", "who": "narr"},
+      {"say": "I always pictured two people. A house. A dog. I was so worried I'd be the backup.", "pose": "thinking"},
+      {"say": "Turns out I'm not the backup. I'm the house. Everyone comes home to me, and I get to come home to all of you. Somebody pass the pie. I've earned the big slice.", "pose": "happy", "fx": {"flag": "hannah.ending_good", "ending": {"id": "hannah_open_house", "char": "hannah", "kind": "good", "title": "Open House", "text": "The little blue house on Spruce Street has a ramp, too many chairs, and a standing Sunday dinner that nobody has ever missed on purpose. Hannah works three nights a week saving the smallest lives in Portland and spends the rest in a house full of people who'd do anything for her. For once, she lets them."}}}
+    ]},
+
+    {"id": "hannah_end_next_door", "pool": "event", "priority": 9, "once": true, "when": [{"flag": ["hannah.went", "hannah.friend_path"], "statusNot": "dating", "tierMin": "close"}, {"var": {"hannah.self": 70}}], "script": [
+      {"bg": "driftwood"},
+      {"say": "3:07 am. Your phone buzzes. HANNAH. You pick up on the first ring. You always do.", "who": "narr"},
+      {"say": "Hi. Sorry. Not sorry. You said three a.m. counted. I just got off. We lost one tonight, and then we saved two, and I'm sitting in the parking garage at Doernbecher and I needed to hear somebody from home.", "pose": "scrubs"},
+      {"say": "You talk until her coffee's gone. About the babies. About Diane, who you had dinner with tonight. About Walt's new war with the seagulls.", "who": "narr"},
+      {"say": "You know what's funny? I used to be everyone's three a.m. call. I never had one. You're mine. I think about that a lot, driving home.", "pose": "happy"},
+      {"say": "Okay. I'm going to drive home now. Leave a cookie on my mat. I'll leave one on yours. Neighbors.", "pose": "laugh", "fx": {"flag": "hannah.ending_good", "ending": {"id": "hannah_next_door", "char": "hannah", "kind": "good", "title": "Next Door", "text": "Hannah went to Portland and came back every week, and the door across the hall never stopped opening. You check on Diane. She checks on you. Cookies appear on doormats in both directions. Everyone in Echo Bay knows to call Hannah when something's wrong. Now Hannah knows who to call, too."}}}
+    ]},
+
+    {"id": "hannah_end_stay", "pool": "event", "priority": 9, "once": true, "when": [{"flag": "hannah.stayed", "notFlag": "hannah.went", "status": "dating", "tierMin": "devoted"}, {"var": {"hannah.self": 21}}, {"pastVar": {"hannah.decide": 5}}], "script": [
+      {"bg": "driftwood"},
+      {"say": "Sunday. Hannah is baking from Ruth's recipe box. She does that every Sunday now. It's become her thing.", "who": "narr"},
+      {"say": "She works med-surg at Coastal General. She's good at it. She takes care of her mom. She takes care of you. She's happy. Mostly. She'd say happy if you asked.", "who": "narr"},
+      {"say": "Sometimes on the lighthouse trail she stops and looks north for a little too long. She never mentions Portland. You never ask.", "who": "narr"},
+      {"say": "This is a good life. It's a really good life. I'm so lucky.", "pose": "happy"},
+      {"say": "She means it. Almost all the way.", "who": "narr", "fx": {"ending": {"id": "hannah_stay", "char": "hannah", "kind": "neutral", "title": "Stay", "text": "Hannah stayed. She's a good nurse at a small hospital, a devoted daughter, and the warmest person you'll ever share a hallway with. She bakes every Sunday. She loves you completely. And there's a letter from Portland in a tin recipe box, folded small under the pie crust card, that she's never thrown away."}}}
+    ]}
+  ]
+}

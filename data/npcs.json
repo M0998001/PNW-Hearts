@@ -279,5 +279,19 @@
       "stern",
       "proud"
     ]
+  },
+  {
+    "id": "diane",
+    "name": "Diane Brooks",
+    "short": "Diane",
+    "role": "Hannah's mother",
+    "color": "#a1887f",
+    "look": "Mid-50s, Hannah's dimple and hazel eyes, short graying chestnut hair, reading glasses on a beaded chain, a soft fleece and a medical alert pendant. Uses a cane, later a wheelchair; a cast on one wrist after her fall.",
+    "personality": "Sharp, funny, nosy, and blunt. Has had MS since Hannah was nine and refuses to be treated like glass. A cribbage shark. Loves her daughter fiercely and feels guilty that Hannah has carried her for so long.",
+    "poses": [
+      "neutral",
+      "laughing",
+      "tired"
+    ]
   }
 ]

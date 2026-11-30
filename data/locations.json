@@ -43,7 +43,8 @@
     ],
     "public": false,
     "activities": [
-      "courtyard_hangout"
+      "courtyard_hangout",
+      "sit_diane"
     ]
   },
   {
@@ -236,7 +237,9 @@
       3
     ],
     "public": true,
-    "activities": [],
+    "activities": [
+      "cover_shift"
+    ],
     "shop": [
       "groceries",
       "energy_drink",
