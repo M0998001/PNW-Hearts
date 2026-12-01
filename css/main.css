@@ -211,3 +211,9 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
 .ending .btn { min-height: 44px; }
 .phone-tabs { grid-template-columns: repeat(7, minmax(44px, 1fr)); overflow-x: auto; scrollbar-width: none; } .phone-tabs::-webkit-scrollbar { display: none; }
 .phone-tabs button { min-width: 44px; }
+
+/* The dialogue box scrolls (overflow-y: auto), which clips anything positioned outside it, so the
+   speaker tag sits inside the box's top padding instead of floating above its edge. */
+.dlg-box { padding-top: 12px; }
+.dlg-name { position: static; display: inline-block; margin: 0 0 6px; }
+.dlg-name.hidden { display: none; }
