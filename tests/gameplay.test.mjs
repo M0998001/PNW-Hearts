@@ -135,3 +135,19 @@ test('routineRow: Hannah away Mon-Wed during the residency, Remy home only on we
     for (let sl = 0; sl < 4; sl++) { G.s.slot = sl; assert.equal(L.charLocation('hannah', d, sl) ?? null, [].concat(L.routineRow('hannah', d)[sl] ?? null).includes(L.charLocation('hannah', d, sl) ?? null) ? (L.charLocation('hannah', d, sl) ?? null) : 'mismatch'); }
   }
 });
+
+test('night dates: at home you sleep normally, out you get less sleep; free dates still work in debt', () => {
+  const night = (venue, money = 200) => {
+    fresh('Night'); Object.assign(G.s.chars.wren, { met: true, status: 'dating', aff: 70 });
+    G.s.slot = 3; G.s.energy = 30; G.s.money = money; G.s.location = 'home';
+    const v = D.locations.find(l => l.id === venue);
+    const r = R.doDate('wren', venue); assert.ok(r.ok, `${venue}: ${r.why}`);
+    R.finishDate();
+    return G.s.energy;
+  };
+  const home = night('home'), out = night('cemetery'); // both open at night; the cemetery is free
+  assert.ok(home > out, `home ${home} vs out ${out}`);
+  assert.ok(home >= Math.round(D.config.maxEnergy * 0.6));
+  // in debt, a free venue is still possible at night
+  assert.ok(night('cemetery', -50) > 0);
+});

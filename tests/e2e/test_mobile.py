@@ -41,6 +41,25 @@ async def main():
             r = await screens(pg, tag)
             for k, v in r.items():
                 if v['overflow'] or v['small'] or v['unnamed'] or v.get('systemTabVisible') is False: fails.append(f'{tag} {k}: ' + json.dumps(v)[:400])
+            # full-size CG viewer on this screen: fits, closable, and explains an image that can't load
+            if tag == 'se':
+                await pg.evaluate("localStorage.setItem('pnwh.gallery', JSON.stringify({intro_golden_hour: 1, intro_last_mile: 1}))")
+                await to_title(pg); await pg.click('[data-t=gallery]')
+                await pg.evaluate("document.querySelectorAll('details.gal').forEach(d => d.open = true)")
+                await pg.locator('.cg-thumb:not(.locked)').first.click(); await pg.wait_for_selector('.cg-view img')
+                await pg.wait_for_function("document.querySelector('.cg-view img').complete")
+                box = await pg.evaluate("(() => { const r = document.querySelector('.cg-view img').getBoundingClientRect(), c = document.querySelector('.cg-close').getBoundingClientRect(); return { fits: r.width <= innerWidth + 1 && r.height <= innerHeight + 1, close: c.top >= 0 && c.right <= innerWidth && c.height >= 40 }; })()")
+                if not (box['fits'] and box['close']): fails.append(f'CG viewer at 320px: {box}')
+                await pg.keyboard.press('Escape')
+                # an illustration that can't be fetched (offline, not saved): block it before the gallery draws it
+                cg = await pg.evaluate("Object.keys(PNW.D.cg).find(k => k.startsWith('ivy_'))")
+                await pg.evaluate(f"localStorage.setItem('pnwh.gallery', JSON.stringify({{'{cg}': 1}}))")
+                await pg.route(f'**/art/cg/{cg}.jpg', lambda r: r.abort())
+                await to_title(pg); await pg.click('[data-t=gallery]')
+                await pg.evaluate("document.querySelectorAll('details.gal').forEach(d => d.open = true)")
+                await pg.locator(f'.cg-thumb[data-id="{cg}"]').click(); await pg.wait_for_timeout(800)
+                if not await pg.locator('.cg-missing:not(.hidden)').count(): fails.append('CG viewer: no explanation when the image cannot load')
+                await pg.keyboard.press('Escape')
             if pg.errors: fails.append(f'{tag} page errors: ' + '; '.join(pg.errors))
             await b.close()
     return fails

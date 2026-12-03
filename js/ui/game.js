@@ -599,8 +599,8 @@ function openDatePicker(id) {
   const venues = R.dateVenues();
   const late = G.s.slot === 3;
   const body = sheet(`<h2>Date with ${esc(D.chars[id].short)}</h2><p class="muted">Where to? Pick somewhere they'll love. A date takes one time slot. You have $${G.s.money.toLocaleString()}.</p>
-    ${late ? '<p class="tiny warn">It\'s night: a date now ends your day, and you\'ll get less sleep than in your own bed.</p>' : ''}
-    ${venues.map(v => { const ok = R.canAffordDate(v); return `<button class="action ${ok ? '' : 'disabled'}" data-v="${v.id}" ${ok ? '' : 'aria-disabled="true"'}><div class="a-main"><div class="a-title">${esc(L.isNight() && v.date.labelNight ? v.date.labelNight : v.date.label)}</div><div class="a-desc">${esc(v.name)}</div><div class="chips">${chip(v.date.cost ? '$' + v.date.cost : 'Free', v.date.cost ? 'warn' : 'good')}${v.date.tags.map(t => chip(t)).join('')}</div></div>${ok ? '<span class="a-go">›</span>' : '<span class="a-why">Can\'t afford</span>'}</button>`; }).join('') || '<p class="muted">Nowhere is open for a date right now.</p>'}`);
+    ${late ? '<p class="tiny warn">It\'s night: a date now ends your day. Somewhere out means less sleep; a night in at home means a normal night\'s sleep.</p>' : ''}
+    ${venues.map(v => { const ok = R.canAffordDate(v); return `<button class="action ${ok ? '' : 'disabled'}" data-v="${v.id}" ${ok ? '' : 'aria-disabled="true"'}><div class="a-main"><div class="a-title">${esc(L.isNight() && v.date.labelNight ? v.date.labelNight : v.date.label)}</div><div class="a-desc">${esc(v.name)}</div><div class="chips">${chip(v.date.cost ? '$' + v.date.cost : 'Free', v.date.cost ? 'warn' : 'good')}${late && v.id !== 'home' ? chip('Less sleep', 'warn') : ''}${v.date.tags.map(t => chip(t)).join('')}</div></div>${ok ? '<span class="a-go">›</span>' : '<span class="a-why">Can\'t afford</span>'}</button>`; }).join('') || '<p class="muted">Nowhere is open for a date right now.</p>'}`);
   body.addEventListener('click', e => {
     const btn = e.target.closest('[data-v]'), v = btn?.dataset.v;
     if (!v) return;
