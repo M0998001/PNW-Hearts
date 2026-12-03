@@ -175,7 +175,9 @@ export function reachability() {
       G.s.day = 30; G.s.slot = 1;
       if (ctx.char) { G.s.chars[ctx.char].met = true; }
       solve(sc.when, ctx); solve(sc.when, ctx); // twice: later keys can depend on earlier ones
-      const blocked = engineWouldOffer(sc, ctx);
+      let blocked = engineWouldOffer(sc, ctx);
+      // weekly routines matter (e.g. a group ending waits for a day everyone is in town): try the other weekdays
+      for (let k = 1; blocked === 'trigger not satisfied' && k < 7; k++) { G.s.day += 1; blocked = engineWouldOffer(sc, ctx); }
       const snap = JSON.stringify(G.s);
       let path = blocked ? null : findEnding(sc, ctx, e.id, snap), note = '';
       if (!path && !blocked) { // in-scene checks may need a well-developed player

@@ -455,7 +455,7 @@
     "art/cg/remy_end_frontrow.jpg",
     "art/cg/remy_end_ensemble.jpg"
   ],
-  "bytes": 225446871,
+  "bytes": 224806679,
   "hashes": {
     "art/characters/ivy/neutral.png": "83d2a3aad008",
     "art/characters/ivy/happy.png": "e34b7858f015",
@@ -771,7 +771,6 @@
     "art/items/designer_bag.png": "6553daf86b52",
     "art/items/dog_treats.png": "1ebfe13d1ebb",
     "art/ui/logo.png": "ce231ee81605",
-    "art/ui/title_bg.jpg": "7edcc5a730c2",
     "art/ui/app_icon.png": "7eda20b7f442",
     "art/cg/intro_last_mile.jpg": "3656e0b86697",
     "art/cg/intro_golden_hour.jpg": "95e80207a9ac",
@@ -840,5 +839,5 @@
     "art/cg/remy_end_frontrow.jpg": "05f5406e599a",
     "art/cg/remy_end_ensemble.jpg": "2a1fdca9a096"
   },
-  "version": "0d7739d85b11"
+  "version": "cd8061fe223e"
 }
