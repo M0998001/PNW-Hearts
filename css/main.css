@@ -217,3 +217,29 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
 .dlg-box { padding-top: 12px; }
 .dlg-name { position: static; display: inline-block; margin: 0 0 6px; }
 .dlg-name.hidden { display: none; }
+
+/* Phone screen for remote conversations: texts (a message thread), voice calls and video calls. */
+.phone { height: 100%; max-height: 560px; aspect-ratio: 9 / 18.5; max-width: min(300px, 78vw); align-self: center; background: #0b0d0f; border-radius: 38px; padding: 9px; box-shadow: 0 18px 50px rgba(0,0,0,.55), 0 0 0 1.5px rgba(255,255,255,.14), inset 0 0 0 1px rgba(255,255,255,.06); }
+.phone.enter { animation: slideup .25s ease-out; }
+.phone-screen { position: relative; width: 100%; height: 100%; border-radius: 30px; overflow: hidden; display: flex; flex-direction: column; background: linear-gradient(180deg, #161c1f, #0e1214); }
+.phone-head { display: flex; align-items: center; gap: 10px; padding: 26px 14px 10px; background: rgba(255,255,255,.05); border-bottom: 1px solid rgba(255,255,255,.07); position: relative; z-index: 2; }
+.phone-head::before { content: ""; position: absolute; top: 8px; left: 50%; width: 70px; height: 18px; margin-left: -35px; border-radius: 999px; background: #000; }
+.phone-who { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.phone-who b { font-size: 15px; color: #fff; } .phone-who span { font-size: 11px; color: rgba(255,255,255,.55); }
+.phone-avatar { position: relative; flex: none; width: 36px; height: 36px; border-radius: 50%; overflow: hidden; background: var(--c); display: grid; place-items: center; }
+.phone-avatar.big { width: 112px; height: 112px; box-shadow: 0 0 0 4px rgba(255,255,255,.08), 0 0 40px color-mix(in srgb, var(--c) 45%, transparent); }
+.phone-initial { font-weight: 700; color: #111; font-size: 16px; } .phone-avatar.big .phone-initial { font-size: 44px; }
+.phone-face { position: absolute; inset: 0; background-size: 270% auto; background-position: 50% 6%; background-repeat: no-repeat; }
+.phone-thread { flex: 1; overflow-y: auto; padding: 12px 10px 16px; display: flex; flex-direction: column; gap: 6px; scroll-behavior: smooth; }
+.bub { max-width: 82%; padding: 8px 12px; border-radius: 18px; font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; animation: fadein .2s; }
+.bub.them { align-self: flex-start; background: #2a3236; color: #eef3f1; border-bottom-left-radius: 5px; }
+.bub.me { align-self: flex-end; background: var(--accent, #7cc6b8); color: #0f1714; border-bottom-right-radius: 5px; }
+.phone-call { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--c) 35%, #111), #0e1214 70%); }
+.phone-call-name { font-size: 22px; font-weight: 700; color: #fff; }
+.phone-call-status { font-size: 13px; color: rgba(255,255,255,.65); display: flex; align-items: center; gap: 6px; }
+.phone-dot { width: 8px; height: 8px; border-radius: 50%; background: #4cd964; animation: pulse 1.6s infinite; }
+@keyframes pulse { 50% { opacity: .3; } }
+.phone-video { flex: 1; position: relative; overflow: hidden; background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--c) 30%, #222), #111); display: flex; justify-content: center; align-items: flex-start; }
+.phone-video .portrait, .phone-video .ph-portrait { width: 165%; max-width: none; height: auto; max-height: none; margin-top: 2%; }
+.phone-video + .phone-self { position: absolute; right: 12px; bottom: 14px; width: 26%; aspect-ratio: 3 / 4; border-radius: 12px; background: linear-gradient(160deg, #3a4a46, #1c2422); border: 1.5px solid rgba(255,255,255,.25); }
+.dlg-text.remote::before { content: "📞 "; }

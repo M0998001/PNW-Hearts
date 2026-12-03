@@ -17,6 +17,7 @@ const config = rd('data/config.json');
 const stats = rd('data/stats.json').map(s => s.id);
 const locations = rd('data/locations.json');
 const loc = Object.fromEntries(locations.map(l => [l.id, l]));
+const scenery = Object.fromEntries((config.scenery || []).map(l => [l.id, l])); // backgrounds that aren't places you can visit
 const activities = rd('data/activities.json');
 const act = Object.fromEntries(activities.map(a => [a.id, a]));
 const jobs = rd('data/jobs.json');
@@ -150,7 +151,7 @@ for (const f of index.dialogue) {
         checkFx(st.fx, w);
       }
       if (st.show && st.pose) usePose(st.show, st.pose, w);
-      if (st.bg && !loc[st.bg]) err(`${w}: unknown background location '${st.bg}'`);
+      if (st.bg && !loc[st.bg] && !scenery[st.bg]) err(`${w}: unknown background location '${st.bg}'`);
       if (st.cg) (cgs[st.cg] ??= []).push(sc.id);
       if (st.fx?.ending) endings.add(st.fx.ending.id);
       if (st.if !== undefined) { checkCond(st.if, w); jumpOk(st.go, w); jumpOk(st.else, w); }
@@ -198,7 +199,7 @@ for (const n of npcs) {
   md += `### ${n.name} (\`${n.id}\`): ${n.role}\n\n**Look:** ${n.look}\n\n${n.poses.map(p => { const f = `art/npcs/${n.id}/${p}.png`; return `- ${count(f)} \`${f}\``; }).join('\n')}\n\n`;
 }
 md += `## Backgrounds\n\n\`art/backgrounds/<location>_<day|night>.jpg\`: 1290×2796 portrait JPG (iPhone Pro Max size; it is cropped to fit smaller phones). Keep the important stuff in the middle 70%. "Night" is used for Evening and Night time slots.\n\n| Location | Day | Night | Description |\n|---|---|---|---|\n`;
-for (const l of locations) {
+for (const l of [...locations, ...Object.values(scenery)]) {
   const d = `art/backgrounds/${l.id}_day.jpg`, n = `art/backgrounds/${l.id}_night.jpg`;
   manifest.backgrounds.push(d, n);
   md += `| **${l.name}** (\`${l.id}\`) | ${count(d)} \`${d}\` | ${count(n)} \`${n}\` | ${l.desc} |\n`;
