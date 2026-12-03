@@ -73,3 +73,11 @@ Difficulty 40, moderate-easy: "Monogamy is a social construct. So is Tuesday." S
 - New NPC: **Walter Albers** (`neutral`, `sad`, `kind`)
 - 7 CGs, all described in `docs/ART_MANIFEST.md`
 - Backgrounds this route leans on: `curios`, `cemetery`, `lighthouse`, `bar`, `books`
+
+## Second chances (v1.0)
+
+After a bad ending the player can load their last checkpoint. For 2 days no scene that can give that ending fires, and on the first recovery the scene's `recover.fx` moves the state one step back from the trigger.
+
+| Ending | Scene | Hint shown | Recovery effect |
+|---|---|---|---|
+| `wren_still_life` | `wren_ev_still_life` | Wren is going quiet. Spend real time with her: talk, take her somewhere she loves, and help her finish what she's been writing. | `{"atLeast":{"wren.voice":26}}` |

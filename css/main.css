@@ -267,3 +267,6 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
 .panel.wide-panel { max-width: 560px; width: calc(100% - 32px); max-height: calc(100dvh - 40px); overflow-y: auto; }
 .dl-progress { margin: 8px 0 12px; }
 .haunt { padding: 6px 0 6px 10px; border-left: 3px solid var(--c); margin: 6px 0; }
+/* narrow phones (iPhone SE/mini at 320–359px): seven 44px tabs don't fit in one row, so use two rows rather
+   than hiding System off-screen */
+@media (max-width: 359px) { .phone-tabs { grid-template-columns: repeat(4, 1fr); overflow-x: visible; } }

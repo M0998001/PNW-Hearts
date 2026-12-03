@@ -92,3 +92,15 @@ Other hooks: Ivy seeing you with anyone (`onWitness`) queues a reaction scene; i
 - 2 new Ivy poses: `journal`, `calm` (mending-era, hair down)
 - New NPC: **Lorraine Thornbury** (`neutral`, `happy`, `worried`)
 - 10 CGs: see the CG section of `docs/ART_MANIFEST.md`
+
+## Second chances (v1.0)
+
+After a bad ending the player can load their last checkpoint. For 2 days no scene that can give that ending fires, and on the first recovery the scene's `recover.fx` moves the state one step back from the trigger.
+
+| Ending | Scene | Hint shown | Recovery effect |
+|---|---|---|---|
+| `ivy_the_keeper` | `ivy_crisis` | Ivy is at a breaking point. Spend calm, honest time with her, and don't feed the fear that you're slipping away. | `{"atMost":{"ivy.obsession":78},"atLeast":{"ivy.stability":42}}` |
+| `ivy_seasons_change` | `ivy_spurned_climax` | Ivy can't let go. Keep your distance, stay around other people, and don't be home alone at night for a while. | `{"atMost":{"ivy.obsession":82}}` |
+| `ivy_foxglove` | `ivy_end_foxglove_hannah` | Ivy sees Hannah as a threat. Ease Ivy's fears and keep Hannah out of her way. | `{"atMost":{"ivy.obsession":84}}` |
+| `ivy_foxglove` | `ivy_end_foxglove_vivienne` | Ivy sees Vivienne as a threat. Ease Ivy's fears and keep Vivienne out of her way. | `{"atMost":{"ivy.obsession":84}}` |
+| `ivy_the_garden` | `ivy_end_garden` | Ivy wants you all to herself. Spend calm time with her and be honest about where this is going. | `{"atMost":{"ivy.obsession":78}}` |

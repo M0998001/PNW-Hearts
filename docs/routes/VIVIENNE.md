@@ -88,3 +88,11 @@ Difficulty 85: very hard. "I am the main course, not a side salad." Pride is the
 - 9 CGs, all described in `docs/ART_MANIFEST.md`
 - Backgrounds this route leans on: `cliffside`, `bistro`, `bar`, `market`, `mainstreet`, `trail`, `driftwood`
 - Uses existing NPCs Edmund, Dale, Tate: no new characters
+
+## Second chances (v1.0)
+
+After a bad ending the player can load their last checkpoint. For 2 days no scene that can give that ending fires, and on the first recovery the scene's `recover.fx` moves the state one step back from the trigger.
+
+| Ending | Scene | Hint shown | Recovery effect |
+|---|---|---|---|
+| `vivienne_ice_queen` | `vivienne_end_ice` | Vivienne is about to shut everyone out. Show up for the real her, not the Ashcroft: honest talks, dates she'd actually enjoy, and no games. | `{"atLeast":{"vivienne.real":22}}` |

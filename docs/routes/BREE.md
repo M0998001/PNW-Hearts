@@ -77,3 +77,11 @@ Other hooks: Bree's only jealousy trigger is feeling **left out**. With poly acc
 - New NPC: **Rick Kowalski** (`neutral`, `smile`, `angry`)
 - 10 CGs, all described in `docs/ART_MANIFEST.md`
 - Backgrounds this route leans on: `beach` (done), `boardwalk`, `cafe`, `bar`, `trail`, `bistro`
+
+## Second chances (v1.0)
+
+After a bad ending the player can load their last checkpoint. For 2 days no scene that can give that ending fires, and on the first recovery the scene's `recover.fx` moves the state one step back from the trigger.
+
+| Ending | Scene | Hint shown | Recovery effect |
+|---|---|---|---|
+| `bree_riptide` | `bree_end_riptide` | Bree has stopped believing in herself. Remind her what she's good at, and help her find a way back to the water. | `{"atLeast":{"bree.selfworth":34}}` |

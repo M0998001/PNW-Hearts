@@ -81,3 +81,11 @@ Difficulty 50, moderate. "I don't do rules. I do honesty." Penalties: **+40** if
 - New NPC: **Marco Reyes** (`neutral`, `smile`, `cold`)
 - 9 CGs, all described in `docs/ART_MANIFEST.md`
 - Backgrounds this route leans on: `harbor`, `cemetery`, `bar`, `cliffside`, `mainstreet`
+
+## Second chances (v1.0)
+
+After a bad ending the player can load their last checkpoint. For 2 days no scene that can give that ending fires, and on the first recovery the scene's `recover.fx` moves the state one step back from the trigger.
+
+| Ending | Scene | Hint shown | Recovery effect |
+|---|---|---|---|
+| `rox_doing_time` | `rox_ev_bust` | The heat is too high. Stop the night jobs and take honest shifts at Delgado's until things cool down. | `{"atMost":{"rox.heat":70}}` |

@@ -51,7 +51,7 @@ export function exactCase(root, rel) {
 }
 
 let sharp = null;
-async function loadSharp() {
+export async function loadSharp() {
   if (sharp) return sharp;
   try { sharp = (await import('sharp')).default; } catch {
     try { const { createRequire } = await import('node:module'); sharp = createRequire(import.meta.url)('sharp'); } catch { throw new Error('strict art QA needs the "sharp" package (npm i -g sharp)'); }
