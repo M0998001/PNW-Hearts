@@ -272,3 +272,4 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
 @media (max-width: 359px) { .phone-tabs { grid-template-columns: repeat(4, 1fr); overflow-x: visible; } }
 .cg-missing { max-width: 320px; padding: 20px; text-align: center; line-height: 1.5; color: var(--text); }
 .art-status { margin: 4px 0 8px; }
+.plan-group { display: flex; gap: 8px; align-items: baseline; margin-top: 4px; } .plan-label { flex: 0 0 52px; font-size: 12px; color: var(--muted, #8a9a94); text-transform: uppercase; letter-spacing: .04em; }

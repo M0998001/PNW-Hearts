@@ -76,43 +76,48 @@ export function viewCG(id) {
 }
 
 // ---------- weekly planner ----------
-/** The next seven days: rent, work shifts, deadlines and where the people you know usually are. */
+/** The next seven days: rent, work shifts, story deadlines, and where the people you've met usually are. Uses the
+ *  engine's own rent and schedule rules (L.rentInfo, L.routineRow), so it can't disagree with the game. */
 export function plannerHTML(activeDeadlines = []) {
   const s = G.s, cfg = D.config, today = s.day;
-  const wd = d => L.weekdayIdx(d);
   const deadlines = {};
   for (const x of activeDeadlines) if (x.days >= 0 && x.days < 7) (deadlines[x.days] ??= []).push(x);
-  const known = D.romanceIds.filter(id => s.chars[id].met);
   const rows = [];
   for (let k = 0; k < 7; k++) {
-    const w = wd(today + k), wname = cfg.weekdays[w];
-    const bits = [];
-    if (w === cfg.rent.dueWeekday) bits.push(`<span class="chip ${s.money < cfg.rent.amount ? 'bad' : ''}">Rent $${cfg.rent.amount}</span>`);
-    for (const j of Object.keys(s.jobs)) { const job = D.job[j]; if (job.days.includes(w)) bits.push(`<span class="chip">${esc(job.employer)} · ${job.slots.map(i => cfg.slots[i]).join('/')}</span>`); }
-    for (const d of deadlines[k] || []) bits.push(`<span class="chip warn" style="--c:${D.chars[d.char]?.color || '#888'}">${esc(d.title)}</span>`);
-    rows.push(`<div class="plan-day"><div class="plan-head"><b>${k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : esc(wname)}</b><span class="tiny muted">${k > 1 ? '' : esc(wname)}</span></div>${bits.length ? `<div class="plan-bits">${bits.join('')}</div>` : '<div class="tiny muted">Nothing scheduled</div>'}</div>`);
+    const day = today + k, w = L.weekdayIdx(day), rent = L.rentInfo(day);
+    const work = [], money = [], story = [];
+    if (k === 0 && rent.chargedToday) money.push(rent.lateToday ? `<span class="chip bad">Rent bounced this morning</span>` : `<span class="chip good">Rent paid this morning</span>`);
+    else if (k > 0 && rent.chargedToday) money.push(`<span class="chip ${s.money < rent.amount ? 'bad' : ''}">Rent $${rent.amount} (automatic)</span>`);
+    for (const j of Object.keys(s.jobs)) { const job = D.job[j]; if (job.days.includes(w)) work.push(`<span class="chip">${esc(job.employer)} · ${job.slots.map(i => cfg.slots[i]).join('/')}</span>`); }
+    for (const d of deadlines[k] || []) story.push(`<span class="chip warn" style="--c:${D.chars[d.char]?.color || '#888'}">${esc(d.title)}</span>`);
+    const groups = [['Money', money], ['Work', work], ['Story', story]].filter(([, v]) => v.length);
+    rows.push(`<div class="plan-day"><div class="plan-head"><b>${k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : esc(cfg.weekdays[w])}</b><span class="tiny muted">${k > 1 ? '' : esc(cfg.weekdays[w])}</span></div>${groups.length ? groups.map(([label, v]) => `<div class="plan-group"><span class="plan-label">${label}</span><span class="plan-bits">${v.join('')}</span></div>`).join('') : '<div class="tiny muted">Nothing scheduled</div>'}</div>`);
   }
-  // where people usually are this week (their routine, not a promise)
-  const where = known.map(id => {
-    const ch = D.chars[id];
-    if (L.isAway(id)) return `<div class="haunt" style="--c:${ch.color || '#888'}"><b>${esc(ch.short)}</b><div class="tiny muted">Away right now</div></div>`;
-    const spots = usualSpots(id);
-    return `<div class="haunt" style="--c:${ch.color || '#888'}"><b>${esc(ch.short)}</b>${spots.length ? spots.map(x => `<div class="tiny muted">${esc(x)}</div>`).join('') : '<div class="tiny muted">No fixed routine</div>'}</div>`;
-  }).join('');
-  return `<section class="card"><h3>This week</h3>${rows.join('')}</section>
-    ${known.length ? `<section class="card"><h3>Usual haunts</h3>${where}<p class="tiny muted">Everyone's routine as you've seen it. Plans change, and stories can pull people elsewhere.</p></section>` : ''}`;
+  const known = D.romanceIds.filter(id => s.chars[id].met);
+  const rentNow = L.rentInfo();
+  const owed = rentNow.owed ? `<p class="tiny warn">You owe $${rentNow.owed.toLocaleString()}. Your paychecks go toward it first.</p>` : '';
+  return `<section class="card"><h3>This week</h3>${owed}${rows.join('')}</section>
+    ${known.length ? `<section class="card"><h3>Usual haunts</h3>${known.map(id => hauntHTML(id, today)).join('')}<p class="tiny muted">Their routines as you know them. Plans change, and stories can pull people elsewhere.</p></section>` : ''}`;
 }
-function usualSpots(id) {
-  const c = D.chars[id], over = (c.schedules || []).find(o => L.check(o.when, { char: id })), sch = over || c.schedule || {};
-  const out = [];
-  for (const [part, label] of [['weekday', 'Weekdays'], ['weekend', 'Weekends']]) {
-    const slots = sch[part] || [];
-    // group by place: "Echo Bay Beach (morning, afternoon), The Boardwalk (evening)"
+
+/** One person's next seven days, with runs of identical days grouped ("Mon–Wed: out of town"). */
+function hauntHTML(id, today) {
+  const ch = D.chars[id], cfg = D.config;
+  const dayText = day => {
+    if (L.isAway(id, day)) return 'away';
+    const row = L.routineRow(id, day);
     const byLoc = new Map();
-    slots.forEach((loc, i) => { if (loc) { if (!byLoc.has(loc)) byLoc.set(loc, []); byLoc.get(loc).push(D.config.slots[i].toLowerCase()); } });
-    if (byLoc.size) out.push(`${label}: ${[...byLoc].map(([loc, when]) => `${D.loc[loc]?.name || loc} (${when.join(', ')})`).join(', ')}`);
+    row.forEach((v, i) => { for (const loc of [].concat(v ?? [])) if (loc) { if (!byLoc.has(loc)) byLoc.set(loc, []); byLoc.get(loc).push(cfg.slots[i].toLowerCase()); } });
+    return byLoc.size ? [...byLoc].map(([loc, when]) => `${D.loc[loc]?.name || loc} (${when.join(', ')})`).join(', ') : 'out of town';
+  };
+  const runs = [];
+  for (let k = 0; k < 7; k++) {
+    const day = today + k, t = dayText(day), name = cfg.weekdays[L.weekdayIdx(day)].slice(0, 3);
+    const last = runs[runs.length - 1];
+    if (last && last.t === t) last.to = name; else runs.push({ t, from: name, to: name });
   }
-  return out;
+  const note = L.routineNote(id);
+  return `<div class="haunt" style="--c:${ch.color || '#888'}"><b>${esc(ch.short)}</b>${runs.map(r => `<div class="tiny muted">${esc(r.from === r.to ? r.from : `${r.from}–${r.to}`)}: ${esc(r.t === 'away' ? 'away' : r.t)}</div>`).join('')}${note ? `<div class="tiny">${esc(note)}</div>` : ''}</div>`;
 }
 
 // ---------- offline artwork ----------

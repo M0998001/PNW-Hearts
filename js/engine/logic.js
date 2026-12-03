@@ -46,6 +46,20 @@ export function sleep({ passedOut = false } = {}) {
   dailyTick();
 }
 
+/**
+ * Rent as the player should see it on `day` (shared by the Journal and the weekly planner).
+ * Rent is taken automatically first thing on the due weekday, from day 2 on (day 1 is move-in day).
+ * { amount, chargedToday, firstDay, lateToday, owed, nextDay, daysUntil }
+ */
+export function rentInfo(day = G.s.day) {
+  const s = G.s, c = D.config.rent, due = weekdayIdx(day) === c.dueWeekday;
+  const chargedToday = due && day > 1;
+  let daysUntil = (c.dueWeekday - weekdayIdx(day) + 7) % 7;
+  if (daysUntil === 0) daysUntil = 7; // today's (if any) is already taken: the next one is a week away
+  return { amount: c.amount, lateFee: c.lateFee, chargedToday, firstDay: due && day === 1, lateToday: chargedToday && s.vars['rent.lateDay'] === day,
+    owed: Math.max(0, -s.money), nextDay: day + daysUntil, daysUntil };
+}
+
 function dailyTick() {
   const s = G.s, c = D.config;
   // rent
@@ -53,8 +67,11 @@ function dailyTick() {
     const amt = c.rent.amount;
     if (s.money >= amt) { s.money -= amt; note(`Rent paid automatically: -$${amt}.`); s.flags.rent_late = false; }
     else {
-      s.money -= amt + c.rent.lateFee; s.flags.rent_late = true;
-      note(`Couldn't cover rent! -$${amt + c.rent.lateFee} including a $${c.rent.lateFee} late fee. Your next paychecks go toward the debt.`, 'bad');
+      const again = !!s.flags.rent_late_once; // Walt's talk (rent_late_warning) plays the first time; later weeks get a notice
+      s.money -= amt + c.rent.lateFee; s.flags.rent_late = true; s.flags.rent_late_once = true; s.vars['rent.lateDay'] = s.day;
+      note(again
+        ? `Rent bounced again: -$${amt + c.rent.lateFee} with the $${c.rent.lateFee} late fee. Walt slid another notice under your door. Your paychecks go toward the debt.`
+        : `Couldn't cover rent! -$${amt + c.rent.lateFee} including a $${c.rent.lateFee} late fee. Your next paychecks go toward the debt.`, 'bad');
     }
   }
   R.dailyRomanceTick();
@@ -159,14 +176,26 @@ export function charLocation(id, day = G.s.day, slot = G.s.slot) {
     const chance = Math.max(0, ...[].concat(c.follows).filter(f => check(f.when, { char: id })).map(f => f.chance));
     if (chance && hash01('follow', id, day, slot, s.location) < chance) return s.location;
   }
-  // story-dependent schedules (e.g. after moving away for school or work): first matching override wins
-  const over = (c.schedules || []).find(o => check(o.when, { char: id }));
-  const sched = over || c.schedule || {};
-  const row = sched[weekdayName(day)] || (isWeekend(day) ? sched.weekend : sched.weekday) || [];
-  let v = row[slot] ?? null;
+  let v = routineRow(id, day)[slot] ?? null;
   if (Array.isArray(v)) v = v[Math.floor(hash01(id, day, slot) * v.length)];
   return v;
 }
+
+/**
+ * A character's ordinary routine for `day`: four slots, each a location id, a list of possible locations, or null.
+ * Story-dependent overrides (`schedules`, e.g. after moving away for school or work) win when their condition holds,
+ * and a named day (Mon, Tue…) beats the weekday/weekend row. Shared by charLocation and the weekly planner; it
+ * never includes followers (Ivy's stalking) or away days, which callers handle.
+ */
+export function routineRow(id, day = G.s.day) {
+  const c = D.chars[id];
+  if (!c) return [];
+  const over = (c.schedules || []).find(o => check(o.when, { char: id }));
+  const sched = over || c.schedule || {};
+  return sched[weekdayName(day)] || (isWeekend(day) ? sched.weekend : sched.weekday) || [];
+}
+/** The override note for a character's current routine ("In LA for design school…"), if any. */
+export const routineNote = id => (D.chars[id]?.schedules || []).find(o => check(o.when, { char: id }))?.note || null;
 
 export function isAway(id, day = G.s.day) { return (G.s.away[id] || 0) > day; }
 export const getVar = k => G.s.vars[k] || 0;

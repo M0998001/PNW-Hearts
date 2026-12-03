@@ -106,3 +106,32 @@ test('pacing: affection and route-meter growth are scaled, setbacks are not', ()
   L.apply({ add: { 'bree.selfworth': -2 } }); assert.equal(G.s.vars['bree.selfworth'], 8 * m - 2);
   L.apply({ add: { 'rox.heat': 10 } }); assert.equal(G.s.vars['rox.heat'], 10, 'danger meters are not slowed');
 });
+
+// ---- Round 2, item 9: rent and schedules agree everywhere ----
+test('rentInfo: move-in day, paid Monday, late Monday, later Mondays', () => {
+  fresh('Rent');
+  // day 1 is a Monday: nothing is charged
+  let r = L.rentInfo(1); assert.ok(r.firstDay && !r.chargedToday); assert.equal(r.nextDay, 8);
+  // day 8 paid
+  G.s.day = 7; G.s.money = 1000; L.advance(4); assert.equal(G.s.day, 8);
+  r = L.rentInfo(); assert.ok(r.chargedToday && !r.lateToday); assert.equal(G.s.money, 1000 - D.config.rent.amount); assert.equal(r.nextDay, 15); assert.equal(r.daysUntil, 7);
+  // day 15 late
+  G.s.day = 14; G.s.slot = 0; G.s.money = 100; L.advance(4);
+  r = L.rentInfo(); assert.ok(r.chargedToday && r.lateToday); assert.equal(r.owed, D.config.rent.amount + D.config.rent.lateFee - 100);
+  // the next Monday is upcoming, not 'today', and repeated lateness keeps notifying
+  assert.ok(!L.rentInfo(16).chargedToday && L.rentInfo(22).chargedToday);
+  G.s.day = 21; G.s.slot = 0; L.advance(4);
+  assert.ok(G.s.log.slice(0, 5).some(n => /D22: Rent bounced again/.test(n)), 'a second late week gets its own notice');
+});
+
+test('routineRow: Hannah away Mon-Wed during the residency, Remy home only on weekends after LA', () => {
+  fresh('Routine');
+  G.s.flags['hannah.went'] = true; G.s.flags['remy.went'] = true;
+  const name = d => D.config.weekdays[L.weekdayIdx(d)];
+  for (let d = 1; d <= 7; d++) {
+    const h = L.routineRow('hannah', d).filter(Boolean), r = L.routineRow('remy', d).filter(Boolean);
+    if (['Mon', 'Tue', 'Wed'].some(x => name(d).startsWith(x))) assert.equal(h.length, 0, `Hannah ${name(d)}`); else assert.ok(h.length, `Hannah ${name(d)}`);
+    if (L.isWeekend(d)) assert.ok(r.length, `Remy ${name(d)}`); else assert.equal(r.length, 0, `Remy ${name(d)}`);
+    for (let sl = 0; sl < 4; sl++) { G.s.slot = sl; assert.equal(L.charLocation('hannah', d, sl) ?? null, [].concat(L.routineRow('hannah', d)[sl] ?? null).includes(L.charLocation('hannah', d, sl) ?? null) ? (L.charLocation('hannah', d, sl) ?? null) : 'mismatch'); }
+  }
+});

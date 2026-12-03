@@ -6,7 +6,7 @@ import * as R from '../engine/romance.js';
 import { pickScene, pickEvent, resolveScene, pendingStoryScene, markStoryPlayed, takeQueued, hasQueued } from '../engine/dialogue.js';
 import { openGuide, openWarnings, cgGalleryHTML, viewCG, plannerHTML, downloadArt, offlineArtSupported } from './extras.js';
 import { $, el, esc, portraitHTML, itemIconHTML, setBg, sheet, closeSheet, confirmSheet, bar, toast, prefs, setPref, trapFocus } from './dom.js';
-import { playScene, showNotes, dialogueHistory } from './dialogue-ui.js';
+import { playScene, showNotes, dialogueHistory, clearDialogueHistory } from './dialogue-ui.js';
 import { endingsFound, recordEnding } from '../engine/collection.js';
 import { applyRecovery, activeRecoveries } from '../engine/recovery.js';
 import { downloadBackup, importBackup, safeLoad, checkImport } from './backup-ui.js';
@@ -90,10 +90,6 @@ export function activeDeadlines() {
   }
   return out.sort((a, b) => a.days - b.days);
 }
-function daysUntilRent() {
-  const due = D.config.rent.dueWeekday, today = L.weekdayIdx();
-  return (due - today + 7) % 7 || 7; // rent is taken first thing on the due morning, so on that day the next one is a week away
-}
 /** One heads-up per day when something is due today or tomorrow. */
 function warnDeadlines() {
   const s = G.s;
@@ -116,10 +112,11 @@ const KIND_LABEL = { good: 'GOOD ENDING', neutral: 'NEUTRAL ENDING', bad: 'BAD E
  *  playthrough (loading slot 1 and dying at once must not drop you into whatever the autosave held). */
 function recoverFromEnding() {
   const pid = G.s?.pid, current = G.s;
+  // the Log belongs to the timeline you're leaving: rolling back must not show what was said after the checkpoint
   if (checkpoint) {
-    try { const s = migrate(JSON.parse(checkpoint)); if (!pid || s.pid === pid) { G.s = s; return 'checkpoint'; } } catch (e) { console.error(e); }
+    try { const s = migrate(JSON.parse(checkpoint)); if (!pid || s.pid === pid) { G.s = s; clearDialogueHistory(); return 'checkpoint'; } } catch (e) { console.error(e); }
   }
-  if (saveMeta('auto')?.pid === pid && loadGame('auto') && G.s.pid === pid) return 'auto';
+  if (saveMeta('auto')?.pid === pid && loadGame('auto') && G.s.pid === pid) { clearDialogueHistory(); return 'auto'; }
   G.s = current;
   return null;
 }
@@ -293,8 +290,9 @@ function phJournal() {
     return `<div class="jr" style="--c:${ch.color}"><div class="jr-top"><b>${esc(d.title)}</b><span class="chip ${d.days <= 3 ? 'bad' : d.days <= 7 ? 'warn' : ''}">${esc(when)}</span></div>
       <div class="tiny muted">${esc(ch.short)} · ${esc(d.goal || '')}</div><div class="tiny">${esc(d.help || '')}</div></div>`;
   }).join('') : '<p class="muted tiny">No deadlines right now. Get to know people; stories will find you.</p>';
-  const rd = daysUntilRent();
-  h += `<div class="jr"><div class="jr-top"><b>Rent: $${cfg.rent.amount}</b><span class="chip ${rd <= 1 && s.money < cfg.rent.amount ? 'bad' : ''}">${rd === 0 ? 'today' : rd === 1 ? 'tomorrow' : `in ${rd} days`}</span></div><div class="tiny muted">Taken automatically first thing ${cfg.weekdays[cfg.rent.dueWeekday]} morning ($${cfg.rent.lateFee} late fee if you're short). You have $${s.money.toLocaleString()}.</div></div></section>`;
+  const ri = L.rentInfo(), rd = ri.daysUntil;
+  const today = ri.firstDay ? 'No rent today: it starts next week.' : ri.lateToday ? `Rent bounced this morning: -$${ri.amount + ri.lateFee} with the late fee.` : ri.chargedToday ? `Rent of $${ri.amount} was paid this morning.` : '';
+  h += `<div class="jr"><div class="jr-top"><b>Next rent: $${cfg.rent.amount}</b><span class="chip ${rd <= 1 && s.money < cfg.rent.amount ? 'bad' : ''}">${rd === 1 ? 'tomorrow' : `in ${rd} days`}</span></div>${today ? `<div class="tiny">${esc(today)}</div>` : ''}${ri.owed ? `<div class="tiny warn">You owe $${ri.owed.toLocaleString()}; your paychecks go toward it first.</div>` : ''}<div class="tiny muted">Taken automatically first thing ${cfg.weekdays[cfg.rent.dueWeekday]} morning ($${cfg.rent.lateFee} late fee if you're short). You have $${s.money.toLocaleString()}.</div></div></section>`;
 
   // today's work
   const shifts = Object.keys(s.jobs).filter(j => L.shiftAvailability(j).ok);
@@ -488,6 +486,7 @@ function onViewClick(e) {
     }); break;
     case 'load': safeLoad(id, { inGame: true }).then(ok => {
       if (!ok) return render();
+      clearDialogueHistory(); // even the same playthrough: an earlier save is another timeline
       toast('Loaded.', 'good'); tab = 'here'; takeCheckpoint(); after();
     }); break;
     case 'export': autosave(); downloadBackup(); break;
