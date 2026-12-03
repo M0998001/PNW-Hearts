@@ -177,8 +177,8 @@
     ]},
 
     {"id": "remy_talk_after_went", "pool": "talk", "priority": 1, "when": {"flag": "remy.went"}, "script": [
-      {"say": "Remy, on video call from LA, in a studio with forty sewing machines behind him. His hair is pink now. He says LA made him do it.", "who": "narr"},
-      {"say": "My professor called my draping 'reckless.' I said 'thank you.' She said 'it wasn't a compliment.' I said 'I know, I just like the word.' She laughed! I think she likes me! I'm terrified of her!", "pose": "happy", "style": "video"}
+      {"say": "Remy, home from LA for the weekend, still smelling like airplane and steam iron. His hair is pink now. He says LA made him do it.", "who": "narr"},
+      {"say": "My professor called my draping 'reckless.' I said 'thank you.' She said 'it wasn't a compliment.' I said 'I know, I just like the word.' She laughed! I think she likes me! I'm terrified of her!", "pose": "happy"}
     ]},
 
     {"id": "remy_talk_after_stayed", "pool": "talk", "priority": 1, "when": {"flag": "remy.stayed", "notFlag": "remy.went"}, "script": [

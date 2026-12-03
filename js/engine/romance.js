@@ -78,7 +78,7 @@ export function agreement() {
 }
 
 /** A happy group ending: two or more partners, every pair 'open', nobody in a dark route state (Ivy before
- *  mending), and everyone actually here. `allowAway` is for endings written for remote participation. */
+ *  mending), everyone still close (affection 45+) and not in a jealousy crisis, and everyone actually here. `allowAway` is for endings written for remote participation. */
 export function polyHealthy({ allowAway = false } = {}) {
   const ps = partners();
   if (ps.length < 2) return false;
@@ -86,14 +86,27 @@ export function polyHealthy({ allowAway = false } = {}) {
   if (G.s.exclusive) return false;
   if (ps.includes('ivy') && !G.s.flags['ivy.mending']) return false;
   if (!allowAway && ps.some(p => isAway(p))) return false;
+  // everyone in the picture still cares and isn't in a jealousy crisis (a happy ending can't paper over that)
+  if (ps.some(p => C(p).aff < 45 || C(p).jealousy >= 70)) return false;
   return true;
 }
 
-/** All changes to consent and exclusivity go through these two, so the rules stay consistent. */
-export function setPolyOK(id, on) {
+/** All changes to consent and exclusivity go through these two, so the rules stay consistent.
+ *  Agreeing to an open relationship is not the same as being told about everyone: `tell` is for scenes where the
+ *  whole group is in the conversation (e.g. a triad agreeing together). A one-on-one "would you be open to it?"
+ *  talk passes tell: false, and the player still has to say who else they're seeing. */
+export function setPolyOK(id, on, { tell = true } = {}) {
   const c = C(id); if (!c) return;
   c.polyOK = !!on;
-  if (on) { c.knows = partners().filter(p => p !== id); if (G.s.exclusive === id) G.s.exclusive = null; }
+  if (on) {
+    if (tell) for (const p of partners()) if (p !== id && !c.knows.includes(p)) c.knows.push(p);
+    if (G.s.exclusive === id) G.s.exclusive = null;
+  }
+}
+/** The player tells `id` about partners `ids` (named in a conversation). Knowing is not agreeing. */
+export function tell(id, ids) {
+  const c = C(id); if (!c) return;
+  for (const q of [].concat(ids)) if (q !== id && D.chars[q] && C(q).status === 'dating' && !c.knows.includes(q)) c.knows.push(q);
 }
 export function setExclusive(id, on = true) {
   if (!on) { if (!id || G.s.exclusive === id) G.s.exclusive = null; return; }
@@ -126,7 +139,7 @@ export function canAskPoly(id) {
   const c = C(id);
   if (c.status !== 'dating') return { ok: false };
   if (c.polyOK) return { ok: false };
-  if (c.polyCooldown > G.s.day) return { ok: false, why: `Give it ${c.polyCooldown - G.s.day} more day(s)` };
+  if (c.polyCooldown > G.s.day) return { ok: false, why: `They asked for time. Respect that (${c.polyCooldown - G.s.day} day${c.polyCooldown - G.s.day > 1 ? 's' : ''})` };
   return { ok: true };
 }
 
@@ -135,10 +148,13 @@ export function attemptPoly(id, penalty = 0) {
   const c = C(id);
   const pass = polyScore(id, penalty) >= polyDifficulty(id);
   if (pass) {
-    setPolyOK(id, true); // opening up ends the exclusive promise
-    note(`${D.chars[id].short} is open to polyamory. 💞`, 'great');
+    setPolyOK(id, true, { tell: false }); // opening up ends the exclusive promise; it doesn't tell them who else
+    const untold = partners().filter(p => p !== id && !c.knows.includes(p));
+    note(`${D.chars[id].short} is open to polyamory. 💞${untold.length ? ` Tell them about ${untold.map(p => D.chars[p].short).join(' and ')} yourself (Talk menu).` : ''}`, 'great');
   } else {
-    c.poly = clamp(c.poly + cfg().romance.polyFailGain, 0, 100); // persistence always moves the needle
+    // a "no" is respected: asking again soon, or asking more often, doesn't change their mind. What does is the
+    // relationship itself (see dailyRomanceTick: time together, trust, honesty).
+    c.poly = clamp(c.poly + (cfg().romance.polyFailGain || 0), 0, 100);
     c.polyCooldown = G.s.day + cfg().romance.polyAttemptCooldownDays;
     addAff(id, -2);
   }
@@ -325,6 +341,13 @@ export function dailyRomanceTick() {
     if (isAway(id)) { c.lastSeen = Math.max(c.lastSeen, s.day - 1); continue; } // away: no neglect, no jealousy build-up
     // neglect
     if (c.status === 'dating' && s.day - c.lastSeen > a.neglectDaysBeforeDecay) addAff(id, -a.neglectDecayPerDay);
+    // openness to an open relationship grows from the relationship, not from being asked: a day spent together,
+    // with real affection and no simmering jealousy, builds trust; being honest about everyone else builds more
+    if (c.status === 'dating' && !c.polyOK && c.lastSeen >= s.day - 1 && c.aff >= 60 && c.jealousy < 30) {
+      const others = partners().filter(o => o !== id);
+      const honest = others.length > 0 && others.every(o => c.knows.includes(o));
+      c.poly = clamp(c.poly + (r.polyTrustDaily ?? 1) + (honest ? (r.polyHonestyDaily ?? 1) : 0), 0, 100);
+    }
     // jealousy: partners who know about others and clash with them get jealous; everyone cools off over time
     if (c.status === 'dating') {
       const others = partners().filter(o => o !== id && c.knows.includes(o));

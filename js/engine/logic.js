@@ -159,7 +159,9 @@ export function charLocation(id, day = G.s.day, slot = G.s.slot) {
     const chance = Math.max(0, ...[].concat(c.follows).filter(f => check(f.when, { char: id })).map(f => f.chance));
     if (chance && hash01('follow', id, day, slot, s.location) < chance) return s.location;
   }
-  const sched = c.schedule || {};
+  // story-dependent schedules (e.g. after moving away for school or work): first matching override wins
+  const over = (c.schedules || []).find(o => check(o.when, { char: id }));
+  const sched = over || c.schedule || {};
   const row = sched[weekdayName(day)] || (isWeekend(day) ? sched.weekend : sched.weekday) || [];
   let v = row[slot] ?? null;
   if (Array.isArray(v)) v = v[Math.floor(hash01(id, day, slot) * v.length)];
@@ -396,8 +398,13 @@ export function apply(fx, ctx = {}) {
       case 'breakup': R.breakUp(resolveId(v, ctx), { quiet: false }); break;
       case 'polyOK': {
         // true/false for this scene's character, or { id: true, ... } when several people agree at once (e.g. a triad)
-        if (typeof v === 'object') for (const [id, on] of Object.entries(v)) R.setPolyOK(resolveId(id, ctx), on); else if (ctx.char) R.setPolyOK(ctx.char, v);
+        // A group agreeing together: each of them knows about the others in the group (not about anyone else).
+        if (typeof v === 'object') {
+          const group = Object.entries(v).map(([id, on]) => [resolveId(id, ctx), on]);
+          for (const [id, on] of group) { R.setPolyOK(id, on, { tell: false }); if (on) R.tell(id, group.filter(([o]) => o !== id).map(([o]) => o)); }
+        } else if (ctx.char) R.setPolyOK(ctx.char, v);
       } break;
+      case 'tell': if (ctx.char) R.tell(ctx.char, toArr(v).map(x => resolveId(x, ctx))); break;
       case 'forget': if (ctx.char) { const c = s.chars[ctx.char]; c.knows = c.knows.filter(x => x !== resolveId(v, ctx)); } break;
       case 'exclusive': R.setExclusive(ctx.char, !!v); break;
       case 'queue': toArr(v).forEach(q => {

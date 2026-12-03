@@ -38,8 +38,10 @@
     "secretDiscoveryBase": 0.06,
     "secretDiscoveryPerPublicDate": 0.12,
     "jealousyDecayPerDay": 3,
-    "polyAttemptCooldownDays": 3,
-    "polyFailGain": 4,
+    "polyAttemptCooldownDays": 5,
+    "polyFailGain": 0,
+    "polyTrustDaily": 1,
+    "polyHonestyDaily": 1,
     "exclusiveAffectionBonus": 5
   }
 }
