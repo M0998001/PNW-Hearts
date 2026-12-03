@@ -6,27 +6,48 @@
 //   node tools/autoplay.mjs                     8 characters × 12 seeds, 90 days, summary table
 //   node tools/autoplay.mjs --char rox --runs 30 --days 120 --style romance|career|casual|friend|neglect
 //   friend: never flirts, asks out or dates.  neglect: plays normally for ten days (neglectFrom), then mostly stays away.
-import { D, G, L, R, DL, ST, seeded, quiet } from '../tests/harness.mjs';
+import { D, G, L, R, DL, ST, seeded, quiet, report, where } from '../tests/harness.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 
 // ---------- the game screen's flows, without the UI ----------
+// Every fallback is reported (tests/harness.mjs report) instead of passing silently: a choice with no open option,
+// a scene that never ends, a runaway chain of story scenes, a run that hits its loop guard.
 function playSceneHeadless(sc, ctx, rng) {
   if (!sc) return;
-  const r = new DL.Runner(sc, ctx);
-  for (let k = 0; k < 3000; k++) {
-    const st = r.next();
-    if (st.type === 'end') return;
-    if (st.type === 'choice') {
-      const open = st.options.filter(o => !o.locked);
-      const o = open[Math.floor(rng() * open.length)];
-      r.choose(o.index);
+  const prev = where.scene; where.scene = sc.id;
+  try {
+    const r = new DL.Runner(sc, ctx);
+    for (let k = 0; k < 3000; k++) {
+      const st = r.next();
+      if (st.type === 'end') return;
+      if (st.type === 'choice') {
+        const open = st.options.filter(o => !o.locked);
+        if (!open.length) { report('no-choice', `every option is locked in ${sc.id}`); return; }
+        r.choose(pickOption(open, r, rng).index);
+      }
     }
+    report('loop-limit', `${sc.id} ran 3000 steps without ending`);
+  } finally { where.scene = prev; }
+}
+// Choice policy. Default: random. `aim` (a list of strings such as 'remy.seen', 'remy.friend_path'): a player
+// working toward something prefers options whose effects mention them (most matches wins; ties random), the way
+// a person who wants Remy to be seen picks the supportive lines. Set per run via playRun({ aim }).
+let AIM = null;
+function pickOption(open, runner, rng) {
+  if (AIM?.length) {
+    const score = o => { const raw = JSON.stringify(runner.pendingChoice?.list?.[o.index]?.fx || {}); return AIM.reduce((t, a) => t + (raw.includes(`"${a}"`) && !raw.includes(`"${a}":-`) ? 1 : 0), 0); };
+    const scored = open.map(o => ({ o, s: score(o) })), best = Math.max(...scored.map(x => x.s));
+    if (best > 0) { const top = scored.filter(x => x.s === best); return top[Math.floor(rng() * top.length)].o; }
   }
+  return open[Math.floor(rng() * open.length)];
 }
 function afterAction(rng) {
   let p, n = 0;
-  while (!G.s.pendingEnding && (p = DL.pendingStoryScene()) && n++ < 20) { DL.markStoryPlayed(p.sc); playSceneHeadless(p.sc, p.ctx, rng); }
+  while (!G.s.pendingEnding && (p = DL.pendingStoryScene())) {
+    if (++n > 20) { report('loop-limit', `more than 20 story scenes in a row (last: ${p.sc.id})`); break; }
+    DL.markStoryPlayed(p.sc); playSceneHeadless(p.sc, p.ctx, rng);
+  }
 }
 function approach(id, rng) {
   const s = G.s, ch = D.chars[id], c = s.chars[id];
@@ -88,8 +109,10 @@ function statActivity(id) {
   return null;
 }
 
-export function playRun({ target, partner = null, seed = 1, days = 90, style = 'romance', onDay = null, neglectFrom = 10, neglectRate = 0.85, neglectAfterFlag = null }) {
+export function playRun({ target, partner = null, seed = 1, days = 90, style = 'romance', onDay = null, neglectFrom = 10, neglectRate = 0.85, neglectAfterFlag = null, aim = null }) {
+  const partners = (Array.isArray(partner) ? partner : partner ? [partner] : []).filter(p => p && p !== target);
   return seeded(seed, () => quiet(() => {
+    where.seed = seed; AIM = aim;
     const rng = Math.random;
     G.s = ST.newState('Bot');
     const log = { target, seed, style, ending: null, endingDay: null, minMoney: G.s.money, debtDays: 0, dating: false, datingDay: null, promotions: 0, shifts: 0, met: 0 };
@@ -102,7 +125,8 @@ export function playRun({ target, partner = null, seed = 1, days = 90, style = '
       const needMoney = s.money < rentAmt() * (style === 'career' ? 3 : 1.3) || (daysToRent() <= 2 && s.money < rentAmt() + 60);
       const shift = Object.keys(s.jobs).find(j => L.shiftAvailability(j).ok);
       const before = [s.day, s.slot];
-      const who = partner && G.s.day % 2 === 0 && G.s.chars[partner] ? partner : target;
+      // with partners, days rotate through everyone (target first)
+      const cast = [target, ...partners], who = cast[G.s.day % cast.length];
       if (onDay && G.s.slot === 0) onDay();
       const where = L.charLocation(who);
       let acted = false;
@@ -129,7 +153,7 @@ export function playRun({ target, partner = null, seed = 1, days = 90, style = '
             if (s.chars[target].status === 'dating' && !log.dating) { log.dating = true; log.datingDay = s.day; }
             const v = bestVenue(target);
             if (romantic && v && opt(target, 'date') && rng() < 0.6) acted = interact(target, 'date', rng, v.id);
-            if (partner && opt(target, 'poly') && rng() < 0.3) interact(target, 'poly', rng);
+            if (partners.length && opt(target, 'poly') && rng() < 0.3) interact(target, 'poly', rng);
             const dis = R.interactions(target).find(x => x.id === 'disclose');
             if (dis && rng() < 0.5) R.disclose(target);
           }
@@ -150,7 +174,12 @@ export function playRun({ target, partner = null, seed = 1, days = 90, style = '
       log.minMoney = Math.min(log.minMoney, G.s.money);
       if (G.s.money < 0 && G.s.slot === 0) log.debtDays++;
     }
+    if (guard > days * 30) report('loop-limit', `run hit its loop guard on day ${G.s.day}`);
     log.met = D.romanceIds.filter(id => G.s.chars[id].met).length;
+    // what actually formed (not just who the bot tried for)
+    log.partners = D.romanceIds.filter(id => G.s.chars[id].status === 'dating');
+    log.openWith = log.partners.filter(id => G.s.chars[id].polyOK);
+    log.exclusive = G.s.exclusive;
     if (G.s.pendingEnding) { log.ending = G.s.pendingEnding.id; log.kind = G.s.pendingEnding.kind; log.endingDay = G.s.day; }
     log.finalMoney = G.s.money; log.day = G.s.day; log.aff = Math.round(G.s.chars[target].aff);
     log.vars = Object.fromEntries(Object.entries(G.s.vars).filter(([k]) => k.startsWith(target + '.')));

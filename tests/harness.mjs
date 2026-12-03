@@ -22,8 +22,29 @@ globalThis.localStorage = {
   get length() { return store.size; },
 };
 
-const silence = console.warn; // engine warns on purpose in some negative tests
-export const quiet = fn => { console.warn = () => {}; try { return fn(); } finally { console.warn = silence; } };
+// ---- issue capture ----
+// quiet(fn) keeps engine warnings out of test output. Inside captureIssues(fn) they are *recorded* instead of
+// dropped (with the scene and day they happened in), so the stress tool can fail on them. Both restore whatever
+// logger was there before, so they nest correctly.
+const sinks = [];
+export const where = { scene: null, seed: null }; // set by tools/autoplay.mjs while a scene plays
+export function report(kind, msg, extra = {}) {
+  const top = sinks[sinks.length - 1];
+  if (top) top.push({ kind, msg: String(msg).slice(0, 300), scene: where.scene, seed: where.seed, day: ST?.G?.s?.day ?? null, ...extra });
+}
+export function captureIssues(fn) {
+  const got = []; sinks.push(got);
+  const prevW = console.warn, prevE = console.error;
+  console.warn = (...a) => report('warning', a.map(String).join(' '));
+  console.error = (...a) => report('error', a.map(x => (x instanceof Error ? x.message : String(x))).join(' '));
+  try { return { result: fn(), issues: got }; }
+  finally { console.warn = prevW; console.error = prevE; sinks.pop(); }
+}
+export const quiet = fn => {
+  const prev = console.warn;
+  console.warn = (...a) => { if (sinks.length) report('warning', a.map(String).join(' ')); };
+  try { return fn(); } finally { console.warn = prev; }
+};
 
 export const { D, loadData } = await import('../js/engine/data.js');
 export const ST = await import('../js/engine/state.js');
