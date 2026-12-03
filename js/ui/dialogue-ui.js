@@ -106,6 +106,9 @@ export function playScene(scene, ctx = {}) {
       stage.innerHTML = `<div class="dlg-portrait ${shown?.id === id ? '' : 'enter'}">${portraitHTML(id, pose, 'big')}</div>`;
       shown = { id, pose };
     }
+    // art that failed offline gets another chance when the connection returns (dom.js resetMissingArt)
+    const onArtRetry = () => { if (shown && !phone && stage.querySelector('.ph-portrait')) { const cur = shown; shown = { id: cur.id, pose: null }; showPortrait(cur.id, cur.pose); } };
+    window.addEventListener('pnwh:art-retry', onArtRetry);
 
     let waiting = false, done = false;
     // Skip: fast-forward read lines; stops at an unread line (unless the "skip unread too" setting is on) and at choices
@@ -119,6 +122,7 @@ export function playScene(scene, ctx = {}) {
     function finish() {
       if (done) return; done = true;
       clearTimeout(skipT); flushRead();
+      window.removeEventListener('pnwh:art-retry', onArtRetry);
       document.removeEventListener('keydown', onKey, true);
       untrap(); unisolateLog?.();
       ov.classList.add('out');

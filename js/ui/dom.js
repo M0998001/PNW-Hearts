@@ -57,6 +57,16 @@ export function itemIconHTML(id) {
   return `<img class="item-icon" src="${src}" alt="" data-ph="${esc(ph)}" onerror="window.__artMissing(this)">`;
 }
 
+/** Forget remembered art failures (they may have been temporary) and let the screen redraw them. Called when the
+ *  device comes back online and after artwork is downloaded. Bounded: it only runs on those events, so a file
+ *  that's genuinely missing fails once more and settles back on its placeholder. */
+export function resetMissingArt() {
+  if (!missing.size) return;
+  missing.clear();
+  window.dispatchEvent(new Event('pnwh:art-retry'));
+}
+window.addEventListener('online', () => resetMissingArt());
+
 window.__artMissing = img => {
   missing.add(img.getAttribute('src'));
   const alts = (img.dataset.alts || '').split('|').filter(s => s && !missing.has(s));
