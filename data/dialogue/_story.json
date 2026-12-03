@@ -113,12 +113,24 @@
       {"say": "i'm a LEADER now. go explore, i'll text u tonight 💛", "who": "danny", "pose": "smug", "style": "text"}
     ]},
 
-    {"id": "intro_evening", "pool": "auto", "priority": 90, "light": "day", "when": {"slot": "Evening", "seen": "prologue"}, "script": [
+    {"id": "intro_evening", "pool": "auto", "priority": 90, "light": "day", "when": {"slot": "Evening", "seen": "prologue"}, "about": "Danny's golden-hour invitation. Taking it starts intro_walk at once; 'later' keeps your evening, and Danny asks again on a later evening (intro_walk_invite). The walk can also be started from Main Street in the evening (activity golden_walk).", "script": [
       {"bg": "mainstreet"},
       {"say": "By evening the sky has turned the color of apricots. Main Street smells of wet cedar, espresso and something aggressively deep-fried.", "who": "narr"},
       {"say": "GOLDEN HOUR EMERGENCY. go see the town rn, trust me. main street → boardwalk → beach. doctor's orders* 🌅", "who": "danny", "pose": "happy", "style": "text"},
       {"say": "*not a doctor. emotionally qualified tho", "who": "danny", "pose": "smug", "style": "text"},
       {"say": "His medical license is a sticker on his water bottle.", "who": "mc"},
+      { "choice": [
+        {"text": "Go see the town.", "fx": {"flag": "intro.walk_yes"}},
+        {"text": "Not tonight. Rain check?", "fx": {"flag": "intro.walk_later", "setDay": {"intro.walk_ask": 1}}, "go": "later"}
+      ] },
+      {"end": true},
+      {"label": "later"},
+      {"say": "rain check accepted. the sunset will be back tmrw, it's very consistent 🌅", "who": "danny", "pose": "neutral", "style": "text"},
+      {"show": null}
+    ]},
+
+    {"id": "intro_walk", "pool": "auto", "priority": 90, "light": "day", "about": "The golden-hour walk (all eight glimpses, the CG and the flavor choice). Starts as soon as the player accepts Danny's invitation, in an evening; ends at the beach at Night.", "when": {"flag": "intro.walk_yes", "notFlag": "intro.walk_done", "slot": "Evening"}, "script": [
+      {"bg": "mainstreet"},
       {"show": null},
       {"say": "Through The Foggy Bean's window, a barista with lavender hair and star clips sings into a mop handle. An older woman behind the counter applauds without smiling.", "who": "narr"},
       {"say": "In the window of Tidepool Books, a fat orange cat occupies an entire display chair. The card beneath him looks like a price tag. You decide not to check.", "who": "narr"},
@@ -157,10 +169,22 @@
       {"label": "f_c"},
       {"say": "I can be suspicious and still stay for the view.", "who": "mc"},
       {"label": "f_end"},
-      {"say": "The last orange light leaves the water. Behind you, Echo Bay switches on its porch lights one by one.", "who": "narr", "fx": {"move": "beach", "time": 1}}
+      {"say": "The last orange light leaves the water. Behind you, Echo Bay switches on its porch lights one by one.", "who": "narr", "fx": {"move": "beach", "time": 1, "flag": "intro.walk_done"}}
     ]},
 
-    {"id": "intro_night", "pool": "bedtime", "once": true, "light": "night", "when": {"seen": "intro_evening"}, "script": [
+    {"id": "intro_walk_invite", "pool": "auto", "priority": 89, "repeat": true, "light": "day", "about": "After a rain check: Danny asks again on a later evening (at most once a day) until the walk happens.", "when": {"flag": "intro.walk_later", "notFlag": ["intro.walk_yes", "intro.walk_done"], "slot": "Evening", "pastVar": {"intro.walk_ask": 0}}, "script": [
+      {"say": "sunset's doing the thing again. golden hour walk? main street → boardwalk → beach 🌅", "who": "danny", "pose": "happy", "style": "text"},
+      { "choice": [
+        {"text": "Go see the town.", "fx": {"flag": "intro.walk_yes"}},
+        {"text": "Not tonight either.", "fx": {"setDay": {"intro.walk_ask": 1}}, "go": "no"}
+      ] },
+      {"end": true},
+      {"label": "no"},
+      {"say": "ok ok. it's not going anywhere. neither are u, hopefully", "who": "danny", "pose": "neutral", "style": "text"},
+      {"show": null}
+    ]},
+
+    {"id": "intro_night", "pool": "bedtime", "once": true, "light": "night", "when": {"any": [{"flag": "intro.walk_done"}, {"seen": "intro_evening", "notFlag": ["intro.walk_later", "intro.walk_yes"]}]}, "about": "The 11:14 light, at bedtime after the golden-hour walk (or after intro_evening in saves from before the walk could be deferred). Doesn't start Wren's countdown.", "script": [
       {"bg": "home"},
       {"say": "You turn in, tired enough to sleep standing up, but the futon has other plans. You lie awake for hours. Outside, fog moves across the bay in slow folds.", "who": "narr"},
       {"say": "Across the hall, a line of light still shows under the door of 2C. It smells like someone is baking cookies at eleven at night.", "who": "narr"},

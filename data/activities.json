@@ -824,5 +824,32 @@
         "creativity": 1
       }
     }
+  },
+  {
+    "id": "golden_walk",
+    "name": "Golden-hour walk",
+    "desc": "Danny's rain check: Main Street, the boardwalk, then the beach at sunset.",
+    "time": 0,
+    "energy": 0,
+    "slots": [
+      2
+    ],
+    "showIf": {
+      "flag": "intro.walk_later",
+      "notFlag": [
+        "intro.walk_yes",
+        "intro.walk_done"
+      ]
+    },
+    "req": {
+      "flag": "intro.walk_later",
+      "notFlag": [
+        "intro.walk_yes",
+        "intro.walk_done"
+      ]
+    },
+    "fx": {
+      "flag": "intro.walk_yes"
+    }
   }
 ]
