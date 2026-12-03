@@ -4,7 +4,8 @@
 // at random, and goes to bed at night.
 //
 //   node tools/autoplay.mjs                     8 characters × 12 seeds, 90 days, summary table
-//   node tools/autoplay.mjs --char rox --runs 30 --days 120 --style romance|career|casual
+//   node tools/autoplay.mjs --char rox --runs 30 --days 120 --style romance|career|casual|friend|neglect
+//   friend: never flirts, asks out or dates.  neglect: plays normally for ten days (neglectFrom), then mostly stays away.
 import { D, G, L, R, DL, ST, seeded, quiet } from '../tests/harness.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
@@ -87,7 +88,7 @@ function statActivity(id) {
   return null;
 }
 
-export function playRun({ target, seed = 1, days = 90, style = 'romance' }) {
+export function playRun({ target, partner = null, seed = 1, days = 90, style = 'romance', onDay = null, neglectFrom = 10, neglectRate = 0.85, neglectAfterFlag = null }) {
   return seeded(seed, () => quiet(() => {
     const rng = Math.random;
     G.s = ST.newState('Bot');
@@ -101,26 +102,37 @@ export function playRun({ target, seed = 1, days = 90, style = 'romance' }) {
       const needMoney = s.money < rentAmt() * (style === 'career' ? 3 : 1.3) || (daysToRent() <= 2 && s.money < rentAmt() + 60);
       const shift = Object.keys(s.jobs).find(j => L.shiftAvailability(j).ok);
       const before = [s.day, s.slot];
-      const where = L.charLocation(target);
+      const who = partner && G.s.day % 2 === 0 && G.s.chars[partner] ? partner : target;
+      if (onDay && G.s.slot === 0) onDay();
+      const where = L.charLocation(who);
       let acted = false;
       if (shift && (needMoney || style === 'career')) {
         s.location = D.job[shift].location; afterAction(rng);
         if (!G.s.pendingEnding) { const r = L.workShift(shift); if (r.ok) { log.shifts++; acted = true; if (r.promotion) log.promotions++; } }
+      } else if (style === 'neglect' && (neglectAfterFlag ? G.s.flags[neglectAfterFlag] : s.day > neglectFrom) && rng() < neglectRate) {
+        if (slot < 3) { s.location = 'home'; L.advance(1); } else { s.location = 'home'; playSceneHeadless(DL.pickScene('_story', 'bedtime', {}), {}, rng); L.doActivity('sleep'); }
+        acted = true;
       } else if (where && L.isOpen(D.loc[where]) && style !== 'casual' || (where && style === 'casual' && rng() < 0.5)) {
         s.location = where; afterAction(rng);
         if (!G.s.pendingEnding) {
           // say hi to anyone new here too
-          for (const o of L.charsAt(where)) if (o !== target && !s.chars[o].met && rng() < 0.5) approach(o, rng);
+          for (const o of L.charsAt(where)) if (o !== who && !s.chars[o].met && rng() < 0.5) approach(o, rng);
+          const target_ = target; { const target = who;
           const a = approach(target, rng);
           if (a === 'menu' || a === 'event' || a === 'queued' || a === 'intro') {
             if (opt(target, 'talk')) interact(target, 'talk', rng);
-            if (opt(target, 'flirt')) interact(target, 'flirt', rng);
+            const romantic = style !== 'friend';
+            if (romantic && opt(target, 'flirt')) interact(target, 'flirt', rng);
             const loved = R.giftables().find(i => R.giftReaction(target, i) === 'love');
             if (loved && opt(target, 'gift')) interact(target, 'gift', rng, loved);
-            if (opt(target, 'askout') && s.chars[target].status !== 'dating') interact(target, 'askout', rng);
+            if (romantic && opt(target, 'askout') && s.chars[target].status !== 'dating') interact(target, 'askout', rng);
             if (s.chars[target].status === 'dating' && !log.dating) { log.dating = true; log.datingDay = s.day; }
             const v = bestVenue(target);
-            if (v && opt(target, 'date') && rng() < 0.6) acted = interact(target, 'date', rng, v.id);
+            if (romantic && v && opt(target, 'date') && rng() < 0.6) acted = interact(target, 'date', rng, v.id);
+            if (partner && opt(target, 'poly') && rng() < 0.3) interact(target, 'poly', rng);
+            const dis = R.interactions(target).find(x => x.id === 'disclose');
+            if (dis && rng() < 0.5) R.disclose(target);
+          }
           }
         }
       }

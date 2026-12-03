@@ -63,3 +63,19 @@ test('rent is automatic, with a late fee when short', () => {
   assert.equal(G.s.money, 100 - D.config.rent.amount - D.config.rent.lateFee);
   assert.ok(G.s.flags.rent_late);
 });
+
+test('every job can be worked up to its top title with the stats it asks for', () => {
+  for (const j of D.jobs) {
+    fresh('Career');
+    const top = j.levels.at(-1);
+    for (const lv of j.levels) for (const [st, n] of Object.entries(lv.req.stats || {})) G.s.stats[st] = Math.max(G.s.stats[st] || 0, n);
+    const r = L.applyJob(j.id); assert.ok(r.ok, `${j.id}: hire`);
+    let n = 0;
+    while (G.s.jobs[j.id].level < j.levels.length - 1 && n++ < 400) {
+      const av = L.shiftAvailability(j.id);
+      if (av.ok) { G.s.location = j.location; L.workShift(j.id); } else { G.s.energy = 100; L.advance(1); }
+      G.s.money = Math.max(G.s.money, 1000);
+    }
+    assert.equal(G.s.jobs[j.id].level, j.levels.length - 1, `${j.id}: reached ${top.title}`);
+  }
+});
