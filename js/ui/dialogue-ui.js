@@ -47,7 +47,8 @@ export function playScene(scene, ctx = {}) {
     const nameEl = ov.querySelector('.dlg-name'), textEl = ov.querySelector('.dlg-text');
     const choicesEl = ov.querySelector('.dlg-choices'), nextEl = ov.querySelector('.dlg-next');
     const logEl = ov.querySelector('.dlg-log'), logInner = ov.querySelector('.dlg-log-inner');
-    const night = ctx.night ?? isNight();
+    // a scene can pin its lighting ("light": "day" | "night"), e.g. a golden-hour walk during the Evening slot
+    const night = ctx.night ?? (scene.light ? scene.light === 'night' : isNight());
     setBg(bgEl, ctx.bg || ctx.venue || G.s.location, night);
 
     let shown = null; // { id, pose } currently on stage

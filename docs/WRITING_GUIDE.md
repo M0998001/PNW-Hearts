@@ -24,6 +24,7 @@ Run `node tools/check.mjs` after writing; it catches typos in poses, labels, ite
 | `fx` | Effect applied when the scene starts |
 | `script` | The steps |
 | `repeat` | `true`: an `auto` scene may play again every time its `when` becomes true |
+| `light` | `"day"` or `"night"`: pin the scene's background lighting instead of following the time slot (e.g. a golden-hour walk that plays during the Evening slot). |
 | `remote` | `true`: the scene can play while its character is away (a phone call, a letter). Otherwise scenes owned by an away character wait until they're back. |
 | `with` | Other character ids who are physically in the scene. While any of them is away, the scene waits. A crossover's `for` scene automatically counts its author (e.g. a Remy scene `"for": "vivienne"` needs Remy). |
 | `queueWhen` | For scenes delivered through `queue`: a condition rechecked when the player next meets the character. If it's no longer true, the queued scene is dropped instead of playing out of date. |

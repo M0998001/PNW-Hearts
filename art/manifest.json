@@ -388,6 +388,9 @@
     "art/ui/app_icon.png"
   ],
   "cg": [
+    "art/cg/intro_last_mile.jpg",
+    "art/cg/intro_golden_hour.jpg",
+    "art/cg/intro_light_1114.jpg",
     "art/cg/ivy_greenhouse_kiss.jpg",
     "art/cg/ivy_shrine.jpg",
     "art/cg/ivy_lighthouse_crisis.jpg",
