@@ -26,6 +26,28 @@ async def main():
         await pg.click('.tabbar >> text=Phone'); await pg.click('[data-id=journal]')
         ok(await pg.locator('.card.recover >> text=Second chance').count() == 1, 'journal shows the hint')
         ok(await pg.evaluate("!!JSON.parse(localStorage.getItem('pnwh.endings')).rox_doing_time"), 'ending recorded in the gallery')
+
+        # R2 item 10: the Log must not show the abandoned timeline (the bust) after recovery
+        bust = await pg.evaluate("PNW.D.scenes.rox_ev_bust.script.find(s => s.say).say.slice(0, 40)")
+        await pg.evaluate("() => { PNW.playScene({ id: 'after_recovery', script: [{ say: 'A fresh start.', who: 'narr' }] }, {}); }")
+        await pg.wait_for_selector('.dlg .dlg-log-btn'); await pg.click('.dlg-log-btn'); await pg.wait_for_selector('.dlg-log:not(.hidden)')
+        log = await pg.locator('.dlg-log-inner').inner_text()
+        ok(bust not in log and 'A fresh start.' in log, f'recovery clears the abandoned timeline from the Log: {log[:200]!r}')
+        await pg.click('.dlg-log-close'); await pg.click('.dlg:not(.out) .dlg-next'); await pg.wait_for_timeout(400)
+
+        # ...and so does loading an earlier save of the same playthrough in game
+        await pg.evaluate("localStorage.setItem('pnwh.save.2', localStorage.getItem('pnwh.save.auto'))")  # an earlier point, same pid
+        await pg.evaluate("() => { PNW.playScene({ id: 'reveal', script: [{ say: 'REVELATION: the secret is out.', who: 'narr' }] }, {}); }")
+        await pg.wait_for_selector('.dlg .dlg-next'); await pg.click('.dlg:not(.out) .dlg-next'); await pg.wait_for_timeout(400)
+        await pg.evaluate("document.querySelector('[data-tab=phone]').click()"); await pg.wait_for_timeout(150)
+        await pg.evaluate("document.querySelector('[data-act=ptab][data-id=saves]').click()"); await pg.wait_for_timeout(200)
+        await pg.click('[data-act=load][data-id="2"]'); await pg.wait_for_timeout(500)
+        if await pg.locator('.sheet >> text=Continue without keeping it').count(): await pg.click('.sheet >> text=Continue without keeping it'); await pg.wait_for_timeout(500)
+        await pg.evaluate("() => { PNW.playScene({ id: 'after_load', script: [{ say: 'Back again.', who: 'narr' }] }, {}); }")
+        await pg.wait_for_selector('.dlg .dlg-log-btn'); await pg.click('.dlg-log-btn'); await pg.wait_for_selector('.dlg-log:not(.hidden)')
+        log = await pg.locator('.dlg-log-inner').inner_text()
+        ok('REVELATION' not in log and 'Back again.' in log, f'loading an earlier same-playthrough save clears the Log: {log[:200]!r}')
+        ok(await pg.evaluate("Object.keys(JSON.parse(localStorage.getItem('pnwh.endings'))).length") >= 1, 'device-wide endings kept')
         ok(not pg.errors, 'no page errors: ' + '; '.join(pg.errors))
         await b.close()
     return fails

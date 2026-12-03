@@ -7,7 +7,7 @@ import { G } from '../engine/state.js';
 import { Runner } from '../engine/dialogue.js';
 import { isNight, drainNotes } from '../engine/logic.js';
 import { el, esc, portraitHTML, setBg, toast, ART, trapFocus, isolate, prefs } from './dom.js';
-import { isRead, markRead, flushRead, recordCG } from '../engine/collection.js';
+import { isRead, markRead, flushRead, recordCG, readKey } from '../engine/collection.js';
 
 export function showNotes() { for (const n of drainNotes()) toast(n.msg, n.kind); }
 
@@ -134,8 +134,8 @@ export function playScene(scene, ctx = {}) {
       choicesEl.innerHTML = '';
       if (r.type === 'end') return finish();
       if (r.type === 'say') {
-        const speaker = r.who, stepIdx = runner.i - 1, seenBefore = isRead(scene.id, stepIdx);
-        markRead(scene.id, stepIdx);
+        const speaker = r.who, fp = readKey(speaker, r.text), seenBefore = isRead(scene.id, fp); // the line as shown, not its position
+        markRead(scene.id, fp);
         if (skipping && !seenBefore && !prefs().skipUnread) { setSkip(false); toast('New text, skip paused.', 'info'); }
         const isChar = speaker && speaker !== 'narr' && speaker !== 'mc';
         const mode = PHONE_MODES[r.style];

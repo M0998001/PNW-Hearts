@@ -7,7 +7,7 @@ import { openGuide, openWarnings, confirmWarnings, cgGalleryHTML, viewCG, runArt
 import { resetMissingArt } from './ui/dom.js';
 import { endingsFound } from './engine/collection.js';
 import { startGame, render, _test as gameTest } from './ui/game.js';
-import { playScene } from './ui/dialogue-ui.js';
+import { playScene, clearDialogueHistory } from './ui/dialogue-ui.js';
 import * as L from './engine/logic.js';
 import * as R from './engine/romance.js';
 import { Runner, queueStatus, takeQueued, pickScene, partnersAway } from './engine/dialogue.js';
@@ -103,7 +103,7 @@ function nameEntry() {
   };
 }
 
-function begin() { startGame({ quit: title }); }
+function begin() { clearDialogueHistory(); startGame({ quit: title }); } // every load/new game starts a fresh Log
 
 // Offline play: cache the app once it's loaded (skipped under automation so tests always see fresh files).
 if ('serviceWorker' in navigator && (!navigator.webdriver || new URLSearchParams(location.search).has('sw')) && (location.protocol === 'https:' || location.hostname === 'localhost')) {
