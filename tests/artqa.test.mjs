@@ -30,3 +30,53 @@ test('strict art QA rejects wrong sizes, opaque portraits, truncated files and m
   const fake = await write('fake.jpg', solid(1290, 2796, false).png());
   assert.ok((await strictCheck(fake, 'art/backgrounds/x_day.jpg')).length > 0, 'a PNG named .jpg is flagged');
 });
+
+// ---- Round 2, item 6: missing and mis-cased required files fail strict validation ----
+import { strictArt } from '../tools/artqa.mjs';
+import { execFileSync, spawnSync } from 'node:child_process';
+
+async function fixture(dir) {
+  const mk = async (rel, img) => { const f = path.join(dir, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); await img.toFile(f); };
+  const clear = (w, h) => sharp({ create: { width: w, height: h, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } });
+  const body = async (w, h) => solid(w, h, true).png().toBuffer();
+  await mk('art/characters/x/neutral.png', clear(1024, 1536).composite([{ input: await body(500, 1200), left: 262, top: 336 }]).png());
+  await mk('art/backgrounds/x_day.jpg', solid(1290, 2796, false).jpeg({ quality: 60 }));
+  await mk('art/ui/logo.png', clear(1200, 600).composite([{ input: await body(600, 300), left: 300, top: 150 }]).png());
+  await mk('art/ui/title_bg.jpg', solid(1290, 2796, false).jpeg({ quality: 60 }));
+  await mk('art/ui/app_icon.png', solid(1024, 1024, false).png());
+  return ['art/characters/x/neutral.png', 'art/backgrounds/x_day.jpg', 'art/ui/logo.png', 'art/ui/title_bg.jpg', 'art/ui/app_icon.png'];
+}
+
+test('strictArt: a complete set passes with accurate counts', { skip: !sharp && 'sharp is not installed' }, async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'artset-'));
+  const req = await fixture(dir);
+  const r = await strictArt(dir, req);
+  assert.deepEqual(r.errors, []);
+  assert.deepEqual([r.required, r.present, r.decoded], [5, 5, 5]);
+});
+
+test('strictArt: a missing required file (including UI art) and a casing mismatch are errors', { skip: !sharp && 'sharp is not installed' }, async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'artset-'));
+  const req = await fixture(dir);
+  fs.rmSync(path.join(dir, 'art/ui/logo.png'));
+  fs.renameSync(path.join(dir, 'art/backgrounds/x_day.jpg'), path.join(dir, 'art/backgrounds/X_day.jpg'));
+  const r = await strictArt(dir, req);
+  assert.ok(r.errors.some(e => e.startsWith('art/ui/logo.png: missing')), r.errors.join('\n'));
+  assert.ok(r.errors.some(e => e.startsWith('art/backgrounds/x_day.jpg: missing') || e.includes('casing')), r.errors.join('\n'));
+  assert.ok(r.errors.some(e => e.startsWith('art/backgrounds/X_day.jpg: wrong casing')), r.errors.join('\n'));
+  assert.equal(r.present, 3);
+});
+
+test('check.mjs --strict exits nonzero when a required file is missing (on a copy of the repo)', { skip: (!sharp || process.env.SKIP_SLOW) && 'slow or no sharp' }, () => {
+  const copy = fs.mkdtempSync(path.join(os.tmpdir(), 'repo-'));
+  // hard links: fast, and removing a link in the copy never touches the working tree
+  for (const e of fs.readdirSync('.')) if (!['.git', 'node_modules'].includes(e)) {
+    const r = spawnSync('cp', ['-al', e, copy]); if (r.status !== 0) execFileSync('cp', ['-r', e, copy]);
+  }
+  fs.rmSync(path.join(copy, 'art/ui/title_bg.jpg'));
+  const r = spawnSync('node', ['tools/check.mjs', '--strict'], { cwd: copy, encoding: 'utf8' });
+  assert.equal(r.status, 1, r.stdout.slice(-500));
+  assert.match(r.stdout + r.stderr, /art\/ui\/title_bg\.jpg: missing/);
+  assert.match(r.stdout, /381 present/);
+  assert.ok(fs.existsSync('art/ui/title_bg.jpg'), 'working tree untouched');
+});

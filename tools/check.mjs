@@ -2,7 +2,7 @@
 // Validates all game data and regenerates the art manifest.
 //   node tools/check.mjs          → validate + write docs/ART_MANIFEST.md and art/manifest.json
 // Exit code 1 if there are errors.
-import { imageInfo, specFor, strictCheck, exactCase } from './artqa.mjs';
+import { imageInfo, specFor, strictArt } from './artqa.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -220,7 +220,16 @@ manifest.cg = [];
 for (const [id, scs] of Object.entries(cgs)) { const f = `art/cg/${id}.jpg`; manifest.cg.push(f); if (!cgDesc[id]) err(`CG '${id}' has no description in data/cg.json`); md += `| ${count(f)} ${id} | \`${f}\` | ${cgDesc[id] || ''} | ${[...new Set(scs)].join(', ')} |\n`; }
 md = md.replace('✅ = file exists', `**Progress: ${have}/${total} files.** ✅ = file exists`);
 fs.writeFileSync(path.join(ROOT, 'docs/ART_MANIFEST.md'), md);
-{ let bytes = 0; const walk = v => (Array.isArray(v) ? v.forEach(walk) : v && typeof v === 'object' ? Object.values(v).forEach(walk) : typeof v === 'string' && exists(v) && (bytes += fs.statSync(path.join(ROOT, v)).size)); walk(manifest); manifest.bytes = bytes; }
+{ // total size, a short content hash per file (lets the offline download spot stale cached copies) and a version
+  const crypto = await import('node:crypto');
+  let bytes = 0; const hashes = {};
+  const walk = v => (Array.isArray(v) ? v.forEach(walk) : v && typeof v === 'object' ? Object.values(v).forEach(walk) : typeof v === 'string' && exists(v) && (() => {
+    const buf = fs.readFileSync(path.join(ROOT, v)); bytes += buf.length; hashes[v] = crypto.createHash('sha256').update(buf).digest('hex').slice(0, 12);
+  })());
+  walk(manifest);
+  manifest.bytes = bytes; manifest.hashes = hashes;
+  manifest.version = crypto.createHash('sha256').update(JSON.stringify(hashes)).digest('hex').slice(0, 12);
+}
 fs.writeFileSync(path.join(ROOT, 'art/manifest.json'), JSON.stringify(manifest, null, 2));
 
 // ---- character bible (generated) ----
@@ -289,23 +298,11 @@ for (const f of artFiles) {
   }
   if (probs.length) { artIssues++; warn(`art ${f}: ${probs.join('; ')}`); }
 }
-// Release mode: decode every pixel, check signatures, transparency, casing and the UI assets the app shell links to.
+// Release mode: every required file (game art + UI) must exist with exact casing, decode, and meet its spec.
 if (STRICT) {
-  const ui = ['art/ui/app_icon.png'];
-  for (const f of [...artFiles, ...ui]) {
-    const abs = path.join(ROOT, f);
-    if (!fs.existsSync(abs)) { if (ui.includes(f)) err(`art ${f}: missing (needed by index.html and manifest.webmanifest)`); continue; }
-    if (!exactCase(ROOT, f)) { err(`art ${f}: file name casing doesn't match exactly (works on a Mac, 404s on GitHub Pages)`); continue; }
-    for (const p of await strictCheck(abs, f)) err(`art ${f}: ${p}`);
-  }
-  // files that differ from a manifest path only by case, or by extension
-  const want = new Set(artFiles.map(f => f.toLowerCase()));
-  const walk = d => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]);
-  for (const f of walk('art')) {
-    if (f.endsWith('.json') || f.endsWith('.md') || f.startsWith('art/ui/')) continue;
-    if (!artFiles.includes(f) && want.has(f.toLowerCase())) err(`art ${f}: wrong casing; the manifest expects a different spelling`);
-  }
-  console.log(`Strict art QA: ${artFiles.filter(exists).length} files decoded.`);
+  const r = await strictArt(ROOT, [...artFiles, ...manifest.ui]);
+  for (const e of r.errors) err(`art ${e}`);
+  console.log(`Strict art QA: ${r.required} required (${artFiles.length} game art + ${manifest.ui.length} UI), ${r.present} present, ${r.decoded} decoded and checked.`);
 }
 
 // ---- offline cache manifest: list the app shell + data and stamp a version from their contents ----
