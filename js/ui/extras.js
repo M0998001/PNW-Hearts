@@ -162,12 +162,12 @@ const fmtMB = b => `${Math.max(1, Math.round(b / 1e6))} MB`;
 /** Run the download. Exported for tests. Resolves { ok, saved, total, failed:[paths], error, canceled }. */
 export async function runArtDownload(list, { onProgress = () => {}, ctrl = new AbortController(), concurrency = 4 } = {}) {
   const failed = [];
-  let cache, idx, saved = 0, done = 0, fatal = null;
+  let cache, idx, saved = 0, done = 0, fatal = null, fetched = 0;
   try {
     cache = await caches.open(ART_CACHE);
     idx = await readIndex(cache);
     idx.version = list.version;
-  } catch (e) { return { ok: false, saved: 0, total: list.files.length, failed: list.files.slice(), error: "This browser wouldn't open its offline storage (private browsing, or storage is turned off)." }; }
+  } catch (e) { return { ok: false, saved: 0, total: list.files.length, fetched: 0, failed: list.files.slice(), error: "This browser wouldn't open its offline storage (private browsing, or storage is turned off)." }; }
   const queue = list.files.slice();
   let sinceWrite = 0;
   const one = async f => {
@@ -175,7 +175,7 @@ export async function runArtDownload(list, { onProgress = () => {}, ctrl = new A
     if (idx.files[f] && (!want || idx.files[f] === want) && await cache.match(f)) { saved++; return; } // already current
     const res = await fetch(f, { cache: 'reload', signal: ctrl.signal });
     if (!res.ok) { failed.push(f); return; } // 404s count as failures too
-    await cache.put(f, res);
+    await cache.put(f, res); fetched++;
     idx.files[f] = want || 'unversioned'; saved++;
     if (++sinceWrite >= 20) { sinceWrite = 0; await writeIndex(cache, idx); }
   };
@@ -197,7 +197,7 @@ export async function runArtDownload(list, { onProgress = () => {}, ctrl = new A
   // verify: every required file saved at its current version and really in the cache
   let verified = 0;
   for (const f of list.files) if (idx.files[f] && (!list.hashes[f] || idx.files[f] === list.hashes[f]) && await cache.match(f)) verified++;
-  return { ok: !canceled && !fatal && verified === list.files.length, saved: verified, total: list.files.length, failed: [...new Set(failed)], error: fatal, canceled };
+  return { ok: !canceled && !fatal && verified === list.files.length, saved: verified, total: list.files.length, fetched, failed: [...new Set(failed)], error: fatal, canceled };
 }
 
 export async function downloadArt() {

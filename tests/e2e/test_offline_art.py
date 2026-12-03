@@ -56,13 +56,14 @@ async def main():
         ok(st['state'] == 'complete', f'status complete: {st}')
 
         # already-current files are not downloaded again
-        before = dict(state['hits']); r = await pg.evaluate(run)
-        ok(r['ok'] and all(state['hits'].get(f, 0) == before.get(f, 0) for f in ITEMS), 'current files skipped on re-check')
+        r = await pg.evaluate(run)
+        ok(r['ok'] and r['fetched'] == 0, f'current files skipped on re-check: {r}')
 
         # a stale copy (manifest hash changed) is fetched again
         state['man'] = manifest(ITEMS, {ITEMS[0]: 'changedhash00'})
-        before = state['hits'].get(ITEMS[0], 0); r = await pg.evaluate(run)
-        ok(r['ok'] and state['hits'].get(ITEMS[0], 0) == before + 1, f'stale file re-downloaded: {r}')
+        r = await pg.evaluate(run)
+        idx = await pg.evaluate("caches.open('pnwh-art').then(c => c.match('__pnwh_art_index__')).then(r => r.json())")
+        ok(r['ok'] and r['fetched'] == 1 and idx['files'][ITEMS[0]] == 'changedhash00', f'only the stale file is re-downloaded: {r}')
         state['man'] = manifest(ITEMS)
 
         # storage quota failure: keeps what was saved, says so, no false success
