@@ -9,7 +9,7 @@ import { $, el, esc, portraitHTML, itemIconHTML, setBg, sheet, closeSheet, confi
 import { playScene, showNotes, dialogueHistory } from './dialogue-ui.js';
 import { endingsFound, recordEnding } from '../engine/collection.js';
 import { applyRecovery, activeRecoveries } from '../engine/recovery.js';
-import { downloadBackup, importBackup, guardAutosave, checkImport } from './backup-ui.js';
+import { downloadBackup, importBackup, safeLoad, checkImport } from './backup-ui.js';
 
 let tab = 'here';
 let phoneTab = 'journal';
@@ -165,6 +165,9 @@ function showEnding(e) {
 }
 
 // ---------- rendering ----------
+// art that failed while offline gets another chance once the connection is back (dom.js resetMissingArt)
+window.addEventListener('pnwh:art-retry', () => { if (G.s && document.querySelector('.hud')) render(); });
+
 export function render() {
   const s = G.s;
   setBg($('.scene-bg'), s.location, L.isNight());
@@ -483,11 +486,9 @@ function onViewClick(e) {
       else toast("Couldn't save: this browser's storage is full or blocked. Try Export backup instead.", 'bad');
       render();
     }); break;
-    case 'load': (saveMeta(id)?.pid === G.s.pid ? confirmSheet('Load this save? Anything since it was made will be lost.', 'Load') : guardAutosave(saveMeta(id)?.pid, `Loading ${id === 'auto' ? 'the autosave' : 'slot ' + id}`)).then(ok => {
-      if (!ok) return;
-      const before = G.s;
-      if (loadGame(id)) { toast('Loaded.', 'good'); tab = 'here'; takeCheckpoint(); after(); }
-      else { G.s = before; toast("That save couldn't be read. It may be damaged; your current game is unchanged.", 'bad'); }
+    case 'load': safeLoad(id, { inGame: true }).then(ok => {
+      if (!ok) return render();
+      toast('Loaded.', 'good'); tab = 'here'; takeCheckpoint(); after();
     }); break;
     case 'export': autosave(); downloadBackup(); break;
     case 'import': importBackup({ onDone: render }); break;

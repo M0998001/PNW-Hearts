@@ -1,6 +1,6 @@
 // Protecting saves: the autosave guard (new game / switching playthroughs), backup export and import.
 import { D } from '../engine/data.js';
-import { G, saveGame, saveMeta, readSave, copySave, migrate } from '../engine/state.js';
+import { G, saveGame, loadGame, saveMeta, readSave, copySave, migrate, snapshotId } from '../engine/state.js';
 import { buildBackup, parseBackup, mergeCollection, sanitizePrefs } from '../engine/collection.js';
 import { el, esc, sheet, closeSheet, confirmSheet, toast, prefs, setPref } from './dom.js';
 
@@ -16,7 +16,8 @@ export function downloadBackup(state = G.s) {
   a.download = `pnw-hearts-${(state?.name || 'collection').replace(/[^\w-]/g, '')}${state ? '-day' + state.day : ''}.json`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  toast('Backup exported, including your endings and gallery. Keep it somewhere safe (Files, iCloud, email).', 'good');
+  // the browser reports nothing back, so don't claim it landed
+  toast('Backup file sent to your downloads (with your endings and gallery). Check it saved, then keep it somewhere safe (Files, iCloud, email).', 'info');
 }
 
 /** Pick a manual slot to write into. Empty slots are offered first; overwriting one needs a second, explicit yes. */
@@ -37,20 +38,28 @@ export function pickSlot(title) {
 }
 
 /**
- * Before anything that would replace the autosave with a different playthrough (a new game, loading another
- * save), offer to keep it. Resolves true to go ahead, false to cancel.
+ * Before anything that would replace the autosave (a new game, loading any other save, even an older one of the
+ * same playthrough), offer to keep it. Resolves true to go ahead, false to cancel.
+ *
+ * Saves are compared by content (snapshotId), not by playthrough id, day or revision: a Day 12 save of the same
+ * playthrough is a different timeline from a Day 25 autosave. The prompt is skipped only when nothing would be
+ * lost: the target *is* the autosave, or an identical copy of the autosave already sits in a manual slot.
+ *
+ * @param {{ target?: string|null, action?: string }} opts  target: the slot about to be loaded (null for New Game)
  */
-export function guardAutosave(nextPid, action = 'Starting a new game') {
+export function guardAutosave({ target = null, action = 'Starting a new game' } = {}) {
   const m = saveMeta('auto');
-  if (!m || (nextPid && m.pid === nextPid)) return Promise.resolve(true);
-  // already kept? (a manual slot holds the same playthrough at the same point)
-  if (MANUAL.some(s => { const x = saveMeta(s); return x && x.pid === m.pid && x.rev === m.rev; })) return Promise.resolve(true);
+  if (!m || target === 'auto') return Promise.resolve(true);
+  const autoId = snapshotId('auto');
+  if (!autoId) return Promise.resolve(true); // unreadable autosave: nothing recoverable to protect (the load itself is validated)
+  if (target && snapshotId(target) === autoId) return Promise.resolve(true);
+  if (MANUAL.some(s => snapshotId(s) === autoId)) return Promise.resolve(true); // an exact copy is already kept
   return new Promise(res => {
-    const empty = MANUAL.find(s => !saveMeta(s));
     const draw = (msg = '') => {
+      const empty = MANUAL.find(s => !saveMeta(s));
       const b = sheet(`<h2>Keep your current game?</h2>
         <p>${esc(action)} will replace your autosave: <b>${metaLine(m)}</b>.</p>
-        ${msg ? `<p class="tiny good">${esc(msg)}</p>` : ''}
+        ${msg ? `<p class="tiny warn">${esc(msg)}</p>` : ''}
         <div class="stack">
           ${empty ? `<button class="btn wide" data-g="copy">Keep a copy in Slot ${empty}</button>` : '<button class="btn wide" data-g="pick">Keep a copy in a save slot…</button>'}
           <button class="btn wide ghost" data-g="export">Export a backup file</button>
@@ -66,12 +75,27 @@ export function guardAutosave(nextPid, action = 'Starting a new game') {
         if (g === 'go') return res(true);
         const slot = g === 'copy' ? empty : await pickSlot('Copy your autosave to…');
         if (!slot) return draw();
-        if (copySave('auto', slot)) { toast(`Your game is safe in Slot ${slot}.`, 'good'); res(true); }
-        else { toast("Couldn't copy the save: browser storage is full or blocked. Try exporting a backup instead.", 'bad'); draw(); }
+        if (copySave('auto', slot) && snapshotId(slot) === autoId) { toast(`Your game is safe in Slot ${slot}.`, 'good'); res(true); }
+        else draw("Couldn't copy the save: browser storage is full or blocked, so nothing was replaced. Try exporting a backup, or cancel.");
       });
     };
     draw();
   });
+}
+
+/**
+ * Load a slot safely: check it can be read *before* anything is replaced, protect the autosave, then load.
+ * `inGame`: first write the game in progress to the autosave so unsaved progress is what gets protected.
+ * Resolves true if the slot was loaded.
+ */
+export async function safeLoad(slot, { inGame = false, action } = {}) {
+  if (!readSave(slot)) { toast("That save couldn't be read. It may be damaged; nothing was changed.", 'bad'); return false; }
+  if (inGame && G.s && !saveGame('auto')) {
+    if (!(await confirmSheet("Your current progress couldn't be autosaved (storage is full or blocked). Load anyway and lose it?", 'Load anyway'))) return false;
+  }
+  if (!(await guardAutosave({ target: slot, action: action || `Loading ${slotLabel(slot).toLowerCase()}` }))) return false;
+  if (!loadGame(slot)) { toast("That save couldn't be loaded; nothing was changed.", 'bad'); return false; }
+  return true;
 }
 
 /** Validate and normalize a *copy* of an imported state. Returns { state } or { error }; never touches the game. */

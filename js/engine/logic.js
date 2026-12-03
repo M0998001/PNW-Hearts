@@ -232,7 +232,7 @@ export function canApply(jobId) {
 export function applyJob(jobId) {
   const c = canApply(jobId);
   if (!c.ok) return c;
-  G.s.jobs[jobId] = { level: 0, shifts: 0, shiftsAtLevel: 0, perf: 0, lastShiftDay: 0, since: G.s.day };
+  G.s.jobs[jobId] = { level: 0, shifts: 0, shiftsAtLevel: 0, perf: 0, lastShiftDay: 0, lastShiftSlot: -1, since: G.s.day };
   return { ok: true, scene: 'hired', vars: jobVars(jobId) };
 }
 
@@ -407,7 +407,7 @@ export function apply(fx, ctx = {}) {
       case 'forget': if (ctx.char) { const c = s.chars[ctx.char]; c.knows = c.knows.filter(x => x !== resolveId(v, ctx)); } break;
       case 'exclusive': R.setExclusive(ctx.char, !!v); break;
       case 'queue': toArr(v).forEach(q => {
-        const item = typeof q === 'string' ? { char: ctx.char, scene: q } : q;
+        const item = typeof q === 'string' ? { char: ctx.char, scene: q, vars: {} } : { vars: {}, ...q }; // complete record: survives save/load unchanged
         if (!s.queue.some(x => x.char === item.char && x.scene === item.scene)) s.queue.push(item);
       }); break;
       case 'move': s.location = v; break;

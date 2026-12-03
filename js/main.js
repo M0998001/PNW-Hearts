@@ -2,8 +2,9 @@
 import { D, loadData } from './engine/data.js';
 import { G, newState, loadGame, saveGame, migrate, saveMeta, hasAnySave, latestSlot, SAVE_SLOTS } from './engine/state.js';
 import { el, esc, ART, toast, applyPrefs, watchModals } from './ui/dom.js';
-import { guardAutosave } from './ui/backup-ui.js';
-import { openGuide, openWarnings, confirmWarnings, cgGalleryHTML, viewCG } from './ui/extras.js';
+import { guardAutosave, safeLoad } from './ui/backup-ui.js';
+import { openGuide, openWarnings, confirmWarnings, cgGalleryHTML, viewCG, runArtDownload, artStatus } from './ui/extras.js';
+import { resetMissingArt } from './ui/dom.js';
 import { endingsFound } from './engine/collection.js';
 import { startGame, render, _test as gameTest } from './ui/game.js';
 import { playScene } from './ui/dialogue-ui.js';
@@ -54,7 +55,7 @@ function title() {
     if (t === 'guide') openGuide();
     if (t === 'warnings') openWarnings();
     if (t === 'gallery') galleryScreen();
-    if (t === 'continue') { const sl = latestSlot(); guardAutosave(saveMeta(sl)?.pid, `Continuing slot ${sl}`).then(ok => { if (!ok) return; if (loadGame(sl)) begin(); else toast("That save couldn't be read. Try Load to pick another slot.", 'bad'); }); }
+    if (t === 'continue') { const sl = latestSlot(); safeLoad(sl, { action: `Continuing ${sl === 'auto' ? 'the autosave' : 'slot ' + sl}` }).then(ok => ok && begin()); }
     if (t === 'load') loadMenu();
   });
 }
@@ -80,7 +81,7 @@ function loadMenu() {
     const s = e.target.closest('[data-s]')?.dataset.s;
     if (!s) return;
     if (s === 'back') return title();
-    guardAutosave(saveMeta(s)?.pid, `Loading slot ${s}`).then(ok => { if (!ok) return; if (loadGame(s)) begin(); else toast("That save couldn't be read. It may be damaged; nothing was changed.", 'bad'); });
+    safeLoad(s).then(ok => ok && begin());
   });
 }
 
@@ -98,7 +99,7 @@ function nameEntry() {
     e.preventDefault();
     const n = f.n.value.trim().replace(/[<>{}]/g, '');
     if (!n) return toast('Enter a name.', 'warn');
-    guardAutosave(null, 'Starting a new game').then(ok => { if (!ok) return; G.s = newState(n); begin(); });
+    guardAutosave({ target: null, action: 'Starting a new game' }).then(ok => { if (!ok) return; G.s = newState(n); begin(); });
   };
 }
 
@@ -128,6 +129,6 @@ function runHeadless(id, ctx = {}, pick = o => o.find(x => !x.locked)) {
   }
   return out;
 }
-window.PNW = { G, D, L, R, render, playScene, T: { ...gameTest, Runner, runHeadless, queueStatus, takeQueued, pickScene, partnersAway }, migrate, saveGame, loadGame };
+window.PNW = { G, D, L, R, render, playScene, art: { runArtDownload, artStatus, resetMissingArt }, T: { ...gameTest, Runner, runHeadless, queueStatus, takeQueued, pickScene, partnersAway }, migrate, saveGame, loadGame };
 
 boot();

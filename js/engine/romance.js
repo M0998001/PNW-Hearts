@@ -356,7 +356,7 @@ export function dailyRomanceTick() {
       for (const o of others) growth += Math.max(0, -affinity(id, o)) / 10;
       if (s.exclusive && s.exclusive !== id) growth += 0;
       c.jealousy = clamp(c.jealousy + growth * (D.chars[id].jealousyMultiplier ?? 1) - r.jealousyDecayPerDay, 0, 100);
-      if (c.jealousy >= 70 && !s.queue.some(q => q.char === id && q.scene === 'jealous')) s.queue.push({ char: id, scene: 'jealous' });
+      if (c.jealousy >= 70 && !s.queue.some(q => q.char === id && q.scene === 'jealous')) s.queue.push({ char: id, scene: 'jealous', vars: {} });
     } else c.jealousy = Math.max(0, c.jealousy - r.jealousyDecayPerDay);
   }
   // per-character daily rules (data: "daily": [{ when, fx, queue }])
@@ -366,7 +366,7 @@ export function dailyRomanceTick() {
       if (isAway(id) && !rule.remote) continue;
       if (!check(rule.when, { char: id })) continue;
       apply(rule.fx, { char: id });
-      if (rule.queue && !s.queue.some(q => q.char === id && q.scene === rule.queue)) s.queue.push({ char: id, scene: rule.queue });
+      if (rule.queue && !s.queue.some(q => q.char === id && q.scene === rule.queue)) s.queue.push({ char: id, scene: rule.queue, vars: {} });
     }
   }
   // background chance of secrets (and undisclosed partners) coming out

@@ -76,10 +76,28 @@ export function readSave(slot) {
   catch (e) { console.error('Read failed', e); return null; }
 }
 
-/** Copy one slot to another verbatim. */
+/** Copy one slot to another verbatim, and check it actually landed (storage can be full or blocked). */
 export function copySave(from, to) {
-  try { const raw = localStorage.getItem(KEY + from); if (!raw) return false; localStorage.setItem(KEY + to, raw); return true; }
-  catch (e) { console.error('Copy failed', e); return false; }
+  try {
+    const raw = localStorage.getItem(KEY + from); if (!raw) return false;
+    localStorage.setItem(KEY + to, raw);
+    return localStorage.getItem(KEY + to) === raw;
+  } catch (e) { console.error('Copy failed', e); return false; }
+}
+
+// ---- snapshot identity: two saves are "the same" only if their game state is identical ----
+// (pid/day/rev can't tell branches apart: loading Day 12 and playing on gives a different Day 25.)
+function hash64(str) {
+  let h1 = 0x811c9dc5, h2 = 0x01000193 ^ str.length;
+  for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 0x01000193); h2 = Math.imul(h2 ^ c, 0x5bd1e995); h2 ^= h2 >>> 15; }
+  return (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
+}
+/** Content fingerprint of a game state, ignoring only the autosave counter `rev` (bumped by every autosave). */
+export function snapshotOf(state) { const { rev, ...rest } = state || {}; return hash64(JSON.stringify(rest)); }
+/** Fingerprint of what's stored in a slot, or null if empty/unreadable. */
+export function snapshotId(slot) {
+  try { const raw = localStorage.getItem(KEY + slot); return raw ? snapshotOf(JSON.parse(raw).state) : null; }
+  catch { return null; }
 }
 
 export function saveMeta(slot) {

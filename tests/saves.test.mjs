@@ -95,3 +95,63 @@ test('every slot round-trips', () => {
     assert.equal(ST.saveMeta(slot).name, 'Round');
   }
 });
+
+// ---- Round 2, item 2: valid games survive save/load and backup round trips unchanged ----
+import { roundTrip, diffPaths } from './roundtrip.mjs';
+import { playRun } from '../tools/autoplay.mjs';
+import { buildBackup, parseBackup } from '../js/engine/collection.js';
+
+function richState() {
+  const s = fresh('Round Trip');
+  Object.assign(s, { day: 23, slot: 2, money: 412, location: 'bistro', exclusive: null, outfit: 'outfit_basic' });
+  s.chars.bree = { ...s.chars.bree, met: true, status: 'dating', aff: 63.5, poly: 41.25, polyOK: true, knows: ['jules'], jealousy: 12.5, lastSeen: 22, daily: { talk: true, events: 1 } };
+  s.chars.jules = { ...s.chars.jules, met: true, status: 'dating', aff: 71.75, polyOK: true, knows: ['bree'] };
+  s.chars.wren = { ...s.chars.wren, met: true, status: 'none', aff: 33.333 };
+  s.flags['bree.eviction'] = true; s.flags['jules.game_on'] = true;
+  s.vars['bree.selfworth'] = 37.5; s.vars['jules.deadline'] = 30; s.vars['rox.heat'] = 12;
+  s.jobs = { barista: { level: 1, perf: 42, shifts: 9, shiftsAtLevel: 3, lastShiftDay: 21, lastShiftSlot: 1, since: 4 } };
+  s.inventory = { coffee: 2 }; s.ownedFurniture = ['bed_futon']; s.furniture = { bed: 'bed_futon' };
+  s.queue = [{ char: 'bree', scene: 'confront', vars: { other: 'wren' } }];
+  s.away = { remy: 26 }; s.seen = { prologue: 1, intro_evening: 1 };
+  return s;
+}
+
+test('round trip: a rich valid save loads back unchanged (fractions, partners, disclosures, queue, jobs, flags)', () => {
+  const s = richState();
+  assert.deepEqual(roundTrip(s), []);
+});
+
+test('round trip: an exclusive relationship keeps its partner and consent status', () => {
+  const s = richState();
+  for (const id of ['bree', 'jules']) Object.assign(s.chars[id], { polyOK: false, knows: [] });
+  s.chars.jules.status = 'ex';
+  s.exclusive = 'bree';
+  assert.deepEqual(roundTrip(s), []);
+  const back = ST.migrate(JSON.parse(JSON.stringify(s)));
+  assert.equal(back.exclusive, 'bree'); assert.equal(back.chars.bree.polyOK, false); assert.equal(back.chars.bree.status, 'dating');
+});
+
+test('round trip: only documented normalization (pendingEnding is cleared)', () => {
+  const s = richState(); s.pendingEnding = { id: 'bree_riptide', kind: 'bad' };
+  assert.deepEqual(roundTrip(s), []);
+  assert.equal(ST.migrate(JSON.parse(JSON.stringify(s))).pendingEnding, null);
+});
+
+test('round trip: the diff names the exact field that changed', () => {
+  assert.deepEqual(diffPaths({ a: { b: [1, 2] } }, { a: { b: [1, 3] } }), ['a.b[1]: 2 -> 3']);
+});
+
+test('round trip: backup export/import keeps the game identical', () => {
+  const s = richState();
+  const parsed = parseBackup(JSON.parse(JSON.stringify(buildBackup(s))));
+  const back = ST.migrate(parsed.state);
+  assert.deepEqual(diffPaths(JSON.parse(JSON.stringify(s)), JSON.parse(JSON.stringify(back))).filter(p => !p.startsWith('pendingEnding')), []);
+});
+
+test('round trip: states from real play (several routes and days) survive save/load', () => {
+  for (const [target, partner] of [['bree', 'jules'], ['rox', null], ['hannah', 'wren'], ['vivienne', null]]) {
+    let bad = null;
+    playRun({ target, partner, seed: 4242 + target.length, days: 40, onDay: () => { if (!bad) { const d = roundTrip(G.s); if (d.length) bad = `day ${G.s.day}: ${d.join('; ')}`; } } });
+    assert.equal(bad, null, `${target}: ${bad}`);
+  }
+});
