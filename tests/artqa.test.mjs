@@ -69,14 +69,22 @@ test('strictArt: a missing required file (including UI art) and a casing mismatc
 
 test('check.mjs --strict exits nonzero when a required file is missing (on a copy of the repo)', { skip: (!sharp || process.env.SKIP_SLOW) && 'slow or no sharp' }, () => {
   const copy = fs.mkdtempSync(path.join(os.tmpdir(), 'repo-'));
-  // hard links: fast, and removing a link in the copy never touches the working tree
-  for (const e of fs.readdirSync('.')) if (!['.git', 'node_modules'].includes(e)) {
-    const r = spawnSync('cp', ['-al', e, copy]); if (r.status !== 0) execFileSync('cp', ['-r', e, copy]);
+  // Real copies of everything check.mjs may write (README, docs, sw.js, art/manifest.json): writing through a
+  // hard link would change the working tree. Only the image folders are hard-linked (fast, read-only here; removing
+  // a link in the copy never touches the original).
+  for (const e of fs.readdirSync('.')) if (!['.git', 'node_modules', 'art'].includes(e)) execFileSync('cp', ['-r', e, copy]);
+  fs.mkdirSync(path.join(copy, 'art'));
+  for (const e of fs.readdirSync('art', { withFileTypes: true })) {
+    const src = path.join('art', e.name), dst = path.join(copy, 'art', e.name);
+    if (e.isDirectory()) { const r = spawnSync('cp', ['-al', src, dst]); if (r.status !== 0) execFileSync('cp', ['-r', src, dst]); }
+    else fs.copyFileSync(src, dst);
   }
+  const guard = ['README.md', 'docs/ART_MANIFEST.md', 'docs/CHARACTERS.md', 'art/manifest.json', 'sw.js'].map(f => [f, fs.readFileSync(f, 'utf8')]);
   fs.rmSync(path.join(copy, 'art/ui/title_bg.jpg'));
   const r = spawnSync('node', ['tools/check.mjs', '--strict'], { cwd: copy, encoding: 'utf8' });
   assert.equal(r.status, 1, r.stdout.slice(-500));
   assert.match(r.stdout + r.stderr, /art\/ui\/title_bg\.jpg: missing/);
   assert.match(r.stdout, /381 present/);
   assert.ok(fs.existsSync('art/ui/title_bg.jpg'), 'working tree untouched');
+  for (const [f, before] of guard) assert.equal(fs.readFileSync(f, 'utf8'), before, `${f} untouched`);
 });
