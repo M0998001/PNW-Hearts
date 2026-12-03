@@ -3,7 +3,7 @@ import { D, who } from '../engine/data.js';
 import { G, saveGame, loadGame, saveMeta, deleteSave, SAVE_SLOTS, migrate } from '../engine/state.js';
 import * as L from '../engine/logic.js';
 import * as R from '../engine/romance.js';
-import { pickScene, resolveScene, pendingStoryScene, markStoryPlayed, takeQueued, hasQueued } from '../engine/dialogue.js';
+import { pickScene, pickEvent, resolveScene, pendingStoryScene, markStoryPlayed, takeQueued, hasQueued } from '../engine/dialogue.js';
 import { openGuide, openWarnings, cgGalleryHTML, viewCG, plannerHTML, downloadArt, offlineArtSupported } from './extras.js';
 import { $, el, esc, portraitHTML, itemIconHTML, setBg, sheet, closeSheet, confirmSheet, bar, toast, prefs, setPref, trapFocus } from './dom.js';
 import { playScene, showNotes, dialogueHistory } from './dialogue-ui.js';
@@ -542,7 +542,7 @@ async function approach(id) {
     const sc = resolveScene(q.scene, id, ctx);
     if (sc) { await playScene(sc, ctx); return; }
   }
-  const ev = pickScene(id, 'event', { char: id });
+  const ev = pickEvent(id);
   if (ev) { R.markInteract(id); await playScene(ev, { char: id }); return; }
   openCharMenu(id);
 }

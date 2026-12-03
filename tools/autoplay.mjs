@@ -34,7 +34,7 @@ function approach(id, rng) {
   if (!c.met) { R.markInteract(id); playSceneHeadless(DL.pickScene(id, 'intro', { char: id }), { char: id }, rng); return 'intro'; }
   const q = DL.takeQueued(id);
   if (q) { const ctx = { char: id, vars: q.vars || {} }; const sc = DL.resolveScene(q.scene, id, ctx); if (sc) { playSceneHeadless(sc, ctx, rng); return 'queued'; } }
-  const ev = DL.pickScene(id, 'event', { char: id });
+  const ev = DL.pickEvent(id);
   if (ev) { R.markInteract(id); playSceneHeadless(ev, { char: id }, rng); return 'event'; }
   return 'menu';
 }

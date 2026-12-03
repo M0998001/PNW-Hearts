@@ -79,3 +79,30 @@ test('every job can be worked up to its top title with the stats it asks for', (
     assert.equal(G.s.jobs[j.id].level, j.levels.length - 1, `${j.id}: reached ${top.title}`);
   }
 });
+
+test('pacing: one ordinary story event per person per day; urgent scenes are never held back', async () => {
+  const { pickEvent, pickScene } = await import('../js/engine/dialogue.js');
+  fresh('Pacing');
+  Object.assign(G.s.chars.wren, { met: true, aff: 60 });
+  const first = pickEvent('wren');
+  assert.ok(first && (first.priority ?? 0) < 7, 'an ordinary event plays');
+  G.s.seen[first.id] = 1;
+  const second = pickEvent('wren');
+  assert.ok(!second || (second.priority ?? 0) >= 7, 'only urgent scenes after that today');
+  assert.ok(pickScene('wren', 'event', { char: 'wren' }), 'the story itself still has events waiting');
+  // a new day resets the allowance
+  G.s.chars.wren.daily = {};
+  assert.ok(pickEvent('wren'), 'tomorrow the story moves on');
+});
+
+test('pacing: affection and route-meter growth are scaled, setbacks are not', () => {
+  fresh('Scale');
+  const g = D.config.affection.gainScale, m = D.config.pacing.meterGainScale;
+  assert.ok(g > 0 && g < 1 && m > 0 && m < 1);
+  G.s.chars.bree.met = true;
+  R.addAff('bree', 10); assert.equal(G.s.chars.bree.aff, 10 * g);
+  R.addAff('bree', -2); assert.equal(G.s.chars.bree.aff, 10 * g - 2);
+  L.apply({ add: { 'bree.selfworth': 8 } }); assert.equal(G.s.vars['bree.selfworth'], 8 * m);
+  L.apply({ add: { 'bree.selfworth': -2 } }); assert.equal(G.s.vars['bree.selfworth'], 8 * m - 2);
+  L.apply({ add: { 'rox.heat': 10 } }); assert.equal(G.s.vars['rox.heat'], 10, 'danger meters are not slowed');
+});

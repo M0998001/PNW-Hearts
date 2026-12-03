@@ -1,7 +1,6 @@
 # PNW Hearts v1.0: release report
 
-Branch `release/v1.0-qa`, 11 commits (including this report). Not merged or deployed; that is waiting for approval.
-
+Branch `release/v1.0-qa`. Not merged or deployed; that is waiting for approval. **Second round (Dec 3):** Vivienne's CEO portrait was regenerated, romance pacing and money were slowed, and a Jules dead end was fixed (see below). 
 ## Completed work
 
 | Brief item | Status | Notes |
@@ -44,6 +43,7 @@ Branch `release/v1.0-qa`, 11 commits (including this report). Not merged or depl
 5. **Agreeing to an open relationship silently marked every partner as known.** Fixed (item 12).
 6. **Remy and Hannah were still physically in town** after leaving. Remy's "home from LA" talk was a video call while he stood in front of you. Fixed.
 7. **Small phones:** the System tab was unreachable without sideways scrolling. Fixed.
+8. **Jules dead end** (second round): launched or missed, estranged from her parents and Spark above 15 left her story with no ending. Fixed with a recurring reconciliation scene.
 
 ## Files changed
 
@@ -63,13 +63,13 @@ Branch `release/v1.0-qa`, 11 commits (including this report). Not merged or depl
 ## Testing results
 
 What was actually run:
-- **Data checks:** `node tools/check.mjs --strict` passes: 772 scenes, 47 endings, 382/382 images decoded.
-- **Unit tests:** `node --test tests/*.test.mjs`: 40 pass.
+- **Data checks:** `node tools/check.mjs --strict` passes: 773 scenes, 47 endings, 382/382 images decoded.
+- **Unit tests:** `node --test tests/*.test.mjs`: 44 pass (second round adds pacing, scaling and Jules reconciliation tests).
 - **End-to-end:** all five scripts pass in headless Chromium (saves, recovery, opening, extras, mobile at 320×568 and 390×844 with large text).
 - **Reachability:** 47/47 endings.
 - **Bot play:**
-  - 800 single-route runs across five play styles; 40/47 endings came up in random play, and the 4 neglect endings also appear with sustained neglect.
-  - 96 two-route stress runs: clean.
+  - First round: 800 single-route runs across five play styles; 40/47 endings came up in random play, and the 4 neglect endings also appear with sustained neglect. 96 two-route stress runs: clean.
+  - Second round, after the pacing and economy changes: 640 coverage runs (40/47, middle endings far more common), 72 two-route stress runs (clean), pacing and work-per-week measurements. All five browser checks still pass.
   - 256 economy runs: no debt in any style.
 - **Visual review:** contact sheets of all images, plus in-game screenshots at phone sizes.
 
@@ -82,20 +82,18 @@ What was **not** done:
 
 ## Remaining issues
 
-1. **Pacing is fast (design decision needed).** An attentive player is dating by day 6–7 and maxes every route meter by about day 8.
-   - Middle endings (Night Shift, Gilded, Low Tide…) are rare for engaged players.
-   - Bad endings need weeks of near-total neglect.
-
-   Levers: event affection values and `capUntilDating`. This was not changed, per the brief's "targeted tuning only".
-2. **The economy is generous.** No play style ever went into debt. Career play piles up about $12k by day 90 with little to spend it on. A money sink or higher prices would make rent matter more; this is a design call.
-3. **Vivienne's `ceo` portrait** reads as a different, older woman (see Artwork requests).
-4. **Device-level checks** still to do (see above).
+1. ~~Pacing is fast~~ **Slowed** (second round, as requested). Dating around day 10–11, routes take about a month, and middle endings appear in ordinary play. All values are in `data/config.json` (`affection.gainScale`, `pacing`) if they need more tuning after a human playtest.
+2. ~~The economy is generous~~ **Tightened** (second round). $600 start, lower pay, and about 24% more work for the same lifestyle. Heavy grinders still build savings, with about $15k of furniture, outfits and gifts to spend it on.
+3. ~~Vivienne's `ceo` portrait~~ **Regenerated** (second round).
+4. **Group endings are harder** when you split your time between two people (bot: about 1 in 6 two-partner runs, was about 2 in 5). This is the intended cost of slower pacing; worth checking in a human playtest.
+5. **Staying "just friends"** without taking the friendship option at a route's key moment gives no ending (the route stays open as free play). Same before this round.
+6. **Device-level checks** still to do (see Testing).
 
 ## Artwork requests
 
 | File | Request |
 |---|---|
-| `art/characters/vivienne/ceo.png` | Regenerate from the existing pose description: same platinum-blonde hair (low bun), same young face as `neutral.png`. 1024×1536 transparent PNG. Until then, the declared fallback is `smug`. |
+| `art/characters/vivienne/ceo.png` | **Done:** regenerated in ChatGPT as a direct edit of `neutral.png`, cut out and checked. |
 | `art/characters/vivienne/gala.png` | Optional: hair slightly cooler or more platinum. |
 
 ## Release recommendation
@@ -105,5 +103,4 @@ What was **not** done:
 Before tagging v1.0:
 1. Approve and merge this branch.
 2. Do a short hands-on pass on a real iPhone: install to the home screen, play the opening, check a save/load and a backup round trip, and try VoiceOver on a dialogue scene.
-3. Decide whether to slow romance pacing (one config change and a playtest).
-4. Swap in the regenerated `ceo.png` when available. It is not a blocker.
+3. Playtest the new pacing and economy by hand for a week or two of in-game time, and adjust `gainScale`, `meterGainScale` or pay if it feels too slow.

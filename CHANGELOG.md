@@ -37,6 +37,16 @@ Takes the content-complete game to a reliable v1.0, following the implementation
 - **Group endings** also require every partner to still be close and not in a jealousy crisis.
 - **Long distance.** After Remy moves to LA he's home only on weekends. After Hannah's Portland residency starts she's away Monday to Wednesday. Remy's first "back from LA" talk is now in person, not a video call.
 
+### Pacing and economy
+- **Slower romance.** Affection gains are halved (`affection.gainScale` 0.5). Each person moves their story forward at most once a day through ordinary events; crises, deadlines and endings are never held back. Each route's main "good" meter grows at 0.75×.
+  - A dedicated player now starts dating around days 10–11 instead of 5–6, and a route takes about a month.
+  - Middle-of-the-road endings come up in ordinary play.
+- **Tighter money.** You start with $600 (was $800). Entry-level pay is about 10% lower and senior pay about 20% lower, so rent costs about 5½ shifts a week instead of 4½.
+- **Jules dead end fixed.** A launched (or missed) Jules who stayed estranged from her parents had no ending. Her mother now reaches out after the festival, and helping Jules answer leads to Co-op Mode.
+
+### Art
+- Vivienne's CEO portrait was regenerated to match her other poses (it had shown an older, silver-haired woman).
+
 ### Quality of life
 - **Skip** (button or S): fast-forwards text you've read in any playthrough and stops at new text and choices. A setting makes it skip new text too.
 - **Dialogue log** shows the whole retained history (120 lines) and starts fresh for each playthrough.

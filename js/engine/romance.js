@@ -17,6 +17,7 @@ export function addAff(id, n) {
   const cap = c.status === 'dating' ? a.max : a.capUntilDating;
   const before = c.aff;
   if (n > 0 && before >= cap) { return; }
+  if (n > 0) n *= a.gainScale ?? 1; // pacing: every gain is scaled (fractions carry over; the UI rounds)
   c.aff = clamp(before + n, 0, n > 0 ? cap : a.max);
   const oldT = tierOf(before), newT = tierOf(c.aff);
   if (newT.id !== oldT.id && c.aff > before) note(`${D.chars[id].short} now sees you as: ${newT.name} 💗`, 'great');

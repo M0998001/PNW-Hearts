@@ -22,11 +22,11 @@ Stats gate:
 
 ## Money
 
-You start with $800. **Rent is $325, taken automatically first thing every Monday morning** (Walt's autopay). If you're short, the rent plus a $40 late fee comes out anyway and you go into debt (negative money). While in debt you can't buy anything, but free activities and free date venues stay open. The Journal and the weekly planner show when rent is due.
+You start with $600. **Rent is $325, taken automatically first thing every Monday morning** (Walt's autopay). If you're short, the rent plus a $40 late fee comes out anyway and you go into debt (negative money). While in debt you can't buy anything, but free activities and free date venues stay open. The Journal and the weekly planner show when rent is due.
 
 ## Jobs
 
-7 careers × 4 levels (`data/jobs.json`). You can hold up to **2 jobs** at once. Each shift:
+7 careers × 4 levels (`data/jobs.json`). You can hold up to **2 jobs** at once. Entry pay is $45–85 a shift and top titles pay $105–190 (v1.0 lowered entry pay about 10% and senior pay about 20%, so rent takes about 5½ shifts a week instead of 4½). Each shift:
 - pays `pay` (bartenders also get tips scaled by Charm)
 - costs energy and gives small stat gains
 - raises **Performance** by `4 + avg(perfStats)/12 + random(0–3)` (+ desk bonus for remote work)
@@ -49,6 +49,8 @@ You start with $800. **Rent is $325, taken automatically first thing every Monda
 
 ### Affection & tiers
 Affection runs 0 to 100. Tiers: Stranger 0 · Acquaintance 10 · Friend 25 · Close Friend 45 · Crush 60 · Devoted 80 · Soulmate 95. **Affection caps at 70 until you're dating.**
+
+**Pacing (v1.0).** Every affection *gain* is multiplied by `affection.gainScale` (0.5); losses are not. The numbers below and in dialogue are written at full value; fractions carry over and the UI rounds. Each person also moves their story forward through at most `pacing.storyEventsPerDay` (1) ordinary event a day; crises, deadlines and endings (priority 7+) are never held back. Growth in each route's main "good" meter (`pacing.slowMeters`: Healing, Self-belief, Spark, Unguarded, Trust, Voice, For Herself, Seen) is multiplied by `pacing.meterGainScale` (0.75); setbacks and danger meters (Obsession, Heat, Strain…) are unchanged. Measured with the player bot: a dedicated player starts dating around day 10–11 (was 5–6), a route resolves in about a month, and the middle-of-the-road endings now come up in ordinary play.
 
 | Action | Requirement | Effect |
 |---|---|---|

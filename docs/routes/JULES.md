@@ -32,6 +32,9 @@ flowchart TD
   LIE --> FO{They find out from OSU}
   FO -->|Help her write the truth| TOLD
   FO -->|'Give it time'| EST[Estranged]
+  EST -->|After the deadline: her mom texts the flyer| REC{Reach out?}
+  REC -->|Call her / write back| TOLD
+  REC -->|'Not today'| EST2[Asks again 5 days later]
   DEV --> L{Deadline}
   L -->|Driftwood 70+| LAUNCH[Featured at the festival: launch party]
   L -->|under 70| MISS[Missed]

@@ -262,8 +262,7 @@ export function workShift(jobId) {
   const j = D.job[jobId], js = G.s.jobs[jobId], s = G.s, lvl = j.levels[js.level];
   addEnergy(-lvl.energy);
   let pay = lvl.pay;
-  if (j.tips) pay += Math.round(statVal(j.tips.stat) * j.tips.per * (0.5 + rand()));
-  addMoney(pay);
+  if (j.tips) pay += Math.round(statVal(j.tips.stat) * j.tips.per * (0.5 + rand()));  addMoney(pay);
   for (const [st, n] of Object.entries(lvl.gain || {})) addStat(st, n);
   const avg = j.perfStats.reduce((t, st) => t + statVal(st), 0) / j.perfStats.length;
   const perfGain = 4 + avg / 12 + furnitureBonus(j.location === 'home' ? 'workPerf' : '__none') + rand() * 3;
@@ -416,7 +415,11 @@ export function apply(fx, ctx = {}) {
       case 'perf': for (const [j, n] of Object.entries(v)) if (s.jobs[j]) s.jobs[j].perf = clamp(s.jobs[j].perf + n, 0, 100); break;
       case 'chance': if (rand() < v.p) apply(v.fx, ctx); break;
       case 'note': note(v); break;
-      case 'add': for (const [vk, n] of Object.entries(v)) s.vars[vk] = clamp((s.vars[vk] || 0) + n, 0, 100); break;
+      case 'add': for (const [vk, n0] of Object.entries(v)) {
+        // pacing: growth in the route meters listed in config.pacing.slowMeters is scaled (setbacks are not)
+        const pc = D.config.pacing || {}, n = n0 > 0 && pc.slowMeters?.includes(vk) ? n0 * (pc.meterGainScale ?? 1) : n0;
+        s.vars[vk] = clamp((s.vars[vk] || 0) + n, 0, 100);
+      } break;
       case 'set': for (const [vk, n] of Object.entries(v)) s.vars[vk] = n; break;
       case 'atLeast': for (const [vk, n] of Object.entries(v)) s.vars[vk] = Math.max(s.vars[vk] || 0, n); break;
       case 'atMost': for (const [vk, n] of Object.entries(v)) s.vars[vk] = Math.min(s.vars[vk] || 0, n); break;
