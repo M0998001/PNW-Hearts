@@ -589,7 +589,7 @@
       {"say": "The cart is teal and dented and perfect. The sign says LOW TIDE SMOOTHIES, painted by Bree herself, with a pancake for the O.", "who": "narr", "fx": {"flag": "bree.ending_good", "ending": {"id": "bree_low_tide", "char": "bree", "kind": "neutral", "title": "Low Tide", "text": "They took the Shack, but the tide always comes back in. Bree rolls her smoothie cart up and down the beach every morning, with Pancake riding shotgun and you beside her. It isn't the café she dreamed of. Not yet."}}}
     ]},
 
-    {"id": "bree_end_riptide", "pool": "auto", "once": true, "priority": 9, "when": [{"flag": ["bree.shack_lost", "bree.money_gone"], "notFlag": "bree.stayed"}, {"varMax": {"bree.selfworth": 29}}, {"pastVar": {"bree.deadline": 3}}], "script": [
+    {"id": "bree_end_riptide", "recover": {"fx": {"atLeast": {"bree.selfworth": 34}}, "hint": "Bree has stopped believing in herself. Remind her what she's good at, and help her find a way back to the water."}, "pool": "auto", "once": true, "priority": 9, "when": [{"flag": ["bree.shack_lost", "bree.money_gone"], "notFlag": "bree.stayed"}, {"varMax": {"bree.selfworth": 29}}, {"pastVar": {"bree.deadline": 3}}], "script": [
       {"bg": "beach"},
       {"say": "Bree's truck is packed. Surfboard on the roof, Pancake in the passenger seat, everything she owns in garbage bags in the back.", "who": "narr"},
       {"say": "My dad called. He's got a 'business opportunity' in Coos Bay. He said I could help. He said family sticks together.", "pose": "sad"},

@@ -15,14 +15,14 @@ async def page(p, w=390, h=844, scale=1):
     pg = await b.new_page(viewport={'width': w, 'height': h}, device_scale_factor=scale)
     pg.errors = []
     pg.on('pageerror', lambda e: pg.errors.append(str(e)))
-    await pg.goto(f'http://localhost:{PORT}/index.html'); await pg.wait_for_function('window.PNW && PNW.D.config')
+    await pg.goto(f'http://localhost:{PORT}/index.html'); await pg.wait_for_function('window.PNW && PNW.D.endings.length > 0')
     return b, pg
 
 async def seed_save(pg, slot, name, day, extra='{}'):
     await pg.evaluate(f"""(()=>{{ const s = PNW.migrate(Object.assign({{name:{name!r}, day:{day}}}, {extra})); PNW.saveGame({slot!r}, s); }})()""")
 
 async def to_title(pg):
-    await pg.reload(); await pg.wait_for_function('window.PNW && PNW.D.config'); await pg.wait_for_selector('.title-menu')
+    await pg.reload(); await pg.wait_for_function('window.PNW && PNW.D.endings.length > 0'); await pg.wait_for_selector('.title-menu')
 
 def run(main):
     srv = ensure_server()
@@ -32,3 +32,20 @@ def run(main):
         if srv: srv.terminate()
     print('FAILURES:' if failures else 'ALL PASSED', *failures, sep='\n  ')
     sys.exit(1 if failures else 0)
+
+async def advance_dialogue(pg, until_selector, max_steps=300, pick=0):
+    """Click through dialogue (choosing option `pick`) until `until_selector` appears."""
+    for _ in range(max_steps):
+        if await pg.locator(until_selector).count(): return True
+        ch = pg.locator('.dlg:not(.out) .choice:not([disabled])')
+        if await ch.count():
+            try: await ch.nth(min(pick, await ch.count() - 1)).click(timeout=1500)
+            except Exception: pass
+        else:
+            nx = pg.locator('.dlg:not(.out) .dlg-next')
+            if await nx.count():
+                try: await nx.click(timeout=1500)
+                except Exception: pass
+            else: await pg.wait_for_timeout(150)
+        await pg.wait_for_timeout(40)
+    return await pg.locator(until_selector).count() > 0

@@ -411,7 +411,7 @@
       {"label": "end"}
     ]},
 
-    {"id": "wren_ev_still_life", "pool": "auto", "priority": 9, "once": true, "when": [{"flag": "wren.waited", "notFlag": ["wren.read", "wren.saved", "wren.gone"]}, {"varMax": {"wren.voice": 20}}, {"pastVar": {"wren.tenth": 3}}], "script": [
+    {"id": "wren_ev_still_life", "recover": {"fx": {"atLeast": {"wren.voice": 26}}, "hint": "Wren is going quiet. Spend real time with her: talk, take her somewhere she loves, and help her finish what she's been writing."}, "pool": "auto", "priority": 9, "once": true, "when": [{"flag": "wren.waited", "notFlag": ["wren.read", "wren.saved", "wren.gone"]}, {"varMax": {"wren.voice": 20}}, {"pastVar": {"wren.tenth": 3}}], "script": [
       {"bg": "curios"},
       {"say": "Hollow Moon has a CLOSED sign in the window at two in the afternoon. Inside, Wren is boxing up the darkroom.", "who": "narr"},
       {"say": "Velvet Drowning has a new bassist. Grave Goods #15 never came out. She's stopped photographing anything at all.", "who": "narr"},

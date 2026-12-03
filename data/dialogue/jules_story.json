@@ -420,7 +420,7 @@
       {"say": "She clicks PUBLISH. Within an hour, three people have bought it. One of them paid fifty dollars and left a note: 'Take your time.'", "who": "narr", "fx": {"flag": "jules.ending_good", "ending": {"id": "jules_early_access", "char": "jules", "kind": "neutral", "title": "Early Access", "text": "Driftwood isn't finished. Neither is Jules. But both of them are out in the world now, getting a little better every week, and neither of them is hiding anymore."}}}
     ]},
 
-    {"id": "jules_end_gameover", "pool": "auto", "once": true, "priority": 9, "when": [{"flag": "jules.game_on", "notFlag": "jules.stayed"}, {"any": [{"flag": "jules.estranged"}, {"flag": ["jules.missed", "jules.pushed"]}]}, {"varMax": {"jules.spark": 15}}, {"pastVar": {"jules.deadline": 3}}], "script": [
+    {"id": "jules_end_gameover", "recover": {"fx": {"atLeast": {"jules.spark": 22}}, "hint": "Jules is about to give up on Driftwood. Play it, ask about it, and help her rest. Pushing harder won't help."}, "pool": "auto", "once": true, "priority": 9, "when": [{"flag": "jules.game_on", "notFlag": "jules.stayed"}, {"any": [{"flag": "jules.estranged"}, {"flag": ["jules.missed", "jules.pushed"]}]}, {"varMax": {"jules.spark": 15}}, {"pastVar": {"jules.deadline": 3}}], "script": [
       {"bg": "boardwalk"},
       {"say": "The arcade is dark in the middle of the afternoon. The sign on the door says CLOSED in Jules's handwriting.", "who": "narr"},
       {"say": "Inside, Jules is sitting on the floor with her laptop open. On the screen: DELETE PROJECT 'DRIFTWOOD'? THIS CANNOT BE UNDONE.", "who": "narr"},

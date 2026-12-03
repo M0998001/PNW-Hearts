@@ -409,13 +409,15 @@ export function apply(fx, ctx = {}) {
       case 'note': note(v); break;
       case 'add': for (const [vk, n] of Object.entries(v)) s.vars[vk] = clamp((s.vars[vk] || 0) + n, 0, 100); break;
       case 'set': for (const [vk, n] of Object.entries(v)) s.vars[vk] = n; break;
+      case 'atLeast': for (const [vk, n] of Object.entries(v)) s.vars[vk] = Math.max(s.vars[vk] || 0, n); break;
+      case 'atMost': for (const [vk, n] of Object.entries(v)) s.vars[vk] = Math.min(s.vars[vk] || 0, n); break;
       case 'setDay': for (const [vk, n] of Object.entries(v)) s.vars[vk] = s.day + n; break;
       case 'away': for (const [id, n] of Object.entries(v)) {
         const who_ = resolveId(id, ctx); s.away[who_] = s.day + n;
         // leaving for good: drop anything still queued for them so they don't reappear
         if (n >= 365) s.queue = s.queue.filter(q => q.char !== who_);
       } break;
-      case 'ending': s.pendingEnding = v; break;
+      case 'ending': s.pendingEnding = { ...v }; break; // a copy: the scene id is attached to it later
       default: console.warn('Unknown effect key', k);
     }
   }

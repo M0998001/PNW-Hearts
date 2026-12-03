@@ -374,7 +374,7 @@
       {"label": "end"}
     ]},
 
-    {"id": "remy_ev_plain_clothes", "pool": "auto", "priority": 9, "once": true, "when": [{"flag": "remy.show_done", "notFlag": ["remy.went", "remy.saved", "remy.gone"]}, {"varMax": {"remy.seen": 15}}, {"pastVar": {"remy.show": 3}}], "script": [
+    {"id": "remy_ev_plain_clothes", "recover": {"fx": {"atLeast": {"remy.seen": 22}}, "hint": "Remy feels invisible. Be there for him in public, help with the collection, and tell him what his work means to you."}, "pool": "auto", "priority": 9, "once": true, "when": [{"flag": "remy.show_done", "notFlag": ["remy.went", "remy.saved", "remy.gone"]}, {"varMax": {"remy.seen": 15}}, {"pastVar": {"remy.show": 3}}], "script": [
       {"bg": "cafe"},
       {"say": "You almost don't recognize him behind the counter. Brown hair. A plain gray T-shirt. No pins on the apron. No eyeliner.", "who": "narr"},
       {"say": "Hi! Oat milk latte, extra shot? It's coming right up.", "pose": "neutral"},

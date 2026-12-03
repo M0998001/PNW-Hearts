@@ -362,7 +362,7 @@
       {"label": "end"}
     ]},
 
-    {"id": "hannah_ev_burnout", "pool": "auto", "priority": 9, "once": true, "when": [{"notFlag": ["hannah.saved", "hannah.gone", "hannah.went"]}, {"any": [{"var": {"hannah.collapses": 2}}, [{"flag": "hannah.stayed"}, {"varMax": {"hannah.self": 20}}, {"pastVar": {"hannah.decide": 3}}]]}], "script": [
+    {"id": "hannah_ev_burnout", "recover": {"fx": {"atMost": {"hannah.collapses": 1}, "atLeast": {"hannah.self": 26}}, "hint": "Hannah is running on empty. Sit with Diane or cover her market shifts so Hannah can rest, and remind her that her own future matters too."}, "pool": "auto", "priority": 9, "once": true, "when": [{"notFlag": ["hannah.saved", "hannah.gone", "hannah.went"]}, {"any": [{"var": {"hannah.collapses": 2}}, [{"flag": "hannah.stayed"}, {"varMax": {"hannah.self": 20}}, {"pastVar": {"hannah.decide": 3}}]]}], "script": [
       {"bg": "driftwood"},
       {"say": "Hannah doesn't bake anymore. You notice it before anything else. The hallway smells like nothing.", "who": "narr"},
       {"say": "She's dropped her last semester of nursing school 'for now.' She's working doubles at the market and nights caring for Diane. The light under her door is on at all hours. When she smiles at you in the hall it's perfect and empty, like a picture of a smile.", "who": "narr"},

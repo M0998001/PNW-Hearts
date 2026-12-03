@@ -78,7 +78,7 @@ for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
 
 // ---- dialogue ----
 const COND = new Set(['char', 'any', 'not', 'met', 'tierMin', 'tierMax', 'affMin', 'affMax', 'status', 'statusNot', 'jealousyMin', 'polyMin', 'polyOK', 'exclusive', 'knows', 'flag', 'notFlag', 'stat', 'statMax', 'moneyMin', 'slot', 'weekday', 'weekend', 'location', 'dayMin', 'dayMax', 'item', 'outfitTag', 'unlock', 'comfortMin', 'job', 'jobLevel', 'partnersMin', 'partnersMax', 'dating', 'notDating', 'seen', 'notSeen', 'venue', 'result', 'harmonyMin', 'chance', 'var', 'varMax', 'unseenDays', 'away', 'giftItem', 'pastVar', 'polyHealthy']);
-const FX = new Set(['aff', 'jealousy', 'poly', 'harmony', 'stat', 'money', 'energy', 'flag', 'unflag', 'item', 'met', 'status', 'breakup', 'polyOK', 'forget', 'exclusive', 'queue', 'move', 'time', 'perf', 'chance', 'note', 'add', 'set', 'away', 'ending', 'setDay']);
+const FX = new Set(['aff', 'jealousy', 'poly', 'harmony', 'stat', 'money', 'energy', 'flag', 'unflag', 'item', 'met', 'status', 'breakup', 'polyOK', 'forget', 'exclusive', 'queue', 'move', 'time', 'perf', 'chance', 'note', 'add', 'set', 'away', 'ending', 'setDay', 'atLeast', 'atMost']);
 const POOLS = new Set(['intro', 'talk', 'event', 'flirt_success', 'flirt_fail', 'gift_love', 'gift_like', 'gift_neutral', 'gift_dislike', 'gift_hate', 'date', 'askout_accept', 'askout_reject', 'poly_talk', 'confront', 'jealous', 'exclusive', 'breakup', 'hired', 'promotion', 'auto', 'none', 'witness', 'sabotage', 'left_out']);
 const sceneIds = new Set();
 const cgs = {}; const endings = new Set();
@@ -129,6 +129,7 @@ for (const f of index.dialogue) {
     sceneIds.add(sc.id);
     for (const p of [].concat(sc.pool || 'none')) if (!POOLS.has(p)) warn(`${where}: custom pool '${p}' (fine if code uses it)`);
     checkCond(sc.when, where); checkFx(sc.fx, where);
+    if (sc.recover) { checkFx(sc.recover.fx, where + ' (recover)'); if (typeof sc.recover.hint !== 'string') err(`${where}: recover needs a hint`); }
     const labels = new Set((sc.script || []).filter(s => s && s.label).map(s => s.label));
     const jumpOk = (l, w) => { if (l && l !== 'end' && !labels.has(l)) err(`${w}: jumps to missing label '${l}'`); };
     (sc.script || []).forEach((st, i) => {

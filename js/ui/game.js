@@ -7,6 +7,7 @@ import { pickScene, resolveScene, pendingStoryScene, markStoryPlayed, takeQueued
 import { $, el, esc, portraitHTML, itemIconHTML, setBg, sheet, closeSheet, confirmSheet, bar, toast, prefs, setPref, trapFocus } from './dom.js';
 import { playScene, showNotes, dialogueHistory } from './dialogue-ui.js';
 import { endingsFound, recordEnding } from '../engine/collection.js';
+import { applyRecovery, activeRecoveries } from '../engine/recovery.js';
 import { downloadBackup, importBackup, guardAutosave, checkImport } from './backup-ui.js';
 
 let tab = 'here';
@@ -151,9 +152,11 @@ function showEnding(e) {
       if (!from) { toast("Couldn't find a save to go back to. Returning to the title screen; your manual saves are untouched.", 'bad'); return onQuit(); }
       
       G.s.pendingEnding = null; tab = 'here';
-      // grace period: the ending that just played (and any linked crisis scenes) can't fire again for 2 in-game days
-      for (const id of [e.scene, ...(D.scenes[e.scene]?.graceAlso || [])].filter(Boolean)) G.s.vars['_grace.' + id] = G.s.day + 2;
+      // grace period: no scene that leads to this ending can play for 2 in-game days; the first time, the route
+      // also eases back from the brink and leaves a hint (see engine/recovery.js)
+      const rec = applyRecovery(e);
       autosave();
+      if (rec.hint) toast(`You have ${rec.days} days to change course. ${rec.hint}`, 'warn');
       return after();
     }
     G.s.pendingEnding = null; autosave(); render();
@@ -278,7 +281,8 @@ function viewPhone() {
 function phJournal() {
   const s = G.s, cfg = D.config;
   const dl = activeDeadlines();
-  let h = `<section class="card"><h3>Coming up</h3>`;
+  let h = activeRecoveries().map(r => `<section class="card recover" style="--c:${D.chars[r.char]?.color || '#888'}"><h3>Second chance</h3><p>${esc(r.hint)}</p><p class="tiny muted">${r.days > 0 ? `${r.days} day${r.days > 1 ? 's' : ''} of breathing room left.` : 'Last day of breathing room.'}</p></section>`).join('');
+  h += `<section class="card"><h3>Coming up</h3>`;
   h += dl.length ? dl.map(d => {
     const ch = D.chars[d.char];
     const when = d.days < 0 ? 'any time now' : d.days === 0 ? 'today' : d.days === 1 ? 'tomorrow' : `in ${d.days} days`;
