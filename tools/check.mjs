@@ -28,6 +28,12 @@ const rel = rd('data/relationships.json');
 const chars = Object.fromEntries(index.characters.map(id => [id, rd(`data/characters/${id}.json`)]));
 const tiers = config.tiers.map(t => t.id);
 const cgDesc = rd('data/cg.json').cg;
+{ // beginner's guide and content notes
+  const g = rd('data/guide.json'), w = rd('data/content_warnings.json');
+  if (!Array.isArray(g.sections) || !g.sections.length) err('data/guide.json: needs a non-empty "sections" list');
+  for (const sec of g.sections || []) if (!sec.title || !Array.isArray(sec.lines) || !sec.lines.length) err(`data/guide.json: section "${sec.title || '?'}" needs a title and lines`);
+  if (!w.intro || !Array.isArray(w.notes) || !w.notes.length) err('data/content_warnings.json: needs "intro" and a non-empty "notes" list');
+}
 
 const posesOf = {};
 for (const c of Object.values(chars)) posesOf[c.id] = new Set(c.poses.map(p => p.id));
@@ -214,6 +220,7 @@ manifest.cg = [];
 for (const [id, scs] of Object.entries(cgs)) { const f = `art/cg/${id}.jpg`; manifest.cg.push(f); if (!cgDesc[id]) err(`CG '${id}' has no description in data/cg.json`); md += `| ${count(f)} ${id} | \`${f}\` | ${cgDesc[id] || ''} | ${[...new Set(scs)].join(', ')} |\n`; }
 md = md.replace('✅ = file exists', `**Progress: ${have}/${total} files.** ✅ = file exists`);
 fs.writeFileSync(path.join(ROOT, 'docs/ART_MANIFEST.md'), md);
+{ let bytes = 0; const walk = v => (Array.isArray(v) ? v.forEach(walk) : v && typeof v === 'object' ? Object.values(v).forEach(walk) : typeof v === 'string' && exists(v) && (bytes += fs.statSync(path.join(ROOT, v)).size)); walk(manifest); manifest.bytes = bytes; }
 fs.writeFileSync(path.join(ROOT, 'art/manifest.json'), JSON.stringify(manifest, null, 2));
 
 // ---- character bible (generated) ----

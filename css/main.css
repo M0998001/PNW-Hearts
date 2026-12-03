@@ -150,7 +150,10 @@ p { margin: 6px 0; }
 .dlg-text.fade { animation: fadein .25s; }
 .dlg-next { position: absolute; right: 8px; bottom: 6px; min-width: 64px; min-height: 44px; padding: 0 12px; border-radius: 999px; color: var(--accent); font-size: 13px; font-weight: 600; }
 .dlg-next::after { content: ''; } .dlg-next.hidden { display: none; }
-.dlg-log-btn { position: absolute; z-index: 4; top: calc(env(safe-area-inset-top) + 10px); right: 12px; min-width: 52px; min-height: 44px; padding: 0 12px; border-radius: 999px; background: rgba(0,0,0,.45); border: 1px solid var(--panel-border); color: var(--text); font-size: 13px; }
+.dlg-tools { position: absolute; z-index: 4; top: calc(env(safe-area-inset-top) + 10px); right: 12px; display: flex; gap: 8px; }
+.dlg-skip-btn { min-height: 44px; padding: 0 12px; border-radius: 999px; background: rgba(0,0,0,.45); border: 1px solid var(--panel-border); color: var(--text); font-size: 13px; }
+.dlg-skip-btn.on { background: var(--accent); color: #10201a; border-color: var(--accent); }
+.dlg-log-btn { min-width: 52px; min-height: 44px; padding: 0 12px; border-radius: 999px; background: rgba(0,0,0,.45); border: 1px solid var(--panel-border); color: var(--text); font-size: 13px; }
 .dlg-log { position: absolute; inset: 0; z-index: 10; background: rgba(8,12,10,.94); display: flex; flex-direction: column; padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px); }
 .dlg-log-inner { -webkit-user-select: text; user-select: text; flex: 1; overflow-y: auto; font-size: 15px; line-height: 1.5; } .dlg-log-inner p { margin: 0 0 10px; }
 .dlg-log .log-narr { font-style: italic; color: #cfd8d4; } .dlg-log .log-choice { color: var(--accent); }
@@ -244,3 +247,23 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
 .phone-video + .phone-self { position: absolute; right: 12px; bottom: 14px; width: 26%; aspect-ratio: 3 / 4; border-radius: 12px; background: linear-gradient(160deg, #3a4a46, #1c2422); border: 1.5px solid rgba(255,255,255,.25); }
 .dlg-text.remote::before { content: "📞 "; }
 .stack { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+
+/* ---- extras: guide, content notes, CG gallery, planner, skip ---- */
+.guide { margin: 8px 0; } .guide summary { cursor: pointer; padding: 8px 0; min-height: 44px; display: flex; align-items: center; }
+.guide-thread { display: flex; flex-direction: column; gap: 6px; padding: 4px 0 10px; }
+.guide-thread .bub { align-self: flex-start; max-width: 88%; padding: 8px 12px; border-radius: 16px 16px 16px 4px; background: rgba(79,195,247,.16); border: 1px solid rgba(79,195,247,.3); font-size: 15px; line-height: 1.4; }
+.cw-list { margin: 8px 0 12px; padding-left: 20px; line-height: 1.55; }
+.cg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; padding: 8px 0; }
+.cg-thumb { aspect-ratio: 9 / 16; border-radius: 10px; border: 1px solid var(--panel-border); background: #1b2420 center / cover no-repeat; display: grid; place-items: center; color: var(--muted, #8a9a94); font-size: 22px; padding: 0; min-height: 44px; }
+.cg-thumb.locked { background: repeating-linear-gradient(135deg, #18211e 0 8px, #1d2824 8px 16px); }
+.cg-view { position: fixed; inset: 0; z-index: 60; background: #000; display: grid; place-items: center; }
+.cg-view img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.cg-view .cg-close { position: absolute; top: calc(env(safe-area-inset-top) + 12px); right: 12px; min-height: 44px; }
+.plan-day { padding: 8px 0; border-bottom: 1px solid var(--panel-border); } .plan-day:last-child { border-bottom: 0; }
+.plan-head { display: flex; justify-content: space-between; align-items: baseline; }
+.plan-bits { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.row.wrap { flex-wrap: wrap; }
+.title-extras { justify-content: center; margin-top: 6px; flex-wrap: wrap; }
+.panel.wide-panel { max-width: 560px; width: calc(100% - 32px); max-height: calc(100dvh - 40px); overflow-y: auto; }
+.dl-progress { margin: 8px 0 12px; }
+.haunt { padding: 6px 0 6px 10px; border-left: 3px solid var(--c); margin: 6px 0; }

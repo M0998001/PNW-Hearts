@@ -4,6 +4,7 @@ import { G, saveGame, loadGame, saveMeta, deleteSave, SAVE_SLOTS, migrate } from
 import * as L from '../engine/logic.js';
 import * as R from '../engine/romance.js';
 import { pickScene, resolveScene, pendingStoryScene, markStoryPlayed, takeQueued, hasQueued } from '../engine/dialogue.js';
+import { openGuide, openWarnings, cgGalleryHTML, viewCG, plannerHTML, downloadArt, offlineArtSupported } from './extras.js';
 import { $, el, esc, portraitHTML, itemIconHTML, setBg, sheet, closeSheet, confirmSheet, bar, toast, prefs, setPref, trapFocus } from './dom.js';
 import { playScene, showNotes, dialogueHistory } from './dialogue-ui.js';
 import { endingsFound, recordEnding } from '../engine/collection.js';
@@ -311,6 +312,7 @@ function phJournal() {
     if (untold.length) h += `<p class="tiny warn">${[...new Set(untold.map(x => x[0]))].map(p => D.chars[p].short).join(', ')} agreed to an open relationship but hasn't been told about everyone yet. Tell them yourself (Talk menu) before they hear it from someone else.</p>`;
     h += `</section>`;
   }
+  h += plannerHTML(dl);
   return h;
 }
 
@@ -408,11 +410,15 @@ function phSaves() {
       <div class="row gap">${slot !== 'auto' ? `<button class="btn small" data-act="save" data-id="${slot}">Save</button>` : ''}${m ? `<button class="btn small ghost" data-act="load" data-id="${slot}">Load</button>` : ''}</div></div>`;
   }).join('')}<p class="tiny muted">The game autosaves after everything you do. Saves live in this browser on this device, so back them up before clearing Safari data or switching phones.</p>
     <div class="row gap"><button class="btn small ghost" data-act="export">Export backup</button><button class="btn small ghost" data-act="import">Import backup</button></div></section>
+  <section class="card"><h3>Help</h3><div class="row gap wrap"><button class="btn small ghost" data-act="guide">Beginner's guide</button><button class="btn small ghost" data-act="warnings">Content notes</button></div></section>
   ${galleryHTML()}
+  ${cgGalleryHTML()}
   <section class="card"><h3>Settings</h3>
     <div class="kv"><span>Text size</span><button class="btn small ghost" data-act="textsize">${prefs().text === 'large' ? 'Large' : 'Normal'}</button></div>
     <div class="kv"><span>Reduce motion</span><button class="btn small ghost" data-act="motion" aria-pressed="${!!prefs().reduceMotion}">${prefs().reduceMotion ? 'On' : 'Off'}</button></div>
-    <p class="tiny muted">Pinch to zoom works anywhere. In dialogue, tap, press Space/Enter, or use the Next button; number keys pick choices. "Log" shows recent lines.</p></section>
+    <div class="kv"><span>Skip also skips new text</span><button class="btn small ghost" data-act="skipunread" aria-pressed="${!!prefs().skipUnread}">${prefs().skipUnread ? 'On' : 'Off'}</button></div>
+    ${offlineArtSupported() ? `<div class="kv"><span>Artwork for offline play</span><button class="btn small ghost" data-act="offlineart">Download</button></div>` : ''}
+    <p class="tiny muted">Pinch to zoom works anywhere. In dialogue, tap, press Space/Enter, or use the Next button; number keys pick choices. "Log" shows this playthrough's recent lines; "Skip" (or S) fast-forwards lines you've read before and stops at new text and choices.</p></section>
   <section class="card"><button class="btn wide ghost" data-act="quitgame">Quit to title</button></section>`;
 }
 
@@ -444,7 +450,7 @@ function onViewClick(e) {
   }
   const { act, id } = b.dataset;
   const s = G.s;
-  const stateChanging = !['ptab', 'phone', 'profile', 'shop', 'export', 'import', 'textsize', 'motion', 'spoilers'].includes(act);
+  const stateChanging = !['ptab', 'phone', 'profile', 'shop', 'export', 'import', 'textsize', 'motion', 'spoilers', 'skipunread', 'guide', 'warnings', 'cg', 'offlineart'].includes(act);
   if (busy && stateChanging) return; // a scene or action is still resolving: ignore double taps
   switch (act) {
     case 'travel': takeCheckpoint(); s.location = id; tab = 'here'; after(); $('.view').scrollTop = 0; break;
@@ -488,6 +494,11 @@ function onViewClick(e) {
     case 'textsize': setPref('text', prefs().text === 'large' ? 'normal' : 'large'); render(); break;
     case 'motion': setPref('reduceMotion', !prefs().reduceMotion); render(); break;
     case 'spoilers': setPref('spoilers', !prefs().spoilers); render(); break;
+    case 'skipunread': setPref('skipUnread', !prefs().skipUnread); render(); break;
+    case 'guide': openGuide(); break;
+    case 'warnings': openWarnings(); break;
+    case 'cg': viewCG(id); break;
+    case 'offlineart': downloadArt(); break;
     case 'quitgame': confirmSheet('Quit to the title screen? Your progress is autosaved.', 'Quit').then(ok => ok && onQuit()); break;
   }
 }

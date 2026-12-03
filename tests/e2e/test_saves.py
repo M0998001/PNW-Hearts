@@ -7,7 +7,7 @@ async def main():
         if not cond: fails.append(msg)
     async with async_playwright() as p:
         b, pg = await page(p)
-        await pg.evaluate('localStorage.clear()')
+        await pg.evaluate('localStorage.clear(); localStorage.setItem("pnwh.prefs", JSON.stringify({warningsSeen: true}))')
         await seed_save(pg, 'auto', 'Old', 12)
         await to_title(pg)
         # New Game -> guard appears -> keep a copy in slot 1
@@ -19,7 +19,7 @@ async def main():
         m1 = await pg.evaluate("JSON.parse(localStorage.getItem('pnwh.save.1')).meta.name")
         ok(m1 == 'Old', f'old game copied to slot 1 (got {m1})')
         # Cancel path: the new game must not start and the autosave must survive
-        await pg.evaluate('localStorage.clear()'); await seed_save(pg, 'auto', 'Keep', 4); await to_title(pg)
+        await pg.evaluate('localStorage.clear(); localStorage.setItem("pnwh.prefs", JSON.stringify({warningsSeen: true}))'); await seed_save(pg, 'auto', 'Keep', 4); await to_title(pg)
         await pg.click('text=New Game'); await pg.fill('input', 'Other'); await pg.click('text=Drive to Echo Bay')
         await pg.click('.sheet >> text=Cancel')
         await pg.wait_for_timeout(300)

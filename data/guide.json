@@ -1,0 +1,64 @@
+{
+  "about": "Beginner's guide, in Danny's voice, always available from Phone → System → Guide and from the title screen. Keep it spoiler-free: mechanics only, no character secrets or ending names.",
+  "sections": [
+    {
+      "title": "Your day",
+      "lines": [
+        "every day has 4 parts: morning, afternoon, evening, night. most things u do use one up",
+        "energy is the real currency. work, dates and gifts cost it. sleep refills it, naps help a bit",
+        "going to bed ends the day. no all-nighters, ur not 19 anymore"
+      ]
+    },
+    {
+      "title": "Money and rent",
+      "lines": [
+        "rent is taken automatically every monday morning. if ur short there's a late fee and u owe walt the rest",
+        "jobs are in Phone → Jobs. each one has set days and times. u can hold up to 2",
+        "work shifts to get promoted. promotions also want certain stats, so the job listing tells u what to train",
+        "the Journal shows when rent is due and what's coming up this week"
+      ]
+    },
+    {
+      "title": "Stats",
+      "lines": [
+        "charm, smarts, fitness, creativity, confidence, style. activities around town raise them",
+        "stats open up jobs, promotions, some dialogue choices and who's willing to give u the time of day",
+        "outfits add style. ur apartment's furniture helps too (comfy bed = better sleep)"
+      ]
+    },
+    {
+      "title": "People",
+      "lines": [
+        "people have routines. Phone → People shows where u last saw someone and what they like",
+        "talk once a day, flirt once a day, one gift a day. showing up matters more than spamming",
+        "some activities are things u do WITH someone (look for their name). they count as spending time together",
+        "once ur close enough u can ask them out. dates go better at places they love, and some places are free",
+        "everyone has their own story. it moves forward when u spend time with them, and it has deadlines. the Journal tracks them"
+      ]
+    },
+    {
+      "title": "Dating more than one person",
+      "lines": [
+        "u can, but only honestly. ask (from the Talk menu) once things are serious. a 'no' means no, so give them time",
+        "trust grows from time together and from being upfront about who else ur seeing",
+        "tell each partner about the others yourself. small towns talk, and finding out is worse"
+      ]
+    },
+    {
+      "title": "When things go wrong",
+      "lines": [
+        "if someone drifts, it shows: the Journal flags people u haven't seen in a while",
+        "a bad ending isn't game over. u'll usually get a second chance and a hint about what to fix",
+        "save to a slot before big moments, and use Export backup if u switch phones or clear ur browser"
+      ]
+    },
+    {
+      "title": "Controls",
+      "lines": [
+        "in a scene: tap or press space/enter to continue, number keys pick choices",
+        "Log shows what's been said this playthrough. Skip fast-forwards lines u've read before and stops at anything new",
+        "text size, reduce motion, skip settings and content notes are in Phone → System"
+      ]
+    }
+  ]
+}
