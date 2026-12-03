@@ -203,12 +203,12 @@
       {"say": "...I love you. There. Out loud. In the air. Where it can't be taken back. That's the scariest thing I've ever done, and I've been inside a mausoleum at midnight.", "pose": "happy"}
     ]},
 
-    {"id": "wren_talk_after_read", "pool": "talk", "priority": 1, "when": {"flag": "wren.read"}, "script": [
+    {"id": "wren_talk_after_read", "once": true, "pool": "talk", "priority": 1, "when": {"flag": "wren.read"}, "script": [
       {"say": "Agnes asked if she could stock a chapbook. Of my poems. With my name on it. Not anonymous.", "pose": "surprised"},
       {"say": "I said yes before I could think. I'm learning that's how the good things get through. Before I can think.", "pose": "happy"}
     ]},
 
-    {"id": "wren_talk_after_waited", "pool": "talk", "priority": 1, "when": {"flag": "wren.waited", "notFlag": "wren.read"}, "script": [
+    {"id": "wren_talk_after_waited", "once": true, "pool": "talk", "priority": 1, "when": {"flag": "wren.waited", "notFlag": "wren.read"}, "script": [
       {"say": "I still go up to the light. Every night. I know. I know what you're going to say. Don't say it.", "pose": "neutral"}
     ]},
 

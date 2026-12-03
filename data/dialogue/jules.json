@@ -401,12 +401,12 @@
       {"say": "My dad sent one text. It just said 'proud.' No punctuation. I've read it like four hundred times.", "pose": "blush", "fx": {"add": {"jules.spark": 3}}}
     ]},
 
-    {"id": "jules_talk_launched", "pool": "talk", "when": {"flag": "jules.launched"}, "priority": 1, "script": [
+    {"id": "jules_talk_launched", "once": true, "pool": "talk", "when": {"flag": "jules.launched"}, "priority": 1, "script": [
       {"say": "Someone in Finland left a review. 'This game made me call my sister.' Someone in Japan made fan art of the crab.", "pose": "proud"},
       {"say": "People are playing it. Right now. While we're standing here. That's insane. I made a thing and it's out there doing stuff without me.", "pose": "happy", "fx": {"aff": 2, "add": {"jules.spark": 2}}}
     ]},
 
-    {"id": "jules_talk_missed", "pool": "talk", "when": {"flag": "jules.missed"}, "priority": 1, "script": [
+    {"id": "jules_talk_missed", "once": true, "pool": "talk", "when": {"flag": "jules.missed"}, "priority": 1, "script": [
       {"say": "Missed the festival. Whatever. Festivals are a construct.", "pose": "neutral"},
       {"say": "...I'm still working on it, though. Like, every night. That's new. Before, I'd have deleted it.", "pose": "thinking"},
       { "choice": [

@@ -358,25 +358,25 @@
       {"say": "...Yes. That one was real. I checked.", "pose": "happy"}
     ]},
 
-    {"id": "vivienne_talk_after_disinherited", "pool": "talk", "priority": 1, "when": {"flag": "vivienne.disinherited"}, "script": [
+    {"id": "vivienne_talk_after_disinherited", "once": true, "pool": "talk", "priority": 1, "when": {"flag": "vivienne.disinherited"}, "script": [
       {"say": "Vivienne is carrying her own groceries. One bag. She's holding it like a newborn.", "who": "narr"},
       {"say": "Did you know eggs are four dollars? FOUR. For something a chicken does for free.", "pose": "surprised"},
       {"say": "I got a job. Remy found it. Personal shopper at the boutique, for rich tourists. I'm extremely good at it. I'm terrifying them into excellent decisions.", "pose": "smug"},
       {"say": "I'm broke. I'm also happier than I've been in my whole life. Explain that to me, because I can't.", "pose": "happy"}
     ]},
 
-    {"id": "vivienne_talk_after_ceo", "pool": "talk", "priority": 1, "when": {"flag": "vivienne.ceo"}, "script": [
+    {"id": "vivienne_talk_after_ceo", "once": true, "pool": "talk", "priority": 1, "when": {"flag": "vivienne.ceo"}, "script": [
       {"say": "Vivienne is in a charcoal suit. She has an assistant now. The assistant is terrified of her. She's very kind to him, which terrifies him more.", "who": "narr"},
       {"say": "Interim Chair. The board gave me ninety days to prove I'm not a pretty face. I've fired three of my father's lawyers and hired a forester.", "pose": "smug"},
       {"say": "Echo Ridge is a conservation easement now. Permanently. I signed it with my grandmother's pen.", "pose": "happy"}
     ]},
 
-    {"id": "vivienne_talk_after_quiet", "pool": "talk", "priority": 1, "when": {"flag": "vivienne.quiet"}, "script": [
+    {"id": "vivienne_talk_after_quiet", "once": true, "pool": "talk", "priority": 1, "when": {"flag": "vivienne.quiet"}, "script": [
       {"say": "He doesn't know. He thinks it was the lawyers, the birds, bad luck. He's furious at everyone but me.", "pose": "neutral"},
       {"say": "I won and I can't tell anyone I won. It's like being a ghost at your own party.", "pose": "sad"}
     ]},
 
-    {"id": "vivienne_talk_after_passed", "pool": "talk", "priority": 1, "when": {"flag": "vivienne.passed"}, "script": [
+    {"id": "vivienne_talk_after_passed", "once": true, "pool": "talk", "priority": 1, "when": {"flag": "vivienne.passed"}, "script": [
       {"say": "They start surveying the ridge next month. Orange tape on the old trees. I see it from my window.", "pose": "sad"},
       {"say": "Don't. Don't say it would've been different. I know what I didn't do.", "pose": "neutral"}
     ]},

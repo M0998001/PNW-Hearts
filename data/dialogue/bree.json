@@ -376,7 +376,7 @@
       {"say": "But I'm really, really good at loving people. Like, professional level. And you're the one I'm best at.", "pose": "happy", "fx": {"aff": 2}}
     ]},
 
-    {"id": "bree_talk_dx_audiobook", "pool": "talk", "when": {"flag": "bree.diagnosed"}, "priority": 1, "script": [
+    {"id": "bree_talk_dx_audiobook", "once": true, "pool": "talk", "when": {"flag": "bree.diagnosed"}, "priority": 1, "script": [
       {"say": "I'm listening to a BOOK. An actual book! With my ears! It's about a lady who sails around the world alone.", "pose": "excited"},
       {"say": "Nobody told me books were this good. I thought they were just... homework that hated me.", "pose": "laugh", "fx": {"add": {"bree.selfworth": 2}}},
       { "choice": [
@@ -412,7 +412,7 @@
       ] }
     ]},
 
-    {"id": "bree_talk_lost_shack", "pool": "talk", "when": {"flag": "bree.shack_lost"}, "priority": 1, "script": [
+    {"id": "bree_talk_lost_shack", "once": true, "pool": "talk", "when": {"flag": "bree.shack_lost"}, "priority": 1, "script": [
       {"say": "Bree is sitting on the sand where the shack used to be. There's just a square of flattened grass and a sign: ASHCROFT SHORES — COMING SOON.", "who": "narr"},
       {"say": "It was just a shack. It was just a shack, right?", "pose": "sad"},
       { "choice": [

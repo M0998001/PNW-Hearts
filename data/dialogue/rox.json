@@ -300,12 +300,12 @@
       {"say": "Ugh. You're the worst. Come here.", "pose": "happy"}
     ]},
 
-    {"id": "rox_talk_after_free", "pool": "talk", "priority": 1, "when": {"flag": "rox.free", "notFlag": "rox.crane_down"}, "script": [
+    {"id": "rox_talk_after_free", "once": true, "pool": "talk", "priority": 1, "when": {"flag": "rox.free", "notFlag": "rox.crane_down"}, "script": [
       {"say": "Paid. All of it. I keep checking my phone waiting for Crane to text and say there's interest on the interest.", "pose": "thinking"},
       {"say": "He hasn't. It's quiet. I hate quiet. I'm learning to like it.", "pose": "happy"}
     ]},
 
-    {"id": "rox_talk_after_crane", "pool": "talk", "priority": 1, "when": {"flag": "rox.crane_down"}, "script": [
+    {"id": "rox_talk_after_crane", "once": true, "pool": "talk", "priority": 1, "when": {"flag": "rox.crane_down"}, "script": [
       {"say": "Crane's in county. The same block I was in. I hope he gets my old bunk. The one with the spring that stabs you.", "pose": "smirk"},
       {"say": "Tate came by with coffee. For me. Normal coffee, not gas-station. I think that's how she apologizes.", "pose": "laugh"},
       {"say": "The garage is mine. Free and clear. Dad's name's still on the deed. Mine's under it.", "pose": "happy"}

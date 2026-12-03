@@ -621,7 +621,7 @@
       {"say": "That you're spoken for.", "pose": "yandere", "fx": {"aff": 2, "add": {"ivy.obsession": 2}}}
     ]},
 
-    {"id": "ivy_talk_m_badday", "pool": "talk", "when": {"flag": "ivy.mending"}, "priority": 1, "script": [
+    {"id": "ivy_talk_m_badday", "recurring": true, "recurringWhy": "Mending check-in: deliberately repeats (builds Healing) while Ivy is in therapy.", "pool": "talk", "when": {"flag": "ivy.mending"}, "priority": 1, "script": [
       {"say": "Ivy's sitting on an overturned bucket in the back room, hair loose, no flower crown.", "who": "narr"},
       {"say": "Bad day. I checked your location four times this morning. I didn't text you about it, though. I wrote it in the 'urges' notebook instead, like Dr. Adeyemi said.", "pose": "calm"},
       { "choice": [
@@ -631,7 +631,7 @@
       {"say": "Yeah. Just for a minute. Then you should go do your thing. I'll be okay. I really think I'll be okay.", "pose": "calm_happy"}
     ]},
 
-    {"id": "ivy_talk_m_homework", "pool": "talk", "when": {"flag": "ivy.mending"}, "priority": 1, "script": [
+    {"id": "ivy_talk_m_homework", "recurring": true, "recurringWhy": "Mending check-in: deliberately repeats (builds Healing) while Ivy is in therapy.", "pool": "talk", "when": {"flag": "ivy.mending"}, "priority": 1, "script": [
       {"say": "Therapy homework! I have to name three things I like about myself that aren't about you.", "pose": "calm"},
       {"say": "I got one. I'm good at peonies. I'm stuck on two and three.", "pose": "calm_blush"},
       { "choice": [
@@ -691,7 +691,7 @@
       {"say": "I never had a friend before. Not a real one. Just people I was afraid to lose.", "pose": "calm", "fx": {"aff": 2, "add": {"ivy.stability": 2}}}
     ]},
 
-    {"id": "ivy_talk_spurned_1", "pool": "talk", "when": {"flag": "ivy.spurned", "notFlag": "ivy.mending"}, "priority": 2, "script": [
+    {"id": "ivy_talk_spurned_1", "recurring": true, "recurringWhy": "Spurned-Ivy talk: repeats by design until the mending path starts.", "pool": "talk", "when": {"flag": "ivy.spurned", "notFlag": "ivy.mending"}, "priority": 2, "script": [
       {"say": "You came back. I knew you would. I knew it.", "pose": "obsessive"},
       {"say": "We can just forget it happened. Pressed flat. Like it never was.", "pose": "yandere"},
       { "choice": [
@@ -701,13 +701,13 @@
       {"say": "Over is a word for people who stop trying. I never stop trying.", "pose": "menacing"}
     ]},
 
-    {"id": "ivy_talk_spurned_2", "pool": "talk", "when": {"flag": "ivy.spurned", "notFlag": "ivy.mending"}, "priority": 2, "script": [
+    {"id": "ivy_talk_spurned_2", "recurring": true, "recurringWhy": "Spurned-Ivy talk: repeats by design until the mending path starts.", "pool": "talk", "when": {"flag": "ivy.spurned", "notFlag": "ivy.mending"}, "priority": 2, "script": [
       {"say": "She's perfectly composed. Hair done, flowers fresh, every petal in place.", "who": "narr"},
       {"say": "Good afternoon. Can I help you find something? We have lovely chrysanthemums. They're for the dead.", "pose": "neutral"},
       {"say": "Silly me. Every flower is for someone.", "pose": "yandere", "fx": {"add": {"ivy.obsession": 2}}}
     ]},
 
-    {"id": "ivy_talk_spurned_3", "pool": "talk", "when": {"flag": "ivy.spurned", "notFlag": "ivy.mending"}, "priority": 2, "script": [
+    {"id": "ivy_talk_spurned_3", "recurring": true, "recurringWhy": "Spurned-Ivy talk: repeats by design until the mending path starts.", "pool": "talk", "when": {"flag": "ivy.spurned", "notFlag": "ivy.mending"}, "priority": 2, "script": [
       {"say": "Ivy's eyes are swollen from crying. She's wearing a sweatshirt you lost a month ago.", "who": "narr"},
       {"say": "I'm sorry. I'm sorry. I'll be better. I'll be quieter. I'll be whatever you want. Just don't leave me alone with myself.", "pose": "crying"},
       { "choice": [

@@ -335,7 +335,7 @@
         {"text": "\"...Yeah. I want you to stay.\"", "fx": {"add": {"remy.seen": -8}}, "go": "say_stay"}
       ] },
       {"label": "say_go"},
-      {"if": {"var": {"remy.seen": 50}}, "go": "go_yes"},
+      {"if": {"var": {"remy.seen": 40}}, "go": "go_yes"},
       {"say": "He looks at the water for a long time.", "who": "narr"},
       {"say": "...I can't. Not yet. What if they get me down there and they only see the costume? What if I'm a novelty in LA too? I'm going to stay. It's safer. Don't be mad.", "pose": "sad", "fx": {"flag": ["remy.stayed", "remy.show_done"]}},
       {"go": "us"},
@@ -348,7 +348,7 @@
       {"say": "He emails Marguerite Vale on Monday. He declines. He doesn't tell you he cried writing it. Wren tells you, much later.", "who": "narr", "fx": {"flag": ["remy.stayed", "remy.show_done"]}},
       {"go": "us"},
       {"label": "auto"},
-      {"if": {"flag": "remy.fellowship", "var": {"remy.seen": 50}}, "go": "auto_go"},
+      {"if": {"flag": "remy.fellowship", "var": {"remy.seen": 40}}, "go": "auto_go"},
       {"fx": {"flag": ["remy.stayed", "remy.show_done"]}},
       {"end": true},
       {"label": "auto_go"},

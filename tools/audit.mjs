@@ -37,6 +37,14 @@ for (const sc of Object.values(D.scenes)) {
     for (const o of st.choice || []) { fx(o.fx, w); cond(o.if, w); cond(o.req, w); if (o.go && o.go !== 'end' && !labels.has(o.go)) issues.push(`${w}: choice jumps to missing label "${o.go}"`); }
     if (st.fx?.away) for (const [who, n] of Object.entries(st.fx.away)) if (n >= 365 && !JSON.stringify(sc).includes('"ending"') && !JSON.stringify(st.fx).includes('.gone')) issues.push(`${w}: ${who} leaves for good outside an ending`);
   }
+  // Starvation: pickScene always takes the highest priority eligible scene, so a *repeatable* talk/event with
+  // priority > 0 whose trigger can never turn false again blocks every lower-priority scene in that pool forever.
+  // Make it "once": true, give it an ending condition, or mark it "recurring": true with a reason.
+  if (!sc.once && !sc.recurring && (sc.priority ?? 0) > 0 && ['talk', 'event'].includes(sc.pool) && !sc.id.startsWith('_')) {
+    const w = JSON.stringify(sc.when || {});
+    const ends = /notFlag|varMax|tierMax|pastVar|statusNot|notSeen|"slot"|"location"|"venue"|"status"|giftItem|"chance"/.test(w);
+    if (!ends) issues.push(`${sc.id}: repeatable priority-${sc.priority} ${sc.pool} scene with a trigger that never turns off; it would replace every other ${sc.pool} forever (make it once, or mark recurring)`);
+  }
   // self-contradicting triggers (same object requires flag and notFlag)
   for (const c of toArr(sc.when || [])) if (c && typeof c === 'object' && c.flag && c.notFlag) for (const f of toArr(c.flag)) if (toArr(c.notFlag).includes(f)) issues.push(`${w}: trigger requires and forbids ${f}`);
 }

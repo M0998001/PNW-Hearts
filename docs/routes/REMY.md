@@ -27,7 +27,7 @@ flowchart TD
   L --> SHOW{The runway}
   SHOW -->|Collection 70| FEL[Fellowship]
   SHOW -->|under 70| NO[Not yet]
-  FEL -->|'Go' + Seen 50| WENT[He goes to LA]
+  FEL -->|'Go' + Seen 40| WENT[He goes to LA]
   FEL -->|'Go' but Seen under 50| STAY[He's too scared: stays]
   FEL -->|'Stay'| STAY
   NO -->|Vivienne went public + Seen 60: 'Take her bet'| WENT
