@@ -2,6 +2,7 @@
 import { D, loadData } from './engine/data.js';
 import { G, newState, loadGame, saveGame, migrate, saveMeta, hasAnySave, latestSlot, SAVE_SLOTS } from './engine/state.js';
 import { el, esc, ART, toast, applyPrefs, watchModals } from './ui/dom.js';
+import { guardAutosave } from './ui/backup-ui.js';
 import { startGame, render, _test as gameTest } from './ui/game.js';
 import * as L from './engine/logic.js';
 import * as R from './engine/romance.js';
@@ -46,7 +47,7 @@ function title() {
   app.querySelector('.title-menu').addEventListener('click', e => {
     const t = e.target.closest('[data-t]')?.dataset.t;
     if (t === 'new') nameEntry();
-    if (t === 'continue') { if (loadGame(latestSlot())) begin(); else toast("That save couldn't be read. Try Load to pick another slot.", 'bad'); }
+    if (t === 'continue') { const sl = latestSlot(); guardAutosave(saveMeta(sl)?.pid, `Continuing slot ${sl}`).then(ok => { if (!ok) return; if (loadGame(sl)) begin(); else toast("That save couldn't be read. Try Load to pick another slot.", 'bad'); }); }
     if (t === 'load') loadMenu();
   });
 }
@@ -59,7 +60,7 @@ function loadMenu() {
     const s = e.target.closest('[data-s]')?.dataset.s;
     if (!s) return;
     if (s === 'back') return title();
-    if (loadGame(s)) begin(); else toast("That save couldn't be read. It may be damaged.", 'bad');
+    guardAutosave(saveMeta(s)?.pid, `Loading slot ${s}`).then(ok => { if (!ok) return; if (loadGame(s)) begin(); else toast("That save couldn't be read. It may be damaged; nothing was changed.", 'bad'); });
   });
 }
 
@@ -77,8 +78,7 @@ function nameEntry() {
     e.preventDefault();
     const n = f.n.value.trim().replace(/[<>{}]/g, '');
     if (!n) return toast('Enter a name.', 'warn');
-    G.s = newState(n);
-    begin();
+    guardAutosave(null, 'Starting a new game').then(ok => { if (!ok) return; G.s = newState(n); begin(); });
   };
 }
 

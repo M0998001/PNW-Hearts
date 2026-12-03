@@ -6,6 +6,8 @@ import * as R from '../engine/romance.js';
 import { pickScene, resolveScene, pendingStoryScene, markStoryPlayed, takeQueued, hasQueued } from '../engine/dialogue.js';
 import { $, el, esc, portraitHTML, itemIconHTML, setBg, sheet, closeSheet, confirmSheet, bar, toast, prefs, setPref, trapFocus } from './dom.js';
 import { playScene, showNotes, dialogueHistory } from './dialogue-ui.js';
+import { endingsFound, recordEnding } from '../engine/collection.js';
+import { downloadBackup, importBackup, guardAutosave, checkImport } from './backup-ui.js';
 
 let tab = 'here';
 let phoneTab = 'journal';
@@ -103,8 +105,7 @@ function warnDeadlines() {
 }
 
 // ---------- endings ----------
-const ENDKEY = 'pnwh.endings';
-export function endingsFound() { try { return JSON.parse(localStorage.getItem(ENDKEY)) || {}; } catch { return {}; } }
+export { endingsFound };
 
 const KIND_LABEL = { good: 'GOOD ENDING', neutral: 'NEUTRAL ENDING', bad: 'BAD ENDING' };
 
@@ -122,9 +123,7 @@ function recoverFromEnding() {
 }
 
 function showEnding(e) {
-  const found = endingsFound();
-  if (!found[e.id]) found[e.id] = { title: e.title, kind: e.kind, char: e.char, at: Date.now() };
-  try { localStorage.setItem(ENDKEY, JSON.stringify(found)); } catch {}
+  const found = recordEnding(e); // recorded before anything else, so even a bad ending counts toward the collection
   const bad = e.kind === 'bad';
   const ov = el(`<div class="ending ${esc(e.kind)}" role="dialog" aria-modal="true" aria-labelledby="ending-title">
     <div class="ending-card">
@@ -430,46 +429,6 @@ function galleryHTML() {
     }).join('')}</section>`;
 }
 
-// ---------- save backup (export / import) ----------
-function exportSave() {
-  autosave();
-  const blob = new Blob([JSON.stringify({ app: 'pnw-hearts', exported: new Date().toISOString(), state: G.s }, null, 1)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `pnw-hearts-${G.s.name}-day${G.s.day}.json`;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  toast('Backup exported. Keep it somewhere safe (Files, iCloud, email).', 'good');
-}
-/** Validate and normalize a *copy* of an imported state. Returns { state } or { error }; never touches the game. */
-function checkImport(raw) {
-  try {
-    const st = migrate(JSON.parse(JSON.stringify(raw)));
-    if (!Number.isFinite(raw.day) && !(typeof raw.day === 'string' && Number.isFinite(Number(raw.day)))) throw new Error('This save has no valid day');
-    if (!D.loc[raw.location] && raw.location !== undefined) console.warn('Imported save: unknown location, reset to start');
-    return { state: st };
-  } catch (e) { return { error: e.message }; }
-}
-function importSave() {
-  const inp = el('<input type="file" accept="application/json,.json" hidden>');
-  document.body.appendChild(inp);
-  inp.onchange = async () => {
-    const f = inp.files[0]; inp.remove();
-    if (!f) return;
-    if (f.size > 2e6) return toast("That file is too big to be a PNW Hearts save.", 'bad');
-    let parsed;
-    try { parsed = JSON.parse(await f.text()); } catch { return toast("That file isn't a PNW Hearts backup.", 'bad'); }
-    const { state: st, error } = checkImport(parsed?.state ?? parsed);
-    if (error) return toast(`Couldn't import: ${error}`, 'bad');
-    const slot = ['1', '2', '3'].find(x => !saveMeta(x)) || '3';
-    const ok = await confirmSheet(`Import ${st.name}'s save (Day ${st.day}) into slot ${slot}${saveMeta(slot) ? ', replacing what is there' : ''}?`, 'Import');
-    if (!ok) return;
-    if (!saveGame(slot, st)) return toast("Couldn't write the save: browser storage is full or blocked.", 'bad');
-    toast(`Imported into slot ${slot}. Load it from the list above.`, 'good');
-    render();
-  };
-  inp.click();
-}
 export const _test = { checkImport, recoverFromEnding: () => recoverFromEnding(), takeCheckpoint: () => takeCheckpoint() };
 
 // ---------- clicks ----------
@@ -510,14 +469,14 @@ function onViewClick(e) {
       else toast("Couldn't save: this browser's storage is full or blocked. Try Export backup instead.", 'bad');
       render();
     }); break;
-    case 'load': confirmSheet('Load this save? Unsaved progress will be lost.', 'Load').then(ok => {
+    case 'load': (saveMeta(id)?.pid === G.s.pid ? confirmSheet('Load this save? Anything since it was made will be lost.', 'Load') : guardAutosave(saveMeta(id)?.pid, `Loading ${id === 'auto' ? 'the autosave' : 'slot ' + id}`)).then(ok => {
       if (!ok) return;
       const before = G.s;
       if (loadGame(id)) { toast('Loaded.', 'good'); tab = 'here'; takeCheckpoint(); after(); }
       else { G.s = before; toast("That save couldn't be read. It may be damaged; your current game is unchanged.", 'bad'); }
     }); break;
-    case 'export': exportSave(); break;
-    case 'import': importSave(); break;
+    case 'export': autosave(); downloadBackup(); break;
+    case 'import': importBackup({ onDone: render }); break;
     case 'textsize': setPref('text', prefs().text === 'large' ? 'normal' : 'large'); render(); break;
     case 'motion': setPref('reduceMotion', !prefs().reduceMotion); render(); break;
     case 'spoilers': setPref('spoilers', !prefs().spoilers); render(); break;

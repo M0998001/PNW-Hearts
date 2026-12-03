@@ -243,3 +243,4 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
 .phone-video .portrait, .phone-video .ph-portrait { width: 165%; max-width: none; height: auto; max-height: none; margin-top: 2%; }
 .phone-video + .phone-self { position: absolute; right: 12px; bottom: 14px; width: 26%; aspect-ratio: 3 / 4; border-radius: 12px; background: linear-gradient(160deg, #3a4a46, #1c2422); border: 1.5px solid rgba(255,255,255,.25); }
 .dlg-text.remote::before { content: "📞 "; }
+.stack { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
