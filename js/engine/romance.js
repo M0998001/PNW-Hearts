@@ -150,7 +150,7 @@ export function interactions(id) {
   const c = C(id), ch = D.chars[id], s = G.s, r = cfg().romance, e = cfg().energyCosts;
   const t = tierIdx(tierOf(c.aff).id);
   const opts = [];
-  opts.push({ id: 'talk', label: 'Talk', ok: s.energy >= e.talk, why: 'Too tired' });
+  opts.push({ id: 'talk', label: 'Talk', ok: s.energy >= e.talk && !c.daily.talked, why: c.daily.talked ? 'Already caught up today' : 'Too tired' });
   if (t >= tierIdx(r.flirtMinTier)) opts.push({ id: 'flirt', label: 'Flirt', ok: s.energy >= e.flirt && !c.daily.flirted, why: c.daily.flirted ? 'Already flirted today' : 'Too tired' });
   opts.push({ id: 'gift', label: 'Give a gift', ok: !c.daily.gifted && giftables().length > 0, why: c.daily.gifted ? 'Already gave a gift today' : 'No giftable items' });
   if (t >= tierIdx(r.dateMinTier)) opts.push({ id: 'date', label: 'Ask on a date', ok: !c.daily.dated && s.energy >= e.date && s.slot < 3, why: c.daily.dated ? 'Already had a date today' : s.slot >= 3 ? 'Too late' : 'Too tired' });
@@ -170,12 +170,15 @@ export function interactions(id) {
 
 export function markInteract(id) { const c = C(id); c.met = true; c.lastSeen = G.s.day; }
 
-/** Talking: affection only from the first talk each day. */
+/** Talking: once a day per person (talk scenes carry their own affection and story effects, so repeating them
+ *  in one sitting would farm both). Returns false if already talked today or too tired. */
 export function doTalk(id) {
   const c = C(id);
+  if (c.daily.talked || G.s.energy < cfg().energyCosts.talk) return false;
   addEnergy(-cfg().energyCosts.talk);
   markInteract(id);
-  if (!c.daily.talked) { c.daily.talked = true; addAff(id, cfg().affection.talkGainFirstDaily); }
+  c.daily.talked = true; addAff(id, cfg().affection.talkGainFirstDaily);
+  return true;
 }
 
 /** Flirting: a roll based on charm, confidence, the character's favorite stats, and affection. */

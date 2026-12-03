@@ -550,7 +550,7 @@ function openCharMenu(id) {
 function interact(id, o) {
   const ctx = { char: id };
   switch (o) {
-    case 'talk': return run(async () => { R.doTalk(id); await playScene(pickScene(id, 'talk', ctx), ctx); R.witness(id); });
+    case 'talk': return run(async () => { if (!R.doTalk(id)) return toast(`You've already caught up with ${D.chars[id].short} today.`, 'info'); await playScene(pickScene(id, 'talk', ctx), ctx); R.witness(id); });
     case 'flirt': return run(async () => { const r = R.doFlirt(id); await playScene(pickScene(id, 'flirt_' + r, ctx), ctx); R.witness(id); });
     case 'gift': return openGiftPicker(id);
     case 'date': return openDatePicker(id);
