@@ -1,7 +1,7 @@
 // Protecting saves: the autosave guard (new game / switching playthroughs), backup export and import.
 import { D } from '../engine/data.js';
 import { G, saveGame, loadGame, saveMeta, readSave, copySave, migrate, snapshotId } from '../engine/state.js';
-import { buildBackup, parseBackup, mergeCollection, sanitizePrefs } from '../engine/collection.js';
+import { buildBackup, parseBackup, planMerge, applyMerge, sanitizePrefs } from '../engine/collection.js';
 import { el, esc, sheet, closeSheet, confirmSheet, toast, prefs, setPref } from './dom.js';
 
 const MANUAL = ['1', '2', '3'];
@@ -108,7 +108,14 @@ export function checkImport(raw) {
   } catch (e) { return { error: e.message }; }
 }
 
-/** Import a backup file: the save goes into a slot you pick; endings, gallery and read text are merged in. */
+/**
+ * Import a backup file. Nothing is written until the player has seen what the file holds and chosen:
+ *   1. read + parse + validate everything (the save via migrate, the collection against game data)
+ *   2. a summary sheet: the save (or why it can't be used), what the collection would add, then
+ *      "Import save and collection" / "Collection only" / Cancel
+ *   3. writes: the save into a slot (occupied slots ask), then the collection (all-or-nothing), then settings if
+ *      asked. A failed write is reported as such, never as a success.
+ */
 export function importBackup({ onDone = () => {} } = {}) {
   const inp = el('<input type="file" accept="application/json,.json" hidden>');
   document.body.appendChild(inp);
@@ -118,28 +125,65 @@ export function importBackup({ onDone = () => {} } = {}) {
     if (f.size > 4e6) return toast("That file is too big to be a PNW Hearts backup.", 'bad');
     let parsed;
     try { parsed = parseBackup(JSON.parse(await f.text())); } catch (e) { return toast(e instanceof SyntaxError ? "That file isn't a PNW Hearts backup." : e.message, 'bad'); }
-    // collectibles are only ever added, so they merge without asking
-    const added = mergeCollection(parsed.collection, {
-      knownEndings: new Set(D.endings.map(e => e.id)), knownCGs: new Set(Object.keys(D.cg || {})), knownScenes: new Set(Object.keys(D.scenes)),
-    });
-    const got = [added.endings && `${added.endings} ending${added.endings > 1 ? 's' : ''}`, added.gallery && `${added.gallery} illustration${added.gallery > 1 ? 's' : ''}`].filter(Boolean).join(' and ');
-    if (parsed.state) {
-      const { state: st, error } = checkImport(parsed.state);
-      if (error) { toast(`Couldn't import the save: ${error}${got ? `. Added ${got} to your collection.` : ''}`, 'bad'); return onDone(); }
-      const empty = MANUAL.find(s => !saveMeta(s));
-      const slot = empty && await confirmSheet(`Import ${st.name}'s save (Day ${st.day}) into Slot ${empty}?`, 'Import') ? empty
-        : empty ? null : await pickSlot(`Import ${st.name}'s save (Day ${st.day}) into…`);
-      if (slot) {
-        if (!saveGame(slot, st)) toast("Couldn't write the save: browser storage is full or blocked.", 'bad');
-        else toast(`Imported into Slot ${slot}${got ? `, and added ${got} to your collection` : ''}. Load it from the save list.`, 'good');
-      } else if (got) toast(`Save not imported. Added ${got} to your collection.`, 'info');
-    } else toast(got ? `Added ${got} to your collection.` : 'Nothing new in that backup.', got ? 'good' : 'info');
-    // settings only change if the player says so
-    const p = sanitizePrefs(parsed.prefs);
-    const cur = prefs();
-    if (Object.keys(p).some(k => p[k] !== cur[k]) && await confirmSheet('Also use the settings saved in this backup (text size, motion, skipping)?', 'Use them', 'Keep mine'))
-      for (const [k, v] of Object.entries(p)) setPref(k, v);
+    const choice = await reviewImport(parsed);
+    if (choice) await applyImport(parsed, choice);
     onDone();
   };
   inp.click();
+}
+
+/** Validate a parsed backup without writing anything. Exported for tests. */
+export function planImport(parsed) {
+  const save = parsed.state ? checkImport(parsed.state) : { error: "This backup doesn't contain a saved game." };
+  const collection = planMerge(parsed.collection, {
+    endings: new Map(D.endings.map(e => [e.id, e])), cgs: new Set(Object.keys(D.cg || {})), scenes: new Set(Object.keys(D.scenes)),
+  });
+  const p = sanitizePrefs(parsed.prefs), cur = prefs();
+  const prefsDiffer = Object.keys(p).some(k => p[k] !== cur[k]);
+  return { save, collection, prefs: p, prefsDiffer };
+}
+
+function plural(n, one, many = one + 's') { return `${n} ${n === 1 ? one : many}`; }
+function reviewImport(parsed) {
+  const plan = planImport(parsed), c = plan.collection.counts;
+  const adds = [c.endings && plural(c.endings, 'new ending'), c.gallery && plural(c.gallery, 'new illustration'), c.read && plural(c.read, 'read line')].filter(Boolean);
+  const hasCol = adds.length > 0;
+  return new Promise(res => {
+    const st = plan.save.state;
+    const b = sheet(`<h2>Import this backup?</h2>
+      <p><b>Saved game:</b> ${st ? `${esc(st.name)} · Day ${st.day} · $${Number(st.money).toLocaleString()}. It goes into a save slot you choose; your current game isn't changed.` : `none usable (${esc(plan.save.error)}).`}</p>
+      <p><b>Collection:</b> ${hasCol ? `adds ${esc(adds.join(', '))}. Nothing you've already found is removed.` : 'nothing new for this device.'}${c.rejected ? ` <span class="tiny muted">(${plural(c.rejected, 'entry', 'entries')} not from this version of the game ignored)</span>` : ''}</p>
+      ${plan.prefsDiffer ? '<p class="tiny muted">It also has different settings; you\'ll be asked about those separately.</p>' : ''}
+      <div class="stack">
+        ${st ? `<button class="btn wide" data-i="all">${hasCol ? 'Import save and collection' : 'Import save'}</button>` : ''}
+        ${hasCol ? `<button class="btn wide ${st ? 'ghost' : ''}" data-i="col">${st ? 'Collection only' : 'Add to my collection'}</button>` : ''}
+        <button class="btn wide ghost" data-i="no">Cancel</button>
+      </div>`, { onClose: () => res(null), label: 'Import this backup?' });
+    b.addEventListener('click', e => {
+      const i = e.target.closest('[data-i]')?.dataset.i; if (!i) return;
+      closeSheet(); res(i === 'no' ? null : { mode: i, plan });
+    });
+  });
+}
+
+async function applyImport(parsed, { mode, plan }) {
+  const msgs = [];
+  if (mode === 'all') {
+    const st = plan.save.state;
+    const empty = MANUAL.find(s => !saveMeta(s));
+    const slot = empty && await confirmSheet(`Put ${st.name}'s save (Day ${st.day}) in Slot ${empty}?`, 'Import') ? empty
+      : empty ? null : await pickSlot(`Import ${st.name}'s save (Day ${st.day}) into…`);
+    if (!slot) { toast('Import canceled. Nothing was changed.', 'info'); return; }
+    if (!saveGame(slot, st)) { toast("Couldn't write the save: browser storage is full or blocked. Nothing was imported.", 'bad'); return; }
+    msgs.push(`Save imported into Slot ${slot}`);
+  }
+  const c = plan.collection.counts;
+  if (c.endings || c.gallery || c.read) {
+    const r = applyMerge(plan.collection);
+    if (r.ok) msgs.push(`collection updated (${[c.endings && plural(c.endings, 'ending'), c.gallery && plural(c.gallery, 'illustration'), c.read && plural(c.read, 'read line')].filter(Boolean).join(', ')})`);
+    else { toast(`${msgs.length ? msgs[0] + ', but ' : ''}${r.error}`, 'bad'); return; }
+  }
+  toast(msgs.length ? `${msgs.join('; ')}.${mode === 'all' ? ' Load it from the save list.' : ''}` : 'Nothing new to add.', msgs.length ? 'good' : 'info');
+  if (plan.prefsDiffer && await confirmSheet('Also use the settings saved in this backup (text size, motion, skipping)?', 'Use them', 'Keep mine'))
+    for (const [k, v] of Object.entries(plan.prefs)) setPref(k, v);
 }
