@@ -307,7 +307,9 @@
     "art/backgrounds/cliffside_day.jpg",
     "art/backgrounds/cliffside_night.jpg",
     "art/backgrounds/cottage_day.jpg",
-    "art/backgrounds/cottage_night.jpg"
+    "art/backgrounds/cottage_night.jpg",
+    "art/backgrounds/highway_day.jpg",
+    "art/backgrounds/highway_night.jpg"
   ],
   "items": [
     "art/items/bed_futon.png",

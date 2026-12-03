@@ -3,25 +3,26 @@
   "about": "Town-wide story scenes. Scenes in pool 'auto' play on their own as soon as their 'when' conditions are true (each plays once).",
   "scenes": [
     { "id": "prologue", "pool": "auto", "priority": 100, "when": { "dayMax": 1 }, "script": [
-      { "bg": "mainstreet" },
+      { "bg": "highway" },
       { "say": "Highway 101 bends one last time and the trees open up. There's the ocean, iron-gray and enormous, with a little town tucked between the redwoods and the surf.", "who": "narr" },
       { "say": "ECHO BAY, OREGON. POP. 3,412. The sign has a bullet hole in the O.", "who": "narr" },
       { "say": "Four years of college, a diploma in a tube, and everything you own in the back of a hatchback. This is it. A fresh start.", "who": "mc" },
-      { "show": "danny", "pose": "happy" },
-      { "say": "DUDE. Are you there yet?? Send pics. Did you see the sea lions?", "who": "danny", "pose": "happy" },
+      { "say": "Your phone buzzes in the cupholder. Danny.", "who": "narr" },
+      { "say": "DUDE. Are you there yet?? Send pics. Did you see the sea lions?", "who": "danny", "pose": "happy", "style": "text" },
       { "choice": [
-        { "text": "Just rolled in. It's beautiful, man.", "go": "a" },
-        { "text": "You mean the town you talked me into and then LEFT?", "go": "b" }
+        { "text": "\"Just rolled in. It's beautiful, man.\"", "go": "a" },
+        { "text": "\"You mean the town you talked me into and then LEFT?\"", "go": "b" }
       ]},
       { "label": "a" },
-      { "say": "Told you!! Best decision you've ever made. Second best was being my friend.", "who": "danny", "pose": "smug" },
+      { "say": "Told you!! Best decision you've ever made. Second best was being my friend.", "who": "danny", "pose": "smug", "style": "text" },
       { "go": "c" },
       { "label": "b" },
-      { "say": "Okay, the Portland job came out of NOWHERE. I'll visit. Probably. Love you, bro.", "who": "danny", "pose": "facepalm" },
+      { "say": "Okay, the Portland job came out of NOWHERE. I'll visit. Probably. Love you, bro.", "who": "danny", "pose": "facepalm", "style": "text" },
       { "label": "c" },
-      { "say": "Real talk: you've got about $800 and rent's due every Monday. Find a job ASAP. My phone tips are in your Phone app.", "who": "danny", "pose": "neutral" },
-      { "say": "Also, this town has some SERIOUSLY cute people. Just saying. Go be charming. 😎", "who": "danny", "pose": "smug" },
+      { "say": "Real talk: you've got about $800 and rent's due every Monday. Find a job ASAP. My phone tips are in your Phone app.", "who": "danny", "pose": "neutral", "style": "text" },
+      { "say": "Also, this town has some SERIOUSLY cute people. Just saying. Go be charming. 😎", "who": "danny", "pose": "smug", "style": "text" },
       { "show": null },
+      { "say": "You toss the phone on the passenger seat and take the last curve into town.", "who": "narr" },
       { "bg": "driftwood" },
       { "say": "Driftwood Apartments is three stories of gray cedar shingles and moss. An older man in a knit cap is waiting at the door, arms crossed.", "who": "narr" },
       { "show": "walt", "pose": "suspicious" },
@@ -48,15 +49,13 @@
     ]},
 
     { "id": "danny_jobs", "pool": "auto", "when": { "dayMin": 2, "dayMax": 4 }, "script": [
-      { "show": "danny", "pose": "neutral" },
-      { "say": "Morning! Job hunt status? Open your Phone → Jobs. The Foggy Bean and Tidepool Books will hire anybody. Fishing pays great but you gotta be fit.", "who": "danny", "pose": "neutral" },
-      { "say": "And remember: a talk a day keeps the friend zone... closer? I dunno. Talk to people! Gifts help. Find out what they like.", "who": "danny", "pose": "smug" }
+      { "say": "Morning! Job hunt status? Open your Phone → Jobs. The Foggy Bean and Tidepool Books will hire anybody. Fishing pays great but you gotta be fit.", "who": "danny", "pose": "neutral", "style": "text" },
+      { "say": "And remember: a talk a day keeps the friend zone... closer? I dunno. Talk to people! Gifts help. Find out what they like.", "who": "danny", "pose": "smug", "style": "text" }
     ]},
 
     { "id": "danny_romance_tips", "pool": "auto", "when": { "dayMin": 5, "dayMax": 10 }, "script": [
-      { "show": "danny", "pose": "happy" },
-      { "say": "Dating tip from your guru: once you're tight with someone, you can ask them out. Dates at places they love go WAY better.", "who": "danny", "pose": "happy" },
-      { "say": "And if you end up seeing more than one person? Be upfront about it. Small towns. People talk. Secrets come out.", "who": "danny", "pose": "neutral" }
+      { "say": "Dating tip from your guru: once you're tight with someone, you can ask them out. Dates at places they love go WAY better.", "who": "danny", "pose": "happy", "style": "text" },
+      { "say": "And if you end up seeing more than one person? Be upfront about it. Small towns. People talk. Secrets come out.", "who": "danny", "pose": "neutral", "style": "text" }
     ]},
 
     { "id": "rent_reminder", "pool": "auto", "when": { "weekday": "Sun", "slot": ["Evening", "Night"], "dayMin": 6 }, "repeat": true, "script": [

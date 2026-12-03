@@ -62,8 +62,39 @@ export function playScene(scene, ctx = {}) {
       },
     });
 
+    // Remote conversations (texts, calls, video calls) appear on a phone screen instead of in person.
+    let phone = null; // { id, mode, el, thread }
+    const PHONE_MODES = { text: 'text', call: 'call', video: 'video' };
+    function closePhone() { if (phone) { phone = null; stage.innerHTML = ''; } }
+    function openPhone(id, mode, pose) {
+      if (phone && phone.id === id && phone.mode === mode) { if (mode === 'video') phone.el.querySelector('.phone-video').innerHTML = portraitHTML(id, pose, 'big'); return phone; }
+      const c = who(id) || {};
+      const label = { text: 'Messages', call: 'Voice call', video: 'Video call' }[mode];
+      const body = mode === 'text' ? '<div class="phone-thread"></div>'
+        : mode === 'call' ? `<div class="phone-call"><div class="phone-avatar big" style="--c:${c.color || '#888'}">${avatarInner(id)}</div><div class="phone-call-name">${esc(c.short || '')}</div><div class="phone-call-status"><span class="phone-dot"></span>Connected</div></div>`
+        : `<div class="phone-video">${portraitHTML(id, pose, 'big')}</div><div class="phone-self" aria-hidden="true"></div>`;
+      stage.innerHTML = `<div class="phone phone-${mode} enter" style="--c:${c.color || '#888'}"><div class="phone-screen">
+        <div class="phone-head"><div class="phone-avatar" style="--c:${c.color || '#888'}">${avatarInner(id)}</div><div class="phone-who"><b>${esc(c.short || '')}</b><span>${label}</span></div></div>
+        ${body}</div></div>`;
+      shown = null;
+      phone = { id, mode, el: stage.firstElementChild };
+      return phone;
+    }
+    function avatarInner(id) {
+      const c = who(id) || {};
+      const src = ART.portrait(id, 'neutral');
+      return `<span class="phone-initial">${esc((c.short || '?')[0])}</span><span class="phone-face" style="background-image:url('${src}')"></span>`;
+    }
+    function bubble(text, mine) {
+      const t = phone?.el.querySelector('.phone-thread');
+      if (!t) return;
+      t.insertAdjacentHTML('beforeend', `<div class="bub ${mine ? 'me' : 'them'}">${esc(text)}</div>`);
+      t.scrollTop = t.scrollHeight;
+    }
+
     function showPortrait(id, pose) {
-      if (!id) { stage.innerHTML = ''; shown = null; return; }
+      if (!id) { stage.innerHTML = ''; shown = null; phone = null; return; }
+      phone = null;
       if (shown && shown.id === id && shown.pose === pose) return;
       stage.innerHTML = `<div class="dlg-portrait ${shown?.id === id ? '' : 'enter'}">${portraitHTML(id, pose, 'big')}</div>`;
       shown = { id, pose };
@@ -85,12 +116,15 @@ export function playScene(scene, ctx = {}) {
       if (r.type === 'say') {
         const speaker = r.who;
         const isChar = speaker && speaker !== 'narr' && speaker !== 'mc';
-        if (isChar) showPortrait(speaker, r.pose);
+        const mode = PHONE_MODES[r.style];
+        if (isChar && mode) { openPhone(speaker, mode, r.pose); if (mode === 'text') bubble(r.text, false); }
+        else if (speaker === 'mc' && mode === 'text' && phone?.mode === 'text') bubble(r.text, true);
+        else if (isChar) { if (phone && phone.id === speaker && phone.mode !== 'text') openPhone(speaker, phone.mode, r.pose); else showPortrait(speaker, r.pose); }
         const name = speaker === 'mc' ? G.s.name : isChar ? who(speaker)?.short : '';
         nameEl.textContent = name || '';
         nameEl.classList.toggle('hidden', !name);
         nameEl.style.setProperty('--c', isChar ? who(speaker)?.color || '#fff' : 'var(--accent)');
-        textEl.className = 'dlg-text ' + (speaker === 'narr' ? 'narr' : speaker === 'mc' ? 'mc' : '') + (r.style === 'text' ? ' sms' : '');
+        textEl.className = 'dlg-text ' + (speaker === 'narr' ? 'narr' : speaker === 'mc' ? 'mc' : '') + (r.style === 'text' ? ' sms' : '') + (mode === 'call' || mode === 'video' || (isChar && phone && !mode && phone.id === speaker) ? ' remote' : '');
         // the speaker's name is read out first for screen readers
         textEl.innerHTML = (name ? `<span class="sr-only">${esc(name)}: </span>` : '') + esc(r.text);
         textEl.classList.remove('fade'); void textEl.offsetWidth; textEl.classList.add('fade');
@@ -114,7 +148,15 @@ export function playScene(scene, ctx = {}) {
       choosing = true;
       choicesEl.querySelectorAll('.choice').forEach(b => { b.disabled = true; });
       const r = runner.choose(+btn.dataset.i);
-      if (r === 'ok') remember(G.s.name, '› ' + (btn.querySelector('.choice-t')?.textContent || ''), 'choice');
+      if (r === 'ok') {
+        const said = btn.querySelector('.choice-t')?.textContent || '';
+        remember(G.s.name, '› ' + said, 'choice');
+        // while texting, a reply option ("Text back: ..." or a quoted line) shows up as your own message
+        if (phone?.mode === 'text') {
+          const m = said.match(/^Text back:\s*(.+)$/i) || said.match(/^["“](.+)["”]$/);
+          if (m) bubble(m[1].replace(/^["“]|["”]$/g, ''), true);
+        }
+      }
       if (r === 'retry') toast('That option is no longer available.', 'warn');
       step();
       choosing = false;

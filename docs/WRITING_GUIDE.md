@@ -82,8 +82,14 @@ Anything a character file doesn't provide falls back to `_generic.json`. The goa
 { "bg": "lighthouse" }                               // change background (location id)
 { "cg": "ivy_shrine" }                               // full-screen CG image (art/cg/<id>.jpg); {"cg": null} hides
 { "say": "hey!! 🌸", "who": "ivy", "style": "text" }    // shown as a text message
+{ "say": "Hi. Sorry.", "who": "hannah", "style": "call" }   // voice call: shown on a phone screen with their name
+{ "say": "Did you get it?", "who": "remy", "style": "video" } // video call: their portrait inside a phone screen
 { "end": true }
 ```
+
+**Remote conversations.** Anyone who isn't physically there talks through the phone: give their lines `"style": "text"`, `"call"` or `"video"` and don't `show` them. Texts build up a message thread on screen; while a thread is open, a choice that starts with `Text back:` or is a quoted line ("...") appears as the player's own message. A later line from the same person *without* a style means they're there in person again. Narration in between keeps the phone up.
+
+**Scenery backgrounds.** `bg` normally takes a location id. Places you can't visit (like `highway`, the opening drive) are listed under `scenery` in `data/config.json` and need the same day/night art.
 
 A step can mix a visual directive (`show`, `bg`, `cg`) with `say` or `fx`: the visual change happens first, then the line. Never put `show`/`bg`/`cg` in the same step as a `choice` or `check` (the checker rejects it); give the visual its own step.
 

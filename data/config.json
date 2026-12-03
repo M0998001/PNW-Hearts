@@ -4,6 +4,9 @@
   "saveVersion": 1,
   "startMoney": 800,
   "startLocation": "home",
+  "scenery": [
+    { "id": "highway", "name": "Highway 101", "desc": "The Pacific Coast Highway heading into Echo Bay: a two-lane road curving along forested cliffs above the ocean, sea stacks offshore, a guardrail and a green road sign (no readable text). Seen from the road, as if driving. Used in the opening scene." }
+  ],
   "maxEnergy": 100,
   "baseSleepEnergy": 70,
   "slots": ["Morning", "Afternoon", "Evening", "Night"],

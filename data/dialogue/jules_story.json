@@ -153,8 +153,8 @@
 
     {"id": "jules_ev_parents_call", "pool": "auto", "once": true, "when": [{"flag": "jules.game_on", "tierMin": "close"}, {"pastVar": {"jules.deadline": -16}}], "script": [
       {"say": "Your phone buzzes. Jules. She never calls. Ever.", "who": "narr"},
-      {"say": "My parents are coming. Here. In three days. My mom has a 'conference' in Portland and they're stopping in Echo Bay to see me on the way. To see my 'apartment.' And my 'work.'", "pose": "vulnerable", "style": "text"},
-      {"say": "i'm going to throw up. i'm going to throw up and then move to canada", "pose": "exhausted", "style": "text"},
+      {"say": "My parents are coming. Here. In three days. My mom has a 'conference' in Portland and they're stopping in Echo Bay to see me on the way. To see my 'apartment.' And my 'work.'", "pose": "vulnerable", "style": "call"},
+      {"say": "I'm going to throw up. I'm going to throw up and then move to Canada.", "pose": "exhausted", "style": "call"},
       {"say": "You have three days to figure out what Jules is going to tell her parents. You'll find her at the boardwalk when they arrive.", "who": "narr", "fx": {"flag": "jules.parents_coming", "setDay": {"jules.parents_day": 3}}}
     ]},
 
@@ -218,8 +218,8 @@
 
     {"id": "jules_ev_found_out", "pool": "auto", "once": true, "priority": 6, "when": [{"flag": ["jules.lied", "jules.parents_resolved"], "notFlag": "jules.parents_told"}, {"any": [{"flag": "jules.launched"}, {"flag": "jules.missed"}]}], "script": [
       {"say": "Your phone rings at midnight. Jules. Barely holding it together.", "who": "narr"},
-      {"say": "My mom called OSU. To order a graduation frame. They told her. They told her I left two years ago.", "pose": "exhausted", "style": "text"},
-      {"say": "she's not answering my calls. my dad won't pick up. i did this. i did all of it", "pose": "sad", "style": "text"},
+      {"say": "My mom called OSU. To order a graduation frame. They told her. They told her I left two years ago.", "pose": "exhausted", "style": "call"},
+      {"say": "She's not answering my calls. My dad won't pick up. I did this. I did all of it.", "pose": "sad", "style": "call"},
       { "choice": [
         {"text": "Go to her. Help her write her parents an honest letter, tonight.", "fx": {"aff": 4, "add": {"jules.spark": 6}}, "go": "letter"},
         {"text": "\"Give it time. They'll come around.\"", "fx": {"add": {"jules.spark": -6}}, "go": "wait"}
