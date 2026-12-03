@@ -290,7 +290,7 @@ function phJournal() {
       <div class="tiny muted">${esc(ch.short)} · ${esc(d.goal || '')}</div><div class="tiny">${esc(d.help || '')}</div></div>`;
   }).join('') : '<p class="muted tiny">No deadlines right now. Get to know people; stories will find you.</p>';
   const rd = daysUntilRent();
-  h += `<div class="jr"><div class="jr-top"><b>Rent: $${cfg.rent.amount}</b><span class="chip ${rd <= 1 && s.money < cfg.rent.amount ? 'bad' : ''}">${rd === 0 ? 'today' : rd === 1 ? 'tomorrow' : `in ${rd} days`}</span></div><div class="tiny muted">Due ${cfg.weekdays[cfg.rent.dueWeekday]} morning. You have $${s.money.toLocaleString()}.</div></div></section>`;
+  h += `<div class="jr"><div class="jr-top"><b>Rent: $${cfg.rent.amount}</b><span class="chip ${rd <= 1 && s.money < cfg.rent.amount ? 'bad' : ''}">${rd === 0 ? 'today' : rd === 1 ? 'tomorrow' : `in ${rd} days`}</span></div><div class="tiny muted">Taken automatically first thing ${cfg.weekdays[cfg.rent.dueWeekday]} morning ($${cfg.rent.lateFee} late fee if you're short). You have $${s.money.toLocaleString()}.</div></div></section>`;
 
   // today's work
   const shifts = Object.keys(s.jobs).filter(j => L.shiftAvailability(j).ok);
@@ -551,7 +551,7 @@ function interact(id, o) {
   const ctx = { char: id };
   switch (o) {
     case 'talk': return run(async () => { if (!R.doTalk(id)) return toast(`You've already caught up with ${D.chars[id].short} today.`, 'info'); await playScene(pickScene(id, 'talk', ctx), ctx); R.witness(id); });
-    case 'flirt': return run(async () => { const r = R.doFlirt(id); await playScene(pickScene(id, 'flirt_' + r, ctx), ctx); R.witness(id); });
+    case 'flirt': return run(async () => { const r = R.doFlirt(id); if (!r) return; await playScene(pickScene(id, 'flirt_' + r, ctx), ctx); R.witness(id); });
     case 'gift': return openGiftPicker(id);
     case 'date': return openDatePicker(id);
     case 'askout': return run(async () => { const r = R.doAskOut(id); await playScene(pickScene(id, 'askout_' + r, ctx), ctx); });
@@ -573,6 +573,7 @@ function openGiftPicker(id) {
     closeSheet();
     run(async () => {
       const r = R.doGift(id, item);
+      if (!r) return toast("You can't give a gift right now.", 'warn');
       const ctx = { char: id, vars: { item } };
       await playScene(pickScene(id, 'gift_' + r, ctx), ctx);
     });
@@ -581,11 +582,14 @@ function openGiftPicker(id) {
 
 function openDatePicker(id) {
   const venues = R.dateVenues();
-  const body = sheet(`<h2>Date with ${esc(D.chars[id].short)}</h2><p class="muted">Where to? Pick somewhere they'll love. A date takes one time slot. You have $${G.s.money}.</p>
-    ${venues.map(v => `<button class="action ${G.s.money < v.date.cost ? 'disabled' : ''}" data-v="${v.id}"><div class="a-main"><div class="a-title">${esc(v.date.label)}</div><div class="a-desc">${esc(v.name)}</div><div class="chips">${chip('$' + v.date.cost, 'warn')}${v.date.tags.map(t => chip(t)).join('')}</div></div><span class="a-go">›</span></button>`).join('') || '<p class="muted">Nowhere is open for a date right now.</p>'}`);
+  const late = G.s.slot === 3;
+  const body = sheet(`<h2>Date with ${esc(D.chars[id].short)}</h2><p class="muted">Where to? Pick somewhere they'll love. A date takes one time slot. You have $${G.s.money.toLocaleString()}.</p>
+    ${late ? '<p class="tiny warn">It\'s night: a date now ends your day, and you\'ll get less sleep than in your own bed.</p>' : ''}
+    ${venues.map(v => { const ok = R.canAffordDate(v); return `<button class="action ${ok ? '' : 'disabled'}" data-v="${v.id}" ${ok ? '' : 'aria-disabled="true"'}><div class="a-main"><div class="a-title">${esc(L.isNight() && v.date.labelNight ? v.date.labelNight : v.date.label)}</div><div class="a-desc">${esc(v.name)}</div><div class="chips">${chip(v.date.cost ? '$' + v.date.cost : 'Free', v.date.cost ? 'warn' : 'good')}${v.date.tags.map(t => chip(t)).join('')}</div></div>${ok ? '<span class="a-go">›</span>' : '<span class="a-why">Can\'t afford</span>'}</button>`; }).join('') || '<p class="muted">Nowhere is open for a date right now.</p>'}`);
   body.addEventListener('click', e => {
-    const v = e.target.closest('[data-v]')?.dataset.v;
+    const btn = e.target.closest('[data-v]'), v = btn?.dataset.v;
     if (!v) return;
+    if (btn.getAttribute('aria-disabled') === 'true') return toast("You can't afford that one.", 'warn');
     closeSheet();
     run(async () => {
       const r = R.doDate(id, v);

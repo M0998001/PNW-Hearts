@@ -447,7 +447,7 @@
     }
   },
   {
-    "id": "help_shack",
+    "id": "help_shack", "with": "bree",
     "name": "Help at Bree's Smoothie Shack",
     "desc": "Blend, sell, and hype. Every shift brings the shack closer to being saved.",
     "time": 1,
@@ -484,7 +484,7 @@
     }
   },
   {
-    "id": "dev_night",
+    "id": "dev_night", "with": "jules",
     "name": "Dev night with Jules",
     "desc": "Pizza, energy drinks, and Driftwood. Every session gets her game closer to done.",
     "time": 1,
@@ -522,7 +522,7 @@
     }
   },
   {
-    "id": "war_room",
+    "id": "war_room", "with": "vivienne",
     "name": "War room with Vivienne",
     "desc": "A back table at Tidewater, a legal pad, three highlighters, and the Ashcroft Shores proposal. Every session builds her case.",
     "time": 1,
@@ -558,7 +558,7 @@
     }
   },
   {
-    "id": "night_job",
+    "id": "night_job", "with": "rox",
     "name": "Night job with Rox",
     "desc": "Black hoodie, gloves, a slim jim, and a car that isn't hers. Every envelope chips at the debt. Every job turns up the heat.",
     "time": 1,
@@ -601,7 +601,7 @@
     }
   },
   {
-    "id": "honest_work",
+    "id": "honest_work", "with": "rox",
     "name": "Shift at Delgado's",
     "desc": "Oil changes, brake pads, and Manny's old files in the back office. Boring. Boring keeps you out of a cell.",
     "time": 1,
@@ -719,7 +719,7 @@
     }
   },
   {
-    "id": "night_watch",
+    "id": "night_watch", "with": "wren",
     "name": "Night watch at Gull Point",
     "desc": "A thermos, two folding chairs, and the dark lamp room overhead. Watch the light at 11:14 and log everything.",
     "time": 1,
@@ -755,7 +755,7 @@
     }
   },
   {
-    "id": "write_with_wren",
+    "id": "write_with_wren", "with": "wren",
     "name": "Write with Wren",
     "desc": "The back room of Hollow Moon, two notebooks, and a rule: nobody reads anybody else's page unless they're asked.",
     "time": 1,
@@ -789,7 +789,7 @@
     }
   },
   {
-    "id": "sew_remy",
+    "id": "sew_remy", "with": "remy",
     "name": "Sewing night with Remy",
     "desc": "Salt & Cedar's back room after closing: two machines, a steamer, a dress form named Beverly, and Remy talking to fabric like it can hear him.",
     "time": 1,

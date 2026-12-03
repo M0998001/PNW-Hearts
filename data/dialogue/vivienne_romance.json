@@ -164,7 +164,7 @@
       {"say": "She sits on the very edge of your couch the whole evening, like it might swallow her.", "who": "narr"},
       {"end": true},
       {"label": "good"},
-      {"say": "By midnight she's lying on your floor in your sweatshirt, eating takeout from the carton, telling you about every boarding school she was kicked out of. There were four.", "who": "narr", "fx": {"add": {"vivienne.real": 3}}}
+      {"say": "Hours later she's lying on your floor in your sweatshirt, eating takeout from the carton, telling you about every boarding school she was kicked out of. There were four.", "who": "narr", "fx": {"add": {"vivienne.real": 3}}}
     ]},
 
     {"id": "vivienne_date_boardwalk", "pool": "date", "when": {"venue": "boardwalk"}, "script": [

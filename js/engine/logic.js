@@ -51,10 +51,10 @@ function dailyTick() {
   // rent
   if (s.day > 1 && weekdayIdx() === c.rent.dueWeekday) {
     const amt = c.rent.amount;
-    if (s.money >= amt) { s.money -= amt; note(`Rent paid: -$${amt}. Walt grunts approvingly.`); s.flags.rent_late = false; }
+    if (s.money >= amt) { s.money -= amt; note(`Rent paid automatically: -$${amt}.`); s.flags.rent_late = false; }
     else {
       s.money -= amt + c.rent.lateFee; s.flags.rent_late = true;
-      note(`Couldn't cover rent! -$${amt + c.rent.lateFee} including a late fee. You're in debt until you pay it back.`, 'bad');
+      note(`Couldn't cover rent! -$${amt + c.rent.lateFee} including a $${c.rent.lateFee} late fee. Your next paychecks go toward the debt.`, 'bad');
     }
   }
   R.dailyRomanceTick();
@@ -182,6 +182,7 @@ export function activityAvailability(a) {
   if (a.req && !check(a.req, {})) return { ok: false, why: describeCond(a.req) };
   if ((a.energy || 0) > 0 && s.energy < a.energy) return { ok: false, why: 'Too tired' };
   if ((a.cost || 0) > 0 && s.money < a.cost) return { ok: false, why: "Can't afford" };
+  if (a.with && isAway(a.with)) return { ok: false, why: `${D.chars[a.with]?.short ?? a.with} is away` };
   return { ok: true };
 }
 
@@ -195,6 +196,7 @@ export function doActivity(id) {
   if (a.energy) addEnergy(-a.energy);
   const before = { ...s.stats };
   if (a.fx) apply(a.fx, {});
+  if (a.with) R.markInteract(a.with); // time spent together counts as seeing them (no neglect)
   if (a.bonus) {
     if (a.bonus.stat) { const b = furnitureBonus(a.bonus.key); if (b) addStat(a.bonus.stat, b); }
     if (a.bonus.energy) addEnergy(furnitureBonus(a.bonus.key));

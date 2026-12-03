@@ -403,7 +403,7 @@ Affinity from -50 (enemies) to +50 (inseparable). Low affinity between partners 
 
 ## Side characters
 
-**Walt Hendricks** (Landlord, Driftwood Apartments). Gruff, nosy, secretly sentimental. Knows every tenant's business. Collects rent in person, every Monday, no exceptions. *Look:* 70s, barrel-chested retired crab fisherman. White beard, knit watch cap, suspenders over a flannel shirt, reading glasses on a cord. Missing the tip of one finger.
+**Walt Hendricks** (Landlord, Driftwood Apartments). Gruff, nosy, secretly sentimental. Knows every tenant's business. Rent comes out every Monday morning by automatic payment, which he set up under protest and checks anyway. *Look:* 70s, barrel-chested retired crab fisherman. White beard, knit watch cap, suspenders over a flannel shirt, reading glasses on a cord. Missing the tip of one finger.
 
 **Lorraine Thornbury** (Owner, Thornbury Florals; Ivy's aunt). Gentle, worn down, guilt-ridden. She took Ivy in at sixteen and has been looking the other way ever since, because looking straight at it is too frightening. *Look:* 60s, silver bob, gardening gloves always tucked in her apron, kind tired eyes behind cat-eye glasses, cardigan with a brooch shaped like a bee.
 

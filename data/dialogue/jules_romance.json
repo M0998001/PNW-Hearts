@@ -139,7 +139,7 @@
       {"say": "She falls asleep on your shoulder. When she wakes up, she pretends she wasn't asleep, badly.", "who": "narr"},
       {"end": true},
       {"label": "night"},
-      {"say": "After dark she's awake, actually awake. She names fake constellations. 'That's the Big Router. That one's Orion's Lost Charger.'", "who": "narr"}
+      {"say": "Out here she's awake, actually awake. She names fake constellations in the clouds. 'That's the Big Router. That one's Orion's Lost Charger.'", "who": "narr"}
     ]},
 
     {"id": "jules_date_bar", "pool": "date", "when": {"venue": "bar"}, "script": [

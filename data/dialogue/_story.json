@@ -54,7 +54,7 @@
       { "say": "A sign drifts out of the fog: ECHO BAY, OREGON. POP. 3,412. Somebody has shot a neat hole through the O.", "who": "narr" },
       { "say": "walt has ur key. be nice to him. he's basically a lighthouse with opinions", "who": "danny", "pose": "neutral", "style": "text" },
       { "say": "Does he charge rent in nautical warnings?", "who": "mc", "style": "text" },
-      { "say": "worse. CASH. also i believe in u an irresponsible amount ❤️", "who": "danny", "pose": "happy", "style": "text" },
+      { "say": "worse. AUTOPAY. walt discovered technology and he's drunk on it. also i believe in u an irresponsible amount ❤️", "who": "danny", "pose": "happy", "style": "text" },
       { "show": null},
       { "say": "You toss the phone on the passenger seat and take the last curve into town.", "who": "narr" },
       { "bg": "driftwood" },
@@ -70,7 +70,8 @@
       { "label": "w3" },
       { "say": "That hatchback make the whole trip under its own power?", "who": "walt", "pose": "suspicious" },
       { "say": "We took turns believing in each other.", "who": "mc" },
-      { "say": "Walt Hendricks. I own the place. Unit 2B. Rent's $325, due every Monday, cash or check, in person. I don't do apps.", "who": "walt", "pose": "neutral" },
+      { "say": "Walt Hendricks. I own the place. Unit 2B. Rent's $325, every Monday morning. My nephew set me up with automatic payments. I don't trust it, but it works.", "who": "walt", "pose": "neutral" },
+      { "say": "It comes out first thing Monday, so keep the money in there. Come up short and there's a forty-dollar late fee, and you owe me the rest.", "who": "walt", "pose": "suspicious" },
       { "say": "Radiator clanks. Don't hit it. Window sticks when it rains. Don't force it. The building wins.", "who": "walt", "pose": "annoyed" },
       { "say": "Hannah's across the hall in 2C. Nice girl. Nursing student. You make noise past ten, she'll knock, and then I'll knock harder.", "who": "walt", "pose": "suspicious" },
       { "say": "Welcome to Echo Bay, kid.", "who": "walt", "pose": "happy" },
@@ -161,7 +162,7 @@
 
     { "id": "danny_jobs", "pool": "auto", "when": { "dayMin": 2, "dayMax": 4 }, "script": [
       { "say": "You wake to gulls arguing over something they almost certainly stole. Your phone is already lighting up.", "who": "narr" },
-      { "say": "adulthood jumpscare: rent is $325 every monday. cash. hand it to walt IN PERSON 💸", "who": "danny", "pose": "neutral", "style": "text" },
+      { "say": "adulthood jumpscare: rent is $325 every monday MORNING. walt's autopay takes it first thing. short = $40 late fee + u owe him 💸", "who": "danny", "pose": "neutral", "style": "text" },
       { "say": "find work in Phone → Jobs. the foggy bean and tidepool books will hire pretty much anyone", "who": "danny", "pose": "neutral", "style": "text" },
       { "say": "fishing pays great but u need fitness. the ocean is VERY selective about applicants", "who": "danny", "pose": "smug", "style": "text" },
       { "say": "pls earn money before buying artisanal driftwood. i know ur weaknesses", "who": "danny", "pose": "facepalm", "style": "text" },
@@ -190,12 +191,12 @@
 
     { "id": "rent_reminder", "pool": "auto", "when": { "weekday": "Sun", "slot": ["Evening", "Night"], "dayMin": 6 }, "repeat": true, "script": [
       { "show": "walt", "pose": "neutral" },
-      { "say": "A note slides under your door in Walt's blocky handwriting: 'RENT. TOMORROW. $325.'", "who": "narr" }
+      { "say": "A note slides under your door in Walt's blocky handwriting: 'RENT COMES OUT TOMORROW MORNING. $325. KEEP IT IN THERE.'", "who": "narr" }
     ]},
 
     { "id": "rent_late_warning", "pool": "auto", "when": { "flag": "rent_late" }, "script": [
       { "show": "walt", "pose": "annoyed" },
-      { "say": "You're short, kid. I added the late fee. I like you, but I like my mortgage more. Get it together.", "who": "walt", "pose": "annoyed" },
+      { "say": "Payment bounced this morning, kid. Late fee's on there too, and you owe me the difference out of your next paychecks. I like you, but I like my mortgage more. Get it together.", "who": "walt", "pose": "annoyed" },
       { "fx": { "unflag": "rent_late" } }
     ]}
   ]

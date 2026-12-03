@@ -177,7 +177,7 @@
 
     {"id": "hannah_date_lighthouse", "pool": "date", "when": {"venue": "lighthouse"}, "script": [
       {"bg": "lighthouse"},
-      {"say": "Gull Point at sunset. Hannah brought a thermos of cocoa and two mugs from her grandmother's set.", "who": "narr"},
+      {"say": "Gull Point, out on the rocks. Hannah brought a thermos of cocoa and two mugs from her grandmother's set.", "who": "narr"},
       {"if": {"result": ["great", "good"]}, "go": "good"},
       {"say": "The wind is brutal. You end up in her car with the heat on, watching the light come on through the windshield. It's still nice.", "who": "narr"},
       {"end": true},

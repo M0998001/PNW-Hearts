@@ -152,8 +152,8 @@ export function interactions(id) {
   const opts = [];
   opts.push({ id: 'talk', label: 'Talk', ok: s.energy >= e.talk && !c.daily.talked, why: c.daily.talked ? 'Already caught up today' : 'Too tired' });
   if (t >= tierIdx(r.flirtMinTier)) opts.push({ id: 'flirt', label: 'Flirt', ok: s.energy >= e.flirt && !c.daily.flirted, why: c.daily.flirted ? 'Already flirted today' : 'Too tired' });
-  opts.push({ id: 'gift', label: 'Give a gift', ok: !c.daily.gifted && giftables().length > 0, why: c.daily.gifted ? 'Already gave a gift today' : 'No giftable items' });
-  if (t >= tierIdx(r.dateMinTier)) opts.push({ id: 'date', label: 'Ask on a date', ok: !c.daily.dated && s.energy >= e.date && s.slot < 3, why: c.daily.dated ? 'Already had a date today' : s.slot >= 3 ? 'Too late' : 'Too tired' });
+  opts.push({ id: 'gift', label: 'Give a gift', ok: !c.daily.gifted && giftables().length > 0 && s.energy >= e.gift, why: c.daily.gifted ? 'Already gave a gift today' : !giftables().length ? 'No giftable items' : 'Too tired' });
+  if (t >= tierIdx(r.dateMinTier)) { const open = dateVenues().length > 0; opts.push({ id: 'date', label: 'Ask on a date', ok: !c.daily.dated && s.energy >= e.date && open, why: c.daily.dated ? 'Already had a date today' : !open ? 'Nowhere is open for a date now' : 'Too tired' }); }
   if (c.status !== 'dating' && c.aff >= r.askOutMinAffection) opts.push({ id: 'askout', label: c.status === 'ex' ? 'Ask for another chance' : 'Ask to be together 💗', ok: c.askCooldown <= s.day, why: 'Give it some time' });
   if (c.status === 'dating') {
     const others = partners().filter(p => p !== id);
@@ -184,6 +184,7 @@ export function doTalk(id) {
 /** Flirting: a roll based on charm, confidence, the character's favorite stats, and affection. */
 export function doFlirt(id) {
   const c = C(id), ch = D.chars[id];
+  if (c.daily.flirted || G.s.energy < cfg().energyCosts.flirt) return null;
   addEnergy(-cfg().energyCosts.flirt);
   markInteract(id); c.daily.flirted = true;
   const appeal = (ch.statAppeal || []).reduce((t, st) => t + statVal(st), 0) / Math.max(1, (ch.statAppeal || []).length);
@@ -212,6 +213,7 @@ const GIFT_AFF = { love: 8, like: 4, neutral: 1, dislike: -2, hate: -6 };
 
 export function doGift(id, itemId) {
   const c = C(id);
+  if (c.daily.gifted || G.s.energy < cfg().energyCosts.gift || itemCount(itemId) < 1 || !giftables().includes(itemId)) return null;
   addEnergy(-cfg().energyCosts.gift);
   markInteract(id); c.daily.gifted = true;
   addItem(itemId, -1);
@@ -223,6 +225,8 @@ export function doGift(id, itemId) {
 export function dateVenues() {
   return D.locations.filter(l => l.date && (!l.open || l.open.includes(G.s.slot)));
 }
+/** A free date is always affordable, even in debt. */
+export const canAffordDate = v => v.date.cost <= 0 || G.s.money >= v.date.cost;
 export function venuePref(id, venue) {
   const d = D.chars[id].dates || {};
   if (d.loves?.includes(venue)) return 'love';
@@ -234,7 +238,10 @@ export function venuePref(id, venue) {
 /** Go on a date. Returns { ok, result: great|good|meh|bad, venue } */
 export function doDate(id, venueId) {
   const s = G.s, c = C(id), ch = D.chars[id], v = D.loc[venueId];
-  if (s.money < v.date.cost) return { ok: false, why: "You can't afford it." };
+  if (!v?.date || !dateVenues().includes(v)) return { ok: false, why: "That's not open for a date right now." };
+  if (c.daily.dated) return { ok: false, why: 'You already had a date today.' };
+  if (s.energy < cfg().energyCosts.date) return { ok: false, why: "You're too tired for a date." };
+  if (!canAffordDate(v)) return { ok: false, why: "You can't afford it." };
   s.money -= v.date.cost;
   addEnergy(-cfg().energyCosts.date);
   markInteract(id); c.daily.dated = true; c.dates++; s.totals.dates++;

@@ -84,7 +84,7 @@
       { "go": "bad" },
       { "label": "great" },
       { "say": "The date at {venue} couldn't have gone better. You lose track of time completely.", "who": "narr" },
-      { "say": "I don't want tonight to end.", "pose": "blush" },
+      { "say": "I don't want this to end.", "pose": "blush" },
       { "end": true },
       { "label": "good" },
       { "say": "You and {name} have a genuinely good time at {venue}.", "who": "narr" },
