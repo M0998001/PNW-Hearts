@@ -1,7 +1,7 @@
 // Affection, dating, gifts, dates, jealousy, secret-discovery and polyamory.
 import { D, pairKey } from './data.js';
 import { G } from './state.js';
-import { clamp, rand, note, statVal, comfort, furnitureBonus, check, tierOf, tierIdx, addEnergy, itemCount, addItem, advance, apply, charsAt, isAway, isNight } from './logic.js';
+import { clamp, rand, note, statVal, comfort, furnitureBonus, check, tierOf, tierIdx, addEnergy, itemCount, addItem, advance, apply, charsAt, isAway, isNight, outOfTown } from './logic.js';
 
 const cfg = () => D.config;
 const C = id => G.s.chars[id];
@@ -86,7 +86,8 @@ export function polyHealthy({ allowAway = false } = {}) {
   if (agreement() !== 'open') return false;
   if (G.s.exclusive) return false;
   if (ps.includes('ivy') && !G.s.flags['ivy.mending']) return false;
-  if (!allowAway && ps.some(p => isAway(p))) return false;
+  // everyone has to actually be here, unless the scene is written for remote participation ("polyHealthy": "remote")
+  if (!allowAway && ps.some(p => outOfTown(p))) return false;
   // everyone in the picture still cares and isn't in a jealousy crisis (a happy ending can't paper over that)
   if (ps.some(p => C(p).aff < 45 || C(p).jealousy >= 70)) return false;
   return true;
@@ -96,15 +97,18 @@ export function polyHealthy({ allowAway = false } = {}) {
  *  Agreeing to an open relationship is not the same as being told about everyone: `tell` is for scenes where the
  *  whole group is in the conversation (e.g. a triad agreeing together). A one-on-one "would you be open to it?"
  *  talk passes tell: false, and the player still has to say who else they're seeing. */
-export function setPolyOK(id, on, { tell = true } = {}) {
+/** `id` agrees (or stops agreeing) to an open relationship. Agreeing is not knowing: by default nobody is disclosed;
+ *  pass `tell` (a list of partner ids) only when those partners were actually named, or use the tell effect. */
+export function setPolyOK(id, on, { tell = [] } = {}) {
   const c = C(id); if (!c) return;
   c.polyOK = !!on;
   if (on) {
-    if (tell) for (const p of partners()) if (p !== id && !c.knows.includes(p)) c.knows.push(p);
+    if (Array.isArray(tell) && tell.length) module_tell(id, tell);
     if (G.s.exclusive === id) G.s.exclusive = null;
   }
 }
 /** The player tells `id` about partners `ids` (named in a conversation). Knowing is not agreeing. */
+const module_tell = (id, ids) => tell(id, ids);
 export function tell(id, ids) {
   const c = C(id); if (!c) return;
   for (const q of [].concat(ids)) if (q !== id && D.chars[q] && C(q).status === 'dating' && !c.knows.includes(q)) c.knows.push(q);
@@ -149,7 +153,7 @@ export function attemptPoly(id, penalty = 0) {
   const c = C(id);
   const pass = polyScore(id, penalty) >= polyDifficulty(id);
   if (pass) {
-    setPolyOK(id, true, { tell: false }); // opening up ends the exclusive promise; it doesn't tell them who else
+    setPolyOK(id, true); // opening up ends the exclusive promise; it doesn't tell them who else
     const untold = partners().filter(p => p !== id && !c.knows.includes(p));
     note(`${D.chars[id].short} is open to polyamory. 💞${untold.length ? ` Tell them about ${untold.map(p => D.chars[p].short).join(' and ')} yourself (Talk menu).` : ''}`, 'great');
   } else {

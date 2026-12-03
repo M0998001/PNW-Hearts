@@ -73,3 +73,31 @@ test('a happy group needs informed consent from everyone, care and no crisis', (
   setup(); G.s.chars.bree.jealousy = 80; assert.equal(R.polyHealthy(), false, 'jealousy crisis');
   setup(); G.s.away.wren = G.s.day + 3; assert.equal(R.polyHealthy(), false); assert.ok(R.polyHealthy({ allowAway: true }));
 });
+
+// ---- Round 2, item 14 ----
+test('agreeing in dialogue (scalar polyOK) discloses nobody; a named group agreement tells only that group', () => {
+  fresh('Agree');
+  for (const id of ['bree', 'jules', 'wren']) Object.assign(G.s.chars[id], { met: true, status: 'dating', aff: 80 });
+  L.apply({ polyOK: true }, { char: 'wren' });
+  assert.equal(G.s.chars.wren.polyOK, true); assert.deepEqual(G.s.chars.wren.knows, [], 'agreeing is not being told');
+  L.apply({ polyOK: { bree: true, jules: true } }, { char: 'bree' });
+  assert.deepEqual(G.s.chars.bree.knows, ['jules']); assert.deepEqual(G.s.chars.jules.knows, ['bree']);
+  assert.ok(!G.s.chars.bree.knows.includes('wren'), 'Wren (outside the group) stays undisclosed');
+});
+
+test("Ivy's confrontation agreement tells her about the person she found out about, and nobody else", () => {
+  fresh('Ivy');
+  for (const id of ['ivy', 'bree', 'rox']) Object.assign(G.s.chars[id], { met: true, status: 'dating', aff: 80 });
+  L.apply({ polyOK: true, tell: '$other' }, { char: 'ivy', vars: { other: 'bree' } });
+  assert.deepEqual(G.s.chars.ivy.knows, ['bree']);
+});
+
+test('a happy group needs everyone in town: Hannah on a Portland day or Remy on an LA weekday holds the ending', () => {
+  const setup = (extra) => { fresh('Town'); for (const id of ['wren', 'hannah', 'remy']) Object.assign(G.s.chars[id], { met: true, status: 'dating', aff: 85, polyOK: true, knows: ['wren', 'hannah', 'remy'].filter(x => x !== id) }); extra(); };
+  const dayOf = name => [...Array(7).keys()].map(k => k + 1).find(d => D.config.weekdays[L.weekdayIdx(d)].startsWith(name));
+  setup(() => { G.s.flags['hannah.went'] = true; G.s.flags['remy.went'] = true; });
+  G.s.day = dayOf('Tue'); assert.equal(R.polyHealthy(), false, 'Tuesday: Hannah in Portland, Remy in LA');
+  assert.ok(R.polyHealthy({ allowAway: true }), 'a scene written for remote participation can still happen');
+  G.s.day = dayOf('Sat'); assert.ok(R.polyHealthy(), 'Saturday: everyone home');
+  setup(() => {}); G.s.day = dayOf('Tue'); assert.ok(R.polyHealthy(), 'no overrides: ordinary venues do not matter');
+});

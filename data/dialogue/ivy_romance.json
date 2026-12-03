@@ -177,7 +177,7 @@
       {"say": "You know, a garden can have more than one flower. As long as there's a gardener. As long as the gardener decides what grows and what gets cut.", "pose": "yandere"},
       {"say": "{other} can stay. In my garden. Under my care. You'll both be mine to look after. Doesn't that sound nice?", "pose": "obsessive"},
       { "choice": [
-        {"text": "...Okay. Your garden.", "fx": {"polyOK": true, "flag": "ivy.garden", "add": {"ivy.obsession": 10}, "jealousy": -30}, "go": "garden_yes"},
+        {"text": "...Okay. Your garden.", "fx": {"polyOK": true, "tell": "$other", "flag": "ivy.garden", "add": {"ivy.obsession": 10}, "jealousy": -30}, "go": "garden_yes"},
         {"text": "That's not what I meant, Ivy.", "go": "choose"}
       ] },
       {"label": "garden_yes"},

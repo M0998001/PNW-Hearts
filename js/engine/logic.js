@@ -30,8 +30,9 @@ export function advance(n = 1) {
   const s = G.s;
   s.slot += n;
   if (s.slot > 3) {
-    note("You stayed out too late and crashed hard.", 'warn');
-    sleep({ passedOut: s.location !== 'home' });
+    const away = s.location !== 'home';
+    note(away ? 'You stayed out too late and crashed hard.' : 'The night winds down and you fall asleep at home.', away ? 'warn' : 'info');
+    sleep({ passedOut: away });
     return true;
   }
   return false;
@@ -193,6 +194,13 @@ export function routineRow(id, day = G.s.day) {
   const over = (c.schedules || []).find(o => check(o.when, { char: id }));
   const sched = over || c.schedule || {};
   return sched[weekdayName(day)] || (isWeekend(day) ? sched.weekend : sched.weekday) || [];
+}
+/** Out of Echo Bay for the whole of `day`: away (hospital, jail, travel) or, under a story override such as
+ *  Hannah's Portland residency or Remy's LA term, a day with nowhere in town on their routine. */
+export function outOfTown(id, day = G.s.day) {
+  if (isAway(id, day)) return true;
+  const over = (D.chars[id]?.schedules || []).some(o => check(o.when, { char: id }));
+  return over && routineRow(id, day).every(v => v == null || (Array.isArray(v) && !v.length));
 }
 /** The override note for a character's current routine ("In LA for design school…"), if any. */
 export const routineNote = id => (D.chars[id]?.schedules || []).find(o => check(o.when, { char: id }))?.note || null;
@@ -429,7 +437,7 @@ export function apply(fx, ctx = {}) {
         // A group agreeing together: each of them knows about the others in the group (not about anyone else).
         if (typeof v === 'object') {
           const group = Object.entries(v).map(([id, on]) => [resolveId(id, ctx), on]);
-          for (const [id, on] of group) { R.setPolyOK(id, on, { tell: false }); if (on) R.tell(id, group.filter(([o]) => o !== id).map(([o]) => o)); }
+          for (const [id, on] of group) R.setPolyOK(id, on, { tell: on ? group.filter(([o]) => o !== id).map(([o]) => o) : [] });
         } else if (ctx.char) R.setPolyOK(ctx.char, v);
       } break;
       case 'tell': if (ctx.char) R.tell(ctx.char, toArr(v).map(x => resolveId(x, ctx))); break;
@@ -458,7 +466,10 @@ export function apply(fx, ctx = {}) {
         // leaving for good: drop anything still queued for them so they don't reappear
         if (n >= 365) s.queue = s.queue.filter(q => q.char !== who_);
       } break;
-      case 'ending': s.pendingEnding = { ...v }; break; // a copy: the scene id is attached to it later
+      case 'ending':
+        // a recovered bad ending can't be awarded again during its grace window, whatever path reaches it
+        if ((s.vars['_graceEnding.' + v.id] || 0) > s.day) { console.warn(`Ending ${v.id} held: recovery grace until day ${s.vars['_graceEnding.' + v.id]}`); break; }
+        s.pendingEnding = { ...v }; break; // a copy: the scene id is attached to it later
       default: console.warn('Unknown effect key', k);
     }
   }
