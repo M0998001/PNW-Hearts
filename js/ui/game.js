@@ -450,7 +450,11 @@ function onViewClick(e) {
     case 'travel': takeCheckpoint(); s.location = id; tab = 'here'; after(); $('.view').scrollTop = 0; break;
     case 'ptab': phoneTab = id; render(); break;
     case 'phone': tab = 'phone'; phoneTab = id; render(); break;
-    case 'activity': run(async () => { L.doActivity(id); }); break;
+    case 'activity': run(async () => {
+      // going to bed: a "bedtime" story scene (lying awake, a late text) plays before the day ends
+      if (D.act[id]?.special === 'sleep' && L.activityAvailability(D.act[id]).ok) { const b = pickScene('_story', 'bedtime', {}); if (b) await playScene(b, {}); if (G.s.pendingEnding) return; }
+      L.doActivity(id);
+    }); break;
     case 'work': run(async () => {
       const r = L.workShift(id);
       if (r.promotion) await playScene(pickScene('_generic', 'promotion', { vars: r.promotion }), { vars: r.promotion });

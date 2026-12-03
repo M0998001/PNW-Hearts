@@ -131,7 +131,7 @@ export function playRun({ target, seed = 1, days = 90, style = 'romance' }) {
         if (ra) { s.location = D.locations.find(l => l.activities?.includes(ra.id) && L.isOpen(l)).id; afterAction(rng); if (!G.s.pendingEnding) L.doActivity(ra.id); }
         else if (gift && s.money > rentAmt() + gift.it.price + 50 && !R.giftables().some(i => R.giftReaction(target, i) === 'love') && L.isOpen(gift.loc)) { s.location = gift.loc.id; L.buy(gift.it.id); }
         else if (slot < 3) { const a = statActivity(target); if (a && s.energy > 35) { s.location = D.locations.find(l => l.activities?.includes(a.id) && L.isOpen(l)).id; L.doActivity(a.id); } else if (s.energy < 30 && slot < 3) { s.location = 'home'; L.doActivity('nap'); } else L.advance(1); }
-        else { s.location = 'home'; L.doActivity('sleep'); }
+        else { s.location = 'home'; playSceneHeadless(DL.pickScene('_story', 'bedtime', {}), {}, rng); L.doActivity('sleep'); }
       }
       afterAction(rng);
       if (process.env.TRACE) console.error(`D${G.s.day}.${G.s.slot} @${G.s.location} aff=${G.s.chars[target].aff} ${G.s.chars[target].status} $${G.s.money} e${G.s.energy} seen=${Object.keys(G.s.seen).filter(k=>k.startsWith(target)).slice(-3).join(',')}`);

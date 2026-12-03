@@ -69,7 +69,7 @@
       {"say": "11:13. Nothing. Wind, waves, the bell buoy clanging.", "who": "narr"},
       {"say": "11:14. The lamp room flares. A long beam swings out over the water. Then it cuts out. Then two short flashes. Then dark.", "who": "narr"},
       {"if": {"notFlag": "intro.saw_light"}, "go": "seen_before_skip"},
-      {"say": "You've seen this before. Your very first night in Echo Bay, from the window of 2B. You told yourself it was teenagers.", "who": "mc"},
+      {"say": "You've seen this before, from the window of 2B, back when you'd only just moved here. You told yourself it was teenagers.", "who": "mc"},
       {"label": "seen_before_skip"},
       {"say": "Long, short, short. That's ours. Felix and me, with flashlights, bedroom windows across the hall. It meant 'come outside.' Nobody else in the world knew that.", "pose": "surprised"},
       {"say": "It started this spring. Most nights. Always 11:14. That's when the Coast Guard log says they lost sight of him.", "pose": "sad"},

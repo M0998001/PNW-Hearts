@@ -94,7 +94,7 @@
       { "say": "i'm a LEADER now. go explore, i'll text u tonight 💛", "who": "danny", "pose": "smug", "style": "text" }
     ]},
 
-    { "id": "intro_evening", "pool": "auto", "priority": 90, "light": "day", "when": { "dayMax": 2, "slot": ["Evening", "Night"], "seen": "prologue" }, "script": [
+    { "id": "intro_evening", "pool": "auto", "priority": 90, "light": "day", "when": { "slot": "Evening", "seen": "prologue" }, "script": [
       { "bg": "mainstreet" },
       { "say": "By evening the sky has turned the color of apricots. Main Street smells of wet cedar, espresso and something aggressively deep-fried.", "who": "narr" },
       { "say": "GOLDEN HOUR EMERGENCY. go see the town rn, trust me. main street → boardwalk → beach. doctor's orders* 🌅", "who": "danny", "pose": "happy", "style": "text" },
@@ -134,13 +134,13 @@
       { "label": "f_c" },
       { "say": "I can be suspicious and still stay for the view.", "who": "mc" },
       { "label": "f_end" },
-      { "say": "The last orange light leaves the water. You turn back toward the little room with your boxes in it.", "who": "narr" }
+      { "say": "The last orange light leaves the water. Behind you, Echo Bay switches on its porch lights one by one.", "who": "narr", "fx": { "move": "beach", "time": 1 } }
     ]},
 
-    { "id": "intro_night", "pool": "auto", "priority": 89, "light": "night", "when": { "dayMax": 3, "slot": "Night", "seen": "intro_evening" }, "fx": { "move": "home" }, "script": [
+    { "id": "intro_night", "pool": "bedtime", "once": true, "light": "night", "when": { "seen": "intro_evening" }, "script": [
       { "bg": "home" },
-      { "say": "You're tired enough to sleep standing up, but the unfamiliar futon has other plans. Outside, fog moves across the bay in slow folds.", "who": "narr" },
-      { "say": "Across the hall, a line of light shows under the door of 2C. It smells like someone is baking cookies at eleven at night.", "who": "narr" },
+      { "say": "You turn in, tired enough to sleep standing up, but the futon has other plans. You lie awake for hours. Outside, fog moves across the bay in slow folds.", "who": "narr" },
+      { "say": "Across the hall, a line of light still shows under the door of 2C. It smells like someone is baking cookies at eleven at night.", "who": "narr" },
       { "say": "Gull Point's old lighthouse stands on the far shore. It was decommissioned years ago; boats follow an automated buoy now. The tower is meant to stay dark.", "who": "narr" },
       { "say": "The buoy blinks its ordinary, patient light. Somewhere in the building, a pipe clicks.", "who": "narr" },
       { "cg": "intro_light_1114" },
@@ -156,7 +156,7 @@
       { "say": "anyway. glad u made it, {player}. seriously ❤️", "who": "danny", "pose": "happy", "style": "text" },
       { "say": "Me too. I think.", "who": "mc", "style": "text" },
       { "show": null},
-      { "say": "You crawl into bed. The radiator knocks, the ocean answers, and the tower stays dark.", "who": "narr", "fx": { "flag": "intro.saw_light" }},
+      { "say": "You pull the blanket up. The radiator knocks, the ocean answers, and the tower stays dark.", "who": "narr", "fx": { "flag": "intro.saw_light" }},
       { "say": "You leave the curtains open. You aren't sure what you're waiting to see again.", "who": "narr" }
     ]},
 
