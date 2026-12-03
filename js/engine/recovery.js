@@ -17,6 +17,7 @@ export function applyRecovery(e) {
   const s = G.s, src = D.scenes[e.scene];
   const ids = new Set([e.scene, ...scenesForEnding(e.id), ...(src?.graceAlso || [])].filter(Boolean));
   for (const id of ids) s.vars['_grace.' + id] = s.day + GRACE_DAYS;
+  s.vars['_graceEnding.' + e.id] = s.day + GRACE_DAYS; // last line of defence: the ending effect itself is held (logic.js)
   const first = !s.vars['_recovered.' + e.id];
   s.vars['_recovered.' + e.id] = (s.vars['_recovered.' + e.id] || 0) + 1;
   const rec = src?.recover;

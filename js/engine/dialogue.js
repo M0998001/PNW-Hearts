@@ -24,8 +24,10 @@ function eligible(sc, ctx) {
 export function queueStatus(q) {
   const s = G.s, c = s.chars[q.char], other = q.vars?.other;
   if (!c || !D.chars[q.char]) return 'drop';
-  if (q.force) return 'play';
   const sc = D.scenes[q.scene];
+  // recovery grace outranks everything, even a forced delivery: the recovered ending can't come straight back
+  if (sc && inGrace(sc)) return 'wait';
+  if (q.force) return 'play';
   if (!sc) {
     // pool references
     if (q.scene === 'confront') return c.status === 'dating' && s.chars[other]?.status === 'dating' && !c.polyOK ? 'play' : 'drop';
@@ -86,7 +88,7 @@ export function pickEvent(id) {
 
 /** Resolve a queued item / scene reference: a scene id, or a pool name for that character. */
 export function resolveScene(ref, owner, ctx) {
-  if (D.scenes[ref]) return D.scenes[ref];
+  if (D.scenes[ref]) return inGrace(D.scenes[ref]) ? null : D.scenes[ref]; // a direct reference still honours grace
   return pickScene(owner, ref, ctx);
 }
 
