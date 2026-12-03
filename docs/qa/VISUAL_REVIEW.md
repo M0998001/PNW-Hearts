@@ -10,7 +10,7 @@ Automated checks run separately: `node tools/check.mjs --strict` decodes every i
 
 | Severity | File | Issue | Request |
 |---|---|---|---|
-| Medium | `art/characters/vivienne/ceo.png` | She reads as a different, older woman: silver-gray hair and a visibly older face. Every other Vivienne image, including her CEO-ending CG `viv_end_takeover.jpg`, shows platinum-blonde hair and a 20-something face. The pose is used twice in `vivienne_story.json`. | Regenerate from the existing description, stressing "same platinum-blonde hair (in a low bun), same young face as neutral.png". Until then, the game can fall back to `smug` (that fallback is already declared). |
+| ~~Medium~~ **Fixed** | `art/characters/vivienne/ceo.png` | Read as a different, older woman (silver-gray hair, older face). **Regenerated** in ChatGPT as a direct edit of `neutral.png` (same face, platinum-blonde low bun, charcoal suit, tortoiseshell glasses, headset), cut out to a transparent 1024×1536 PNG and checked side by side with `neutral.png`. | Done |
 | Low | `art/characters/vivienne/gala.png` | Hair is a warmer gold than her platinum. This is within the range of evening lighting. | Optional touch-up. |
 | Info | Ivy `calm_*`, Jules `coding`/`vulnerable`, Vivienne `gamer`/`vulnerable`, Rox `heist`, Wren `bass`, Hannah `baking`/`scrubs`, Remy `singing`/`barista` | Outfit and lighting changes. | None: these are intentional per the pose descriptions. |
 
