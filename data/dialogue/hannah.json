@@ -3,7 +3,7 @@
   "about": "Hannah Brooks: everyday conversations (intro, talk at every tier and story stage, flirting, gifts). Counter: hannah.self ('For Herself', starts 10) is how much she lets herself want things, rest, and say no. It rises when you tell her she's allowed and mean it; it falls when you lean on her, take her for granted, or treat her as 'the nice one.' hannah.strain, hannah.net and hannah.diane belong to the Diane/Portland arc (see hannah_story).",
   "scenes": [
     {"id": "hannah_intro", "pool": "intro", "script": [
-      {"say": "The door across the hall opens just as you're stepping out. A girl in navy scrubs and an oversized cardigan nearly walks into you, juggling a textbook, a travel mug, and a plate covered in foil.", "who": "narr", "fx": {"set": {"hannah.self": 10}}},
+      {"say": "The door across the hall opens just as you're stepping out. A girl in a green sundress and an oversized cream cardigan nearly walks into you, juggling a textbook, a travel mug, and a plate covered in foil.", "who": "narr", "fx": {"set": {"hannah.self": 10}}},
       {"say": "Oh! Oh gosh, sorry! Hi! You must be 2B!", "pose": "surprised"},
       {"say": "I'm Hannah. 2C. I, um, made you cookies? Welcome cookies. Is that weird? Walt said you were moving in, and I bake when I'm stressed, and I have an anatomy exam, so...", "pose": "shy"},
       { "choice": [
@@ -233,7 +233,7 @@
     {"id": "hannah_talk_after_went", "once": true, "pool": "talk", "priority": 1, "when": {"flag": "hannah.went"}, "script": [
       {"say": "Hannah, back from three twelve-hour shifts in Portland, falls through her own front door and lies face-down on the couch in her scrubs.", "who": "narr"},
       {"say": "I held a baby that weighed less than a pound of butter today. She held my finger. She's going to be okay. I'm going to be okay.", "pose": "scrubs"},
-      {"say": "Mom says I talk about the NICU like Rox talks about engines. I didn't know I could love a job. I thought jobs were just for paying for things.", "pose": "happy"}
+      {"say": "Mom says I talk about the NICU like Rox talks about engines. I didn't know I could love a job. I thought jobs were just for paying for things.", "pose": "scrubs"}
     ]},
 
     {"id": "hannah_talk_after_stayed", "once": true, "pool": "talk", "priority": 1, "when": {"flag": "hannah.stayed"}, "script": [
