@@ -449,7 +449,7 @@ function phSaves() {
     <div class="kv"><span>Reduce motion</span><button class="btn small ghost" data-act="motion" aria-pressed="${!!prefs().reduceMotion}">${prefs().reduceMotion ? 'On' : 'Off'}</button></div>
     <div class="kv"><span>Skip also skips new text</span><button class="btn small ghost" data-act="skipunread" aria-pressed="${!!prefs().skipUnread}">${prefs().skipUnread ? 'On' : 'Off'}</button></div>
     ${offlineArtSupported() ? `<div class="kv"><span>Artwork for offline play</span><button class="btn small ghost" data-act="offlineart">Download</button></div>` : ''}
-    <p class="tiny muted">Pinch to zoom works anywhere. In dialogue, tap, press Space/Enter, or use the Next button; number keys pick choices. "Log" shows this playthrough's recent lines; "Skip" (or S) fast-forwards lines you've read before and stops at new text and choices.</p></section>
+    <p class="tiny muted">Pinch to zoom works anywhere. In dialogue, tap, press Space/Enter, or use the Next button; number keys pick choices. "Log" shows this playthrough's recent lines; "Skip" (or S) fast-forwards lines you've read before and stops at new text and choices; "Hide" (or H) tucks the text box away so you can see the scene, and a tap brings it back.</p></section>
   <section class="card"><button class="btn wide ghost" data-act="quitgame">Quit to title</button></section>`;
 }
 
