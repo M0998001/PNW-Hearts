@@ -94,6 +94,8 @@ function hash64(str) {
 }
 /** Content fingerprint of a game state, ignoring only the autosave counter `rev` (bumped by every autosave). */
 export function snapshotOf(state) { const { rev, ...rest } = state || {}; return hash64(JSON.stringify(rest)); }
+/** The stored text of a slot (null if empty or storage is unreadable). */
+export function rawSave(slot) { try { return localStorage.getItem(KEY + slot); } catch { return null; } }
 /** Fingerprint of what's stored in a slot, or null if empty/unreadable. */
 export function snapshotId(slot) {
   try { const raw = localStorage.getItem(KEY + slot); return raw ? snapshotOf(JSON.parse(raw).state) : null; }

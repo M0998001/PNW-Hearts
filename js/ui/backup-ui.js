@@ -1,6 +1,6 @@
 // Protecting saves: the autosave guard (new game / switching playthroughs), backup export and import.
 import { D } from '../engine/data.js';
-import { G, saveGame, loadGame, saveMeta, readSave, copySave, migrate, snapshotId } from '../engine/state.js';
+import { G, saveGame, loadGame, saveMeta, readSave, copySave, migrate, snapshotId, rawSave } from '../engine/state.js';
 import { buildBackup, parseBackup, planMerge, applyMerge, sanitizePrefs } from '../engine/collection.js';
 import { el, esc, sheet, closeSheet, confirmSheet, toast, prefs, setPref } from './dom.js';
 
@@ -21,15 +21,17 @@ export function downloadBackup(state = G.s) {
 }
 
 /** Pick a manual slot to write into. Empty slots are offered first; overwriting one needs a second, explicit yes. */
-export function pickSlot(title) {
+/** Choose a manual slot. `exclude`: slots that must not be chosen (shown, but disabled, with the reason). */
+export function pickSlot(title, { exclude = [], why = 'the save you are loading' } = {}) {
   return new Promise(res => {
-    const b = sheet(`<h2>${esc(title)}</h2>${MANUAL.map(s => { const m = saveMeta(s); return `<button class="action" data-s="${s}"><div class="a-main"><div class="a-title">${slotLabel(s)}${m ? ' (in use)' : ''}</div><div class="a-desc">${metaLine(m)}</div></div><span class="a-go">›</span></button>`; }).join('')}
+    const b = sheet(`<h2>${esc(title)}</h2>${MANUAL.map(s => { const m = saveMeta(s), off = exclude.includes(s); return `<button class="action" data-s="${s}" ${off ? 'disabled aria-disabled="true"' : ''}><div class="a-main"><div class="a-title">${slotLabel(s)}${off ? ` (${esc(why)})` : m ? ' (in use)' : ''}</div><div class="a-desc">${metaLine(m)}</div></div><span class="a-go">${off ? '' : '›'}</span></button>`; }).join('')}
       <button class="btn wide ghost" data-s="cancel">Cancel</button>`, { onClose: () => res(null), label: title });
     b.addEventListener('click', async e => {
       const s = e.target.closest('[data-s]')?.dataset.s;
       if (!s) return;
       closeSheet();
       if (s === 'cancel') return res(null);
+      if (exclude.includes(s)) return res(null); // never hand back an excluded slot, even if the button is forced
       const m = saveMeta(s);
       if (m && !(await confirmSheet(`Replace ${slotLabel(s)} (${m.name}, Day ${m.day})? That save will be gone.`, 'Replace'))) return res(null);
       res(s);
@@ -54,9 +56,10 @@ export function guardAutosave({ target = null, action = 'Starting a new game' } 
   if (!autoId) return Promise.resolve(true); // unreadable autosave: nothing recoverable to protect (the load itself is validated)
   if (target && snapshotId(target) === autoId) return Promise.resolve(true);
   if (MANUAL.some(s => snapshotId(s) === autoId)) return Promise.resolve(true); // an exact copy is already kept
+  const targetRaw = target ? rawSave(target) : null; // the save being loaded must come through untouched
   return new Promise(res => {
     const draw = (msg = '') => {
-      const empty = MANUAL.find(s => !saveMeta(s));
+      const empty = MANUAL.find(s => !saveMeta(s) && s !== target);
       const b = sheet(`<h2>Keep your current game?</h2>
         <p>${esc(action)} will replace your autosave: <b>${metaLine(m)}</b>.</p>
         ${msg ? `<p class="tiny warn">${esc(msg)}</p>` : ''}
@@ -73,9 +76,9 @@ export function guardAutosave({ target = null, action = 'Starting a new game' } 
         closeSheet();
         if (g === 'no') return res(false);
         if (g === 'go') return res(true);
-        const slot = g === 'copy' ? empty : await pickSlot('Copy your autosave to…');
-        if (!slot) return draw();
-        if (copySave('auto', slot) && snapshotId(slot) === autoId) { toast(`Your game is safe in Slot ${slot}.`, 'good'); res(true); }
+        const slot = g === 'copy' ? empty : await pickSlot('Copy your autosave to…', { exclude: target ? [target] : [] });
+        if (!slot || slot === target) return draw();
+        if (copySave('auto', slot) && snapshotId(slot) === autoId && (!target || rawSave(target) === targetRaw)) { toast(`Your game is safe in Slot ${slot}.`, 'good'); res(true); }
         else draw("Couldn't copy the save: browser storage is full or blocked, so nothing was replaced. Try exporting a backup, or cancel.");
       });
     };
