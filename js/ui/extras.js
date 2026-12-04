@@ -126,42 +126,70 @@ function hauntHTML(id, today) {
 // manifest hash changed is fetched again (stale) and success is only reported when every required file is saved
 // at its current version. Never touches saves (localStorage) or the app-shell caches.
 const ART_CACHE = 'pnwh-art';
-const INDEX_KEY = '__pnwh_art_index__';
+const INDEX_KEY = '__pnwh_art_index__';       // { files: { path: verified hash } }
+const MANIFEST_KEY = '__pnwh_art_manifest__'; // the last art list fetched from the server, for offline use
 let downloading = null; // { ctrl: AbortController } while a download runs
 
-async function artList() {
-  const res = await fetch('art/manifest.json', { cache: 'no-cache' });
-  if (!res.ok) throw new Error("Couldn't read the art list. Check your connection and try again.");
-  const m = await res.json(), out = [];
-  const walk = v => (Array.isArray(v) ? v.forEach(walk) : v && typeof v === 'object' ? Object.values(v).forEach(walk) : typeof v === 'string' && out.push(v));
+function listFrom(m, offline) {
+  const out = [], walk = v => (Array.isArray(v) ? v.forEach(walk) : v && typeof v === 'object' ? Object.values(v).forEach(walk) : typeof v === 'string' && out.push(v));
   for (const k of ['characters', 'npcs', 'backgrounds', 'items', 'ui', 'cg']) walk(m[k]);
-  return { files: [...new Set(out)], bytes: m.bytes || 0, hashes: m.hashes || {}, version: m.version || '' };
+  return { files: [...new Set(out)], bytes: m.bytes || 0, hashes: m.hashes || {}, version: m.version || '', manifest: m, offline };
+}
+/** The art list: from the server, or (offline) the last one this device fetched. */
+async function artList() {
+  try {
+    const res = await fetch('art/manifest.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(String(res.status));
+    return listFrom(await res.json(), false);
+  } catch {
+    try { const c = await caches.open(ART_CACHE), r = await c.match(MANIFEST_KEY); if (r) return listFrom(await r.json(), true); } catch { /* fall through */ }
+    throw new Error("Couldn't read the art list. Connect to the internet and try again.");
+  }
 }
 async function readIndex(cache) {
   try { const r = await cache.match(INDEX_KEY); return r ? (await r.json()) : { files: {} }; } catch { return { files: {} }; }
 }
 const writeIndex = (cache, idx) => cache.put(INDEX_KEY, new Response(JSON.stringify(idx), { headers: { 'Content-Type': 'application/json' } }));
-export const offlineArtSupported = () => typeof caches !== 'undefined' && window.isSecureContext;
+export const offlineArtSupported = () => typeof caches !== 'undefined' && window.isSecureContext && !!crypto?.subtle;
+/** First 12 hex characters of the SHA-256 of some bytes: the same short hash check.mjs writes to the manifest. */
+async function sha12(buf) {
+  const d = new Uint8Array(await crypto.subtle.digest('SHA-256', buf));
+  let hex = ''; for (const x of d) hex += x.toString(16).padStart(2, '0');
+  return hex.slice(0, 12);
+}
+const absUrl = f => new URL(f, location.href).href;
 
-/** { state: 'none'|'partial'|'complete'|'unknown', saved, total, stale } for the current art set. */
+/**
+ * Status from what's really in the cache, not just the index:
+ *   complete      every file cached and verified at the manifest's current version
+ *   outdated      every file cached, but some at an older version (an update is waiting or failed)
+ *   partial       some files saved, some missing
+ *   none          nothing saved
+ *   unverifiable  no art list available (offline before any download) or storage unavailable
+ * Returns { state, saved, outdated, missing, total, offline }.
+ */
 export async function artStatus(list) {
   try {
-    list = list || await artList();
-    if (!(await caches.has(ART_CACHE))) return { state: 'none', saved: 0, total: list.files.length, stale: 0 };
+    try { list = list || await artList(); } catch { return { state: (await caches.has(ART_CACHE)) ? 'unverifiable' : 'none', saved: 0, outdated: 0, missing: 0, total: 0, offline: true }; }
+    const total = list.files.length;
+    if (!(await caches.has(ART_CACHE))) return { state: 'none', saved: 0, outdated: 0, missing: total, total, offline: list.offline };
     const cache = await caches.open(ART_CACHE), idx = await readIndex(cache);
-    let saved = 0, stale = 0;
+    const have = new Set((await cache.keys()).map(r => r.url.split('?')[0]));
+    let saved = 0, outdated = 0, missing = 0;
     for (const f of list.files) {
-      const h = idx.files[f];
-      if (h && (!list.hashes[f] || h === list.hashes[f])) saved++; else if (h) stale++;
+      if (!have.has(absUrl(f))) { missing++; continue; }
+      const want = list.hashes[f];
+      if (idx.files[f] && (!want || idx.files[f] === want)) saved++; else outdated++;
     }
-    return { state: saved === list.files.length ? 'complete' : saved || stale ? 'partial' : 'none', saved, total: list.files.length, stale };
-  } catch { return { state: 'unknown', saved: 0, total: 0, stale: 0 }; }
+    const state = saved === total ? 'complete' : !saved && !outdated ? 'none' : !missing ? 'outdated' : 'partial';
+    return { state, saved, outdated, missing, total, offline: list.offline };
+  } catch { return { state: 'unverifiable', saved: 0, outdated: 0, missing: 0, total: 0, offline: false }; }
 }
 
 const fmtMB = b => `${Math.max(1, Math.round(b / 1e6))} MB`;
 /** Run the download. Exported for tests. Resolves { ok, saved, total, failed:[paths], error, canceled }. */
 export async function runArtDownload(list, { onProgress = () => {}, ctrl = new AbortController(), concurrency = 4 } = {}) {
-  const failed = [];
+  const failed = [], mismatched = [];
   let cache, idx, saved = 0, done = 0, fatal = null, fetched = 0;
   try {
     cache = await caches.open(ART_CACHE);
@@ -173,10 +201,14 @@ export async function runArtDownload(list, { onProgress = () => {}, ctrl = new A
   const one = async f => {
     const want = list.hashes[f] || null;
     if (idx.files[f] && (!want || idx.files[f] === want) && await cache.match(f)) { saved++; return; } // already current
-    const res = await fetch(f, { cache: 'reload', signal: ctrl.signal });
+    // straight from the network (the service worker steps aside for ?pnwh-dl), then verified before it's stored
+    const res = await fetch(`${f}?pnwh-dl=${encodeURIComponent(want || Date.now())}`, { cache: 'no-store', signal: ctrl.signal });
     if (!res.ok) { failed.push(f); return; } // 404s count as failures too
-    await cache.put(f, res); fetched++;
-    idx.files[f] = want || 'unversioned'; saved++;
+    const buf = await res.arrayBuffer();
+    const got = await sha12(buf);
+    if (want && got !== want) { failed.push(f); mismatched.push(f); return; } // keep whatever valid copy we had
+    await cache.put(f, new Response(buf, { headers: { 'Content-Type': res.headers.get('Content-Type') || '' } })); fetched++;
+    idx.files[f] = want || got; saved++;
     if (++sinceWrite >= 20) { sinceWrite = 0; await writeIndex(cache, idx); }
   };
   const worker = async () => {
@@ -192,29 +224,42 @@ export async function runArtDownload(list, { onProgress = () => {}, ctrl = new A
     }
   };
   try { await Promise.all(Array.from({ length: concurrency }, worker)); }
-  finally { try { await writeIndex(cache, idx); } catch { /* the files themselves are still cached */ } }
+  finally {
+    try { await writeIndex(cache, idx); } catch { /* the files themselves are still cached */ }
+    // keep the art list this run checked against, so status and removal work offline
+    if (list.manifest && !list.offline) try { await cache.put(MANIFEST_KEY, new Response(JSON.stringify(list.manifest), { headers: { 'Content-Type': 'application/json' } })); } catch { /* not essential */ }
+  }
   const canceled = ctrl.signal.aborted;
   // verify: every required file saved at its current version and really in the cache
   let verified = 0;
   for (const f of list.files) if (idx.files[f] && (!list.hashes[f] || idx.files[f] === list.hashes[f]) && await cache.match(f)) verified++;
-  return { ok: !canceled && !fatal && verified === list.files.length, saved: verified, total: list.files.length, fetched, failed: [...new Set(failed)], error: fatal, canceled };
+  return { ok: !canceled && !fatal && verified === list.files.length, saved: verified, total: list.files.length, fetched, failed: [...new Set(failed)], mismatched, error: fatal, canceled };
 }
 
 export async function downloadArt() {
   if (!offlineArtSupported()) return toast('Offline artwork needs the installed (https) version of the game.', 'warn');
   if (downloading) return toast('Already downloading.', 'info');
-  let list;
-  try { list = await artList(); } catch (e) { return toast(e.message, 'bad'); }
-  const st = await artStatus(list);
+  let list = null;
+  try { list = await artList(); } catch { /* offline with no saved art list: status is unverifiable, removal still works */ }
+  const st = await artStatus(list || undefined);
+  if (!list) list = { files: [], bytes: 0, hashes: {}, offline: true };
   let space = '';
   try { const est = await navigator.storage?.estimate?.(); if (est?.quota) { const free = est.quota - (est.usage || 0); space = ` About ${fmtMB(free)} is free for this game${free < list.bytes * 1.1 ? ', which may not be enough' : ''}.`; } } catch { /* not supported */ }
-  const statusLine = st.state === 'complete' ? 'All artwork is saved on this device.' : st.state === 'partial' ? `${st.saved} of ${st.total} images saved${st.stale ? ` (${st.stale} need updating)` : ''}.` : 'No artwork saved for offline play yet.';
+  const statusLine = {
+    complete: 'All artwork is saved on this device.',
+    outdated: `All artwork is saved, but ${st.outdated} image${st.outdated === 1 ? ' has' : 's have'} a newer version to download.`,
+    partial: `${st.saved} of ${st.total} images saved${st.outdated ? `, ${st.outdated} out of date` : ''}, ${st.missing} missing.`,
+    none: 'No artwork saved for offline play yet.',
+    unverifiable: "Some artwork is saved, but it can't be checked without a connection.",
+  }[st.state] || 'Artwork status unknown.';
+  const offline = list.offline;
   const body = sheet(`<h3>Artwork for offline play</h3>
     <p class="art-status"><b>${esc(statusLine)}</b></p>
-    <p>Saving every illustration lets the game look right with no connection. It's about <b>${fmtMB(list.bytes)}</b>.${esc(space)} Use Wi-Fi. Your saves aren't affected.</p>
+    ${offline ? `<p class="tiny warn">You're offline${list.files.length ? ': this is the art list from your last download' : ''}. Connect to the internet to download; you can still remove saved artwork.</p>` : ''}
+    <p>Saving every illustration lets the game look right with no connection.${list.bytes ? ` It's about <b>${fmtMB(list.bytes)}</b>.` : ''}${esc(space)} Use Wi-Fi. Your saves and progress aren't affected.</p>
     <div class="dl-progress hidden"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar-fill" style="width:0%"></div></div><p class="tiny muted dl-status" aria-live="polite"></p></div>
     <div class="stack">
-      <button class="btn wide" data-a="go">${st.state === 'none' ? 'Download' : st.state === 'complete' ? 'Check for updates' : 'Download the rest'}</button>
+      <button class="btn wide" data-a="go" ${offline ? 'disabled' : ''}>${st.state === 'none' ? 'Download' : st.state === 'complete' ? 'Check for updates' : st.state === 'outdated' ? 'Update artwork' : 'Download the rest'}</button>
       <button class="btn wide ghost hidden" data-a="stop">Stop</button>
       ${st.state !== 'none' ? '<button class="btn wide ghost danger" data-a="clear">Remove saved artwork</button>' : ''}
       <button class="btn wide ghost" data-a="close">Close</button>
@@ -231,7 +276,7 @@ export async function downloadArt() {
       try { await caches.delete(ART_CACHE); resetMissingArt(); toast('Saved artwork removed.', 'info'); } catch { toast("Couldn't remove the artwork.", 'bad'); }
       return;
     }
-    if (a !== 'go' || downloading) return;
+    if (a !== 'go' || downloading || offline) return;
     const ctrl = new AbortController(); downloading = { ctrl };
     $b('[data-a="go"]').disabled = true; $b('[data-a="stop"]').classList.remove('hidden'); $b('.dl-progress').classList.remove('hidden');
     const fill = $b('.bar-fill'), bar = $b('.bar'), status = $b('.dl-status');
@@ -247,6 +292,7 @@ export async function downloadArt() {
     const msg = r.ok ? 'All artwork is saved on this device. The game will look right offline.'
       : r.canceled ? `Stopped. ${r.saved} of ${r.total} images are saved and kept; tap Retry to finish.`
       : r.error ? r.error
+      : r.mismatched?.length ? `${r.saved} of ${r.total} images saved. ${r.mismatched.length} downloaded image${r.mismatched.length === 1 ? " didn't" : "s didn't"} match the expected version and ${r.mismatched.length === 1 ? 'was' : 'were'} not used (your existing copy is kept). Tap Retry later.`
       : `${r.saved} of ${r.total} images saved. ${r.failed.length} couldn't be downloaded${r.failed.length <= 3 ? ` (${r.failed.map(f => f.split('/').pop()).join(', ')})` : ''}. Tap Retry when you have a connection.`;
     if (body.isConnected) { status.textContent = msg; $b('.art-status b').textContent = r.ok ? 'All artwork is saved on this device.' : `${r.saved} of ${r.total} images saved.`; }
     toast(r.ok ? 'Artwork saved for offline play.' : r.canceled ? 'Artwork download stopped.' : 'Artwork not fully saved.', r.ok ? 'good' : 'warn');

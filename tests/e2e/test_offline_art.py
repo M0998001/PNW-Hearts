@@ -59,11 +59,11 @@ async def main():
         r = await pg.evaluate(run)
         ok(r['ok'] and r['fetched'] == 0, f'current files skipped on re-check: {r}')
 
-        # a stale copy (manifest hash changed) is fetched again
-        state['man'] = manifest(ITEMS, {ITEMS[0]: 'changedhash00'})
+        # a stale copy (saved at an older version than the manifest names) is fetched again and verified
+        await pg.evaluate("""async f => { const c = await caches.open('pnwh-art'); const i = await (await c.match('__pnwh_art_index__')).json(); i.files[f] = 'changedhash00'; await c.put('__pnwh_art_index__', new Response(JSON.stringify(i))); }""", ITEMS[0])
         r = await pg.evaluate(run)
         idx = await pg.evaluate("caches.open('pnwh-art').then(c => c.match('__pnwh_art_index__')).then(r => r.json())")
-        ok(r['ok'] and r['fetched'] == 1 and idx['files'][ITEMS[0]] == 'changedhash00', f'only the stale file is re-downloaded: {r}')
+        ok(r['ok'] and r['fetched'] == 1 and idx['files'][ITEMS[0]] == MAN['hashes'][ITEMS[0]], f'only the stale file is re-downloaded, at the verified version: {r}')
         state['man'] = manifest(ITEMS)
 
         # storage quota failure: keeps what was saved, says so, no false success
