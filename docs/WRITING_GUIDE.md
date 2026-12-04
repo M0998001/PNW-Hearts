@@ -19,7 +19,7 @@ Run `node tools/check.mjs` after writing; it catches typos in poses, labels, ite
 | `pool` | When the scene is used (table below). Can be a list. |
 | `when` | Condition that must be true (see Conditions) |
 | `once` | `true`: plays only once ever. Use for story beats and reveals. |
-| `priority` | Higher wins. Use it to make milestone events beat filler. |
+| `priority` | Higher wins: the engine always plays the highest-priority eligible scene in a pool. Use it to make milestone events beat filler. **A repeatable talk/event with priority above 0 whose trigger never turns off replaces every other scene in that pool forever.** Make one-off news `"once": true`, give the trigger an end (`notFlag`, `varMax`…), or, if it's meant to recur, mark it `"recurring": true` with `"recurringWhy"`. `tools/audit.mjs` checks this. |
 | `weight` | Relative chance among equally eligible scenes (default 1) |
 | `fx` | Effect applied when the scene starts |
 | `script` | The steps |
@@ -143,7 +143,7 @@ A `when` can also be a **list** of condition objects that must all be true. Use 
 | `flag`, `unflag` | `"ivy.stage_root"` |
 | `status` | `"dating"` / `"none"` / `"ex"` |
 | `breakup` | `"$char"` or `"$other"` |
-| `polyOK` | `true`/`false` for this character, or `{ "bree": true, "jules": true }` for several (a group agreement: each member is told about the others in that group only). Setting it true clears `exclusive`. Agreeing does **not** disclose other partners. |
+| `polyOK` | `true`/`false` for this character, or `{ "bree": true, "jules": true }` for several (a group agreement: each member is told about the others in that group only). Setting it true clears `exclusive`. Agreeing does **not** disclose other partners: add `tell` (below) for anyone the line actually names, e.g. `{"polyOK": true, "tell": "$other"}`. |
 | `tell` | `"rox"` or `["rox", "hannah"]`: this character now knows you're seeing them. Use it in any branch where the player names a partner. |
 | `forget`, `exclusive` | special relationship toggles |
 | `queue` | `"scene_id"` or `{ "char": "rox", "scene": "rox_heist_1" }`: plays next time you meet them |
@@ -164,7 +164,7 @@ A `when` can also be a **list** of condition objects that must all be true. Use 
 | `onWitness: [{ when, fx, queue, note }]` | Fires when this character is at your location while you talk to, flirt with, or date someone else. The first matching rule wins. Secret partners are discovered automatically. |
 | `follows: [{ when, chance }]` | Chance they show up wherever you are (the highest matching chance is used) |
 | `meters: [{ var, label, color, hiddenUntil }]` | Shows a counter in their Contacts profile once `hiddenUntil` is true |
-| `schedules: [{ when, weekday, weekend }]` | Routine overrides: the first whose `when` is true replaces `schedule` (e.g. long distance after a character moves) |
+| `schedules: [{ when, weekday, weekend }]` | Routine overrides: the first whose `when` is true replaces `schedule` (e.g. long distance after a character moves) Named days (`"Mon"`…) beat `weekday`/`weekend`; a day with all four slots `null` means *out of town* (group endings wait for an in-town day). Add a `note` the planner can show. |
 | `approach: { stat, message }` | Stats required before you can talk to them at all |
 | `journal: [{ when, deadline, title, goal, help }]` | Shown in Phone → Journal while `when` is true. `deadline` names a `setDay` counter so the journal can show days left; `goal` says what's at stake and `help` hints at what helps (no spoilers). |
 

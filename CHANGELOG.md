@@ -1,5 +1,42 @@
 # Changelog
 
+## v1.0.0, Round 2 fixes (same branch)
+
+Fixes from the Round 2 brief. Each issue was reproduced before it was fixed; see `docs/qa/ROUND2_REPORT.md`.
+
+### Saves and backups
+- **A newer autosave can't be replaced silently.** Loading an older save of the same playthrough used to skip the "keep your game?" question. Saves are now compared by content. The same full choice (keep a copy / export / continue / cancel) appears on the title screen, for New Game and in game, and the save you're loading is checked before anything is replaced.
+- **Saves come back exactly as they were.** Two small gaps found by real play are fixed: new job records missed a field, and queued scenes missed theirs.
+- **Read history follows the words, not the line number.** Edited or newly inserted lines now count as unread. Older read history can't prove what was read, so it's dropped.
+- **Imports explain before writing.** Importing a backup shows a summary first, with Import save and collection / Collection only / Cancel. It checks everything against the game, uses the game's own ending names, and adds nothing if storage fails partway.
+
+### Art and offline
+- **Offline artwork download rebuilt.** Missing files (404s) count as failures, and Stop/Retry keep finished files. Outdated copies are spotted and replaced, and it only says "all saved" when every image is verified. You can see what's saved, check the space, and remove saved artwork.
+- **Images retry after reconnecting.** An image that failed while offline loads once you're back online, without restarting. The gallery viewer explains when an illustration isn't saved on the device.
+- **The art list is never cached.** The service worker no longer caches `art/manifest.json`, which could hide updated images.
+
+### Story and play
+- **The golden-hour walk can wait.** Danny's invitation now has "Not tonight". He asks again on a later evening, and Main Street offers the walk until you take it.
+- **Conversations no longer get stuck.** After each route's big decision (Remy in LA, Wren's chapbook, Vivienne's vote and others), every Talk used to replay the same scene forever. Those scenes now play once.
+- **Remy's Muse is reachable again.** His "go to LA" check now matches the slower pace.
+- **Agreeing isn't knowing.** A character who agrees to an open relationship isn't told who else you're seeing unless that person was named.
+- **Group endings wait until everyone's in town.** They now wait for a day when everyone is actually in Echo Bay (not Hannah's Portland days or Remy's LA weekdays).
+- **Second chances can't be skipped past.** No path can bring a recovered bad ending straight back during its second-chance window.
+- **The Log clears on rollback.** It now clears on any load or recovery, so lines from an abandoned timeline don't show.
+
+### Interface
+- **Journal and planner.** They now agree with the game on rent: move-in day, paid or bounced this morning, what you owe, and the next payment. They also show where people really are each day, grouped like "Mon–Wed: out of town", and the planner sorts each day into Money / Work / Story.
+- **Repeat late rent gets its own notice.** Late rent after the first time now gets its own message.
+- **Night dates.** Only dates away from home warn about less sleep.
+- **Gallery viewer.** It now fits small phones.
+
+### Tools and tests
+- **Stress tool.** It now sees every warning and error, covers all 28 pairs in both orders plus three-person groups, and fails the run on any problem.
+- **Ending traces.** Every ending has a reproducible fresh-game recipe (`tools/traces.mjs`).
+- **Balance tool.** `tools/balance.mjs` compares play styles.
+- **Strict art check.** It fails on any missing or wrongly cased file, including the interface art.
+- **Owner checklist.** Real-device, deployed-site and human-play checks are listed in `docs/qa/OWNER_TEST_CHECKLIST.md`.
+
 ## v1.0.0 (release candidate, branch `release/v1.0-qa`)
 
 Takes the content-complete game to a reliable v1.0, following the implementation brief. Characters, endings, architecture and save compatibility are unchanged: saves from earlier versions load and are repaired if needed.

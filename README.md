@@ -87,7 +87,7 @@ node tools/check.mjs
 node --test tests/*.test.mjs
 ```
 
-Before a release, also run the browser checks (needs Python Playwright): `for t in tests/e2e/test_*.py; do python3 $t; done`, plus `node tools/reach.mjs` and `node tools/stress.mjs`.
+Before a release, also run: `node tools/check.mjs --strict` (every image), the browser checks (needs Python Playwright: `for t in tests/e2e/test_*.py; do python3 $t; done`), `node tools/reach.mjs`, `node tools/stress.mjs` (exits 1 on any problem) and `node tools/audit.mjs`. Checks that need a real phone or a person are in `docs/qa/OWNER_TEST_CHECKLIST.md`.
 
 This catches typos in poses, labels, items, conditions, and effects, then regenerates the art manifest and the character bible.
 
