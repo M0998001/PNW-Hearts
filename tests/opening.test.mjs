@@ -83,3 +83,21 @@ test('the lighthouse plays at bedtime, without moving you, and does not start Wr
   assert.equal(G.s.location, 'home');
   assert.equal(DL.pickScene('_story', 'bedtime', {}), null, 'once');
 });
+
+test("meeting Wren before the opening lighthouse: her countdown only starts in her own story, and the callback works", () => {
+  fresh('WrenFirst');
+  for (const sc of D.pools._story.auto) if (!sc.id.startsWith('intro_')) G.s.seen[sc.id] = 1;
+  G.s.chars.wren.met = true; G.s.day = 3;
+  // the walk and the 11:14 light happen after meeting her
+  G.s.seen.intro_evening = 1; G.s.flags['intro.walk_yes'] = true; G.s.slot = 2;
+  const w = DL.pendingStoryScene(); assert.equal(w?.sc.id, 'intro_walk'); DL.markStoryPlayed(w.sc); quiet(() => play(w.sc, w.ctx));
+  quiet(() => play(DL.pickScene('_story', 'bedtime', {}), {}));
+  assert.ok(G.s.flags['intro.saw_light']);
+  assert.ok(!G.s.flags['wren.light_seen'] && !('wren.tenth' in G.s.vars), 'the intro never starts the tenth countdown');
+  // her own light scene (when she opens up) starts it, and it reads the intro flag for its callback
+  const light = D.scenes.wren_ev_light;
+  assert.ok(JSON.stringify(D.scenes).includes('"notFlag":"intro.saw_light"') || JSON.stringify(light).includes('intro.saw_light'));
+  Object.assign(G.s.chars.wren, { aff: 50, status: 'none' }); G.s.flags['wren.opened'] = true;
+  quiet(() => play(light, { char: 'wren' }));
+  assert.ok(G.s.flags['wren.light_seen'] && G.s.vars['wren.tenth'] === G.s.day + 21);
+});

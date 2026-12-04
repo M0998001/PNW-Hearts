@@ -38,3 +38,11 @@ test('Jules: "not today" brings the chance back five days later', () => {
   G.s.day += 5;
   assert.equal(DL.pickScene('jules', 'event', { char: 'jules' })?.id, 'jules_ev_reconcile');
 });
+
+test('Jules: the reconciliation also follows a missed launch', () => {
+  fresh('Missed');
+  Object.assign(G.s.chars.jules, { met: true, status: 'dating', aff: 100 });
+  for (const f of ['jules.game_on', 'jules.missed', 'jules.estranged']) G.s.flags[f] = true;
+  G.s.vars['jules.spark'] = 60; G.s.vars['jules.deadline'] = G.s.day - 4;
+  assert.equal(DL.pickEvent('jules')?.id, 'jules_ev_reconcile');
+});
