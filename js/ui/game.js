@@ -22,6 +22,32 @@ let saveWarned = false;
 function takeCheckpoint() { try { checkpoint = JSON.stringify(G.s); } catch { checkpoint = null; } }
 
 /** Autosave, and tell the player once if the browser refuses (private mode, storage full). */
+/**
+ * Leave for the title screen without ever losing progress silently: save first; if that fails, say so and offer
+ * Retry / Export a backup / Cancel / Quit without saving (which asks again). Never claims a save that failed.
+ */
+async function leaveToTitle({ ask = true } = {}) {
+  if (ask && !(await confirmSheet('Quit to the title screen? Your game will be saved first.', 'Quit'))) return;
+  if (autosave()) return onQuit();
+  for (;;) {
+    const choice = await new Promise(res => {
+      const b = sheet(`<h2>Your progress wasn't saved</h2>
+        <p>This browser's storage is full or blocked (private browsing can do this), so the game couldn't save. If you quit now, everything since your last successful save is lost.</p>
+        <div class="stack">
+          <button class="btn wide" data-q="retry">Try saving again</button>
+          <button class="btn wide ghost" data-q="export">Export a backup file</button>
+          <button class="btn wide ghost" data-q="cancel">Cancel (keep playing)</button>
+          <button class="btn wide ghost danger" data-q="quit">Quit without saving…</button>
+        </div>`, { onClose: () => res('cancel'), label: "Your progress wasn't saved" });
+      b.addEventListener('click', e => { const q = e.target.closest('[data-q]')?.dataset.q; if (q) { closeSheet(); res(q); } });
+    });
+    if (choice === 'cancel') return render();
+    if (choice === 'retry') { saveWarned = false; if (autosave()) { toast('Saved.', 'good'); return onQuit(); } continue; }
+    if (choice === 'export') { downloadBackup(G.s); continue; }
+    if (choice === 'quit' && await confirmSheet("Quit without saving? Everything since your last successful save will be lost. This can't be undone.", 'Quit without saving')) return onQuit();
+  }
+}
+
 function autosave() {
   const ok = saveGame('auto');
   if (!ok && !saveWarned) { saveWarned = true; toast("Couldn't autosave: this browser's storage is full or blocked (private mode?). Export a backup from Phone → System.", 'bad'); }
@@ -144,7 +170,7 @@ function showEnding(e) {
     if (!a || handled) return;
     handled = true;
     release(); ov.remove();
-    if (a === 'title') { if (!bad) { G.s.pendingEnding = null; autosave(); } return onQuit(); }
+    if (a === 'title') { if (!bad) { G.s.pendingEnding = null; return leaveToTitle({ ask: false }); } return onQuit(); }
     if (a === 'load') {
       const from = recoverFromEnding();
       if (!from) { toast("Couldn't find a save to go back to. Returning to the title screen; your manual saves are untouched.", 'bad'); return onQuit(); }
@@ -499,7 +525,7 @@ function onViewClick(e) {
     case 'warnings': openWarnings(); break;
     case 'cg': viewCG(id); break;
     case 'offlineart': downloadArt(); break;
-    case 'quitgame': confirmSheet('Quit to the title screen? Your progress is autosaved.', 'Quit').then(ok => ok && onQuit()); break;
+    case 'quitgame': leaveToTitle(); break;
   }
 }
 

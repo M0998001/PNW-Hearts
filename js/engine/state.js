@@ -56,8 +56,11 @@ export function saveGame(slot = 'auto', s = G.s) {
     meta: { name: s.name, day: s.day, slot: s.slot, money: s.money, at: Date.now(), pid: s.pid, rev: s.rev },
     state: s,
   };
-  try { localStorage.setItem(KEY + slot, JSON.stringify(payload)); return true; }
-  catch (e) { console.error('Save failed', e); return false; }
+  try {
+    const text = JSON.stringify(payload);
+    localStorage.setItem(KEY + slot, text);
+    return localStorage.getItem(KEY + slot) === text; // only a save we can read back counts
+  } catch (e) { console.error('Save failed', e); return false; }
 }
 
 export function loadGame(slot) {
