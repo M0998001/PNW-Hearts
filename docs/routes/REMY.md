@@ -27,7 +27,7 @@ flowchart TD
   L --> SHOW{The runway}
   SHOW -->|Collection 70| FEL[Fellowship]
   SHOW -->|under 70| NO[Not yet]
-  FEL -->|'Go' + Seen 50| WENT[He goes to LA]
+  FEL -->|'Go' + Seen 40| WENT[He goes to LA]
   FEL -->|'Go' but Seen under 50| STAY[He's too scared: stays]
   FEL -->|'Stay'| STAY
   NO -->|Vivienne went public + Seen 60: 'Take her bet'| WENT
@@ -75,3 +75,11 @@ Difficulty 20, easy: "Enough love to fill a stadium." Penalties: **−10** (easi
 - New NPC: **Ray Laurent** (`neutral`, `stern`, `soft`)
 - 5 CGs, all described in `docs/ART_MANIFEST.md`
 - Backgrounds this route leans on: `cafe`, `boardwalk`, `mainstreet`, `boutique`, `homegoods`
+
+## Second chances (v1.0)
+
+After a bad ending the player can load their last checkpoint. For 2 days no scene that can give that ending fires, and on the first recovery the scene's `recover.fx` moves the state one step back from the trigger.
+
+| Ending | Scene | Hint shown | Recovery effect |
+|---|---|---|---|
+| `remy_plain_clothes` | `remy_ev_plain_clothes` | Remy feels invisible. Be there for him in public, help with the collection, and tell him what his work means to you. | `{"atLeast":{"remy.seen":22}}` |

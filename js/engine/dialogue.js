@@ -24,8 +24,10 @@ function eligible(sc, ctx) {
 export function queueStatus(q) {
   const s = G.s, c = s.chars[q.char], other = q.vars?.other;
   if (!c || !D.chars[q.char]) return 'drop';
-  if (q.force) return 'play';
   const sc = D.scenes[q.scene];
+  // recovery grace outranks everything, even a forced delivery: the recovered ending can't come straight back
+  if (sc && inGrace(sc)) return 'wait';
+  if (q.force) return 'play';
   if (!sc) {
     // pool references
     if (q.scene === 'confront') return c.status === 'dating' && s.chars[other]?.status === 'dating' && !c.polyOK ? 'play' : 'drop';
@@ -62,7 +64,8 @@ function weightedPick(list) {
  */
 export function pickScene(owner, pool, ctx = {}) {
   for (const src of [owner, '_generic']) {
-    const list = (D.pools[src]?.[pool] || []).filter(sc => eligible(sc, ctx));
+    let list = (D.pools[src]?.[pool] || []).filter(sc => eligible(sc, ctx));
+    if (ctx.pacedOnly) list = list.filter(sc => (sc.priority ?? 0) >= pace().storyEventExemptPriority);
     if (!list.length) continue;
     const top = Math.max(...list.map(s => s.priority ?? 0));
     let cands = list.filter(s => (s.priority ?? 0) === top);
@@ -73,9 +76,19 @@ export function pickScene(owner, pool, ctx = {}) {
   return null;
 }
 
+/** Story pacing: each person moves their story forward at most `storyEventsPerDay` times a day through ordinary
+ *  events. Urgent scenes (priority >= storyEventExemptPriority: crises, deadlines, endings) are never held back. */
+const pace = () => ({ storyEventsPerDay: 1, storyEventExemptPriority: 7, ...(D.config.pacing || {}) });
+export function pickEvent(id) {
+  const c = G.s.chars[id], used = c?.daily?.events || 0;
+  const sc = pickScene(id, 'event', { char: id, pacedOnly: used >= pace().storyEventsPerDay });
+  if (sc && c && (sc.priority ?? 0) < pace().storyEventExemptPriority) c.daily.events = used + 1;
+  return sc;
+}
+
 /** Resolve a queued item / scene reference: a scene id, or a pool name for that character. */
 export function resolveScene(ref, owner, ctx) {
-  if (D.scenes[ref]) return D.scenes[ref];
+  if (D.scenes[ref]) return inGrace(D.scenes[ref]) ? null : D.scenes[ref]; // a direct reference still honours grace
   return pickScene(owner, ref, ctx);
 }
 

@@ -816,7 +816,7 @@
       {"say": "Out there she's in white and pearls, perfect, smiling on cue. Someday, she says. Someday soon.", "who": "narr", "fx": {"ending": {"id": "vivienne_gilded", "char": "vivienne", "kind": "neutral", "title": "Gilded", "text": "Vivienne kept the name, the house, and the pearls, and she kept you, in the one room of the estate with a lock on the inside. She loves you. She's sure of that. She's just not sure yet that she's allowed to. Someday, she says. The cage is beautiful. The door is open. She hasn't walked through it."}}}
     ]},
 
-    {"id": "vivienne_end_ice", "pool": "auto", "priority": 9, "once": true, "when": [{"notFlag": ["vivienne.stayed", "vivienne.gone"]}, {"any": [{"flag": "vivienne.betrayed"}, [{"flag": ["vivienne.vote_done", "vivienne.passed"], "notFlag": "vivienne.defied"}, {"varMax": {"vivienne.real": 15}}]]}, {"pastVar": {"vivienne.vote": 3}}], "script": [
+    {"id": "vivienne_end_ice", "recover": {"fx": {"atLeast": {"vivienne.real": 22}}, "hint": "Vivienne is about to shut everyone out. Show up for the real her, not the Ashcroft: honest talks, dates she'd actually enjoy, and no games."}, "pool": "auto", "priority": 9, "once": true, "when": [{"notFlag": ["vivienne.stayed", "vivienne.gone"]}, {"any": [{"flag": "vivienne.betrayed"}, [{"flag": ["vivienne.vote_done", "vivienne.passed"], "notFlag": "vivienne.defied"}, {"varMax": {"vivienne.real": 15}}]]}, {"pastVar": {"vivienne.vote": 3}}], "script": [
       {"bg": "cliffside"},
       {"say": "You see Vivienne at the groundbreaking for Ashcroft Shores. White coat. Pearls. A gold shovel. Her father's hand on her shoulder.", "who": "narr"},
       {"say": "She smiles for the cameras. It's perfect. It doesn't reach anything.", "who": "narr"},

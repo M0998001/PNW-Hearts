@@ -96,6 +96,7 @@
       "desc": "In navy scrubs with a stethoscope, tired but proud."
     }
   ],
+  "schedules": [{"when": {"flag": "hannah.went"}, "note": "Three twelve-hour shifts a week in Portland (Mon-Wed), four days home.", "Mon": [null, null, null, null], "Tue": [null, null, null, null], "Wed": [null, null, null, null], "weekday": ["driftwood", "market", "driftwood", null], "weekend": ["market", "cafe", "driftwood", null]}],
   "schedule": {
     "weekday": [
       "driftwood",

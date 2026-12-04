@@ -1,19 +1,25 @@
 // Visual-novel style dialogue overlay.
-// Accessible: a real Next button, keyboard controls (Space/Enter/→ to advance, 1–9 to choose),
-// focus kept inside the overlay, lines announced to screen readers, and a Log of recent lines.
+// Accessible: a real Next button, keyboard controls (Space/Enter/→ to advance, 1–9 to choose, S to skip),
+// focus kept inside the overlay, lines announced to screen readers, a Log of this playthrough's recent lines,
+// and Skip, which fast-forwards lines you've read before (any playthrough) and stops at new text and choices.
 import { D, who } from '../engine/data.js';
 import { G } from '../engine/state.js';
 import { Runner } from '../engine/dialogue.js';
 import { isNight, drainNotes } from '../engine/logic.js';
-import { el, esc, portraitHTML, setBg, toast, ART, trapFocus, isolate } from './dom.js';
+import { el, esc, portraitHTML, setBg, toast, ART, trapFocus, isolate, prefs } from './dom.js';
+import { isRead, markRead, flushRead, recordCG, readKey } from '../engine/collection.js';
 
 export function showNotes() { for (const n of drainNotes()) toast(n.msg, n.kind); }
 
-// Recent dialogue lines across scenes (this session only; not saved).
+// Recent dialogue lines across scenes, for the current playthrough only (cleared when another one is loaded;
+// not saved).
 const history = [];
 const HISTORY_MAX = 120;
+let historyPid = null;
 export const dialogueHistory = () => history.slice();
+export function clearDialogueHistory() { history.length = 0; historyPid = G.s?.pid ?? null; }
 function remember(name, text, kind) {
+  if (G.s?.pid !== historyPid) clearDialogueHistory();
   history.push({ name, text, kind });
   if (history.length > HISTORY_MAX) history.shift();
 }
@@ -31,7 +37,7 @@ export function playScene(scene, ctx = {}) {
         <div class="dlg-bg" aria-hidden="true"></div>
         <div class="dlg-cg hidden" role="img" aria-label="Illustration"></div>
         <div class="dlg-stage" aria-hidden="true"></div>
-        <button class="dlg-log-btn" aria-label="Show recent lines">Log</button>
+        <div class="dlg-tools"><button class="dlg-skip-btn" aria-pressed="false" aria-label="Skip lines you've already read">Skip ⏩</button><button class="dlg-log-btn" aria-label="Show recent lines">Log</button></div>
         <div class="dlg-box">
           <div class="dlg-name hidden"></div>
           <div class="dlg-text" aria-live="polite"></div>
@@ -56,7 +62,7 @@ export function playScene(scene, ctx = {}) {
       onVisual: v => {
         if (v.bg) setBg(bgEl, v.bg, night);
         if (v.cg !== undefined) {
-          if (v.cg) { cgEl.style.backgroundImage = `url("${ART.cg(v.cg)}"), linear-gradient(160deg, #2a1f2b, #0d0a0e)`; delete cgEl.dataset.label; const probe = new Image(); probe.onerror = () => { cgEl.dataset.label = v.cg; }; probe.src = ART.cg(v.cg); cgEl.classList.remove('hidden'); ov.classList.add('has-cg'); }
+          if (v.cg) { recordCG(v.cg); cgEl.style.backgroundImage = `url("${ART.cg(v.cg)}"), linear-gradient(160deg, #2a1f2b, #0d0a0e)`; delete cgEl.dataset.label; const probe = new Image(); probe.onerror = () => { cgEl.dataset.label = v.cg; }; probe.src = ART.cg(v.cg); cgEl.classList.remove('hidden'); ov.classList.add('has-cg'); }
           else { cgEl.classList.add('hidden'); ov.classList.remove('has-cg'); }
         }
         if (v.show !== undefined) showPortrait(v.show, v.pose || 'neutral');
@@ -100,10 +106,23 @@ export function playScene(scene, ctx = {}) {
       stage.innerHTML = `<div class="dlg-portrait ${shown?.id === id ? '' : 'enter'}">${portraitHTML(id, pose, 'big')}</div>`;
       shown = { id, pose };
     }
+    // art that failed offline gets another chance when the connection returns (dom.js resetMissingArt)
+    const onArtRetry = () => { if (shown && !phone && stage.querySelector('.ph-portrait')) { const cur = shown; shown = { id: cur.id, pose: null }; showPortrait(cur.id, cur.pose); } };
+    window.addEventListener('pnwh:art-retry', onArtRetry);
 
     let waiting = false, done = false;
+    // Skip: fast-forward read lines; stops at an unread line (unless the "skip unread too" setting is on) and at choices
+    let skipping = false, skipT = null;
+    const skipBtn = ov.querySelector('.dlg-skip-btn');
+    function setSkip(on) {
+      skipping = on; clearTimeout(skipT);
+      skipBtn.setAttribute('aria-pressed', String(on)); skipBtn.classList.toggle('on', on);
+      if (on && waiting) { waiting = false; step(); }
+    }
     function finish() {
       if (done) return; done = true;
+      clearTimeout(skipT); flushRead();
+      window.removeEventListener('pnwh:art-retry', onArtRetry);
       document.removeEventListener('keydown', onKey, true);
       untrap(); unisolateLog?.();
       ov.classList.add('out');
@@ -115,7 +134,9 @@ export function playScene(scene, ctx = {}) {
       choicesEl.innerHTML = '';
       if (r.type === 'end') return finish();
       if (r.type === 'say') {
-        const speaker = r.who;
+        const speaker = r.who, fp = readKey(speaker, r.text), seenBefore = isRead(scene.id, fp); // the line as shown, not its position
+        markRead(scene.id, fp);
+        if (skipping && !seenBefore && !prefs().skipUnread) { setSkip(false); toast('New text, skip paused.', 'info'); }
         const isChar = speaker && speaker !== 'narr' && speaker !== 'mc';
         const mode = PHONE_MODES[r.style];
         if (isChar && mode) { openPhone(speaker, mode, r.pose); if (mode === 'text') bubble(r.text, false); }
@@ -133,10 +154,12 @@ export function playScene(scene, ctx = {}) {
         nextEl.classList.remove('hidden');
         waiting = true;
         if (document.activeElement !== nextEl) nextEl.focus({ preventScroll: true });
+        if (skipping) skipT = setTimeout(() => { if (skipping && waiting && logEl.classList.contains('hidden')) { waiting = false; step(); } }, 70);
         return;
       }
       if (r.type === 'choice') {
         waiting = false;
+        if (skipping) setSkip(false);
         nextEl.classList.add('hidden');
         choicesEl.innerHTML = r.options.map((o, n) =>
           `<button class="choice ${o.locked ? 'locked' : ''}" data-i="${o.index}" ${o.locked ? 'disabled aria-disabled="true"' : ''}><span class="choice-n" aria-hidden="true">${n + 1}</span><span class="choice-t">${esc(o.text)}</span>${o.locked ? `<span class="lock">🔒 ${esc(o.why)}</span>` : ''}</button>`).join('');
@@ -163,7 +186,8 @@ export function playScene(scene, ctx = {}) {
       choosing = false;
     }
     function openLog() {
-      logInner.innerHTML = history.slice(-40).map(h => `<p class="log-${h.kind}">${h.name ? `<b>${esc(h.name)}:</b> ` : ''}${esc(h.text)}</p>`).join('') || '<p class="muted">Nothing yet.</p>';
+      if (skipping) setSkip(false);
+      logInner.innerHTML = history.map(h => `<p class="log-${h.kind}">${h.name ? `<b>${esc(h.name)}:</b> ` : ''}${esc(h.text)}</p>`).join('') || '<p class="muted">Nothing yet.</p>';
       logEl.classList.remove('hidden');
       unisolateLog?.(); unisolateLog = isolate(logEl, logEl.parentElement); // the scene behind the log is unreachable
       logInner.scrollTop = logInner.scrollHeight;
@@ -174,6 +198,8 @@ export function playScene(scene, ctx = {}) {
     function onKey(e) {
       if (done || e.repeat) return; // holding a key down must not race through lines or choices
       if (!logEl.classList.contains('hidden')) { if (e.key === 'Escape') { e.preventDefault(); closeLog(); } return; }
+      if (e.key === 's' || e.key === 'S') { e.preventDefault(); setSkip(!skipping); return; }
+      if (skipping && e.key === 'Escape') { e.preventDefault(); setSkip(false); return; }
       if (waiting && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight')) {
         e.preventDefault(); waiting = false; step(); return;
       }
@@ -186,10 +212,12 @@ export function playScene(scene, ctx = {}) {
 
     ov.addEventListener('click', e => {
       if (e.target.closest('.dlg-log-btn')) { e.stopPropagation(); return openLog(); }
+      if (e.target.closest('.dlg-skip-btn')) { e.stopPropagation(); return setSkip(!skipping); }
       if (e.target.closest('.dlg-log-close')) { e.stopPropagation(); return closeLog(); }
       if (e.target.closest('.dlg-log')) return;
       const btn = e.target.closest('.choice');
       if (btn) { e.stopPropagation(); return choose(btn); }
+      if (skipping) return setSkip(false); // tapping the scene stops skipping
       if (waiting) { waiting = false; step(); }
     });
     step();

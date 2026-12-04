@@ -2,7 +2,7 @@
 // Validates all game data and regenerates the art manifest.
 //   node tools/check.mjs          → validate + write docs/ART_MANIFEST.md and art/manifest.json
 // Exit code 1 if there are errors.
-import { imageInfo, specFor, strictCheck, exactCase } from './artqa.mjs';
+import { imageInfo, specFor, strictArt } from './artqa.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -28,6 +28,12 @@ const rel = rd('data/relationships.json');
 const chars = Object.fromEntries(index.characters.map(id => [id, rd(`data/characters/${id}.json`)]));
 const tiers = config.tiers.map(t => t.id);
 const cgDesc = rd('data/cg.json').cg;
+{ // beginner's guide and content notes
+  const g = rd('data/guide.json'), w = rd('data/content_warnings.json');
+  if (!Array.isArray(g.sections) || !g.sections.length) err('data/guide.json: needs a non-empty "sections" list');
+  for (const sec of g.sections || []) if (!sec.title || !Array.isArray(sec.lines) || !sec.lines.length) err(`data/guide.json: section "${sec.title || '?'}" needs a title and lines`);
+  if (!w.intro || !Array.isArray(w.notes) || !w.notes.length) err('data/content_warnings.json: needs "intro" and a non-empty "notes" list');
+}
 
 const posesOf = {};
 for (const c of Object.values(chars)) posesOf[c.id] = new Set(c.poses.map(p => p.id));
@@ -78,8 +84,8 @@ for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
 
 // ---- dialogue ----
 const COND = new Set(['char', 'any', 'not', 'met', 'tierMin', 'tierMax', 'affMin', 'affMax', 'status', 'statusNot', 'jealousyMin', 'polyMin', 'polyOK', 'exclusive', 'knows', 'flag', 'notFlag', 'stat', 'statMax', 'moneyMin', 'slot', 'weekday', 'weekend', 'location', 'dayMin', 'dayMax', 'item', 'outfitTag', 'unlock', 'comfortMin', 'job', 'jobLevel', 'partnersMin', 'partnersMax', 'dating', 'notDating', 'seen', 'notSeen', 'venue', 'result', 'harmonyMin', 'chance', 'var', 'varMax', 'unseenDays', 'away', 'giftItem', 'pastVar', 'polyHealthy']);
-const FX = new Set(['aff', 'jealousy', 'poly', 'harmony', 'stat', 'money', 'energy', 'flag', 'unflag', 'item', 'met', 'status', 'breakup', 'polyOK', 'forget', 'exclusive', 'queue', 'move', 'time', 'perf', 'chance', 'note', 'add', 'set', 'away', 'ending', 'setDay']);
-const POOLS = new Set(['intro', 'talk', 'event', 'flirt_success', 'flirt_fail', 'gift_love', 'gift_like', 'gift_neutral', 'gift_dislike', 'gift_hate', 'date', 'askout_accept', 'askout_reject', 'poly_talk', 'confront', 'jealous', 'exclusive', 'breakup', 'hired', 'promotion', 'auto', 'none', 'witness', 'sabotage', 'left_out']);
+const FX = new Set(['aff', 'jealousy', 'poly', 'harmony', 'stat', 'money', 'energy', 'flag', 'unflag', 'item', 'met', 'status', 'breakup', 'polyOK', 'forget', 'exclusive', 'queue', 'move', 'time', 'perf', 'chance', 'note', 'add', 'set', 'away', 'ending', 'setDay', 'atLeast', 'atMost', 'tell']);
+const POOLS = new Set(['intro', 'talk', 'event', 'flirt_success', 'flirt_fail', 'gift_love', 'gift_like', 'gift_neutral', 'gift_dislike', 'gift_hate', 'date', 'askout_accept', 'askout_reject', 'poly_talk', 'confront', 'jealous', 'exclusive', 'breakup', 'hired', 'promotion', 'auto', 'none', 'witness', 'sabotage', 'left_out', 'bedtime']);
 const sceneIds = new Set();
 const cgs = {}; const endings = new Set();
 const posesUsed = {}; // id -> Set
@@ -129,6 +135,7 @@ for (const f of index.dialogue) {
     sceneIds.add(sc.id);
     for (const p of [].concat(sc.pool || 'none')) if (!POOLS.has(p)) warn(`${where}: custom pool '${p}' (fine if code uses it)`);
     checkCond(sc.when, where); checkFx(sc.fx, where);
+    if (sc.recover) { checkFx(sc.recover.fx, where + ' (recover)'); if (typeof sc.recover.hint !== 'string') err(`${where}: recover needs a hint`); }
     const labels = new Set((sc.script || []).filter(s => s && s.label).map(s => s.label));
     const jumpOk = (l, w) => { if (l && l !== 'end' && !labels.has(l)) err(`${w}: jumps to missing label '${l}'`); };
     (sc.script || []).forEach((st, i) => {
@@ -213,6 +220,16 @@ manifest.cg = [];
 for (const [id, scs] of Object.entries(cgs)) { const f = `art/cg/${id}.jpg`; manifest.cg.push(f); if (!cgDesc[id]) err(`CG '${id}' has no description in data/cg.json`); md += `| ${count(f)} ${id} | \`${f}\` | ${cgDesc[id] || ''} | ${[...new Set(scs)].join(', ')} |\n`; }
 md = md.replace('✅ = file exists', `**Progress: ${have}/${total} files.** ✅ = file exists`);
 fs.writeFileSync(path.join(ROOT, 'docs/ART_MANIFEST.md'), md);
+{ // total size, a short content hash per file (lets the offline download spot stale cached copies) and a version
+  const crypto = await import('node:crypto');
+  let bytes = 0; const hashes = {};
+  const walk = v => (Array.isArray(v) ? v.forEach(walk) : v && typeof v === 'object' ? Object.values(v).forEach(walk) : typeof v === 'string' && exists(v) && (() => {
+    const buf = fs.readFileSync(path.join(ROOT, v)); bytes += buf.length; hashes[v] = crypto.createHash('sha256').update(buf).digest('hex').slice(0, 12);
+  })());
+  walk(manifest);
+  manifest.bytes = bytes; manifest.hashes = hashes;
+  manifest.version = crypto.createHash('sha256').update(JSON.stringify(hashes)).digest('hex').slice(0, 12);
+}
 fs.writeFileSync(path.join(ROOT, 'art/manifest.json'), JSON.stringify(manifest, null, 2));
 
 // ---- character bible (generated) ----
@@ -281,23 +298,11 @@ for (const f of artFiles) {
   }
   if (probs.length) { artIssues++; warn(`art ${f}: ${probs.join('; ')}`); }
 }
-// Release mode: decode every pixel, check signatures, transparency, casing and the UI assets the app shell links to.
+// Release mode: every required file (game art + UI) must exist with exact casing, decode, and meet its spec.
 if (STRICT) {
-  const ui = ['art/ui/app_icon.png'];
-  for (const f of [...artFiles, ...ui]) {
-    const abs = path.join(ROOT, f);
-    if (!fs.existsSync(abs)) { if (ui.includes(f)) err(`art ${f}: missing (needed by index.html and manifest.webmanifest)`); continue; }
-    if (!exactCase(ROOT, f)) { err(`art ${f}: file name casing doesn't match exactly (works on a Mac, 404s on GitHub Pages)`); continue; }
-    for (const p of await strictCheck(abs, f)) err(`art ${f}: ${p}`);
-  }
-  // files that differ from a manifest path only by case, or by extension
-  const want = new Set(artFiles.map(f => f.toLowerCase()));
-  const walk = d => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]);
-  for (const f of walk('art')) {
-    if (f.endsWith('.json') || f.endsWith('.md') || f.startsWith('art/ui/')) continue;
-    if (!artFiles.includes(f) && want.has(f.toLowerCase())) err(`art ${f}: wrong casing; the manifest expects a different spelling`);
-  }
-  console.log(`Strict art QA: ${artFiles.filter(exists).length} files decoded.`);
+  const r = await strictArt(ROOT, [...artFiles, ...manifest.ui]);
+  for (const e of r.errors) err(`art ${e}`);
+  console.log(`Strict art QA: ${r.required} required (${artFiles.length} game art + ${manifest.ui.length} UI), ${r.present} present, ${r.decoded} decoded and checked.`);
 }
 
 // ---- offline cache manifest: list the app shell + data and stamp a version from their contents ----

@@ -230,13 +230,13 @@
       {"say": "Okay. Okay. Good. I'm going to cry now. Happy crying. It's a whole different kind.", "pose": "happy"}
     ]},
 
-    {"id": "hannah_talk_after_went", "pool": "talk", "priority": 1, "when": {"flag": "hannah.went"}, "script": [
+    {"id": "hannah_talk_after_went", "once": true, "pool": "talk", "priority": 1, "when": {"flag": "hannah.went"}, "script": [
       {"say": "Hannah, back from three twelve-hour shifts in Portland, falls through her own front door and lies face-down on the couch in her scrubs.", "who": "narr"},
       {"say": "I held a baby that weighed less than a pound of butter today. She held my finger. She's going to be okay. I'm going to be okay.", "pose": "scrubs"},
       {"say": "Mom says I talk about the NICU like Rox talks about engines. I didn't know I could love a job. I thought jobs were just for paying for things.", "pose": "happy"}
     ]},
 
-    {"id": "hannah_talk_after_stayed", "pool": "talk", "priority": 1, "when": {"flag": "hannah.stayed"}, "script": [
+    {"id": "hannah_talk_after_stayed", "once": true, "pool": "talk", "priority": 1, "when": {"flag": "hannah.stayed"}, "script": [
       {"say": "I got a full-time position at Coastal General. Med-surg. It's good. It's close to Mom. It's good.", "pose": "neutral"},
       {"say": "Don't look at me like that. It's good. I said it three times. That makes it true.", "pose": "sad"}
     ]},

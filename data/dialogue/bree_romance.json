@@ -117,7 +117,7 @@
       {"say": "You build a sandcastle. Bree builds a sand-Pancake. Pancake destroys both and is extremely proud of himself.", "who": "narr"},
       {"go": "res"},
       {"label": "night"},
-      {"say": "After dark, the waves start to glow blue where they break. Bioluminescence. Bree runs into the shallows and kicks up sparks of light.", "who": "narr"},
+      {"say": "Later the swell picks up. Bree runs into the shallows and kicks up spray that catches the light like sparks.", "who": "narr"},
       {"say": "THE OCEAN IS DOING MAGIC. Get in here!", "pose": "excited"},
       {"label": "res"},
       {"if": {"result": ["great", "good"]}, "go": "good"},

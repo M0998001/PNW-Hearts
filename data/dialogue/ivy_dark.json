@@ -290,7 +290,7 @@
       {"say": "I didn't mean— I don't know what I meant. I don't know what I do sometimes.", "pose": "sad"}
     ]},
 
-    {"id": "ivy_crisis", "pool": "auto", "once": true, "priority": 10, "when": [{"flag": "ivy.stage_thorn", "notFlag": ["ivy.mending", "ivy.gone", "ivy.spurned"], "slot": "Night"}, {"var": {"ivy.obsession": 85}}, {"varMax": {"ivy.stability": 39}}], "script": [
+    {"id": "ivy_crisis", "recover": {"fx": {"atMost": {"ivy.obsession": 78}, "atLeast": {"ivy.stability": 42}}, "hint": "Ivy is at a breaking point. Spend calm, honest time with her, and don't feed the fear that you're slipping away."}, "pool": "auto", "once": true, "priority": 10, "when": [{"flag": "ivy.stage_thorn", "notFlag": ["ivy.mending", "ivy.gone", "ivy.spurned"], "slot": "Night"}, {"var": {"ivy.obsession": 85}}, {"varMax": {"ivy.stability": 39}}], "script": [
       {"say": "Your phone lights up at 11:48 pm.", "who": "narr"},
       {"say": "come to the lighthouse", "who": "ivy", "pose": "neutral", "style": "text"},
       {"say": "please", "who": "ivy", "pose": "crying", "style": "text"},
@@ -364,7 +364,7 @@
       {"say": "In the following weeks there's a hearing, a restraining order, and an involuntary hold at a psychiatric hospital in Portland. Lorraine closes the shop for a month.", "who": "narr", "fx": {"breakup": "$char", "flag": "ivy.gone", "away": {"ivy": 9999}, "ending": {"id": "ivy_restraining_order", "char": "ivy", "kind": "neutral", "title": "Restraining Order", "text": "You chose your own safety, and the safety of everyone she might have hurt. Ivy is gone from Echo Bay, getting the help she needed long ago. Some nights you still find yourself glancing at the window."}}}
     ]},
 
-    {"id": "ivy_spurned_climax", "pool": "auto", "once": true, "priority": 10, "when": [{"flag": "ivy.spurned", "notFlag": ["ivy.mending", "ivy.gone"], "location": "home", "slot": ["Evening", "Night"]}, {"var": {"ivy.obsession": 90}}], "script": [
+    {"id": "ivy_spurned_climax", "recover": {"fx": {"atMost": {"ivy.obsession": 82}}, "hint": "Ivy can't let go. Keep your distance, stay around other people, and don't be home alone at night for a while."}, "pool": "auto", "once": true, "priority": 10, "when": [{"flag": "ivy.spurned", "notFlag": ["ivy.mending", "ivy.gone"], "location": "home", "slot": ["Evening", "Night"]}, {"var": {"ivy.obsession": 90}}], "script": [
       {"bg": "home"},
       {"say": "Your apartment is dark. The lamp clicks on.", "who": "narr"},
       {"say": "Ivy is sitting on your futon in a white dress. She has a thermos of tea and two cups. Her mother's shears lie across her lap.", "who": "narr"},
@@ -408,7 +408,7 @@
       {"say": "Sheriff Tate takes her away in the back of a cruiser. A judge signs a restraining order. Ivy is committed to a hospital in Portland. Thornbury Florals goes dark.", "who": "narr", "fx": {"breakup": "$char", "flag": "ivy.gone", "away": {"ivy": 9999}, "ending": {"id": "ivy_restraining_order", "char": "ivy", "kind": "neutral", "title": "Restraining Order", "text": "You chose your own safety, and the safety of everyone she might have hurt. Ivy is gone from Echo Bay, getting the help she needed long ago. Some nights you still find yourself glancing at the window."}}}
     ]},
 
-    {"id": "ivy_end_foxglove_hannah", "pool": "auto", "once": true, "priority": 9, "when": [{"flag": ["ivy.stage_thorn", "ivy.hurt_hannah"], "notFlag": ["ivy.mending", "ivy.gone"]}, {"var": {"ivy.obsession": 92}}, {"char": "hannah", "tierMin": "crush"}], "script": [
+    {"id": "ivy_end_foxglove_hannah", "recover": {"fx": {"atMost": {"ivy.obsession": 84}}, "hint": "Ivy sees Hannah as a threat. Ease Ivy's fears and keep Hannah out of her way."}, "pool": "auto", "once": true, "priority": 9, "when": [{"flag": ["ivy.stage_thorn", "ivy.hurt_hannah"], "notFlag": ["ivy.mending", "ivy.gone"]}, {"var": {"ivy.obsession": 92}}, {"char": "hannah", "tierMin": "crush"}], "script": [
       {"bg": "driftwood"},
       {"say": "It's quiet across the hall. Too quiet. No radio, no baking smells, no Hannah humming to her flashcards.", "who": "narr"},
       {"say": "Walt is standing in her doorway with his cap in his hands. There's a paramedic, and then there's a sheet.", "who": "narr"},
@@ -420,7 +420,7 @@
       {"say": "But now there's nothing in our way. Nothing at all. Isn't that wonderful?", "pose": "yandere", "fx": {"ending": {"id": "ivy_foxglove", "char": "ivy", "kind": "bad", "title": "Foxglove", "text": "Ivy pulled the weed out by the root, exactly like she said she would. No one could ever prove a thing. And now there is no one left in Echo Bay who would dare to come between you."}}}
     ]},
 
-    {"id": "ivy_end_foxglove_vivienne", "pool": "auto", "once": true, "priority": 9, "when": [{"flag": ["ivy.stage_thorn", "ivy.hurt_vivienne"], "notFlag": ["ivy.mending", "ivy.gone"]}, {"var": {"ivy.obsession": 92}}, {"char": "vivienne", "tierMin": "crush"}], "script": [
+    {"id": "ivy_end_foxglove_vivienne", "recover": {"fx": {"atMost": {"ivy.obsession": 84}}, "hint": "Ivy sees Vivienne as a threat. Ease Ivy's fears and keep Vivienne out of her way."}, "pool": "auto", "once": true, "priority": 9, "when": [{"flag": ["ivy.stage_thorn", "ivy.hurt_vivienne"], "notFlag": ["ivy.mending", "ivy.gone"]}, {"var": {"ivy.obsession": 92}}, {"char": "vivienne", "tierMin": "crush"}], "script": [
       {"bg": "cliffside"},
       {"say": "The flags at Cliffside Estates are at half-mast. The Courier runs a black border: VIVIENNE ASHCROFT, 23. A second, fatal cardiac event at home. The Ashcroft family requests privacy.", "who": "narr"},
       {"say": "The funeral flowers, every arrangement, are from Thornbury Florals. Edmund Ashcroft insisted. 'Vivienne always said they were the best.'", "who": "narr"},
@@ -428,7 +428,7 @@
       {"say": "She looked so beautiful surrounded by flowers. I made sure.", "pose": "yandere", "fx": {"ending": {"id": "ivy_foxglove", "char": "ivy", "kind": "bad", "title": "Foxglove", "text": "Ivy pulled the weed out by the root, exactly like she said she would. No one could ever prove a thing. And now there is no one left in Echo Bay who would dare to come between you."}}}
     ]},
 
-    {"id": "ivy_end_garden", "pool": "auto", "once": true, "priority": 8, "when": [{"flag": "ivy.garden", "notFlag": ["ivy.mending", "ivy.gone"], "status": "dating", "partnersMin": 2}, {"var": {"ivy.obsession": 85}}], "script": [
+    {"id": "ivy_end_garden", "recover": {"fx": {"atMost": {"ivy.obsession": 78}}, "hint": "Ivy wants you all to herself. Spend calm time with her and be honest about where this is going."}, "pool": "auto", "once": true, "priority": 8, "when": [{"flag": "ivy.garden", "notFlag": ["ivy.mending", "ivy.gone"], "status": "dating", "partnersMin": 2}, {"var": {"ivy.obsession": 85}}], "script": [
       {"bg": "florist"},
       {"cg": "ivy_end_garden"},
       {"say": "Sunday dinner above the shop has become a tradition. Ivy insists. Everyone comes. Everyone always comes.", "who": "narr"},

@@ -1,0 +1,1416 @@
+{
+ "about": "Deterministic fresh-game recipes, one per ending: node tools/traces.mjs --write. Replayed by tests/traces.test.mjs.",
+ "traces": {
+  "ivy_the_keeper": {
+   "ending": "ivy_the_keeper",
+   "char": "ivy",
+   "seed": 1,
+   "days": 200,
+   "style": "romance",
+   "day": 14,
+   "dating": [
+    "ivy"
+   ],
+   "flags": [
+    "ivy.confessed",
+    "ivy.first_kiss",
+    "ivy.has_key",
+    "ivy.saw_journal_page",
+    "ivy.stage_root",
+    "ivy.stage_thorn"
+   ],
+   "scenes": 29,
+   "tries": 1
+  },
+  "ivy_restraining_order": {
+   "ending": "ivy_restraining_order",
+   "char": "ivy",
+   "seed": 2,
+   "days": 200,
+   "style": "casual",
+   "day": 20,
+   "dating": [],
+   "flags": [
+    "ivy.asked_about_mom",
+    "ivy.asked_slow",
+    "ivy.confessed",
+    "ivy.gone",
+    "ivy.has_key",
+    "ivy.named_perennial",
+    "ivy.saw_journal_page",
+    "ivy.stage_root",
+    "ivy.stage_thorn"
+   ],
+   "scenes": 34,
+   "tries": 2
+  },
+  "ivy_seasons_change": {
+   "ending": "ivy_seasons_change",
+   "char": "ivy",
+   "seed": 7951,
+   "days": 200,
+   "style": "romance",
+   "partner": [
+    "rox"
+   ],
+   "day": 30,
+   "dating": [],
+   "flags": [
+    "ivy.confessed",
+    "ivy.first_kiss",
+    "ivy.has_key",
+    "ivy.heard_dream",
+    "ivy.mending",
+    "ivy.saw_journal_page",
+    "ivy.stage_root",
+    "ivy.stage_thorn",
+    "ivy.treatment"
+   ],
+   "scenes": 33,
+   "tries": 32
+  },
+  "ivy_pressed_flowers": {
+   "ending": "ivy_pressed_flowers",
+   "char": "ivy",
+   "seed": 3,
+   "days": 200,
+   "style": "friend",
+   "day": 24,
+   "dating": [],
+   "flags": [
+    "ivy.asked_about_mom",
+    "ivy.confessed",
+    "ivy.first_kiss",
+    "ivy.gave_number",
+    "ivy.has_key",
+    "ivy.named_perennial",
+    "ivy.promised_forever",
+    "ivy.saw_journal_page",
+    "ivy.spurned",
+    "ivy.stage_root",
+    "ivy.stage_thorn"
+   ],
+   "scenes": 31,
+   "tries": 3
+  },
+  "ivy_foxglove": {
+   "ending": "ivy_foxglove",
+   "char": "ivy",
+   "seed": 7953,
+   "days": 200,
+   "style": "romance",
+   "partner": [
+    "hannah"
+   ],
+   "day": 24,
+   "dating": [
+    "ivy",
+    "hannah"
+   ],
+   "flags": [
+    "ivy.confessed",
+    "ivy.has_key",
+    "ivy.hurt_hannah",
+    "ivy.mc_sunflower",
+    "ivy.saw_journal_page",
+    "ivy.stage_root",
+    "ivy.stage_thorn"
+   ],
+   "scenes": 31,
+   "tries": 34
+  },
+  "ivy_the_garden": {
+   "ending": "ivy_the_garden",
+   "char": "ivy",
+   "seed": 4,
+   "days": 200,
+   "style": "romance",
+   "partner": [
+    "bree"
+   ],
+   "day": 38,
+   "dating": [
+    "ivy",
+    "bree"
+   ],
+   "flags": [
+    "ivy.confessed",
+    "ivy.crisis_survived",
+    "ivy.first_kiss",
+    "ivy.garden",
+    "ivy.has_key",
+    "ivy.hurt_bree",
+    "ivy.journal_found",
+    "ivy.mc_sunflower",
+    "ivy.opened_up",
+    "ivy.saw_journal_page",
+    "ivy.stage_root",
+    "ivy.stage_thorn",
+    "ivy.truth",
+    "ivy.wren_ally"
+   ],
+   "scenes": 38,
+   "tries": 4
+  },
+  "ivy_perennial": {
+   "ending": "ivy_perennial",
+   "char": "ivy",
+   "seed": 11,
+   "days": 200,
+   "style": "romance",
+   "partner": [
+    "bree",
+    "rox"
+   ],
+   "day": 69,
+   "dating": [
+    "ivy"
+   ],
+   "flags": [
+    "ivy.confessed",
+    "ivy.crisis_survived",
+    "ivy.ending_good",
+    "ivy.first_kiss",
+    "ivy.has_key",
+    "ivy.journal_found",
+    "ivy.mending",
+    "ivy.opened_up",
+    "ivy.saw_journal_page",
+    "ivy.stage_root",
+    "ivy.stage_thorn",
+    "ivy.truth",
+    "ivy.wren_ally"
+   ],
+   "scenes": 39,
+   "tries": 11
+  },
+  "ivy_wildflower_meadow": {
+   "ending": "ivy_wildflower_meadow",
+   "char": "ivy",
+   "seed": 7959,
+   "days": 200,
+   "style": "romance",
+   "partner": [
+    "wren",
+    "bree"
+   ],
+   "day": 66,
+   "dating": [
+    "ivy",
+    "bree",
+    "wren"
+   ],
+   "flags": [
+    "ivy.confessed",
+    "ivy.crisis_survived",
+    "ivy.ending_good",
+    "ivy.first_kiss",
+    "ivy.has_key",
+    "ivy.journal_found",
+    "ivy.mending",
+    "ivy.opened_up",
+    "ivy.saw_journal_page",
+    "ivy.stage_root",
+    "ivy.stage_thorn",
+    "ivy.truth",
+    "ivy.wren_ally"
+   ],
+   "scenes": 39,
+   "tries": 40
+  },
+  "ivy_evergreen": {
+   "ending": "ivy_evergreen",
+   "char": "ivy",
+   "seed": 24,
+   "days": 200,
+   "style": "friend",
+   "aim": [
+    "ivy.stability",
+    "ivy.friend_path"
+   ],
+   "day": 38,
+   "dating": [],
+   "flags": [
+    "ivy.asked_about_mom",
+    "ivy.asked_slow",
+    "ivy.confessed",
+    "ivy.ending_friend",
+    "ivy.friend_path",
+    "ivy.has_key",
+    "ivy.heard_dream",
+    "ivy.journal_found",
+    "ivy.lorraine_talk",
+    "ivy.mending",
+    "ivy.named_perennial",
+    "ivy.opened_up",
+    "ivy.saw_journal_page",
+    "ivy.stage_root",
+    "ivy.stage_thorn",
+    "ivy.truth"
+   ],
+   "scenes": 45,
+   "tries": 24
+  },
+  "bree_sunrise_session": {
+   "ending": "bree_sunrise_session",
+   "char": "bree",
+   "seed": 2,
+   "days": 200,
+   "style": "casual",
+   "day": 32,
+   "dating": [
+    "bree"
+   ],
+   "flags": [
+    "bree.bracelet",
+    "bree.cafe_pancakes",
+    "bree.confessed",
+    "bree.dad_arrived",
+    "bree.dad_resolved",
+    "bree.diagnosed",
+    "bree.ending_good",
+    "bree.eviction",
+    "bree.first_kiss",
+    "bree.money_gone",
+    "bree.reading_secret",
+    "bree.screening",
+    "bree.shack_open",
+    "bree.shack_saved",
+    "bree.sunset_spot",
+    "bree.told_not_dumb"
+   ],
+   "scenes": 45,
+   "tries": 2
+  },
+  "bree_bonfire": {
+   "ending": "bree_bonfire",
+   "char": "bree",
+   "seed": 5,
+   "days": 200,
+   "style": "romance",
+   "partner": [
+    "jules"
+   ],
+   "day": 38,
+   "dating": [
+    "bree",
+    "jules"
+   ],
+   "flags": [
+    "bree.book_club",
+    "bree.bracelet",
+    "bree.cafe_sunday",
+    "bree.confessed",
+    "bree.dad_arrived",
+    "bree.dad_resolved",
+    "bree.diagnosed",
+    "bree.dyslexia_hint",
+    "bree.ending_good",
+    "bree.eviction",
+    "bree.jules_credited",
+    "bree.reading_secret",
+    "bree.saw_jules_look",
+    "bree.screening",
+    "bree.shack_open",
+    "bree.shack_saved",
+    "bree.stood_up",
+    "bree.told_not_dumb",
+    "bree.wants_group",
+    "bree.wrote_note"
+   ],
+   "scenes": 45,
+   "tries": 5
+  },
+  "bree_the_cottage": {
+   "ending": "bree_the_cottage",
+   "char": "bree",
+   "seed": 7951,
+   "days": 200,
+   "style": "romance",
+   "partner": [
+    "jules"
+   ],
+   "day": 40,
+   "dating": [
+    "bree",
+    "jules"
+   ],
+   "flags": [
+    "bree.bracelet",
+    "bree.cafe_pancakes",
+    "bree.confessed",
+    "bree.cottage",
+    "bree.dad_arrived",
+    "bree.dad_resolved",
+    "bree.ending_good",
+    "bree.eviction",
+    "bree.first_kiss",
+    "bree.jules_encouraged",
+    "bree.money_gone",
+    "bree.reading_secret",
+    "bree.saw_jules_look",
+    "bree.shack_open",
+    "bree.shack_saved",
+    "bree.sunset_spot",
+    "bree.told_not_dumb"
+   ],
+   "scenes": 42,
+   "tries": 32
+  },
+  "bree_best_buds": {
+   "ending": "bree_best_buds",
+   "char": "bree",
+   "seed": 7970,
+   "days": 200,
+   "style": "friend",
+   "partner": [
+    "ivy"
+   ],
+   "day": 42,
+   "dating": [],
+   "flags": [
+    "bree.bracelet",
+    "bree.cafe_sunday",
+    "bree.confessed",
+    "bree.dad_arrived",
+    "bree.dad_resolved",
+    "bree.diagnosed",
+    "bree.ending_friend",
+    "bree.eviction",
+    "bree.friend_path",
+    "bree.reading_secret",
+    "bree.saw_jules_look",
+    "bree.screening",
+    "bree.shack_open",
+    "bree.shack_saved",
+    "bree.stood_up",
+    "bree.told_not_dumb",
+    "bree.turned_down"
+   ],
+   "scenes": 34,
+   "tries": 51
+  },
+  "bree_low_tide": {
+   "ending": "bree_low_tide",
+   "char": "bree",
+   "seed": 18,
+   "days": 200,
+   "style": "neglect",
+   "neglectFrom": 3,
+   "neglectRate": 0.95,
+   "day": 62,
+   "dating": [
+    "bree"
+   ],
+   "flags": [
+    "bree.bracelet",
+    "bree.confessed",
+    "bree.dad_arrived",
+    "bree.dad_resolved",
+    "bree.diagnosed",
+    "bree.dyslexia_hint",
+    "bree.ending_good",
+    "bree.eviction",
+    "bree.money_gone",
+    "bree.reading_secret",
+    "bree.screening",
+    "bree.shack_lost",
+    "bree.shack_open",
+    "bree.sunset_spot",
+    "bree.told_not_dumb"
+   ],
+   "scenes": 33,
+   "tries": 18
+  },
+  "bree_riptide": {
+   "ending": "bree_riptide",
+   "char": "bree",
+   "seed": 19,
+   "days": 200,
+   "style": "neglect",
+   "neglectFrom": 5,
+   "neglectRate": 0.95,
+   "day": 63,
+   "dating": [],
+   "flags": [
+    "bree.bracelet",
+    "bree.confessed",
+    "bree.dad_arrived",
+    "bree.dad_resolved",
+    "bree.eviction",
+    "bree.gone",
+    "bree.money_gone",
+    "bree.reading_secret",
+    "bree.shack_lost",
+    "bree.shack_open"
+   ],
+   "scenes": 24,
+   "tries": 19
+  },
+  "jules_coop_mode": {
+   "ending": "jules_coop_mode",
+   "char": "jules",
+   "seed": 1,
+   "days": 200,
+   "style": "romance",
+   "day": 47,
+   "dating": [
+    "jules"
+   ],
+   "flags": [
+    "jules.confessed",
+    "jules.dad_played",
+    "jules.ending_good",
+    "jules.first_kiss",
+    "jules.game_on",
+    "jules.launched",
+    "jules.named_it",
+    "jules.parents_coming",
+    "jules.parents_resolved",
+    "jules.parents_told",
+    "jules.pushed",
+    "jules.respawn",
+    "jules.saw_driftwood",
+    "jules.submitted"
+   ],
+   "scenes": 46,
+   "tries": 1
+  },
+  "jules_party_mode": {
+   "ending": "jules_party_mode",
+   "char": "jules",
+   "seed": 7,
+   "days": 200,
+   "style": "romance",
+   "partner": [
+    "rox"
+   ],
+   "day": 48,
+   "dating": [
+    "jules",
+    "rox"
+   ],
+   "flags": [
+    "jules.asked_job",
+    "jules.confessed",
+    "jules.dad_played",
+    "jules.ending_good",
+    "jules.first_kiss",
+    "jules.game_on",
+    "jules.launched",
+    "jules.noticed_bree",
+    "jules.parents_coming",
+    "jules.parents_resolved",
+    "jules.parents_told",
+    "jules.rested",
+    "jules.saw_driftwood",
+    "jules.submitted",
+    "jules.turned_down"
+   ],
+   "scenes": 35,
+   "tries": 7
+  },
+  "jules_special_thanks": {
+   "ending": "jules_special_thanks",
+   "char": "jules",
+   "seed": 15889,
+   "days": 200,
+   "style": "friend",
+   "day": 43,
+   "dating": [],
+   "flags": [
+    "jules.admitted_bree",
+    "jules.confessed",
+    "jules.dad_played",
+    "jules.ending_friend",
+    "jules.friend_path",
+    "jules.game_on",
+    "jules.launched",
+    "jules.named_it",
+    "jules.parents_coming",
+    "jules.parents_resolved",
+    "jules.parents_told",
+    "jules.rested",
+    "jules.saw_driftwood",
+    "jules.submitted"
+   ],
+   "scenes": 31,
+   "tries": 51
+  },
+  "jules_early_access": {
+   "ending": "jules_early_access",
+   "char": "jules",
+   "seed": 21,
+   "days": 200,
+   "style": "neglect",
+   "neglectAfterFlag": "jules.game_on",
+   "neglectRate": 0.95,
+   "day": 87,
+   "dating": [
+    "jules"
+   ],
+   "flags": [
+    "jules.confessed",
+    "jules.ending_good",
+    "jules.game_on",
+    "jules.lied",
+    "jules.missed",
+    "jules.named_it",
+    "jules.parents_coming",
+    "jules.parents_resolved",
+    "jules.parents_told",
+    "jules.rested",
+    "jules.saw_driftwood",
+    "jules.stayed",
+    "jules.turned_down"
+   ],
+   "scenes": 44,
+   "tries": 21
+  },
+  "jules_game_over": {
+   "ending": "jules_game_over",
+   "char": "jules",
+   "seed": 7967,
+   "days": 200,
+   "style": "neglect",
+   "neglectAfterFlag": "jules.game_on",
+   "neglectRate": 0.95,
+   "day": 35,
+   "dating": [],
+   "flags": [
+    "jules.asked_job",
+    "jules.confessed",
+    "jules.estranged",
+    "jules.game_on",
+    "jules.gone",
+    "jules.lied",
+    "jules.missed",
+    "jules.noticed_bree",
+    "jules.parents_coming",
+    "jules.parents_resolved",
+    "jules.pushed",
+    "jules.saw_driftwood"
+   ],
+   "scenes": 28,
+   "tries": 48
+  },
+  "vivienne_hostile_takeover": {
+   "ending": "vivienne_hostile_takeover",
+   "char": "vivienne",
+   "seed": 7,
+   "days": 200,
+   "style": "romance",
+   "partner": [
+    "rox"
+   ],
+   "day": 42,
+   "dating": [
+    "vivienne"
+   ],
+   "flags": [
+    "vivienne.birthday",
+    "vivienne.blocked",
+    "vivienne.ceo",
+    "vivienne.confessed",
+    "vivienne.cracked",
+    "vivienne.defied",
+    "vivienne.ending_good",
+    "vivienne.fighting",
+    "vivienne.first_kiss",
+    "vivienne.gala_done",
+    "vivienne.gamer_known",
+    "vivienne.murrelets",
+    "vivienne.paris_told",
+    "vivienne.porsche_resolved",
+    "vivienne.refused_bribe",
+    "vivienne.rox_ledger",
+    "vivienne.shores_seen",
+    "vivienne.vote_done"
+   ],
+   "scenes": 33,
+   "tries": 7
+  },
+  "vivienne_net_worth": {
+   "ending": "vivienne_net_worth",
+   "char": "vivienne",
+   "seed": 1,
+   "days": 200,
+   "style": "romance",
+   "day": 33,
+   "dating": [
+    "vivienne"
+   ],
+   "flags": [
+    "vivienne.birthday",
+    "vivienne.blocked",
+    "vivienne.confessed",
+    "vivienne.cracked",
+    "vivienne.defied",
+    "vivienne.disinherited",
+    "vivienne.ending_good",
+    "vivienne.fighting",
+    "vivienne.first_kiss",
+    "vivienne.gala_done",
+    "vivienne.gamer_known",
+    "vivienne.murrelets",
+    "vivienne.paris_told",
+    "vivienne.refused_bribe",
+    "vivienne.shores_seen",
+    "vivienne.vote_done"
+   ],
+   "scenes": 33,
+   "tries": 1
+  },
+  "vivienne_main_course": {
+   "ending": "vivienne_main_course",
+   "char": "vivienne",
+   "seed": 10,
+   "days": 200,
+   "style": "romance",
+   "partner": [
+    "remy"
+   ],
+   "day": 66,
+   "dating": [
+    "vivienne",
+    "remy"
+   ],
+   "flags": [
+    "vivienne.birthday",
+    "vivienne.blocked",
+    "vivienne.confessed",
+    "vivienne.cracked",
+    "vivienne.defied",
+    "vivienne.disinherited",
+    "vivienne.ending_good",
+    "vivienne.fighting",
+    "vivienne.first_kiss",
+    "vivienne.gala_done",
+    "vivienne.gamer_known",
+    "vivienne.murrelets",
+    "vivienne.paris_told",
+    "vivienne.refused_bribe",
+    "vivienne.remy_dress",
+    "vivienne.remy_offer",
+    "vivienne.shores_seen",
+    "vivienne.vote_done"
+   ],
+   "scenes": 47,
+   "tries": 10
+  },
+  "vivienne_plus_one": {
+   "ending": "vivienne_plus_one",
+   "char": "vivienne",
+   "seed": 63571,
+   "days": 200,
+   "style": "friend",
+   "day": 34,
+   "dating": [],
+   "flags": [
+    "vivienne.birthday",
+    "vivienne.blocked",
+    "vivienne.bribed",
+    "vivienne.confessed",
+    "vivienne.cracked",
+    "vivienne.defied",
+    "vivienne.disinherited",
+    "vivienne.ending_good",
+    "vivienne.fighting",
+    "vivienne.friend_path",
+    "vivienne.gala_done",
+    "vivienne.gamer_known",
+    "vivienne.murrelets",
+    "vivienne.paris_told",
+    "vivienne.played_him",
+    "vivienne.shores_seen",
+    "vivienne.told_bribe",
+    "vivienne.vote_done"
+   ],
+   "scenes": 24,
+   "tries": 219
+  },
+  "vivienne_gilded": {
+   "ending": "vivienne_gilded",
+   "char": "vivienne",
+   "seed": 18,
+   "days": 200,
+   "style": "neglect",
+   "neglectFrom": 3,
+   "neglectRate": 0.95,
+   "day": 96,
+   "dating": [
+    "vivienne"
+   ],
+   "flags": [
+    "vivienne.birthday",
+    "vivienne.confessed",
+    "vivienne.cracked",
+    "vivienne.fighting",
+    "vivienne.gala_done",
+    "vivienne.gala_speech",
+    "vivienne.gamer_known",
+    "vivienne.murrelets",
+    "vivienne.paris_told",
+    "vivienne.passed",
+    "vivienne.refused_bribe",
+    "vivienne.shores_seen",
+    "vivienne.told_bribe",
+    "vivienne.vote_done"
+   ],
+   "scenes": 31,
+   "tries": 18
+  },
+  "vivienne_ice_queen": {
+   "ending": "vivienne_ice_queen",
+   "char": "vivienne",
+   "seed": 6,
+   "days": 200,
+   "style": "romance",
+   "partner": [
+    "jules"
+   ],
+   "day": 44,
+   "dating": [
+    "jules"
+   ],
+   "flags": [
+    "vivienne.betrayed",
+    "vivienne.birthday",
+    "vivienne.bribed",
+    "vivienne.confessed",
+    "vivienne.cracked",
+    "vivienne.first_kiss",
+    "vivienne.gala_done",
+    "vivienne.gala_speech",
+    "vivienne.gamer_known",
+    "vivienne.gone",
+    "vivienne.jules_told",
+    "vivienne.murrelets",
+    "vivienne.paris_told",
+    "vivienne.passed",
+    "vivienne.shores_seen",
+    "vivienne.vote_done",
+    "vivienne.wants_more"
+   ],
+   "scenes": 37,
+   "tries": 6
+  },
+  "rox_doing_time": {
+   "ending": "rox_doing_time",
+   "char": "rox",
+   "seed": 11,
+   "days": 200,
+   "style": "romance",
+   "partner": [
+    "ivy",
+    "vivienne"
+   ],
+   "day": 69,
+   "dating": [
+    "ivy"
+   ],
+   "flags": [
+    "rox.ask_tate",
+    "rox.bigjob_offered",
+    "rox.busted",
+    "rox.confessed",
+    "rox.cracked",
+    "rox.crew",
+    "rox.debt_told",
+    "rox.first_kiss",
+    "rox.gone",
+    "rox.marco_faced",
+    "rox.saw_night",
+    "rox.ultimatum"
+   ],
+   "scenes": 34,
+   "tries": 11
+  },
+  "rox_clean_slate": {
+   "ending": "rox_clean_slate",
+   "char": "rox",
+   "seed": 19,
+   "days": 200,
+   "style": "neglect",
+   "neglectFrom": 5,
+   "neglectRate": 0.95,
+   "day": 129,
+   "dating": [
+    "rox"
+   ],
+   "flags": [
+    "rox.belt",
+    "rox.bigjob_offered",
+    "rox.busted",
+    "rox.case_open",
+    "rox.confessed",
+    "rox.cracked",
+    "rox.crane_down",
+    "rox.crew",
+    "rox.deadline_done",
+    "rox.debt_told",
+    "rox.ending_good",
+    "rox.gus_talks",
+    "rox.marco_faced",
+    "rox.marco_told",
+    "rox.saw_night",
+    "rox.setup_known",
+    "rox.stayed",
+    "rox.ultimatum"
+   ],
+   "scenes": 39,
+   "tries": 19
+  },
+  "rox_last_job": {
+   "ending": "rox_last_job",
+   "char": "rox",
+   "seed": 1,
+   "days": 200,
+   "style": "romance",
+   "day": 31,
+   "dating": [
+    "rox"
+   ],
+   "flags": [
+    "rox.ask_tate",
+    "rox.belt",
+    "rox.bigjob_offered",
+    "rox.confessed",
+    "rox.cracked",
+    "rox.crew",
+    "rox.debt_told",
+    "rox.ending_good",
+    "rox.first_kiss",
+    "rox.free",
+    "rox.marco_faced",
+    "rox.saw_night",
+    "rox.ultimatum"
+   ],
+   "scenes": 32,
+   "tries": 1
+  },
+  "rox_whole_crew": {
+   "ending": "rox_whole_crew",
+   "char": "rox",
+   "seed": 6,
+   "days": 200,
+   "style": "romance",
+   "partner": [
+    "jules"
+   ],
+   "day": 40,
+   "dating": [
+    "jules",
+    "rox"
+   ],
+   "flags": [
+    "rox.belt",
+    "rox.bigjob_offered",
+    "rox.confessed",
+    "rox.cracked",
+    "rox.crew",
+    "rox.debt_told",
+    "rox.ending_good",
+    "rox.free",
+    "rox.marco_faced",
+    "rox.saw_night",
+    "rox.ultimatum",
+    "rox.voicemails"
+   ],
+   "scenes": 34,
+   "tries": 6
+  },
+  "rox_pit_crew": {
+   "ending": "rox_pit_crew",
+   "char": "rox",
+   "seed": 3,
+   "days": 200,
+   "style": "friend",
+   "day": 56,
+   "dating": [],
+   "flags": [
+    "rox.belt",
+    "rox.bigjob_offered",
+    "rox.confessed",
+    "rox.cracked",
+    "rox.crew",
+    "rox.deadline_done",
+    "rox.debt_told",
+    "rox.ending_good",
+    "rox.free",
+    "rox.friend_path",
+    "rox.marco_faced",
+    "rox.saw_night",
+    "rox.turned_down",
+    "rox.ultimatum"
+   ],
+   "scenes": 28,
+   "tries": 3
+  },
+  "rox_night_shift": {
+   "ending": "rox_night_shift",
+   "char": "rox",
+   "seed": 23851,
+   "days": 200,
+   "style": "romance",
+   "partner": [
+    "jules",
+    "hannah"
+   ],
+   "day": 78,
+   "dating": [
+    "jules",
+    "rox",
+    "hannah"
+   ],
+   "flags": [
+    "rox.ask_tate",
+    "rox.belt",
+    "rox.bigjob_offered",
+    "rox.confessed",
+    "rox.cracked",
+    "rox.crew",
+    "rox.deadline_done",
+    "rox.debt_told",
+    "rox.diane_books",
+    "rox.first_kiss",
+    "rox.free",
+    "rox.marco_faced",
+    "rox.marco_told",
+    "rox.saw_night",
+    "rox.setup_known",
+    "rox.ultimatum",
+    "rox.voicemails"
+   ],
+   "scenes": 45,
+   "tries": 94
+  },
+  "wren_still_life": {
+   "ending": "wren_still_life",
+   "char": "wren",
+   "seed": 18,
+   "days": 200,
+   "style": "neglect",
+   "neglectFrom": 3,
+   "neglectRate": 0.95,
+   "day": 65,
+   "dating": [],
+   "flags": [
+    "wren.clue_gazette",
+    "wren.confessed",
+    "wren.darkroom",
+    "wren.first_kiss",
+    "wren.gone",
+    "wren.light_seen",
+    "wren.met_nonna",
+    "wren.opened",
+    "wren.tenth_done",
+    "wren.waited"
+   ],
+   "scenes": 24,
+   "tries": 18
+  },
+  "wren_open_mic": {
+   "ending": "wren_open_mic",
+   "char": "wren",
+   "seed": 1,
+   "days": 200,
+   "style": "romance",
+   "day": 28,
+   "dating": [
+    "wren"
+   ],
+   "flags": [
+    "wren.albers_known",
+    "wren.albers_met",
+    "wren.clue_gazette",
+    "wren.clue_keys",
+    "wren.confessed",
+    "wren.darkroom",
+    "wren.ending_good",
+    "wren.first_kiss",
+    "wren.light_seen",
+    "wren.met_nonna",
+    "wren.nonna_talk",
+    "wren.opened",
+    "wren.poem_read",
+    "wren.read",
+    "wren.tenth_done",
+    "wren.turned_down"
+   ],
+   "scenes": 32,
+   "tries": 1
+  },
+  "wren_encore": {
+   "ending": "wren_encore",
+   "char": "wren",
+   "seed": 5,
+   "days": 200,
+   "style": "romance",
+   "partner": [
+    "bree"
+   ],
+   "day": 48,
+   "dating": [
+    "bree",
+    "wren"
+   ],
+   "flags": [
+    "wren.albers_known",
+    "wren.albers_met",
+    "wren.bree_story",
+    "wren.clue_gazette",
+    "wren.clue_keys",
+    "wren.confessed",
+    "wren.darkroom",
+    "wren.ending_good",
+    "wren.first_kiss",
+    "wren.light_seen",
+    "wren.met_nonna",
+    "wren.nonna_talk",
+    "wren.opened",
+    "wren.poem_read",
+    "wren.read",
+    "wren.tenth_done"
+   ],
+   "scenes": 39,
+   "tries": 5
+  },
+  "wren_two_rows": {
+   "ending": "wren_two_rows",
+   "char": "wren",
+   "seed": 24,
+   "days": 200,
+   "style": "friend",
+   "partner": [
+    "ivy"
+   ],
+   "day": 36,
+   "dating": [],
+   "flags": [
+    "wren.albers_known",
+    "wren.albers_met",
+    "wren.clue_gazette",
+    "wren.clue_keys",
+    "wren.confessed",
+    "wren.curious_about_ivy",
+    "wren.darkroom",
+    "wren.ending_good",
+    "wren.friend_path",
+    "wren.light_seen",
+    "wren.met_nonna",
+    "wren.nonna_talk",
+    "wren.opened",
+    "wren.poem_read",
+    "wren.read",
+    "wren.tenth_done"
+   ],
+   "scenes": 24,
+   "tries": 24
+  },
+  "wren_afterimage": {
+   "ending": "wren_afterimage",
+   "char": "wren",
+   "seed": 20,
+   "days": 200,
+   "style": "neglect",
+   "neglectFrom": 8,
+   "neglectRate": 0.95,
+   "day": 34,
+   "dating": [
+    "wren"
+   ],
+   "flags": [
+    "wren.clue_gazette",
+    "wren.clue_keys",
+    "wren.confessed",
+    "wren.darkroom",
+    "wren.first_kiss",
+    "wren.light_seen",
+    "wren.met_nonna",
+    "wren.nonna_talk",
+    "wren.opened",
+    "wren.poem_read",
+    "wren.tenth_done",
+    "wren.waited"
+   ],
+   "scenes": 32,
+   "tries": 20
+  },
+  "hannah_burnout": {
+   "ending": "hannah_burnout",
+   "char": "hannah",
+   "seed": 19,
+   "days": 200,
+   "style": "neglect",
+   "neglectFrom": 5,
+   "neglectRate": 0.95,
+   "day": 70,
+   "dating": [],
+   "flags": [
+    "hannah.confessed",
+    "hannah.decided",
+    "hannah.diane_moved",
+    "hannah.gone",
+    "hannah.letter",
+    "hannah.met_diane",
+    "hannah.nicu_dream",
+    "hannah.opened",
+    "hannah.stayed",
+    "hannah.wait"
+   ],
+   "scenes": 25,
+   "tries": 19
+  },
+  "hannah_porch_light": {
+   "ending": "hannah_porch_light",
+   "char": "hannah",
+   "seed": 1,
+   "days": 200,
+   "style": "romance",
+   "day": 28,
+   "dating": [
+    "hannah"
+   ],
+   "flags": [
+    "hannah.confessed",
+    "hannah.decided",
+    "hannah.diane_moved",
+    "hannah.ending_good",
+    "hannah.first_kiss",
+    "hannah.letter",
+    "hannah.met_diane",
+    "hannah.opened",
+    "hannah.recipe",
+    "hannah.told",
+    "hannah.went"
+   ],
+   "scenes": 27,
+   "tries": 1
+  },
+  "hannah_open_house": {
+   "ending": "hannah_open_house",
+   "char": "hannah",
+   "seed": 8,
+   "days": 200,
+   "style": "romance",
+   "partner": [
+    "rox"
+   ],
+   "day": 46,
+   "dating": [
+    "rox",
+    "hannah"
+   ],
+   "flags": [
+    "hannah.confessed",
+    "hannah.decided",
+    "hannah.diane_moved",
+    "hannah.ending_good",
+    "hannah.first_kiss",
+    "hannah.letter",
+    "hannah.met_diane",
+    "hannah.opened",
+    "hannah.recipe",
+    "hannah.rox_ramp",
+    "hannah.told",
+    "hannah.wait",
+    "hannah.went"
+   ],
+   "scenes": 32,
+   "tries": 8
+  },
+  "hannah_next_door": {
+   "ending": "hannah_next_door",
+   "char": "hannah",
+   "seed": 28,
+   "days": 200,
+   "style": "friend",
+   "aim": [
+    "hannah.self",
+    "hannah.friend_path"
+   ],
+   "day": 32,
+   "dating": [],
+   "flags": [
+    "hannah.confessed",
+    "hannah.decided",
+    "hannah.diane_moved",
+    "hannah.ending_good",
+    "hannah.friend_path",
+    "hannah.letter",
+    "hannah.met_diane",
+    "hannah.nicu_dream",
+    "hannah.opened",
+    "hannah.recipe",
+    "hannah.told",
+    "hannah.wait",
+    "hannah.went"
+   ],
+   "scenes": 23,
+   "tries": 28
+  },
+  "hannah_stay": {
+   "ending": "hannah_stay",
+   "char": "hannah",
+   "seed": 18,
+   "days": 200,
+   "style": "neglect",
+   "neglectFrom": 3,
+   "neglectRate": 0.95,
+   "day": 83,
+   "dating": [
+    "hannah"
+   ],
+   "flags": [
+    "hannah.confessed",
+    "hannah.decided",
+    "hannah.diane_moved",
+    "hannah.first_kiss",
+    "hannah.letter",
+    "hannah.met_diane",
+    "hannah.nicu_dream",
+    "hannah.opened",
+    "hannah.stayed"
+   ],
+   "scenes": 30,
+   "tries": 18
+  },
+  "remy_plain_clothes": {
+   "ending": "remy_plain_clothes",
+   "char": "remy",
+   "seed": 19,
+   "days": 200,
+   "style": "neglect",
+   "neglectFrom": 5,
+   "neglectRate": 0.95,
+   "day": 98,
+   "dating": [],
+   "flags": [
+    "remy.confessed",
+    "remy.cracked",
+    "remy.gone",
+    "remy.no_fellowship",
+    "remy.show_done",
+    "remy.show_set",
+    "remy.sketches",
+    "remy.stayed"
+   ],
+   "scenes": 21,
+   "tries": 19
+  },
+  "remy_front_row": {
+   "ending": "remy_front_row",
+   "char": "remy",
+   "seed": 3,
+   "days": 200,
+   "style": "friend",
+   "day": 76,
+   "dating": [
+    "remy"
+   ],
+   "flags": [
+    "remy.confessed",
+    "remy.cracked",
+    "remy.dad_seen",
+    "remy.ending_good",
+    "remy.fellowship",
+    "remy.first_kiss",
+    "remy.promised_show",
+    "remy.public",
+    "remy.show_done",
+    "remy.show_set",
+    "remy.sketches",
+    "remy.went"
+   ],
+   "scenes": 25,
+   "tries": 3
+  },
+  "remy_ensemble": {
+   "ending": "remy_ensemble",
+   "char": "remy",
+   "seed": 17,
+   "days": 200,
+   "style": "romance",
+   "partner": [
+    "hannah",
+    "jules"
+   ],
+   "day": 42,
+   "dating": [
+    "jules",
+    "remy"
+   ],
+   "flags": [
+    "remy.confessed",
+    "remy.cracked",
+    "remy.dad_seen",
+    "remy.ending_good",
+    "remy.fellowship",
+    "remy.jules_stream",
+    "remy.promised_show",
+    "remy.public",
+    "remy.show_done",
+    "remy.show_set",
+    "remy.sketches",
+    "remy.walk_hannah",
+    "remy.went"
+   ],
+   "scenes": 31,
+   "tries": 17
+  },
+  "remy_hometown": {
+   "ending": "remy_hometown",
+   "char": "remy",
+   "seed": 1,
+   "days": 200,
+   "style": "romance",
+   "day": 37,
+   "dating": [
+    "remy"
+   ],
+   "flags": [
+    "remy.confessed",
+    "remy.cracked",
+    "remy.dad_seen",
+    "remy.first_kiss",
+    "remy.no_fellowship",
+    "remy.promised_show",
+    "remy.public",
+    "remy.show_done",
+    "remy.show_set",
+    "remy.sketches",
+    "remy.stayed"
+   ],
+   "scenes": 32,
+   "tries": 1
+  },
+  "remy_muse": {
+   "ending": "remy_muse",
+   "char": "remy",
+   "seed": 103324,
+   "days": 200,
+   "style": "friend",
+   "aim": [
+    "remy.seen",
+    "remy.friend_path"
+   ],
+   "day": 147,
+   "dating": [],
+   "flags": [
+    "remy.confessed",
+    "remy.cracked",
+    "remy.dad_seen",
+    "remy.ending_good",
+    "remy.fellowship",
+    "remy.friend_path",
+    "remy.show_done",
+    "remy.show_set",
+    "remy.sketches",
+    "remy.went"
+   ],
+   "scenes": 22,
+   "tries": 377
+  }
+ }
+}

@@ -19,7 +19,7 @@ Run `node tools/check.mjs` after writing; it catches typos in poses, labels, ite
 | `pool` | When the scene is used (table below). Can be a list. |
 | `when` | Condition that must be true (see Conditions) |
 | `once` | `true`: plays only once ever. Use for story beats and reveals. |
-| `priority` | Higher wins. Use it to make milestone events beat filler. |
+| `priority` | Higher wins: the engine always plays the highest-priority eligible scene in a pool. Use it to make milestone events beat filler. **A repeatable talk/event with priority above 0 whose trigger never turns off replaces every other scene in that pool forever.** Make one-off news `"once": true`, give the trigger an end (`notFlag`, `varMax`…), or, if it's meant to recur, mark it `"recurring": true` with `"recurringWhy"`. `tools/audit.mjs` checks this. |
 | `weight` | Relative chance among equally eligible scenes (default 1) |
 | `fx` | Effect applied when the scene starts |
 | `script` | The steps |
@@ -51,6 +51,7 @@ Among eligible scenes the game prefers **unseen** ones, so write lots of `talk` 
 | `exclusive` / `breakup` | Those menu options | |
 | `hired` / `promotion` (in `_generic`) | Jobs | `{job} {employer} {title} {pay}`, `$boss` |
 | `auto` (in `_story`) | Plays by itself when `when` is true | |
+| `bedtime` (in `_story`) | Plays when the player goes to sleep, before the day ends (lying awake, a late text). Don't `move` the player. | |
 
 A character's scenes can be split across several files (e.g. `ivy.json`, `ivy_romance.json`, `ivy_dark.json`); every file just says `"character": "ivy"` and is listed in `data/index.json`. A scene can belong to **another** character's pools with `"for": "wren"`. Use this for crossover scenes that live with the route that needs them; the speaker then defaults to that character.
 
@@ -142,14 +143,18 @@ A `when` can also be a **list** of condition objects that must all be true. Use 
 | `flag`, `unflag` | `"ivy.stage_root"` |
 | `status` | `"dating"` / `"none"` / `"ex"` |
 | `breakup` | `"$char"` or `"$other"` |
-| `polyOK` | `true`/`false` for this character, or `{ "bree": true, "jules": true }` for several. Setting it true clears `exclusive`. |
+| `polyOK` | `true`/`false` for this character, or `{ "bree": true, "jules": true }` for several (a group agreement: each member is told about the others in that group only). Setting it true clears `exclusive`. Agreeing does **not** disclose other partners: add `tell` (below) for anyone the line actually names, e.g. `{"polyOK": true, "tell": "$other"}`. |
+| `tell` | `"rox"` or `["rox", "hannah"]`: this character now knows you're seeing them. Use it in any branch where the player names a partner. |
 | `forget`, `exclusive` | special relationship toggles |
 | `queue` | `"scene_id"` or `{ "char": "rox", "scene": "rox_heist_1" }`: plays next time you meet them |
 | `add`, `set` | `{ "ivy.obsession": 5 }` adds to a counter (clamped 0 to 100) · `set` assigns it |
+| `atLeast`, `atMost` | `{ "rox.heat": 40 }`: raise to / lower to that value only if it's below / above it (useful in `recover`) |
 | `setDay` | `{ "bree.deadline": 21 }` stores today + 21 (a timer; check it with `pastVar`) |
 | `away` | `{ "hannah": 6 }`: character unavailable for 6 days. While away they skip daily neglect and rules (unless the rule has `"remote": true`); 365+ days also clears their queued scenes. |
-| `ending` | `{ "id": "ivy_perennial", "char": "ivy", "kind": "good\|neutral\|bad", "title": "…", "text": "…" }`: shows the ending screen after the scene. Bad endings send the player back to their autosave. |
+| `ending` | `{ "id": "ivy_perennial", "char": "ivy", "kind": "good\|neutral\|bad", "title": "…", "text": "…" }`: shows the ending screen after the scene. Bad endings give a second chance (see below). |
 | `perf`, `time`, `move`, `chance`, `note` | `{ "barista": 5 }` · `1` · `"beach"` · `{ "p": 0.5, "fx": {...} }` · `"Text toast"` |
+
+**Bad endings and second chances:** every scene that can give a bad ending must have a `"recover": {"hint": "…", "fx": {…}}` block. The hint is shown to the player after they choose to try again (say what to change, without spoilers). The `fx` runs on the first recovery only and should move the state a step away from the trigger (e.g. `{"atMost": {"hannah.collapses": 1}}`), so the ending can't fire again the moment the 2-day grace period ends. The checker requires the hint.
 
 ## Character data hooks (in `data/characters/<id>.json`)
 
@@ -159,6 +164,7 @@ A `when` can also be a **list** of condition objects that must all be true. Use 
 | `onWitness: [{ when, fx, queue, note }]` | Fires when this character is at your location while you talk to, flirt with, or date someone else. The first matching rule wins. Secret partners are discovered automatically. |
 | `follows: [{ when, chance }]` | Chance they show up wherever you are (the highest matching chance is used) |
 | `meters: [{ var, label, color, hiddenUntil }]` | Shows a counter in their Contacts profile once `hiddenUntil` is true |
+| `schedules: [{ when, weekday, weekend }]` | Routine overrides: the first whose `when` is true replaces `schedule` (e.g. long distance after a character moves) Named days (`"Mon"`…) beat `weekday`/`weekend`; a day with all four slots `null` means *out of town* (group endings wait for an in-town day). Add a `note` the planner can show. |
 | `approach: { stat, message }` | Stats required before you can talk to them at all |
 | `journal: [{ when, deadline, title, goal, help }]` | Shown in Phone → Journal while `when` is true. `deadline` names a `setDay` counter so the journal can show days left; `goal` says what's at stake and `help` hints at what helps (no spoilers). |
 
@@ -175,4 +181,6 @@ Full-screen CGs (`{"cg": "id"}`) need a description in `data/cg.json`. The check
 - **Affection pacing:** a normal talk choice is +1 to +3. A meaningful choice is +4 to +6. Milestone events can go up to +10. Hurtful choices are −1 to −10.
 - **Every tier needs its own talk scenes.** Aim for 8+ talk scenes per tier band per character, plus 1 or 2 `event` milestones per tier.
 - **Polyamory:** when writing a character's route, include choices that raise `poly` (open-minded answers) and scenes that react when the player is dating specific other characters (use the `dating` condition), guided by the pair notes in `docs/CHARACTERS.md`.
+- **Time of day:** pool scenes can play at any slot, so lines like "tonight" or "this morning" need `"light"` or a `when` on `slot`. Dates can now happen at night; a venue with `labelNight` shows that name after dark.
+- **Content notes:** if a route adds a heavier theme than those in `data/content_warnings.json`, add a general, spoiler-free line there.
 - **Tone:** mature themes are welcome (grief, crime, obsession, addiction, violence in Ivy's route). Intimate moments fade to black: write the lead-up and the morning after, not the scene itself.

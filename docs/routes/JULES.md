@@ -32,6 +32,9 @@ flowchart TD
   LIE --> FO{They find out from OSU}
   FO -->|Help her write the truth| TOLD
   FO -->|'Give it time'| EST[Estranged]
+  EST -->|After the deadline: her mom texts the flyer| REC{Reach out?}
+  REC -->|Call her / write back| TOLD
+  REC -->|'Not today'| EST2[Asks again 5 days later]
   DEV --> L{Deadline}
   L -->|Driftwood 70+| LAUNCH[Featured at the festival: launch party]
   L -->|under 70| MISS[Missed]
@@ -74,3 +77,11 @@ flowchart TD
 - New NPCs: **Marisol Ortega** (`neutral`, `happy`, `disappointed`) and **Héctor Ortega** (`neutral`, `stern`, `proud`)
 - 8 CGs, all described in `docs/ART_MANIFEST.md`
 - Backgrounds this route leans on: `boardwalk`, `cottage` (both already requested for Bree)
+
+## Second chances (v1.0)
+
+After a bad ending the player can load their last checkpoint. For 2 days no scene that can give that ending fires, and on the first recovery the scene's `recover.fx` moves the state one step back from the trigger.
+
+| Ending | Scene | Hint shown | Recovery effect |
+|---|---|---|---|
+| `jules_game_over` | `jules_end_gameover` | Jules is about to give up on Driftwood. Play it, ask about it, and help her rest. Pushing harder won't help. | `{"atLeast":{"jules.spark":22}}` |

@@ -15,6 +15,10 @@ export const D = {
   scenes: {},         // every dialogue scene by id
   pools: {},          // pools[ownerId][poolName] = [scene, ...]
   endings: [],        // every distinct ending declared anywhere: { id, title, kind, char }
+  cg: {},             // CG illustrations by id: description (data/cg.json)
+  guide: [],          // beginner's guide sections (data/guide.json)
+  warnings: null,     // content notes (data/content_warnings.json)
+  endingScenes: {},   // ending id -> scene ids that can trigger it
 };
 
 async function getJSON(path, tries = 3) {
@@ -31,11 +35,15 @@ async function getJSON(path, tries = 3) {
 
 export async function loadData(base = 'data/') {
   const index = await getJSON(base + 'index.json');
-  const [config, stats, locations, activities, jobs, items, npcs, rel] = await Promise.all([
+  const [config, stats, locations, activities, jobs, items, npcs, rel, cg, guide, warnings] = await Promise.all([
     getJSON(base + 'config.json'), getJSON(base + 'stats.json'), getJSON(base + 'locations.json'),
     getJSON(base + 'activities.json'), getJSON(base + 'jobs.json'), getJSON(base + 'items.json'),
-    getJSON(base + 'npcs.json'), getJSON(base + 'relationships.json'),
+    getJSON(base + 'npcs.json'), getJSON(base + 'relationships.json'), getJSON(base + 'cg.json'),
+    getJSON(base + 'guide.json'), getJSON(base + 'content_warnings.json'),
   ]);
+  D.guide = guide.sections || [];
+  D.warnings = warnings;
+  D.cg = cg.cg || {};
   D.config = config;
   D.stats = stats;
   D.locations = locations; locations.forEach(l => (D.loc[l.id] = l));
@@ -73,10 +81,16 @@ export async function loadData(base = 'data/') {
 
   // Collect every ending (they live in fx.ending on steps and choices). Shared endings count once.
   const seenEnd = new Set();
-  const scanFx = fx => { for (const f of [].concat(fx || [])) if (f?.ending && !seenEnd.has(f.ending.id)) { seenEnd.add(f.ending.id); D.endings.push({ id: f.ending.id, title: f.ending.title, kind: f.ending.kind, char: f.ending.char }); } };
+  const scanFx = (fx, sc) => {
+    for (const f of [].concat(fx || [])) {
+      if (!f?.ending) continue;
+      const list = (D.endingScenes[f.ending.id] ??= []); if (!list.includes(sc.id)) list.push(sc.id);
+      if (!seenEnd.has(f.ending.id)) { seenEnd.add(f.ending.id); D.endings.push({ id: f.ending.id, title: f.ending.title, kind: f.ending.kind, char: f.ending.char }); }
+    }
+  };
   for (const sc of Object.values(D.scenes)) {
-    scanFx(sc.fx);
-    for (const st of sc.script || []) { if (st && typeof st === 'object') { scanFx(st.fx); (st.choice || []).forEach(o => scanFx(o.fx)); } }
+    scanFx(sc.fx, sc);
+    for (const st of sc.script || []) { if (st && typeof st === 'object') { scanFx(st.fx, sc); (st.choice || []).forEach(o => scanFx(o.fx, sc)); } }
   }
   return D;
 }

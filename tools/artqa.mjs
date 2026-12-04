@@ -12,6 +12,8 @@ export const SPEC = [
   [/^art\/cg\//, { w: 1290, h: 2796, max: 1e6 }],
   [/^art\/items\//, { w: 256, h: 256, alpha: true, max: 2e5, minClear: 0.05 }],
   [/^art\/ui\/app_icon\.png$/, { w: 1024, h: 1024, max: 1.5e6, opaque: true }],
+  [/^art\/ui\/logo\.png$/, { w: 1200, h: 600, alpha: true, max: 1.5e6, minClear: 0.05 }],
+  [/^art\/ui\/title_bg\.jpg$/, { w: 1290, h: 2796, max: 1.2e6 }],
 ];
 export const specFor = rel => SPEC.find(([re]) => re.test(rel))?.[1] || null;
 
@@ -51,7 +53,7 @@ export function exactCase(root, rel) {
 }
 
 let sharp = null;
-async function loadSharp() {
+export async function loadSharp() {
   if (sharp) return sharp;
   try { sharp = (await import('sharp')).default; } catch {
     try { const { createRequire } = await import('node:module'); sharp = createRequire(import.meta.url)('sharp'); } catch { throw new Error('strict art QA needs the "sharp" package (npm i -g sharp)'); }
@@ -84,4 +86,32 @@ export async function strictCheck(file, rel, spec = specFor(rel)) {
     if (spec.opaque && clear + partial > 0) probs.push('app icon must be fully opaque (iOS fills transparency with black)');
   }
   return probs;
+}
+
+/**
+ * Release check of a whole art set: every required file must exist with exact casing, decode, and meet its spec.
+ * `required`: manifest paths (game art + UI). Never skips silently: a missing file, a casing mismatch, a file
+ * with no spec, or a decode that couldn't run (no sharp) is an error.
+ * Returns { errors, required, present, decoded }.
+ */
+export async function strictArt(root, required) {
+  const errors = [], uniq = [...new Set(required)];
+  let present = 0, decoded = 0, S = null;
+  try { S = await loadSharp(); } catch (e) { errors.push(`decode checks could not run: ${e.message}`); }
+  for (const f of uniq) {
+    const abs = path.join(root, f);
+    if (!fs.existsSync(abs)) { errors.push(`${f}: missing`); continue; }
+    if (!exactCase(root, f)) { errors.push(`${f}: file name casing doesn't match exactly (works on a Mac, 404s on GitHub Pages)`); continue; }
+    present++;
+    if (!specFor(f)) errors.push(`${f}: no size/format spec defined for this path`);
+    if (!S) continue;
+    const probs = await strictCheck(abs, f);
+    if (!probs.some(p => /decoded|not a PNG/.test(p))) decoded++;
+    for (const p of probs) errors.push(`${f}: ${p}`);
+  }
+  // files that differ from a required path only by case
+  const want = new Set(uniq.map(f => f.toLowerCase()));
+  const walk = d => { try { return fs.readdirSync(path.join(root, d), { withFileTypes: true }).flatMap(e => (e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`])); } catch { return []; } };
+  for (const f of walk('art')) if (!uniq.includes(f) && want.has(f.toLowerCase())) errors.push(`${f}: wrong casing; the manifest expects a different spelling`);
+  return { errors, required: uniq.length, present, decoded };
 }

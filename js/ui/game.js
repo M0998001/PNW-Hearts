@@ -3,9 +3,14 @@ import { D, who } from '../engine/data.js';
 import { G, saveGame, loadGame, saveMeta, deleteSave, SAVE_SLOTS, migrate } from '../engine/state.js';
 import * as L from '../engine/logic.js';
 import * as R from '../engine/romance.js';
-import { pickScene, resolveScene, pendingStoryScene, markStoryPlayed, takeQueued, hasQueued } from '../engine/dialogue.js';
+import { pickScene, pickEvent, resolveScene, pendingStoryScene, markStoryPlayed, takeQueued, hasQueued } from '../engine/dialogue.js';
+import * as A from '../engine/actions.js';
+import { openGuide, openWarnings, cgGalleryHTML, viewCG, plannerHTML, downloadArt, offlineArtSupported } from './extras.js';
 import { $, el, esc, portraitHTML, itemIconHTML, setBg, sheet, closeSheet, confirmSheet, bar, toast, prefs, setPref, trapFocus } from './dom.js';
-import { playScene, showNotes, dialogueHistory } from './dialogue-ui.js';
+import { playScene, showNotes, dialogueHistory, clearDialogueHistory } from './dialogue-ui.js';
+import { endingsFound, recordEnding } from '../engine/collection.js';
+import { applyRecovery, activeRecoveries } from '../engine/recovery.js';
+import { downloadBackup, importBackup, safeLoad, checkImport } from './backup-ui.js';
 
 let tab = 'here';
 let phoneTab = 'journal';
@@ -18,6 +23,35 @@ let saveWarned = false;
 function takeCheckpoint() { try { checkpoint = JSON.stringify(G.s); } catch { checkpoint = null; } }
 
 /** Autosave, and tell the player once if the browser refuses (private mode, storage full). */
+/**
+ * Leave for the title screen without ever losing progress silently: save first; if that fails, say so and offer
+ * Retry / Export a backup / Cancel / Quit without saving (which asks again). Never claims a save that failed.
+ */
+async function leaveToTitle({ ask = true } = {}) {
+  if (ask && !(await confirmSheet('Quit to the title screen? Your game will be saved first.', 'Quit'))) return;
+  if (autosave()) return onQuit();
+  for (;;) {
+    const choice = await new Promise(res => {
+      const b = sheet(`<h2>Your progress wasn't saved</h2>
+        <p>This browser's storage is full or blocked (private browsing can do this), so the game couldn't save. If you quit now, everything since your last successful save is lost.</p>
+        <div class="stack">
+          <button class="btn wide" data-q="retry">Try saving again</button>
+          <button class="btn wide ghost" data-q="export">Export a backup file</button>
+          <button class="btn wide ghost" data-q="cancel">Cancel (keep playing)</button>
+          <button class="btn wide ghost danger" data-q="quit">Quit without saving…</button>
+        </div>`, { onClose: () => res('cancel'), label: "Your progress wasn't saved" });
+      b.addEventListener('click', e => { const q = e.target.closest('[data-q]')?.dataset.q; if (q) { closeSheet(); res(q); } });
+    });
+    if (choice === 'cancel') return render();
+    if (choice === 'retry') { saveWarned = false; if (autosave()) { toast('Saved.', 'good'); return onQuit(); } continue; }
+    if (choice === 'export') { downloadBackup(G.s); continue; }
+    if (choice === 'quit' && await confirmSheet("Quit without saving? Everything since your last successful save will be lost. This can't be undone.", 'Quit without saving')) return onQuit();
+  }
+}
+
+/** An action check from engine/actions.js: true if allowed, otherwise explains why and returns false. */
+function guard(check) { if (check.ok) return true; toast(check.why || "You can't do that right now.", 'warn'); return false; }
+
 function autosave() {
   const ok = saveGame('auto');
   if (!ok && !saveWarned) { saveWarned = true; toast("Couldn't autosave: this browser's storage is full or blocked (private mode?). Export a backup from Phone → System.", 'bad'); }
@@ -86,10 +120,6 @@ export function activeDeadlines() {
   }
   return out.sort((a, b) => a.days - b.days);
 }
-function daysUntilRent() {
-  const due = D.config.rent.dueWeekday, today = L.weekdayIdx();
-  return (due - today + 7) % 7 || 7; // rent is taken first thing on the due morning, so on that day the next one is a week away
-}
 /** One heads-up per day when something is due today or tomorrow. */
 function warnDeadlines() {
   const s = G.s;
@@ -103,8 +133,7 @@ function warnDeadlines() {
 }
 
 // ---------- endings ----------
-const ENDKEY = 'pnwh.endings';
-export function endingsFound() { try { return JSON.parse(localStorage.getItem(ENDKEY)) || {}; } catch { return {}; } }
+export { endingsFound };
 
 const KIND_LABEL = { good: 'GOOD ENDING', neutral: 'NEUTRAL ENDING', bad: 'BAD ENDING' };
 
@@ -113,18 +142,17 @@ const KIND_LABEL = { good: 'GOOD ENDING', neutral: 'NEUTRAL ENDING', bad: 'BAD E
  *  playthrough (loading slot 1 and dying at once must not drop you into whatever the autosave held). */
 function recoverFromEnding() {
   const pid = G.s?.pid, current = G.s;
+  // the Log belongs to the timeline you're leaving: rolling back must not show what was said after the checkpoint
   if (checkpoint) {
-    try { const s = migrate(JSON.parse(checkpoint)); if (!pid || s.pid === pid) { G.s = s; return 'checkpoint'; } } catch (e) { console.error(e); }
+    try { const s = migrate(JSON.parse(checkpoint)); if (!pid || s.pid === pid) { G.s = s; clearDialogueHistory(); return 'checkpoint'; } } catch (e) { console.error(e); }
   }
-  if (saveMeta('auto')?.pid === pid && loadGame('auto') && G.s.pid === pid) return 'auto';
+  if (saveMeta('auto')?.pid === pid && loadGame('auto') && G.s.pid === pid) { clearDialogueHistory(); return 'auto'; }
   G.s = current;
   return null;
 }
 
 function showEnding(e) {
-  const found = endingsFound();
-  if (!found[e.id]) found[e.id] = { title: e.title, kind: e.kind, char: e.char, at: Date.now() };
-  try { localStorage.setItem(ENDKEY, JSON.stringify(found)); } catch {}
+  const found = recordEnding(e); // recorded before anything else, so even a bad ending counts toward the collection
   const bad = e.kind === 'bad';
   const ov = el(`<div class="ending ${esc(e.kind)}" role="dialog" aria-modal="true" aria-labelledby="ending-title">
     <div class="ending-card">
@@ -146,15 +174,17 @@ function showEnding(e) {
     if (!a || handled) return;
     handled = true;
     release(); ov.remove();
-    if (a === 'title') { if (!bad) { G.s.pendingEnding = null; autosave(); } return onQuit(); }
+    if (a === 'title') { if (!bad) { G.s.pendingEnding = null; return leaveToTitle({ ask: false }); } return onQuit(); }
     if (a === 'load') {
       const from = recoverFromEnding();
       if (!from) { toast("Couldn't find a save to go back to. Returning to the title screen; your manual saves are untouched.", 'bad'); return onQuit(); }
       
       G.s.pendingEnding = null; tab = 'here';
-      // grace period: the ending that just played (and any linked crisis scenes) can't fire again for 2 in-game days
-      for (const id of [e.scene, ...(D.scenes[e.scene]?.graceAlso || [])].filter(Boolean)) G.s.vars['_grace.' + id] = G.s.day + 2;
+      // grace period: no scene that leads to this ending can play for 2 in-game days; the first time, the route
+      // also eases back from the brink and leaves a hint (see engine/recovery.js)
+      const rec = applyRecovery(e);
       autosave();
+      if (rec.hint) toast(`You have ${rec.days} days to change course. ${rec.hint}`, 'warn');
       return after();
     }
     G.s.pendingEnding = null; autosave(); render();
@@ -162,6 +192,9 @@ function showEnding(e) {
 }
 
 // ---------- rendering ----------
+// art that failed while offline gets another chance once the connection is back (dom.js resetMissingArt)
+window.addEventListener('pnwh:art-retry', () => { if (G.s && document.querySelector('.hud')) render(); });
+
 export function render() {
   const s = G.s;
   setBg($('.scene-bg'), s.location, L.isNight());
@@ -279,15 +312,17 @@ function viewPhone() {
 function phJournal() {
   const s = G.s, cfg = D.config;
   const dl = activeDeadlines();
-  let h = `<section class="card"><h3>Coming up</h3>`;
+  let h = activeRecoveries().map(r => `<section class="card recover" style="--c:${D.chars[r.char]?.color || '#888'}"><h3>Second chance</h3><p>${esc(r.hint)}</p><p class="tiny muted">${r.days > 0 ? `${r.days} day${r.days > 1 ? 's' : ''} of breathing room left.` : 'Last day of breathing room.'}</p></section>`).join('');
+  h += `<section class="card"><h3>Coming up</h3>`;
   h += dl.length ? dl.map(d => {
     const ch = D.chars[d.char];
     const when = d.days < 0 ? 'any time now' : d.days === 0 ? 'today' : d.days === 1 ? 'tomorrow' : `in ${d.days} days`;
     return `<div class="jr" style="--c:${ch.color}"><div class="jr-top"><b>${esc(d.title)}</b><span class="chip ${d.days <= 3 ? 'bad' : d.days <= 7 ? 'warn' : ''}">${esc(when)}</span></div>
       <div class="tiny muted">${esc(ch.short)} · ${esc(d.goal || '')}</div><div class="tiny">${esc(d.help || '')}</div></div>`;
   }).join('') : '<p class="muted tiny">No deadlines right now. Get to know people; stories will find you.</p>';
-  const rd = daysUntilRent();
-  h += `<div class="jr"><div class="jr-top"><b>Rent: $${cfg.rent.amount}</b><span class="chip ${rd <= 1 && s.money < cfg.rent.amount ? 'bad' : ''}">${rd === 0 ? 'today' : rd === 1 ? 'tomorrow' : `in ${rd} days`}</span></div><div class="tiny muted">Due ${cfg.weekdays[cfg.rent.dueWeekday]} morning. You have $${s.money.toLocaleString()}.</div></div></section>`;
+  const ri = L.rentInfo(), rd = ri.daysUntil;
+  const today = ri.firstDay ? 'No rent today: it starts next week.' : ri.lateToday ? `Rent bounced this morning: -$${ri.amount + ri.lateFee} with the late fee.` : ri.chargedToday ? `Rent of $${ri.amount} was paid this morning.` : '';
+  h += `<div class="jr"><div class="jr-top"><b>Next rent: $${cfg.rent.amount}</b><span class="chip ${rd <= 1 && s.money < cfg.rent.amount ? 'bad' : ''}">${rd === 1 ? 'tomorrow' : `in ${rd} days`}</span></div>${today ? `<div class="tiny">${esc(today)}</div>` : ''}${ri.owed ? `<div class="tiny warn">You owe $${ri.owed.toLocaleString()}; your paychecks go toward it first.</div>` : ''}<div class="tiny muted">Taken automatically first thing ${cfg.weekdays[cfg.rent.dueWeekday]} morning ($${cfg.rent.lateFee} late fee if you're short). You have $${s.money.toLocaleString()}.</div></div></section>`;
 
   // today's work
   const shifts = Object.keys(s.jobs).filter(j => L.shiftAvailability(j).ok);
@@ -308,6 +343,7 @@ function phJournal() {
     if (untold.length) h += `<p class="tiny warn">${[...new Set(untold.map(x => x[0]))].map(p => D.chars[p].short).join(', ')} agreed to an open relationship but hasn't been told about everyone yet. Tell them yourself (Talk menu) before they hear it from someone else.</p>`;
     h += `</section>`;
   }
+  h += plannerHTML(dl);
   return h;
 }
 
@@ -405,11 +441,15 @@ function phSaves() {
       <div class="row gap">${slot !== 'auto' ? `<button class="btn small" data-act="save" data-id="${slot}">Save</button>` : ''}${m ? `<button class="btn small ghost" data-act="load" data-id="${slot}">Load</button>` : ''}</div></div>`;
   }).join('')}<p class="tiny muted">The game autosaves after everything you do. Saves live in this browser on this device, so back them up before clearing Safari data or switching phones.</p>
     <div class="row gap"><button class="btn small ghost" data-act="export">Export backup</button><button class="btn small ghost" data-act="import">Import backup</button></div></section>
+  <section class="card"><h3>Help</h3><div class="row gap wrap"><button class="btn small ghost" data-act="guide">Beginner's guide</button><button class="btn small ghost" data-act="warnings">Content notes</button></div></section>
   ${galleryHTML()}
+  ${cgGalleryHTML()}
   <section class="card"><h3>Settings</h3>
     <div class="kv"><span>Text size</span><button class="btn small ghost" data-act="textsize">${prefs().text === 'large' ? 'Large' : 'Normal'}</button></div>
     <div class="kv"><span>Reduce motion</span><button class="btn small ghost" data-act="motion" aria-pressed="${!!prefs().reduceMotion}">${prefs().reduceMotion ? 'On' : 'Off'}</button></div>
-    <p class="tiny muted">Pinch to zoom works anywhere. In dialogue, tap, press Space/Enter, or use the Next button; number keys pick choices. "Log" shows recent lines.</p></section>
+    <div class="kv"><span>Skip also skips new text</span><button class="btn small ghost" data-act="skipunread" aria-pressed="${!!prefs().skipUnread}">${prefs().skipUnread ? 'On' : 'Off'}</button></div>
+    ${offlineArtSupported() ? `<div class="kv"><span>Artwork for offline play</span><button class="btn small ghost" data-act="offlineart">Download</button></div>` : ''}
+    <p class="tiny muted">Pinch to zoom works anywhere. In dialogue, tap, press Space/Enter, or use the Next button; number keys pick choices. "Log" shows this playthrough's recent lines; "Skip" (or S) fast-forwards lines you've read before and stops at new text and choices.</p></section>
   <section class="card"><button class="btn wide ghost" data-act="quitgame">Quit to title</button></section>`;
 }
 
@@ -430,46 +470,6 @@ function galleryHTML() {
     }).join('')}</section>`;
 }
 
-// ---------- save backup (export / import) ----------
-function exportSave() {
-  autosave();
-  const blob = new Blob([JSON.stringify({ app: 'pnw-hearts', exported: new Date().toISOString(), state: G.s }, null, 1)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `pnw-hearts-${G.s.name}-day${G.s.day}.json`;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  toast('Backup exported. Keep it somewhere safe (Files, iCloud, email).', 'good');
-}
-/** Validate and normalize a *copy* of an imported state. Returns { state } or { error }; never touches the game. */
-function checkImport(raw) {
-  try {
-    const st = migrate(JSON.parse(JSON.stringify(raw)));
-    if (!Number.isFinite(raw.day) && !(typeof raw.day === 'string' && Number.isFinite(Number(raw.day)))) throw new Error('This save has no valid day');
-    if (!D.loc[raw.location] && raw.location !== undefined) console.warn('Imported save: unknown location, reset to start');
-    return { state: st };
-  } catch (e) { return { error: e.message }; }
-}
-function importSave() {
-  const inp = el('<input type="file" accept="application/json,.json" hidden>');
-  document.body.appendChild(inp);
-  inp.onchange = async () => {
-    const f = inp.files[0]; inp.remove();
-    if (!f) return;
-    if (f.size > 2e6) return toast("That file is too big to be a PNW Hearts save.", 'bad');
-    let parsed;
-    try { parsed = JSON.parse(await f.text()); } catch { return toast("That file isn't a PNW Hearts backup.", 'bad'); }
-    const { state: st, error } = checkImport(parsed?.state ?? parsed);
-    if (error) return toast(`Couldn't import: ${error}`, 'bad');
-    const slot = ['1', '2', '3'].find(x => !saveMeta(x)) || '3';
-    const ok = await confirmSheet(`Import ${st.name}'s save (Day ${st.day}) into slot ${slot}${saveMeta(slot) ? ', replacing what is there' : ''}?`, 'Import');
-    if (!ok) return;
-    if (!saveGame(slot, st)) return toast("Couldn't write the save: browser storage is full or blocked.", 'bad');
-    toast(`Imported into slot ${slot}. Load it from the list above.`, 'good');
-    render();
-  };
-  inp.click();
-}
 export const _test = { checkImport, recoverFromEnding: () => recoverFromEnding(), takeCheckpoint: () => takeCheckpoint() };
 
 // ---------- clicks ----------
@@ -481,25 +481,29 @@ function onViewClick(e) {
   }
   const { act, id } = b.dataset;
   const s = G.s;
-  const stateChanging = !['ptab', 'phone', 'profile', 'shop', 'export', 'import', 'textsize', 'motion', 'spoilers'].includes(act);
+  const stateChanging = !['ptab', 'phone', 'profile', 'shop', 'export', 'import', 'textsize', 'motion', 'spoilers', 'skipunread', 'guide', 'warnings', 'cg', 'offlineart'].includes(act);
   if (busy && stateChanging) return; // a scene or action is still resolving: ignore double taps
   switch (act) {
-    case 'travel': takeCheckpoint(); s.location = id; tab = 'here'; after(); $('.view').scrollTop = 0; break;
+    case 'travel': if (!A.canTravel(id).ok) return; takeCheckpoint(); s.location = id; tab = 'here'; after(); $('.view').scrollTop = 0; break;
     case 'ptab': phoneTab = id; render(); break;
     case 'phone': tab = 'phone'; phoneTab = id; render(); break;
-    case 'activity': run(async () => { L.doActivity(id); }); break;
-    case 'work': run(async () => {
+    case 'activity': if (!guard(A.canDoActivity(id))) return; run(async () => {
+      // going to bed: a "bedtime" story scene (lying awake, a late text) plays before the day ends
+      if (D.act[id]?.special === 'sleep' && L.activityAvailability(D.act[id]).ok) { const b = pickScene('_story', 'bedtime', {}); if (b) await playScene(b, {}); if (G.s.pendingEnding) return; }
+      L.doActivity(id);
+    }); break;
+    case 'work': if (!guard(A.canWork(id))) return; run(async () => {
       const r = L.workShift(id);
       if (r.promotion) await playScene(pickScene('_generic', 'promotion', { vars: r.promotion }), { vars: r.promotion });
     }); break;
-    case 'apply': run(async () => {
+    case 'apply': if (!guard(A.canApplyHere(id))) return; run(async () => {
       const r = L.applyJob(id);
       if (!r.ok) return toast(r.why, 'warn');
       await playScene(pickScene('_generic', 'hired', { vars: r.vars }), { vars: r.vars, bg: D.job[id].location });
     }); break;
     case 'quit': confirmSheet(`Quit your job at ${D.job[id].employer}? You'll lose your progress there.`, 'Quit').then(ok => { if (ok && !busy) { takeCheckpoint(); L.quitJob(id); after(); } }); break;
     case 'shop': openShop(); break;
-    case 'approach': run(() => approach(id)); break;
+    case 'approach': if (!guard(A.canApproach(id))) return render(); run(() => approach(id)); break;
     case 'profile': openProfile(id); break;
     case 'equip': takeCheckpoint(); L.equipOutfit(id); after(); break;
     case 'place': takeCheckpoint(); L.placeFurniture(id); after(); break;
@@ -510,18 +514,22 @@ function onViewClick(e) {
       else toast("Couldn't save: this browser's storage is full or blocked. Try Export backup instead.", 'bad');
       render();
     }); break;
-    case 'load': confirmSheet('Load this save? Unsaved progress will be lost.', 'Load').then(ok => {
-      if (!ok) return;
-      const before = G.s;
-      if (loadGame(id)) { toast('Loaded.', 'good'); tab = 'here'; takeCheckpoint(); after(); }
-      else { G.s = before; toast("That save couldn't be read. It may be damaged; your current game is unchanged.", 'bad'); }
+    case 'load': safeLoad(id, { inGame: true }).then(ok => {
+      if (!ok) return render();
+      clearDialogueHistory(); // even the same playthrough: an earlier save is another timeline
+      toast('Loaded.', 'good'); tab = 'here'; takeCheckpoint(); after();
     }); break;
-    case 'export': exportSave(); break;
-    case 'import': importSave(); break;
+    case 'export': autosave(); downloadBackup(); break;
+    case 'import': importBackup({ onDone: render }); break;
     case 'textsize': setPref('text', prefs().text === 'large' ? 'normal' : 'large'); render(); break;
     case 'motion': setPref('reduceMotion', !prefs().reduceMotion); render(); break;
     case 'spoilers': setPref('spoilers', !prefs().spoilers); render(); break;
-    case 'quitgame': confirmSheet('Quit to the title screen? Your progress is autosaved.', 'Quit').then(ok => ok && onQuit()); break;
+    case 'skipunread': setPref('skipUnread', !prefs().skipUnread); render(); break;
+    case 'guide': openGuide(); break;
+    case 'warnings': openWarnings(); break;
+    case 'cg': viewCG(id); break;
+    case 'offlineart': downloadArt(); break;
+    case 'quitgame': leaveToTitle(); break;
   }
 }
 
@@ -541,6 +549,7 @@ function openShop() {
     body.addEventListener('click', e => {
       const id = e.target.closest('[data-buy]')?.dataset.buy;
       if (!id) return;
+      if (!guard(A.canBuy(id))) return;
       const r = L.buy(id);
       if (!r.ok) toast(r.why, 'warn');
       showNotes(); autosave(); renderHud(); draw();
@@ -564,7 +573,7 @@ async function approach(id) {
     const sc = resolveScene(q.scene, id, ctx);
     if (sc) { await playScene(sc, ctx); return; }
   }
-  const ev = pickScene(id, 'event', { char: id });
+  const ev = pickEvent(id);
   if (ev) { R.markInteract(id); await playScene(ev, { char: id }); return; }
   openCharMenu(id);
 }
@@ -586,9 +595,10 @@ function openCharMenu(id) {
 
 function interact(id, o) {
   const ctx = { char: id };
+  if (!guard(A.canInteract(id, o))) return render(); // the same rule the menu used, checked again on the tap
   switch (o) {
-    case 'talk': return run(async () => { R.doTalk(id); await playScene(pickScene(id, 'talk', ctx), ctx); R.witness(id); });
-    case 'flirt': return run(async () => { const r = R.doFlirt(id); await playScene(pickScene(id, 'flirt_' + r, ctx), ctx); R.witness(id); });
+    case 'talk': return run(async () => { if (!R.doTalk(id)) return toast(`You've already caught up with ${D.chars[id].short} today.`, 'info'); await playScene(pickScene(id, 'talk', ctx), ctx); R.witness(id); });
+    case 'flirt': return run(async () => { const r = R.doFlirt(id); if (!r) return; await playScene(pickScene(id, 'flirt_' + r, ctx), ctx); R.witness(id); });
     case 'gift': return openGiftPicker(id);
     case 'date': return openDatePicker(id);
     case 'askout': return run(async () => { const r = R.doAskOut(id); await playScene(pickScene(id, 'askout_' + r, ctx), ctx); });
@@ -610,6 +620,7 @@ function openGiftPicker(id) {
     closeSheet();
     run(async () => {
       const r = R.doGift(id, item);
+      if (!r) return toast("You can't give a gift right now.", 'warn');
       const ctx = { char: id, vars: { item } };
       await playScene(pickScene(id, 'gift_' + r, ctx), ctx);
     });
@@ -618,11 +629,14 @@ function openGiftPicker(id) {
 
 function openDatePicker(id) {
   const venues = R.dateVenues();
-  const body = sheet(`<h2>Date with ${esc(D.chars[id].short)}</h2><p class="muted">Where to? Pick somewhere they'll love. A date takes one time slot. You have $${G.s.money}.</p>
-    ${venues.map(v => `<button class="action ${G.s.money < v.date.cost ? 'disabled' : ''}" data-v="${v.id}"><div class="a-main"><div class="a-title">${esc(v.date.label)}</div><div class="a-desc">${esc(v.name)}</div><div class="chips">${chip('$' + v.date.cost, 'warn')}${v.date.tags.map(t => chip(t)).join('')}</div></div><span class="a-go">›</span></button>`).join('') || '<p class="muted">Nowhere is open for a date right now.</p>'}`);
+  const late = G.s.slot === 3;
+  const body = sheet(`<h2>Date with ${esc(D.chars[id].short)}</h2><p class="muted">Where to? Pick somewhere they'll love. A date takes one time slot. You have $${G.s.money.toLocaleString()}.</p>
+    ${late ? '<p class="tiny warn">It\'s night: a date now ends your day. Somewhere out means less sleep; a night in at home means a normal night\'s sleep.</p>' : ''}
+    ${venues.map(v => { const ok = R.canAffordDate(v); return `<button class="action ${ok ? '' : 'disabled'}" data-v="${v.id}" ${ok ? '' : 'aria-disabled="true"'}><div class="a-main"><div class="a-title">${esc(L.isNight() && v.date.labelNight ? v.date.labelNight : v.date.label)}</div><div class="a-desc">${esc(v.name)}</div><div class="chips">${chip(v.date.cost ? '$' + v.date.cost : 'Free', v.date.cost ? 'warn' : 'good')}${late && v.id !== 'home' ? chip('Less sleep', 'warn') : ''}${v.date.tags.map(t => chip(t)).join('')}</div></div>${ok ? '<span class="a-go">›</span>' : '<span class="a-why">Can\'t afford</span>'}</button>`; }).join('') || '<p class="muted">Nowhere is open for a date right now.</p>'}`);
   body.addEventListener('click', e => {
-    const v = e.target.closest('[data-v]')?.dataset.v;
+    const btn = e.target.closest('[data-v]'), v = btn?.dataset.v;
     if (!v) return;
+    if (btn.getAttribute('aria-disabled') === 'true') return toast("You can't afford that one.", 'warn');
     closeSheet();
     run(async () => {
       const r = R.doDate(id, v);

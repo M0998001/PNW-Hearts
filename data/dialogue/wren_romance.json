@@ -42,11 +42,11 @@
       {"if": {"dating": "remy"}, "go": "remy"},
       {"check": {"poly": true}, "pass": "yes", "fail": "no"},
       {"label": "ivy"},
-      {"say": "The florist. Of course. She leaves flowers on my brother's grave and threatens me in the same note. She's the most interesting person in this town.", "pose": "thinking"},
+      {"say": "The florist. Of course. She leaves flowers on my brother's grave and threatens me in the same note. She's the most interesting person in this town.", "pose": "thinking", "fx": {"tell": "ivy"}},
       {"say": "I'm not scared of her. I think she's scared of everyone. That makes two of us. Three, counting you.", "pose": "neutral"},
       {"check": {"poly": true, "penalty": -15}, "pass": "yes", "fail": "no"},
       {"label": "remy"},
-      {"say": "Remy? You're with Remy? Oh, he's going to be unbearable about this. He's going to want us to coordinate outfits. For the band.", "pose": "laugh"},
+      {"say": "Remy? You're with Remy? Oh, he's going to be unbearable about this. He's going to want us to coordinate outfits. For the band.", "pose": "laugh", "fx": {"tell": "remy"}},
       {"check": {"poly": true, "penalty": -10}, "pass": "yes", "fail": "no"},
       {"label": "yes"},
       {"say": "Okay. In practice too. Two rules: tell me the truth, and let me disappear sometimes without it meaning anything.", "pose": "neutral"},
@@ -203,7 +203,7 @@
       {"say": "She sits on the seawall in her coat the whole time, watching the waves like they owe her something. You sit with her.", "who": "narr"},
       {"end": true},
       {"label": "good"},
-      {"say": "At sunset, holding your hand, she walks down to where the foam reaches the sand. She stands there with the water just touching the toes of her boots. She doesn't say anything. She doesn't need to.", "who": "narr", "fx": {"add": {"wren.voice": 4}}}
+      {"say": "Later, holding your hand, she walks down to where the foam reaches the sand. She stands there with the water just touching the toes of her boots. She doesn't say anything. She doesn't need to.", "who": "narr", "fx": {"add": {"wren.voice": 4}}}
     ]},
 
     {"id": "wren_date_boardwalk", "pool": "date", "when": {"venue": "boardwalk"}, "script": [

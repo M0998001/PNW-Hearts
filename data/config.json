@@ -2,7 +2,7 @@
   "title": "PNW Hearts",
   "town": "Echo Bay, Oregon",
   "saveVersion": 1,
-  "startMoney": 800,
+  "startMoney": 600,
   "startLocation": "home",
   "scenery": [
     { "id": "highway", "name": "Highway 101", "desc": "The Pacific Coast Highway heading into Echo Bay: a two-lane road curving along forested cliffs above the ocean, sea stacks offshore, a guardrail and a green road sign (no readable text). Seen from the road, as if driving. Used in the opening scene." }
@@ -19,7 +19,8 @@
     "capUntilDating": 70,
     "talkGainFirstDaily": 2,
     "neglectDaysBeforeDecay": 6,
-    "neglectDecayPerDay": 1
+    "neglectDecayPerDay": 1,
+    "gainScale": 0.5
   },
   "energyCosts": { "talk": 4, "flirt": 6, "gift": 2, "date": 20 },
   "tiers": [
@@ -38,8 +39,17 @@
     "secretDiscoveryBase": 0.06,
     "secretDiscoveryPerPublicDate": 0.12,
     "jealousyDecayPerDay": 3,
-    "polyAttemptCooldownDays": 3,
-    "polyFailGain": 4,
+    "polyAttemptCooldownDays": 5,
+    "polyFailGain": 0,
+    "polyTrustDaily": 1,
+    "polyHonestyDaily": 1,
     "exclusiveAffectionBonus": 5
+  },
+  "pacing": {
+    "_doc": "Story pacing. storyEventsPerDay: ordinary story events per person per day (crises, deadlines and endings at priority >= storyEventExemptPriority are never held back). meterGainScale scales growth (not setbacks) of the good route meters in slowMeters. Affection gains are scaled by affection.gainScale.",
+    "storyEventsPerDay": 1,
+    "storyEventExemptPriority": 7,
+    "meterGainScale": 0.75,
+    "slowMeters": ["ivy.stability", "bree.selfworth", "jules.spark", "vivienne.real", "rox.trust", "wren.voice", "hannah.self", "remy.seen"]
   }
 }

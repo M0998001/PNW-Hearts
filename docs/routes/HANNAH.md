@@ -71,3 +71,11 @@ Difficulty 75, hard: "I always pictured two people." Her fear is being the backu
 - New NPC: **Diane Brooks** (`neutral`, `laughing`, `tired`)
 - 5 CGs, all described in `docs/ART_MANIFEST.md`
 - Backgrounds this route leans on: `driftwood`, `market`, `beach`, `home`
+
+## Second chances (v1.0)
+
+After a bad ending the player can load their last checkpoint. For 2 days no scene that can give that ending fires, and on the first recovery the scene's `recover.fx` moves the state one step back from the trigger.
+
+| Ending | Scene | Hint shown | Recovery effect |
+|---|---|---|---|
+| `hannah_burnout` | `hannah_ev_burnout` | Hannah is running on empty. Sit with Diane or cover her market shifts so Hannah can rest, and remind her that her own future matters too. | `{"atMost":{"hannah.collapses":1},"atLeast":{"hannah.self":26}}` |

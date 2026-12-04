@@ -5,10 +5,10 @@
     "perfStats": ["charm", "creativity"],
     "desc": "Pull shots, memorize orders, survive the 7am rush.",
     "levels": [
-      { "title": "Barista Trainee", "pay": 60, "energy": 25, "gain": { "charm": 1 }, "req": {} },
-      { "title": "Barista", "pay": 80, "energy": 25, "gain": { "charm": 1, "creativity": 1 }, "req": { "shifts": 6, "perf": 40, "stats": { "charm": 15 } } },
-      { "title": "Shift Lead", "pay": 105, "energy": 25, "gain": { "charm": 1, "confidence": 1 }, "req": { "shifts": 10, "perf": 60, "stats": { "charm": 30, "confidence": 20 } } },
-      { "title": "Café Manager", "pay": 140, "energy": 25, "gain": { "confidence": 1, "smarts": 1 }, "req": { "shifts": 15, "perf": 80, "stats": { "charm": 50, "confidence": 40, "smarts": 25 } } }
+      { "title": "Barista Trainee", "pay": 55, "energy": 25, "gain": { "charm": 1 }, "req": {} },
+      { "title": "Barista", "pay": 70, "energy": 25, "gain": { "charm": 1, "creativity": 1 }, "req": { "shifts": 6, "perf": 40, "stats": { "charm": 15 } } },
+      { "title": "Shift Lead", "pay": 85, "energy": 25, "gain": { "charm": 1, "confidence": 1 }, "req": { "shifts": 10, "perf": 60, "stats": { "charm": 30, "confidence": 20 } } },
+      { "title": "Café Manager", "pay": 110, "energy": 25, "gain": { "confidence": 1, "smarts": 1 }, "req": { "shifts": 15, "perf": 80, "stats": { "charm": 50, "confidence": 40, "smarts": 25 } } }
     ]
   },
   {
@@ -17,10 +17,10 @@
     "perfStats": ["smarts", "creativity"],
     "desc": "Shelve, recommend, and keep Melville the cat off the register.",
     "levels": [
-      { "title": "Stock Clerk", "pay": 55, "energy": 15, "gain": { "smarts": 1 }, "req": { "stats": { "smarts": 5 } } },
-      { "title": "Bookseller", "pay": 75, "energy": 15, "gain": { "smarts": 1, "charm": 1 }, "req": { "shifts": 6, "perf": 40, "stats": { "smarts": 20 } } },
-      { "title": "Events Coordinator", "pay": 100, "energy": 20, "gain": { "creativity": 1, "charm": 1 }, "req": { "shifts": 10, "perf": 60, "stats": { "smarts": 30, "creativity": 25, "charm": 20 } } },
-      { "title": "Assistant Manager", "pay": 130, "energy": 20, "gain": { "smarts": 1, "confidence": 1 }, "req": { "shifts": 15, "perf": 80, "stats": { "smarts": 50, "creativity": 40, "confidence": 30 } } }
+      { "title": "Stock Clerk", "pay": 50, "energy": 15, "gain": { "smarts": 1 }, "req": { "stats": { "smarts": 5 } } },
+      { "title": "Bookseller", "pay": 70, "energy": 15, "gain": { "smarts": 1, "charm": 1 }, "req": { "shifts": 6, "perf": 40, "stats": { "smarts": 20 } } },
+      { "title": "Events Coordinator", "pay": 80, "energy": 20, "gain": { "creativity": 1, "charm": 1 }, "req": { "shifts": 10, "perf": 60, "stats": { "smarts": 30, "creativity": 25, "charm": 20 } } },
+      { "title": "Assistant Manager", "pay": 105, "energy": 20, "gain": { "smarts": 1, "confidence": 1 }, "req": { "shifts": 15, "perf": 80, "stats": { "smarts": 50, "creativity": 40, "confidence": 30 } } }
     ]
   },
   {
@@ -29,10 +29,10 @@
     "perfStats": ["fitness", "smarts"],
     "desc": "Clear trails, lead tours, and tell tourists not to feed the elk.",
     "levels": [
-      { "title": "Seasonal Park Aide", "pay": 65, "energy": 30, "gain": { "fitness": 1 }, "req": { "stats": { "fitness": 10 } } },
-      { "title": "Ranger I", "pay": 95, "energy": 30, "gain": { "fitness": 1, "smarts": 1 }, "req": { "shifts": 8, "perf": 40, "stats": { "fitness": 25, "smarts": 15 } } },
-      { "title": "Ranger II", "pay": 130, "energy": 30, "gain": { "fitness": 1, "confidence": 1 }, "req": { "shifts": 12, "perf": 60, "stats": { "fitness": 40, "smarts": 30, "confidence": 25 } } },
-      { "title": "Head Ranger", "pay": 175, "energy": 25, "gain": { "confidence": 1, "smarts": 1 }, "req": { "shifts": 16, "perf": 80, "stats": { "fitness": 55, "smarts": 45, "confidence": 45 } } }
+      { "title": "Seasonal Park Aide", "pay": 60, "energy": 30, "gain": { "fitness": 1 }, "req": { "stats": { "fitness": 10 } } },
+      { "title": "Ranger I", "pay": 85, "energy": 30, "gain": { "fitness": 1, "smarts": 1 }, "req": { "shifts": 8, "perf": 40, "stats": { "fitness": 25, "smarts": 15 } } },
+      { "title": "Ranger II", "pay": 105, "energy": 30, "gain": { "fitness": 1, "confidence": 1 }, "req": { "shifts": 12, "perf": 60, "stats": { "fitness": 40, "smarts": 30, "confidence": 25 } } },
+      { "title": "Head Ranger", "pay": 140, "energy": 25, "gain": { "confidence": 1, "smarts": 1 }, "req": { "shifts": 16, "perf": 80, "stats": { "fitness": 55, "smarts": 45, "confidence": 45 } } }
     ]
   },
   {
@@ -41,10 +41,10 @@
     "perfStats": ["fitness", "confidence"],
     "desc": "Brutal, cold, early, and pays the best of any job you can get without a degree.",
     "levels": [
-      { "title": "Deckhand", "pay": 95, "energy": 40, "gain": { "fitness": 2 }, "req": { "stats": { "fitness": 20 } } },
-      { "title": "Senior Deckhand", "pay": 125, "energy": 40, "gain": { "fitness": 1, "confidence": 1 }, "req": { "shifts": 8, "perf": 40, "stats": { "fitness": 35, "confidence": 20 } } },
-      { "title": "First Mate", "pay": 160, "energy": 35, "gain": { "confidence": 1, "smarts": 1 }, "req": { "shifts": 12, "perf": 65, "stats": { "fitness": 50, "confidence": 40, "smarts": 25 } } },
-      { "title": "Captain", "pay": 220, "energy": 30, "gain": { "confidence": 2 }, "req": { "shifts": 18, "perf": 85, "stats": { "fitness": 60, "confidence": 60, "smarts": 40 } } }
+      { "title": "Deckhand", "pay": 85, "energy": 40, "gain": { "fitness": 2 }, "req": { "stats": { "fitness": 20 } } },
+      { "title": "Senior Deckhand", "pay": 110, "energy": 40, "gain": { "fitness": 1, "confidence": 1 }, "req": { "shifts": 8, "perf": 40, "stats": { "fitness": 35, "confidence": 20 } } },
+      { "title": "First Mate", "pay": 130, "energy": 35, "gain": { "confidence": 1, "smarts": 1 }, "req": { "shifts": 12, "perf": 65, "stats": { "fitness": 50, "confidence": 40, "smarts": 25 } } },
+      { "title": "Captain", "pay": 175, "energy": 30, "gain": { "confidence": 2 }, "req": { "shifts": 18, "perf": 85, "stats": { "fitness": 60, "confidence": 60, "smarts": 40 } } }
     ]
   },
   {
@@ -54,10 +54,10 @@
     "tips": { "stat": "charm", "per": 0.6 },
     "desc": "Pour drinks, break up fights, hear everyone's secrets.",
     "levels": [
-      { "title": "Barback", "pay": 50, "energy": 25, "gain": { "fitness": 1 }, "req": { "stats": { "charm": 5 } } },
-      { "title": "Bartender", "pay": 75, "energy": 25, "gain": { "charm": 1, "confidence": 1 }, "req": { "shifts": 6, "perf": 40, "stats": { "charm": 25, "confidence": 15 } } },
-      { "title": "Head Bartender", "pay": 100, "energy": 25, "gain": { "charm": 1, "creativity": 1 }, "req": { "shifts": 10, "perf": 60, "stats": { "charm": 40, "confidence": 35, "creativity": 20 } } },
-      { "title": "Bar Manager", "pay": 140, "energy": 25, "gain": { "smarts": 1, "confidence": 1 }, "req": { "shifts": 15, "perf": 80, "stats": { "charm": 55, "confidence": 50, "smarts": 30 } } }
+      { "title": "Barback", "pay": 45, "energy": 25, "gain": { "fitness": 1 }, "req": { "stats": { "charm": 5 } } },
+      { "title": "Bartender", "pay": 70, "energy": 25, "gain": { "charm": 1, "confidence": 1 }, "req": { "shifts": 6, "perf": 40, "stats": { "charm": 25, "confidence": 15 } } },
+      { "title": "Head Bartender", "pay": 80, "energy": 25, "gain": { "charm": 1, "creativity": 1 }, "req": { "shifts": 10, "perf": 60, "stats": { "charm": 40, "confidence": 35, "creativity": 20 } } },
+      { "title": "Bar Manager", "pay": 110, "energy": 25, "gain": { "smarts": 1, "confidence": 1 }, "req": { "shifts": 15, "perf": 80, "stats": { "charm": 55, "confidence": 50, "smarts": 30 } } }
     ]
   },
   {
@@ -66,10 +66,10 @@
     "perfStats": ["smarts", "creativity"],
     "desc": "Work from your apartment for a Seattle startup. Video calls, tickets, and code.",
     "levels": [
-      { "title": "IT Support Tech", "pay": 85, "energy": 20, "gain": { "smarts": 1 }, "req": { "stats": { "smarts": 20 } } },
-      { "title": "Junior Developer", "pay": 125, "energy": 25, "gain": { "smarts": 2 }, "req": { "shifts": 10, "perf": 45, "stats": { "smarts": 35, "creativity": 15 } } },
-      { "title": "Developer", "pay": 170, "energy": 25, "gain": { "smarts": 1, "creativity": 1 }, "req": { "shifts": 14, "perf": 65, "stats": { "smarts": 55, "creativity": 30 } } },
-      { "title": "Senior Engineer", "pay": 235, "energy": 25, "gain": { "smarts": 1, "confidence": 1 }, "req": { "shifts": 20, "perf": 85, "stats": { "smarts": 75, "creativity": 45, "confidence": 35 } } }
+      { "title": "IT Support Tech", "pay": 75, "energy": 20, "gain": { "smarts": 1 }, "req": { "stats": { "smarts": 20 } } },
+      { "title": "Junior Developer", "pay": 110, "energy": 25, "gain": { "smarts": 2 }, "req": { "shifts": 10, "perf": 45, "stats": { "smarts": 35, "creativity": 15 } } },
+      { "title": "Developer", "pay": 135, "energy": 25, "gain": { "smarts": 1, "creativity": 1 }, "req": { "shifts": 14, "perf": 65, "stats": { "smarts": 55, "creativity": 30 } } },
+      { "title": "Senior Engineer", "pay": 190, "energy": 25, "gain": { "smarts": 1, "confidence": 1 }, "req": { "shifts": 20, "perf": 85, "stats": { "smarts": 75, "creativity": 45, "confidence": 35 } } }
     ]
   },
   {
@@ -78,10 +78,10 @@
     "perfStats": ["smarts", "style", "confidence"],
     "desc": "Process claims, attend meetings about meetings, climb the corporate ladder.",
     "levels": [
-      { "title": "Data Entry Clerk", "pay": 75, "energy": 20, "gain": { "smarts": 1 }, "req": { "stats": { "smarts": 10, "style": 5 } } },
-      { "title": "Claims Associate", "pay": 105, "energy": 20, "gain": { "smarts": 1, "style": 1 }, "req": { "shifts": 8, "perf": 40, "stats": { "smarts": 25, "style": 15 } } },
-      { "title": "Claims Adjuster", "pay": 145, "energy": 20, "gain": { "confidence": 1, "charm": 1 }, "req": { "shifts": 12, "perf": 60, "stats": { "smarts": 40, "style": 30, "confidence": 30 } } },
-      { "title": "Regional Manager", "pay": 205, "energy": 20, "gain": { "confidence": 1, "style": 1 }, "req": { "shifts": 18, "perf": 85, "stats": { "smarts": 55, "style": 45, "confidence": 50, "charm": 35 } } }
+      { "title": "Data Entry Clerk", "pay": 70, "energy": 20, "gain": { "smarts": 1 }, "req": { "stats": { "smarts": 10, "style": 5 } } },
+      { "title": "Claims Associate", "pay": 95, "energy": 20, "gain": { "smarts": 1, "style": 1 }, "req": { "shifts": 8, "perf": 40, "stats": { "smarts": 25, "style": 15 } } },
+      { "title": "Claims Adjuster", "pay": 115, "energy": 20, "gain": { "confidence": 1, "charm": 1 }, "req": { "shifts": 12, "perf": 60, "stats": { "smarts": 40, "style": 30, "confidence": 30 } } },
+      { "title": "Regional Manager", "pay": 165, "energy": 20, "gain": { "confidence": 1, "style": 1 }, "req": { "shifts": 18, "perf": 85, "stats": { "smarts": 55, "style": 45, "confidence": 50, "charm": 35 } } }
     ]
   }
 ]

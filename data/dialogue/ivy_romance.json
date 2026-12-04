@@ -177,7 +177,7 @@
       {"say": "You know, a garden can have more than one flower. As long as there's a gardener. As long as the gardener decides what grows and what gets cut.", "pose": "yandere"},
       {"say": "{other} can stay. In my garden. Under my care. You'll both be mine to look after. Doesn't that sound nice?", "pose": "obsessive"},
       { "choice": [
-        {"text": "...Okay. Your garden.", "fx": {"polyOK": true, "flag": "ivy.garden", "add": {"ivy.obsession": 10}, "jealousy": -30}, "go": "garden_yes"},
+        {"text": "...Okay. Your garden.", "fx": {"polyOK": true, "tell": "$other", "flag": "ivy.garden", "add": {"ivy.obsession": 10}, "jealousy": -30}, "go": "garden_yes"},
         {"text": "That's not what I meant, Ivy.", "go": "choose"}
       ] },
       {"label": "garden_yes"},
@@ -311,13 +311,13 @@
       {"say": "The wind picks up and blows the violets off the cliff. Ivy watches them fall for a long, long time.", "who": "narr"},
       {"end": true},
       {"label": "good"},
-      {"say": "She curls into your side and you watch the light turn until the stars come out.", "who": "narr"},
+      {"say": "She curls into your side and you watch the water for a long time, until the light changes.", "who": "narr"},
       {"say": "This is the best day of my life. I'm going to press it.", "pose": "happy"}
     ]},
 
     {"id": "ivy_date_home", "pool": "date", "when": {"venue": "home"}, "script": [
       {"bg": "home"},
-      {"say": "You cook dinner for Ivy at your place. She arrives with an armful of flowers and immediately starts rearranging your apartment.", "who": "narr"},
+      {"say": "You cook for Ivy at your place. She arrives with an armful of flowers and immediately starts rearranging your apartment.", "who": "narr"},
       {"say": "Your fern is thirsty. Your lamp is in the wrong spot. And your futon faces the door. Bad energy. You should always be able to see who's coming.", "pose": "thinking"},
       {"if": {"comfortMin": 6}, "go": "cozy"},
       {"say": "It's... cozy! In a damp way. I'll bring you some plants. Lots of plants. I'll come by every day to water them.", "pose": "happy", "fx": {"add": {"ivy.obsession": 2}}},
@@ -326,7 +326,7 @@
       {"say": "You made it so nice in here. Fairy lights and everything. Did you do this for me?", "pose": "blush", "fx": {"aff": 2}},
       {"label": "end"},
       {"if": {"result": ["great", "good"]}, "go": "good"},
-      {"say": "Dinner is a little burnt. She eats every bite and says it's perfect, staring at you the whole time.", "who": "narr"},
+      {"say": "The food is a little burnt. She eats every bite and says it's perfect, staring at you the whole time.", "who": "narr"},
       {"end": true},
       {"label": "good"},
       {"say": "You end up on the futon, her head in your lap, listening to the rain. She falls asleep holding your sleeve.", "who": "narr"},

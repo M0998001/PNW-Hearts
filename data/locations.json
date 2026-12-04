@@ -27,7 +27,7 @@
         "cozy",
         "private"
       ],
-      "label": "Dinner at your place"
+      "label": "Lunch at your place", "labelNight": "Dinner at your place"
     }
   },
   {
@@ -61,7 +61,8 @@
     "public": true,
     "activities": [
       "people_watch",
-      "street_music"
+      "street_music",
+      "golden_walk"
     ]
   },
   {
@@ -320,7 +321,7 @@
         "casual",
         "games"
       ],
-      "label": "Arcade night"
+      "label": "Boardwalk and arcade", "labelNight": "Arcade night"
     }
   },
   {
@@ -351,7 +352,7 @@
         "casual",
         "romantic"
       ],
-      "label": "Beach walk"
+      "label": "Beach walk", "labelNight": "Moonlit beach walk"
     }
   },
   {
@@ -426,7 +427,7 @@
         "outdoors",
         "quiet"
       ],
-      "label": "Lighthouse picnic"
+      "label": "Lighthouse picnic", "labelNight": "Stargazing at the lighthouse"
     }
   },
   {
@@ -450,7 +451,7 @@
         "spooky",
         "quiet"
       ],
-      "label": "Midnight cemetery walk"
+      "label": "Cemetery walk", "labelNight": "Midnight cemetery walk"
     }
   },
   {

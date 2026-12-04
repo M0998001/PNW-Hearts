@@ -96,6 +96,7 @@
       "desc": "Behind the counter in his pinned apron, sliding a latte over with heart foam art."
     }
   ],
+  "schedules": [{"when": {"flag": "remy.went"}, "note": "In LA for design school; flies home for weekends.", "weekday": [null, null, null, null], "weekend": [null, "boardwalk", "bar", null]}],
   "schedule": {
     "weekday": [
       "cafe",

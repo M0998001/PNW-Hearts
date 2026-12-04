@@ -44,10 +44,10 @@
       {"if": {"dating": "hannah", "flag": "vivienne.hannah_reconciled"}, "go": "hannah"},
       {"check": {"poly": true}, "pass": "yes", "fail": "no"},
       {"label": "rox"},
-      {"say": "Wait. You mean Roxanne Delgado. The woman who stole my car. That's who you want me to share a calendar with.", "pose": "disgusted"},
+      {"say": "Wait. You mean Roxanne Delgado. The woman who stole my car. That's who you want me to share a calendar with.", "pose": "disgusted", "fx": {"tell": "rox"}},
       {"check": {"poly": true, "penalty": 25}, "pass": "yes", "fail": "no"},
       {"label": "hannah"},
-      {"say": "Hannah. You mean Hannah, too.", "pose": "surprised"},
+      {"say": "Hannah. You mean Hannah, too.", "pose": "surprised", "fx": {"tell": "hannah"}},
       {"say": "She's quiet for a while. When she speaks again, it's softer.", "who": "narr"},
       {"say": "I spent ten years missing her. If she's in it... that's not sharing. That's coming home.", "pose": "vulnerable"},
       {"check": {"poly": true, "penalty": -25}, "pass": "yes", "fail": "no"},
@@ -164,7 +164,7 @@
       {"say": "She sits on the very edge of your couch the whole evening, like it might swallow her.", "who": "narr"},
       {"end": true},
       {"label": "good"},
-      {"say": "By midnight she's lying on your floor in your sweatshirt, eating takeout from the carton, telling you about every boarding school she was kicked out of. There were four.", "who": "narr", "fx": {"add": {"vivienne.real": 3}}}
+      {"say": "Hours later she's lying on your floor in your sweatshirt, eating takeout from the carton, telling you about every boarding school she was kicked out of. There were four.", "who": "narr", "fx": {"add": {"vivienne.real": 3}}}
     ]},
 
     {"id": "vivienne_date_boardwalk", "pool": "date", "when": {"venue": "boardwalk"}, "script": [

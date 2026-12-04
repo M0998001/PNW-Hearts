@@ -30,8 +30,9 @@ export function advance(n = 1) {
   const s = G.s;
   s.slot += n;
   if (s.slot > 3) {
-    note("You stayed out too late and crashed hard.", 'warn');
-    sleep({ passedOut: s.location !== 'home' });
+    const away = s.location !== 'home';
+    note(away ? 'You stayed out too late and crashed hard.' : 'The night winds down and you fall asleep at home.', away ? 'warn' : 'info');
+    sleep({ passedOut: away });
     return true;
   }
   return false;
@@ -46,15 +47,32 @@ export function sleep({ passedOut = false } = {}) {
   dailyTick();
 }
 
+/**
+ * Rent as the player should see it on `day` (shared by the Journal and the weekly planner).
+ * Rent is taken automatically first thing on the due weekday, from day 2 on (day 1 is move-in day).
+ * { amount, chargedToday, firstDay, lateToday, owed, nextDay, daysUntil }
+ */
+export function rentInfo(day = G.s.day) {
+  const s = G.s, c = D.config.rent, due = weekdayIdx(day) === c.dueWeekday;
+  const chargedToday = due && day > 1;
+  let daysUntil = (c.dueWeekday - weekdayIdx(day) + 7) % 7;
+  if (daysUntil === 0) daysUntil = 7; // today's (if any) is already taken: the next one is a week away
+  return { amount: c.amount, lateFee: c.lateFee, chargedToday, firstDay: due && day === 1, lateToday: chargedToday && s.vars['rent.lateDay'] === day,
+    owed: Math.max(0, -s.money), nextDay: day + daysUntil, daysUntil };
+}
+
 function dailyTick() {
   const s = G.s, c = D.config;
   // rent
   if (s.day > 1 && weekdayIdx() === c.rent.dueWeekday) {
     const amt = c.rent.amount;
-    if (s.money >= amt) { s.money -= amt; note(`Rent paid: -$${amt}. Walt grunts approvingly.`); s.flags.rent_late = false; }
+    if (s.money >= amt) { s.money -= amt; note(`Rent paid automatically: -$${amt}.`); s.flags.rent_late = false; }
     else {
-      s.money -= amt + c.rent.lateFee; s.flags.rent_late = true;
-      note(`Couldn't cover rent! -$${amt + c.rent.lateFee} including a late fee. You're in debt until you pay it back.`, 'bad');
+      const again = !!s.flags.rent_late_once; // Walt's talk (rent_late_warning) plays the first time; later weeks get a notice
+      s.money -= amt + c.rent.lateFee; s.flags.rent_late = true; s.flags.rent_late_once = true; s.vars['rent.lateDay'] = s.day;
+      note(again
+        ? `Rent bounced again: -$${amt + c.rent.lateFee} with the $${c.rent.lateFee} late fee. Walt slid another notice under your door. Your paychecks go toward the debt.`
+        : `Couldn't cover rent! -$${amt + c.rent.lateFee} including a $${c.rent.lateFee} late fee. Your next paychecks go toward the debt.`, 'bad');
     }
   }
   R.dailyRomanceTick();
@@ -159,12 +177,33 @@ export function charLocation(id, day = G.s.day, slot = G.s.slot) {
     const chance = Math.max(0, ...[].concat(c.follows).filter(f => check(f.when, { char: id })).map(f => f.chance));
     if (chance && hash01('follow', id, day, slot, s.location) < chance) return s.location;
   }
-  const sched = c.schedule || {};
-  const row = sched[weekdayName(day)] || (isWeekend(day) ? sched.weekend : sched.weekday) || [];
-  let v = row[slot] ?? null;
+  let v = routineRow(id, day)[slot] ?? null;
   if (Array.isArray(v)) v = v[Math.floor(hash01(id, day, slot) * v.length)];
   return v;
 }
+
+/**
+ * A character's ordinary routine for `day`: four slots, each a location id, a list of possible locations, or null.
+ * Story-dependent overrides (`schedules`, e.g. after moving away for school or work) win when their condition holds,
+ * and a named day (Mon, Tue…) beats the weekday/weekend row. Shared by charLocation and the weekly planner; it
+ * never includes followers (Ivy's stalking) or away days, which callers handle.
+ */
+export function routineRow(id, day = G.s.day) {
+  const c = D.chars[id];
+  if (!c) return [];
+  const over = (c.schedules || []).find(o => check(o.when, { char: id }));
+  const sched = over || c.schedule || {};
+  return sched[weekdayName(day)] || (isWeekend(day) ? sched.weekend : sched.weekday) || [];
+}
+/** Out of Echo Bay for the whole of `day`: away (hospital, jail, travel) or, under a story override such as
+ *  Hannah's Portland residency or Remy's LA term, a day with nowhere in town on their routine. */
+export function outOfTown(id, day = G.s.day) {
+  if (isAway(id, day)) return true;
+  const over = (D.chars[id]?.schedules || []).some(o => check(o.when, { char: id }));
+  return over && routineRow(id, day).every(v => v == null || (Array.isArray(v) && !v.length));
+}
+/** The override note for a character's current routine ("In LA for design school…"), if any. */
+export const routineNote = id => (D.chars[id]?.schedules || []).find(o => check(o.when, { char: id }))?.note || null;
 
 export function isAway(id, day = G.s.day) { return (G.s.away[id] || 0) > day; }
 export const getVar = k => G.s.vars[k] || 0;
@@ -182,6 +221,7 @@ export function activityAvailability(a) {
   if (a.req && !check(a.req, {})) return { ok: false, why: describeCond(a.req) };
   if ((a.energy || 0) > 0 && s.energy < a.energy) return { ok: false, why: 'Too tired' };
   if ((a.cost || 0) > 0 && s.money < a.cost) return { ok: false, why: "Can't afford" };
+  if (a.with && isAway(a.with)) return { ok: false, why: `${D.chars[a.with]?.short ?? a.with} is away` };
   return { ok: true };
 }
 
@@ -195,6 +235,7 @@ export function doActivity(id) {
   if (a.energy) addEnergy(-a.energy);
   const before = { ...s.stats };
   if (a.fx) apply(a.fx, {});
+  if (a.with) R.markInteract(a.with); // time spent together counts as seeing them (no neglect)
   if (a.bonus) {
     if (a.bonus.stat) { const b = furnitureBonus(a.bonus.key); if (b) addStat(a.bonus.stat, b); }
     if (a.bonus.energy) addEnergy(furnitureBonus(a.bonus.key));
@@ -228,7 +269,7 @@ export function canApply(jobId) {
 export function applyJob(jobId) {
   const c = canApply(jobId);
   if (!c.ok) return c;
-  G.s.jobs[jobId] = { level: 0, shifts: 0, shiftsAtLevel: 0, perf: 0, lastShiftDay: 0, since: G.s.day };
+  G.s.jobs[jobId] = { level: 0, shifts: 0, shiftsAtLevel: 0, perf: 0, lastShiftDay: 0, lastShiftSlot: -1, since: G.s.day };
   return { ok: true, scene: 'hired', vars: jobVars(jobId) };
 }
 
@@ -258,8 +299,7 @@ export function workShift(jobId) {
   const j = D.job[jobId], js = G.s.jobs[jobId], s = G.s, lvl = j.levels[js.level];
   addEnergy(-lvl.energy);
   let pay = lvl.pay;
-  if (j.tips) pay += Math.round(statVal(j.tips.stat) * j.tips.per * (0.5 + rand()));
-  addMoney(pay);
+  if (j.tips) pay += Math.round(statVal(j.tips.stat) * j.tips.per * (0.5 + rand()));  addMoney(pay);
   for (const [st, n] of Object.entries(lvl.gain || {})) addStat(st, n);
   const avg = j.perfStats.reduce((t, st) => t + statVal(st), 0) / j.perfStats.length;
   const perfGain = 4 + avg / 12 + furnitureBonus(j.location === 'home' ? 'workPerf' : '__none') + rand() * 3;
@@ -394,12 +434,17 @@ export function apply(fx, ctx = {}) {
       case 'breakup': R.breakUp(resolveId(v, ctx), { quiet: false }); break;
       case 'polyOK': {
         // true/false for this scene's character, or { id: true, ... } when several people agree at once (e.g. a triad)
-        if (typeof v === 'object') for (const [id, on] of Object.entries(v)) R.setPolyOK(resolveId(id, ctx), on); else if (ctx.char) R.setPolyOK(ctx.char, v);
+        // A group agreeing together: each of them knows about the others in the group (not about anyone else).
+        if (typeof v === 'object') {
+          const group = Object.entries(v).map(([id, on]) => [resolveId(id, ctx), on]);
+          for (const [id, on] of group) R.setPolyOK(id, on, { tell: on ? group.filter(([o]) => o !== id).map(([o]) => o) : [] });
+        } else if (ctx.char) R.setPolyOK(ctx.char, v);
       } break;
+      case 'tell': if (ctx.char) R.tell(ctx.char, toArr(v).map(x => resolveId(x, ctx))); break;
       case 'forget': if (ctx.char) { const c = s.chars[ctx.char]; c.knows = c.knows.filter(x => x !== resolveId(v, ctx)); } break;
       case 'exclusive': R.setExclusive(ctx.char, !!v); break;
       case 'queue': toArr(v).forEach(q => {
-        const item = typeof q === 'string' ? { char: ctx.char, scene: q } : q;
+        const item = typeof q === 'string' ? { char: ctx.char, scene: q, vars: {} } : { vars: {}, ...q }; // complete record: survives save/load unchanged
         if (!s.queue.some(x => x.char === item.char && x.scene === item.scene)) s.queue.push(item);
       }); break;
       case 'move': s.location = v; break;
@@ -407,15 +452,24 @@ export function apply(fx, ctx = {}) {
       case 'perf': for (const [j, n] of Object.entries(v)) if (s.jobs[j]) s.jobs[j].perf = clamp(s.jobs[j].perf + n, 0, 100); break;
       case 'chance': if (rand() < v.p) apply(v.fx, ctx); break;
       case 'note': note(v); break;
-      case 'add': for (const [vk, n] of Object.entries(v)) s.vars[vk] = clamp((s.vars[vk] || 0) + n, 0, 100); break;
+      case 'add': for (const [vk, n0] of Object.entries(v)) {
+        // pacing: growth in the route meters listed in config.pacing.slowMeters is scaled (setbacks are not)
+        const pc = D.config.pacing || {}, n = n0 > 0 && pc.slowMeters?.includes(vk) ? n0 * (pc.meterGainScale ?? 1) : n0;
+        s.vars[vk] = clamp((s.vars[vk] || 0) + n, 0, 100);
+      } break;
       case 'set': for (const [vk, n] of Object.entries(v)) s.vars[vk] = n; break;
+      case 'atLeast': for (const [vk, n] of Object.entries(v)) s.vars[vk] = Math.max(s.vars[vk] || 0, n); break;
+      case 'atMost': for (const [vk, n] of Object.entries(v)) s.vars[vk] = Math.min(s.vars[vk] || 0, n); break;
       case 'setDay': for (const [vk, n] of Object.entries(v)) s.vars[vk] = s.day + n; break;
       case 'away': for (const [id, n] of Object.entries(v)) {
         const who_ = resolveId(id, ctx); s.away[who_] = s.day + n;
         // leaving for good: drop anything still queued for them so they don't reappear
         if (n >= 365) s.queue = s.queue.filter(q => q.char !== who_);
       } break;
-      case 'ending': s.pendingEnding = v; break;
+      case 'ending':
+        // a recovered bad ending can't be awarded again during its grace window, whatever path reaches it
+        if ((s.vars['_graceEnding.' + v.id] || 0) > s.day) { console.warn(`Ending ${v.id} held: recovery grace until day ${s.vars['_graceEnding.' + v.id]}`); break; }
+        s.pendingEnding = { ...v }; break; // a copy: the scene id is attached to it later
       default: console.warn('Unknown effect key', k);
     }
   }

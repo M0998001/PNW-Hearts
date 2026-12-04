@@ -2,7 +2,12 @@
 import { D, loadData } from './engine/data.js';
 import { G, newState, loadGame, saveGame, migrate, saveMeta, hasAnySave, latestSlot, SAVE_SLOTS } from './engine/state.js';
 import { el, esc, ART, toast, applyPrefs, watchModals } from './ui/dom.js';
+import { guardAutosave, safeLoad } from './ui/backup-ui.js';
+import { openGuide, openWarnings, confirmWarnings, cgGalleryHTML, viewCG, runArtDownload, artStatus } from './ui/extras.js';
+import { resetMissingArt } from './ui/dom.js';
+import { endingsFound } from './engine/collection.js';
 import { startGame, render, _test as gameTest } from './ui/game.js';
+import { playScene, clearDialogueHistory } from './ui/dialogue-ui.js';
 import * as L from './engine/logic.js';
 import * as R from './engine/romance.js';
 import { Runner, queueStatus, takeQueued, pickScene, partnersAway } from './engine/dialogue.js';
@@ -40,15 +45,32 @@ function title() {
         ${cont ? '<button class="btn wide" data-t="continue">Continue</button>' : ''}
         <button class="btn wide ${cont ? 'ghost' : ''}" data-t="new">New Game</button>
         ${cont ? '<button class="btn wide ghost" data-t="load">Load</button>' : ''}
+        <div class="row gap title-extras"><button class="btn small ghost" data-t="guide">How to play</button><button class="btn small ghost" data-t="gallery">Gallery</button><button class="btn small ghost" data-t="warnings">Content notes</button></div>
       </div>
       <p class="title-foot tiny">A small-town romance · 18+</p>
     </div>`;
   app.querySelector('.title-menu').addEventListener('click', e => {
     const t = e.target.closest('[data-t]')?.dataset.t;
-    if (t === 'new') nameEntry();
-    if (t === 'continue') { if (loadGame(latestSlot())) begin(); else toast("That save couldn't be read. Try Load to pick another slot.", 'bad'); }
+    if (t === 'new') confirmWarnings().then(ok => ok && nameEntry());
+    if (t === 'guide') openGuide();
+    if (t === 'warnings') openWarnings();
+    if (t === 'gallery') galleryScreen();
+    if (t === 'continue') { const sl = latestSlot(); safeLoad(sl, { action: `Continuing ${sl === 'auto' ? 'the autosave' : 'slot ' + sl}` }).then(ok => ok && begin()); }
     if (t === 'load') loadMenu();
   });
+}
+
+function galleryScreen() {
+  app.innerHTML = `<div class="title-screen plain"><div class="panel wide-panel">${endingsSummary()}${cgGalleryHTML()}<button class="btn wide" data-back>Back</button></div></div>`;
+  const p = app.querySelector('.panel');
+  p.addEventListener('click', e => {
+    if (e.target.closest('[data-back]')) return title();
+    const b = e.target.closest('[data-act="cg"]'); if (b) viewCG(b.dataset.id);
+  });
+}
+function endingsSummary() {
+  const found = endingsFound(), have = D.endings.filter(e => found[e.id]).length;
+  return `<h2>Gallery</h2><p class="muted">Endings found: <b>${have}/${D.endings.length}</b>. The full list is in Phone → System during a game.</p>`;
 }
 
 function loadMenu() {
@@ -59,7 +81,7 @@ function loadMenu() {
     const s = e.target.closest('[data-s]')?.dataset.s;
     if (!s) return;
     if (s === 'back') return title();
-    if (loadGame(s)) begin(); else toast("That save couldn't be read. It may be damaged.", 'bad');
+    safeLoad(s).then(ok => ok && begin());
   });
 }
 
@@ -77,12 +99,11 @@ function nameEntry() {
     e.preventDefault();
     const n = f.n.value.trim().replace(/[<>{}]/g, '');
     if (!n) return toast('Enter a name.', 'warn');
-    G.s = newState(n);
-    begin();
+    guardAutosave({ target: null, action: 'Starting a new game' }).then(ok => { if (!ok) return; G.s = newState(n); begin(); });
   };
 }
 
-function begin() { startGame({ quit: title }); }
+function begin() { clearDialogueHistory(); startGame({ quit: title }); } // every load/new game starts a fresh Log
 
 // Offline play: cache the app once it's loaded (skipped under automation so tests always see fresh files).
 if ('serviceWorker' in navigator && (!navigator.webdriver || new URLSearchParams(location.search).has('sw')) && (location.protocol === 'https:' || location.hostname === 'localhost')) {
@@ -108,6 +129,6 @@ function runHeadless(id, ctx = {}, pick = o => o.find(x => !x.locked)) {
   }
   return out;
 }
-window.PNW = { G, D, L, R, render, T: { ...gameTest, Runner, runHeadless, queueStatus, takeQueued, pickScene, partnersAway }, migrate, saveGame, loadGame };
+window.PNW = { G, D, L, R, render, playScene, art: { runArtDownload, artStatus, resetMissingArt }, T: { ...gameTest, Runner, runHeadless, queueStatus, takeQueued, pickScene, partnersAway }, migrate, saveGame, loadGame };
 
 boot();

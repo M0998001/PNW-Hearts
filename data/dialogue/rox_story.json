@@ -507,7 +507,7 @@
       {"label": "end"}
     ]},
 
-    {"id": "rox_ev_bust", "pool": "auto", "priority": 9, "once": true, "when": [{"flag": "rox.ultimatum", "notFlag": ["rox.stayed", "rox.gone", "rox.crane_down"]}, {"any": [{"flag": "rox.busted"}, {"var": {"rox.heat": 85}}]}], "script": [
+    {"id": "rox_ev_bust", "recover": {"fx": {"atMost": {"rox.heat": 70}}, "hint": "The heat is too high. Stop the night jobs and take honest shifts at Delgado's until things cool down."}, "pool": "auto", "priority": 9, "once": true, "when": [{"flag": "rox.ultimatum", "notFlag": ["rox.stayed", "rox.gone", "rox.crane_down"]}, {"any": [{"flag": "rox.busted"}, {"var": {"rox.heat": 85}}]}], "script": [
       {"bg": "mainstreet"},
       {"if": {"flag": "rox.busted"}, "go": "station"},
       {"say": "6 am. Your phone. Hannah, sobbing. 'They took her. They came to the garage with a warrant. Five cruisers. They took Rox.'", "who": "narr"},

@@ -335,7 +335,7 @@
         {"text": "\"...Yeah. I want you to stay.\"", "fx": {"add": {"remy.seen": -8}}, "go": "say_stay"}
       ] },
       {"label": "say_go"},
-      {"if": {"var": {"remy.seen": 50}}, "go": "go_yes"},
+      {"if": {"var": {"remy.seen": 40}}, "go": "go_yes"},
       {"say": "He looks at the water for a long time.", "who": "narr"},
       {"say": "...I can't. Not yet. What if they get me down there and they only see the costume? What if I'm a novelty in LA too? I'm going to stay. It's safer. Don't be mad.", "pose": "sad", "fx": {"flag": ["remy.stayed", "remy.show_done"]}},
       {"go": "us"},
@@ -348,7 +348,7 @@
       {"say": "He emails Marguerite Vale on Monday. He declines. He doesn't tell you he cried writing it. Wren tells you, much later.", "who": "narr", "fx": {"flag": ["remy.stayed", "remy.show_done"]}},
       {"go": "us"},
       {"label": "auto"},
-      {"if": {"flag": "remy.fellowship", "var": {"remy.seen": 50}}, "go": "auto_go"},
+      {"if": {"flag": "remy.fellowship", "var": {"remy.seen": 40}}, "go": "auto_go"},
       {"fx": {"flag": ["remy.stayed", "remy.show_done"]}},
       {"end": true},
       {"label": "auto_go"},
@@ -374,7 +374,7 @@
       {"label": "end"}
     ]},
 
-    {"id": "remy_ev_plain_clothes", "pool": "auto", "priority": 9, "once": true, "when": [{"flag": "remy.show_done", "notFlag": ["remy.went", "remy.saved", "remy.gone"]}, {"varMax": {"remy.seen": 15}}, {"pastVar": {"remy.show": 3}}], "script": [
+    {"id": "remy_ev_plain_clothes", "recover": {"fx": {"atLeast": {"remy.seen": 22}}, "hint": "Remy feels invisible. Be there for him in public, help with the collection, and tell him what his work means to you."}, "pool": "auto", "priority": 9, "once": true, "when": [{"flag": "remy.show_done", "notFlag": ["remy.went", "remy.saved", "remy.gone"]}, {"varMax": {"remy.seen": 15}}, {"pastVar": {"remy.show": 3}}], "script": [
       {"bg": "cafe"},
       {"say": "You almost don't recognize him behind the counter. Brown hair. A plain gray T-shirt. No pins on the apron. No eyeliner.", "who": "narr"},
       {"say": "Hi! Oat milk latte, extra shot? It's coming right up.", "pose": "neutral"},

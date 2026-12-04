@@ -1,5 +1,5 @@
 // Game state + save/load. G.s is the single source of truth for a playthrough.
-import { D } from './data.js';
+import { D, who } from './data.js';
 
 export const G = { s: null };
 
@@ -56,8 +56,11 @@ export function saveGame(slot = 'auto', s = G.s) {
     meta: { name: s.name, day: s.day, slot: s.slot, money: s.money, at: Date.now(), pid: s.pid, rev: s.rev },
     state: s,
   };
-  try { localStorage.setItem(KEY + slot, JSON.stringify(payload)); return true; }
-  catch (e) { console.error('Save failed', e); return false; }
+  try {
+    const text = JSON.stringify(payload);
+    localStorage.setItem(KEY + slot, text);
+    return localStorage.getItem(KEY + slot) === text; // only a save we can read back counts
+  } catch (e) { console.error('Save failed', e); return false; }
 }
 
 export function loadGame(slot) {
@@ -68,6 +71,38 @@ export function loadGame(slot) {
     G.s = migrate(state);
     return true;
   } catch (e) { console.error('Load failed', e); return false; }
+}
+
+/** A migrated copy of a slot's game, without loading it (null if empty or unreadable). */
+export function readSave(slot) {
+  try { const raw = localStorage.getItem(KEY + slot); return raw ? migrate(JSON.parse(raw).state) : null; }
+  catch (e) { console.error('Read failed', e); return null; }
+}
+
+/** Copy one slot to another verbatim, and check it actually landed (storage can be full or blocked). */
+export function copySave(from, to) {
+  try {
+    const raw = localStorage.getItem(KEY + from); if (!raw) return false;
+    localStorage.setItem(KEY + to, raw);
+    return localStorage.getItem(KEY + to) === raw;
+  } catch (e) { console.error('Copy failed', e); return false; }
+}
+
+// ---- snapshot identity: two saves are "the same" only if their game state is identical ----
+// (pid/day/rev can't tell branches apart: loading Day 12 and playing on gives a different Day 25.)
+function hash64(str) {
+  let h1 = 0x811c9dc5, h2 = 0x01000193 ^ str.length;
+  for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 0x01000193); h2 = Math.imul(h2 ^ c, 0x5bd1e995); h2 ^= h2 >>> 15; }
+  return (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
+}
+/** Content fingerprint of a game state, ignoring only the autosave counter `rev` (bumped by every autosave). */
+export function snapshotOf(state) { const { rev, ...rest } = state || {}; return hash64(JSON.stringify(rest)); }
+/** The stored text of a slot (null if empty or storage is unreadable). */
+export function rawSave(slot) { try { return localStorage.getItem(KEY + slot); } catch { return null; } }
+/** Fingerprint of what's stored in a slot, or null if empty/unreadable. */
+export function snapshotId(slot) {
+  try { const raw = localStorage.getItem(KEY + slot); return raw ? snapshotOf(JSON.parse(raw).state) : null; }
+  catch { return null; }
 }
 
 export function saveMeta(slot) {
@@ -98,59 +133,77 @@ export function migrate(s) {
   if (Number.isFinite(s.v) && s.v > D.config.saveVersion) throw new Error('This save is from a newer version of PNW Hearts. Reload the page to update, then try again.');
   if (s.money !== undefined && !Number.isFinite(typeof s.money === 'string' ? Number(s.money) : s.money)) throw new Error('This save has an invalid amount of money');
   const fresh = newState(s.name);
+  const c = D.config;
+  const isA = (id, type) => typeof id === 'string' && D.item[id]?.type === type;
   for (const k of Object.keys(fresh)) if (s[k] === undefined || s[k] === null && fresh[k] !== null) s[k] = fresh[k];
   for (const k of ['chars', 'stats', 'inventory', 'jobs', 'pairs', 'flags', 'seen', 'vars', 'away', 'furniture', 'totals'])
-    if (typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = fresh[k];
+    if (!obj(s[k])) s[k] = fresh[k];
   for (const k of ['queue', 'log', 'outfits', 'ownedFurniture']) if (!Array.isArray(s[k])) s[k] = fresh[k];
-  for (const id of D.romanceIds) {
-    s.chars[id] = { ...fresh.chars[id], ...(s.chars[id] || {}) };
-    const c = s.chars[id];
-    c.knows = (Array.isArray(c.knows) ? c.knows : []).filter(x => D.chars[x]);
-    if (!['none', 'dating', 'ex'].includes(c.status)) c.status = 'none';
-    if (typeof c.daily !== 'object' || !c.daily) c.daily = {};
-  }
+
+  // ---- characters: only known ids, every field the right type ----
   for (const id of Object.keys(s.chars)) if (!D.chars[id]) delete s.chars[id];
-  const c = D.config;
+  for (const id of D.romanceIds) {
+    const ch = s.chars[id] = { ...fresh.chars[id], ...(obj(s.chars[id]) ? s.chars[id] : {}) };
+    if (!['none', 'dating', 'ex'].includes(ch.status)) ch.status = 'none';
+    if (!obj(ch.daily)) ch.daily = {};
+    ch.met = !!ch.met || ch.status !== 'none'; ch.polyOK = !!ch.polyOK && ch.status === 'dating';
+    ch.aff = num(ch.aff, 0, 100, 0); ch.poly = num(ch.poly, 0, 100, 0); ch.jealousy = num(ch.jealousy, 0, 100, 0);
+    for (const k of ['polyCooldown', 'askCooldown', 'lastSeen', 'dates']) ch[k] = int(ch[k], 0, 1e6, 0);
+    ch.knows = [...new Set(Array.isArray(ch.knows) ? ch.knows : [])].filter(x => D.chars[x] && x !== id);
+  }
+  // exclusive means closed: it can't point at an ex, a stranger, or someone who agreed to an open relationship
+  if (s.exclusive && (!D.chars[s.exclusive] || s.chars[s.exclusive].status !== 'dating' || s.chars[s.exclusive].polyOK)) s.exclusive = null;
+
+  // ---- player ----
   for (const st of Object.keys(fresh.stats)) s.stats[st] = num(s.stats[st], 0, c.statMax, 0);
   for (const k of Object.keys(s.stats)) if (!(k in fresh.stats)) delete s.stats[k];
   s.money = Math.round(num(s.money, -1e7, 1e9, fresh.money));
   s.energy = num(s.energy, 0, c.maxEnergy, c.maxEnergy);
   if (typeof s.pid !== 'string' || !s.pid) s.pid = fresh.pid;
   s.rev = int(s.rev, 0, 1e9, 0);
-  for (const id of D.romanceIds) {
-    const ch = s.chars[id];
-    ch.met = !!ch.met; ch.polyOK = !!ch.polyOK;
-    ch.aff = num(ch.aff, 0, 100, 0); ch.poly = num(ch.poly, 0, 100, 0); ch.jealousy = num(ch.jealousy, 0, 100, 0);
-    for (const k of ['polyCooldown', 'askCooldown', 'lastSeen', 'dates']) ch[k] = int(ch[k], 0, 1e6, 0);
-    ch.knows = [...new Set(ch.knows)].filter(x => x !== id);
-  }
-  for (const [id, j] of Object.entries(s.jobs)) {
-    if (!obj(j)) { delete s.jobs[id]; continue; }
-    j.level = int(j.level, 0, D.job[id].levels.length - 1, 0);
-    for (const k of ['shifts', 'shiftsAtLevel', 'lastShiftDay']) j[k] = int(j[k], 0, 1e6, 0);
-    j.perf = num(j.perf, 0, 100, 0);
-  }
-  for (const [id, n] of Object.entries(s.inventory)) { const q = int(n, 0, 999, 0); if (q > 0) s.inventory[id] = q; else delete s.inventory[id]; }
-  for (const [k, v] of Object.entries(s.vars)) { if (typeof v === 'string' && v.trim() !== '' && Number.isFinite(Number(v))) s.vars[k] = Number(v); else if (!Number.isFinite(v)) delete s.vars[k]; }
-  for (const k of Object.keys(s.flags)) s.flags[k] = !!s.flags[k];
-  for (const [k, v] of Object.entries(s.seen)) s.seen[k] = int(v, 0, 1e6, 1);
-  for (const [k, v] of Object.entries(s.away)) if (!D.chars[k] || !Number.isFinite(v)) delete s.away[k];
-  for (const [k, v] of Object.entries(s.pairs)) if (!Number.isFinite(v)) delete s.pairs[k];
-  s.totals = { ...fresh.totals, ...s.totals };
-  for (const k of Object.keys(s.totals)) s.totals[k] = int(s.totals[k], 0, 1e9, 0);
-  s.log = s.log.filter(x => typeof x === 'string' || obj(x)).slice(-200);
-  if (!D.loc[s.location]) s.location = D.config.startLocation;
-  for (const id of Object.keys(s.inventory)) if (!D.item[id]) delete s.inventory[id];
-  for (const id of Object.keys(s.jobs)) if (!D.job[id]) delete s.jobs[id];
-  s.outfits = s.outfits.filter(id => D.item[id]); if (!s.outfits.length) s.outfits = fresh.outfits.slice();
-  if (!s.outfits.includes(s.outfit)) s.outfit = s.outfits[0];
-  s.ownedFurniture = s.ownedFurniture.filter(id => D.item[id]);
-  for (const [slot, id] of Object.entries(s.furniture)) if (!D.item[id]) delete s.furniture[slot];
-  s.queue = s.queue.filter(q => obj(q) && D.chars[q.char] && typeof q.scene === 'string' && (D.scenes[q.scene] || D.pools[q.char]?.[q.scene]));
-  // exclusive means closed: it can't point at an ex, a stranger, or someone who agreed to an open relationship
-  if (s.exclusive && (!D.chars[s.exclusive] || s.chars[s.exclusive].status !== 'dating' || s.chars[s.exclusive].polyOK)) s.exclusive = null;
   s.day = int(s.day, 1, 1e5, 1);
   s.slot = int(s.slot, 0, 3, 0);
+  if (!D.loc[s.location]) s.location = c.startLocation;
+
+  // ---- jobs: drop unknown ids *before* reading their definitions ----
+  for (const [id, j] of Object.entries(s.jobs)) {
+    if (!D.job[id] || !obj(j)) { delete s.jobs[id]; continue; }
+    j.level = int(j.level, 0, D.job[id].levels.length - 1, 0);
+    for (const k of ['shifts', 'shiftsAtLevel', 'lastShiftDay', 'since']) j[k] = int(j[k], 0, 1e6, 0);
+    j.lastShiftSlot = int(j.lastShiftSlot, -1, 3, -1);
+    j.perf = num(j.perf, 0, 100, 0);
+  }
+  while (Object.keys(s.jobs).length > c.maxJobs) delete s.jobs[Object.keys(s.jobs).pop()];
+
+  // ---- items: inventory holds only stackable items; outfits and furniture are owned lists ----
+  for (const [id, n] of Object.entries(s.inventory)) {
+    const q = int(n, 0, 999, 0);
+    if (q > 0 && D.item[id] && !['outfit', 'furniture'].includes(D.item[id].type)) s.inventory[id] = q; else delete s.inventory[id];
+  }
+  s.outfits = [...new Set(s.outfits.filter(id => isA(id, 'outfit')))];
+  if (!s.outfits.length) s.outfits = fresh.outfits.slice();
+  if (!s.outfits.includes(s.outfit)) s.outfit = s.outfits[0];
+  s.ownedFurniture = [...new Set(s.ownedFurniture.filter(id => isA(id, 'furniture')))];
+  for (const id of fresh.ownedFurniture) if (!s.ownedFurniture.includes(id)) s.ownedFurniture.unshift(id); // the starter futon can't be lost
+  const slots = new Set(D.furnitureSlots.map(x => x.id)), placed = {};
+  for (const [slot, id] of Object.entries(s.furniture)) if (slots.has(slot) && s.ownedFurniture.includes(id) && D.item[id].slot === slot) placed[slot] = id;
+  for (const [slot, id] of Object.entries(fresh.furniture)) placed[slot] ??= id;
+  s.furniture = placed;
+
+  // ---- story state ----
+  for (const [k, v] of Object.entries(s.vars)) {
+    const n = typeof v === 'string' && v.trim() !== '' ? Number(v) : v;
+    if (Number.isFinite(n)) s.vars[k] = n; else delete s.vars[k];
+  }
+  for (const k of Object.keys(s.flags)) s.flags[k] = !!s.flags[k];
+  for (const [k, v] of Object.entries(s.seen)) s.seen[k] = int(v, 0, 1e6, 1);
+  for (const [k, v] of Object.entries(s.away)) { const n = Number(v); if (!D.chars[k] || !Number.isFinite(n)) delete s.away[k]; else s.away[k] = Math.round(n); }
+  for (const [k, v] of Object.entries(s.pairs)) { const [a, b] = k.split('|'); if (!Number.isFinite(v) || !who(a) || !who(b)) delete s.pairs[k]; }
+  s.queue = s.queue.filter(q => obj(q) && D.chars[q.char] && typeof q.scene === 'string' && (D.scenes[q.scene] || D.pools[q.char]?.[q.scene] || ['confront', 'jealous'].includes(q.scene)))
+    .map(q => ({ ...q, vars: obj(q.vars) ? q.vars : {} }));
+  s.totals = { ...fresh.totals, ...(obj(s.totals) ? s.totals : {}) };
+  for (const k of Object.keys(s.totals)) s.totals[k] = int(s.totals[k], 0, 1e9, 0);
+  s.log = s.log.filter(x => typeof x === 'string' || obj(x)).slice(-200);
   s.pendingEnding = null; // a save is never taken mid-ending
   s.v = D.config.saveVersion;
   return s;

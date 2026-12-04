@@ -420,7 +420,7 @@
       {"say": "She clicks PUBLISH. Within an hour, three people have bought it. One of them paid fifty dollars and left a note: 'Take your time.'", "who": "narr", "fx": {"flag": "jules.ending_good", "ending": {"id": "jules_early_access", "char": "jules", "kind": "neutral", "title": "Early Access", "text": "Driftwood isn't finished. Neither is Jules. But both of them are out in the world now, getting a little better every week, and neither of them is hiding anymore."}}}
     ]},
 
-    {"id": "jules_end_gameover", "pool": "auto", "once": true, "priority": 9, "when": [{"flag": "jules.game_on", "notFlag": "jules.stayed"}, {"any": [{"flag": "jules.estranged"}, {"flag": ["jules.missed", "jules.pushed"]}]}, {"varMax": {"jules.spark": 15}}, {"pastVar": {"jules.deadline": 3}}], "script": [
+    {"id": "jules_end_gameover", "recover": {"fx": {"atLeast": {"jules.spark": 22}}, "hint": "Jules is about to give up on Driftwood. Play it, ask about it, and help her rest. Pushing harder won't help."}, "pool": "auto", "once": true, "priority": 9, "when": [{"flag": "jules.game_on", "notFlag": "jules.stayed"}, {"any": [{"flag": "jules.estranged"}, {"flag": ["jules.missed", "jules.pushed"]}]}, {"varMax": {"jules.spark": 15}}, {"pastVar": {"jules.deadline": 3}}], "script": [
       {"bg": "boardwalk"},
       {"say": "The arcade is dark in the middle of the afternoon. The sign on the door says CLOSED in Jules's handwriting.", "who": "narr"},
       {"say": "Inside, Jules is sitting on the floor with her laptop open. On the screen: DELETE PROJECT 'DRIFTWOOD'? THIS CANNOT BE UNDONE.", "who": "narr"},
@@ -441,6 +441,26 @@
       {"cg": "jules_end_gameover"},
       {"say": "She clicks YES. The progress bar fills. Two years of work, gone in four seconds.", "who": "narr"},
       {"say": "A week later, Low Tide has a new clerk. The high scores still say JUL. Nobody beats them.", "who": "narr", "fx": {"flag": "jules.gone", "away": {"jules": 9999}, "breakup": "$char", "ending": {"id": "jules_game_over", "char": "jules", "kind": "bad", "title": "Game Over", "text": "Jules went back to Salem and the tire shop and a life where nothing matters enough to hurt. Driftwood is gone. Sometimes, late at night, someone in Echo Bay plays the haunted pinball machine and thinks they see a JUL at the top of the board."}}}
+    ]},
+
+    {"id": "jules_ev_reconcile", "pool": "event", "priority": 5, "about": "Recovery from 'Give it time': without this, a launched or missed Jules with her parents estranged and Spark above 15 had no ending at all. Recurs every 5 days until she reaches out.", "when": [{"flag": "jules.estranged", "notFlag": ["jules.parents_told", "jules.gone"]}, {"any": [{"flag": "jules.launched"}, {"flag": "jules.missed"}]}, {"pastVar": {"jules.deadline": 3}}, {"any": [{"notFlag": "jules.reconcile_wait"}, {"pastVar": {"jules.reconcile": 0}}]}], "script": [
+      {"say": "Jules is sitting very still, her phone face-up on the counter like it might bite.", "who": "narr"},
+      {"say": "My mom texted. First time in weeks. It's just a photo. The festival flyer. She must have found it online.", "pose": "vulnerable"},
+      {"say": "No words. Just the picture. I don't know if that's an olive branch or a receipt.", "pose": "sad"},
+      { "choice": [
+        {"text": "\"Call her. I'll sit right here the whole time.\"", "fx": {"aff": 3, "add": {"jules.spark": 5}}, "go": "call"},
+        {"text": "\"Write back. Tell her what the flyer meant to you.\"", "fx": {"aff": 3, "add": {"jules.spark": 4}}, "go": "call"},
+        {"text": "\"You don't have to decide today.\"", "fx": {"flag": "jules.reconcile_wait", "setDay": {"jules.reconcile": 5}}, "go": "later"}
+      ] },
+      {"label": "call"},
+      {"say": "It takes her four tries to press the button. Marisol picks up on the first ring.", "who": "narr"},
+      {"say": "...Hi, Mamá. Yeah. Yeah, that's mine. I made it.", "pose": "vulnerable", "style": "call"},
+      {"say": "You hear the other side only as a long, wet laugh and the word 'mija' over and over.", "who": "narr"},
+      {"say": "She's still angry. She's coming down Sunday anyway. She wants to play the fishing part.", "pose": "happy", "fx": {"flag": "jules.parents_told", "unflag": ["jules.estranged", "jules.reconcile_wait"]}},
+      {"end": true},
+      {"label": "later"},
+      {"say": "Yeah. Okay. Not today.", "pose": "sad"},
+      {"say": "She turns the phone over. She doesn't delete the text.", "who": "narr"}
     ]}
   ]
 }
