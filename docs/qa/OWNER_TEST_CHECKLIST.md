@@ -14,7 +14,9 @@ These checks need a real phone, the deployed HTTPS site, or a person playing. Cl
    - *Pass:* progress shows; Stop keeps what's done and Retry finishes; the status says all artwork is saved.
    - Then switch to airplane mode, force-quit and relaunch: the title, portraits and backgrounds all show.
    - Open a gallery CG: it shows. If you never downloaded, it says it isn't saved on this device yet.
+5b. **Offline artwork management.** In airplane mode, open Phone › System › Artwork for offline play. *Pass:* it opens, shows the saved status from your last download, Download is disabled, and Remove saved artwork works. Afterwards your saves and the gallery/endings are still there.
 6. **Reconnect.** In airplane mode without downloaded art, open a scene with a new character (a placeholder appears), then turn the network back on. *Pass:* the portrait appears without restarting.
+6b. **Quit with storage blocked.** Optional: in a Private Browsing tab, play a little, then Phone › System › Quit to title. *Pass:* if Safari refuses to save, you see "Your progress wasn't saved" with Try saving again / Export / Cancel / Quit without saving, and it never says progress was saved. If Safari does allow saving there, the game just saves and quits.
 7. **Update.** After a new deploy, relaunch the installed app twice. *Pass:* the new version loads, saves and the gallery are kept, and saved art isn't wiped.
 8. **VoiceOver.** Turn on VoiceOver and play one dialogue scene and one choice. *Pass:* each line is read, the Next, Skip and Log buttons are named, choices can be selected, and focus stays inside the dialogue.
 9. **Text size and motion.** Turn on Large text and Reduce motion in System. *Pass:* dialogue, the Journal planner and the Phone tabs stay readable, and no text is cut off.

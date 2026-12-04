@@ -1,5 +1,7 @@
 # PNW Hearts v1.0: Round 2 report
 
+> **Superseded by Round 3:** see [ROUND3_REPORT.md](ROUND3_REPORT.md) for the final status, test evidence and release decision.
+
 **Branch:** `release/v1.0-qa` · **PR:** https://github.com/M0998001/PNW-Hearts/pull/22 · not merged or deployed (waiting for approval).
 
 **Starting point:** reviewed commit `3163509`. **Final commit:** stated in the PR description. Every issue was reproduced (in code, a test or a bot run) before it was fixed. Where a regression test was written, it fails on the previous code; this was checked explicitly for item 1.

@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.0.0, Round 3 release corrections (same branch)
+
+Final stability pass. Each issue was reproduced before it was fixed; see `docs/qa/ROUND3_REPORT.md`.
+- **Your chosen save stays safe.** When every slot is full, keeping a copy of the autosave can no longer overwrite the save you're loading. That slot is shown but can't be picked.
+- **Artwork downloads are verified.** Each downloaded image is checked against the art list before it's used. A stale copy held by the offline cache can't be marked current. If an update doesn't match, the copy you already had is kept.
+- **Offline artwork status is honest.** The status checks what's really saved: all saved, out of date, partly saved, none, or can't be checked. It works offline, using the last art list this device downloaded, and you can remove saved artwork without a connection. Your saves and progress are never touched.
+- **Quitting never loses progress silently.** Quit saves first. If the save fails, you can try again, export a backup, cancel, or quit without saving (which asks again). It never says progress was saved when it wasn't.
+- **Test bot plays by the game's rules.** The test bot now uses the same action rules as the game screen (`js/engine/actions.js`), which also re-checks every tap. All 47 ending recipes were found again and replay under those rules.
+
 ## v1.0.0, Round 2 fixes (same branch)
 
 Fixes from the Round 2 brief. Each issue was reproduced before it was fixed; see `docs/qa/ROUND2_REPORT.md`.

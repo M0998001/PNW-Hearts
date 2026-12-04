@@ -1,6 +1,6 @@
 # PNW Hearts v1.0: release report
 
-> **Superseded by Round 2:** see [ROUND2_REPORT.md](ROUND2_REPORT.md) for the current status, test evidence and release decision.
+> **Superseded by Round 2:** see [ROUND3_REPORT.md](ROUND3_REPORT.md) for the current status, test evidence and release decision.
 
 Branch `release/v1.0-qa`. Not merged or deployed; that is waiting for approval. **Second round (Dec 3):** Vivienne's CEO portrait was regenerated, romance pacing and money were slowed, and a Jules dead end was fixed (see below). 
 ## Completed work
