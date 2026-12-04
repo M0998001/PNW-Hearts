@@ -5,7 +5,7 @@
 //
 //   node tools/traces.mjs [--only id,id] [--budget 400] [--write]      (--write updates tests/fixtures/ending_traces.json)
 import fs from 'node:fs';
-import { D, G } from '../tests/harness.mjs';
+import { D, G, captureIssues } from '../tests/harness.mjs';
 import { playRun } from './autoplay.mjs';
 
 const FIX = 'tests/fixtures/ending_traces.json';
@@ -33,8 +33,8 @@ export function findTrace(ending, { budget = 400, days = 200 } = {}) {
   const char = D.endings.find(e => e.id === ending).char, strats = strategies(char);
   for (let n = 0; n < budget; n++) {
     const st = strats[n % strats.length], seed = 1 + Math.floor(n / strats.length) * 7919 + n;
-    const r = playRun({ target: char, seed, days, ...st });
-    if (r.ending === ending) {
+    const { result: r, issues } = captureIssues(() => playRun({ target: char, seed, days, ...st }));
+    if (r.ending === ending && !issues.length) { // only a clean run counts: no invalid actions, warnings or guards
       const seen = Object.keys(G.s.seen).filter(k => k.startsWith(char + '_'));
       return { ending, char, seed, days, ...st, day: r.endingDay, dating: r.partners, flags: Object.keys(G.s.flags).filter(f => f.startsWith(char + '.')).sort(), scenes: seen.length, tries: n + 1 };
     }
@@ -42,10 +42,12 @@ export function findTrace(ending, { budget = 400, days = 200 } = {}) {
   return null;
 }
 
-/** Replay a recipe: the same run must reach the same ending on the same day. */
+/** Replay a recipe: the same run must reach the same ending on the same day, with no invalid action or warning.
+ *  Returns the run's log plus `issues` (anything captureIssues recorded). */
 export function replay(t) {
   const { ending, char, day, dating, flags, scenes, tries, seed, days, ...st } = t;
-  return playRun({ target: char, seed, days, ...st });
+  const { result, issues } = captureIssues(() => playRun({ target: char, seed, days, ...st }));
+  return { ...result, issues };
 }
 
 if (process.argv[1]?.endsWith('traces.mjs')) {
@@ -56,7 +58,7 @@ if (process.argv[1]?.endsWith('traces.mjs')) {
     if (only && !only.includes(e.id)) continue;
     if (!only && res[e.id]) {
       const r = replay(res[e.id]);
-      if (r.ending === e.id) { // still reaches it: refresh what the replay shows now (data changes can move the day)
+      if (r.ending === e.id && !r.issues.length) { // still reaches it: refresh what the replay shows now (data changes can move the day)
         res[e.id] = { ...res[e.id], day: r.endingDay, dating: r.partners, flags: Object.keys(G.s.flags).filter(f => f.startsWith(e.char + '.')).sort(), scenes: Object.keys(G.s.seen).filter(k => k.startsWith(e.char + '_')).length };
         console.log(`✓ ${e.id} (kept, day ${r.endingDay})`); continue;
       }

@@ -19,6 +19,7 @@ for (const e of D.endings) {
   test(`natural play reaches ${e.id}`, { skip: !traces[e.id] && 'no recipe' }, () => {
     const t = traces[e.id];
     const r = replay(t);
+    assert.deepEqual(r.issues, [], 'no invalid simulated action, warning or guard');
     assert.equal(r.ending, e.id, `recipe ${JSON.stringify(t)} now ends in ${r.ending}`);
     assert.equal(r.endingDay, t.day);
   });

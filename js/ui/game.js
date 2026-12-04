@@ -4,6 +4,7 @@ import { G, saveGame, loadGame, saveMeta, deleteSave, SAVE_SLOTS, migrate } from
 import * as L from '../engine/logic.js';
 import * as R from '../engine/romance.js';
 import { pickScene, pickEvent, resolveScene, pendingStoryScene, markStoryPlayed, takeQueued, hasQueued } from '../engine/dialogue.js';
+import * as A from '../engine/actions.js';
 import { openGuide, openWarnings, cgGalleryHTML, viewCG, plannerHTML, downloadArt, offlineArtSupported } from './extras.js';
 import { $, el, esc, portraitHTML, itemIconHTML, setBg, sheet, closeSheet, confirmSheet, bar, toast, prefs, setPref, trapFocus } from './dom.js';
 import { playScene, showNotes, dialogueHistory, clearDialogueHistory } from './dialogue-ui.js';
@@ -47,6 +48,9 @@ async function leaveToTitle({ ask = true } = {}) {
     if (choice === 'quit' && await confirmSheet("Quit without saving? Everything since your last successful save will be lost. This can't be undone.", 'Quit without saving')) return onQuit();
   }
 }
+
+/** An action check from engine/actions.js: true if allowed, otherwise explains why and returns false. */
+function guard(check) { if (check.ok) return true; toast(check.why || "You can't do that right now.", 'warn'); return false; }
 
 function autosave() {
   const ok = saveGame('auto');
@@ -480,26 +484,26 @@ function onViewClick(e) {
   const stateChanging = !['ptab', 'phone', 'profile', 'shop', 'export', 'import', 'textsize', 'motion', 'spoilers', 'skipunread', 'guide', 'warnings', 'cg', 'offlineart'].includes(act);
   if (busy && stateChanging) return; // a scene or action is still resolving: ignore double taps
   switch (act) {
-    case 'travel': takeCheckpoint(); s.location = id; tab = 'here'; after(); $('.view').scrollTop = 0; break;
+    case 'travel': if (!A.canTravel(id).ok) return; takeCheckpoint(); s.location = id; tab = 'here'; after(); $('.view').scrollTop = 0; break;
     case 'ptab': phoneTab = id; render(); break;
     case 'phone': tab = 'phone'; phoneTab = id; render(); break;
-    case 'activity': run(async () => {
+    case 'activity': if (!guard(A.canDoActivity(id))) return; run(async () => {
       // going to bed: a "bedtime" story scene (lying awake, a late text) plays before the day ends
       if (D.act[id]?.special === 'sleep' && L.activityAvailability(D.act[id]).ok) { const b = pickScene('_story', 'bedtime', {}); if (b) await playScene(b, {}); if (G.s.pendingEnding) return; }
       L.doActivity(id);
     }); break;
-    case 'work': run(async () => {
+    case 'work': if (!guard(A.canWork(id))) return; run(async () => {
       const r = L.workShift(id);
       if (r.promotion) await playScene(pickScene('_generic', 'promotion', { vars: r.promotion }), { vars: r.promotion });
     }); break;
-    case 'apply': run(async () => {
+    case 'apply': if (!guard(A.canApplyHere(id))) return; run(async () => {
       const r = L.applyJob(id);
       if (!r.ok) return toast(r.why, 'warn');
       await playScene(pickScene('_generic', 'hired', { vars: r.vars }), { vars: r.vars, bg: D.job[id].location });
     }); break;
     case 'quit': confirmSheet(`Quit your job at ${D.job[id].employer}? You'll lose your progress there.`, 'Quit').then(ok => { if (ok && !busy) { takeCheckpoint(); L.quitJob(id); after(); } }); break;
     case 'shop': openShop(); break;
-    case 'approach': run(() => approach(id)); break;
+    case 'approach': if (!guard(A.canApproach(id))) return render(); run(() => approach(id)); break;
     case 'profile': openProfile(id); break;
     case 'equip': takeCheckpoint(); L.equipOutfit(id); after(); break;
     case 'place': takeCheckpoint(); L.placeFurniture(id); after(); break;
@@ -545,6 +549,7 @@ function openShop() {
     body.addEventListener('click', e => {
       const id = e.target.closest('[data-buy]')?.dataset.buy;
       if (!id) return;
+      if (!guard(A.canBuy(id))) return;
       const r = L.buy(id);
       if (!r.ok) toast(r.why, 'warn');
       showNotes(); autosave(); renderHud(); draw();
@@ -590,6 +595,7 @@ function openCharMenu(id) {
 
 function interact(id, o) {
   const ctx = { char: id };
+  if (!guard(A.canInteract(id, o))) return render(); // the same rule the menu used, checked again on the tap
   switch (o) {
     case 'talk': return run(async () => { if (!R.doTalk(id)) return toast(`You've already caught up with ${D.chars[id].short} today.`, 'info'); await playScene(pickScene(id, 'talk', ctx), ctx); R.witness(id); });
     case 'flirt': return run(async () => { const r = R.doFlirt(id); if (!r) return; await playScene(pickScene(id, 'flirt_' + r, ctx), ctx); R.witness(id); });

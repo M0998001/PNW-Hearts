@@ -30,3 +30,19 @@ test('stress: all 28 unordered pairs, both orders', () => {
 test('stress CLI exits nonzero when a warning is injected', () => {
   assert.throws(() => execFileSync('node', ['tools/stress.mjs', '--quick', '--seeds', '1', '--days', '10', '--inject-warning'], { stdio: 'pipe' }), e => e.status === 1);
 });
+
+test('simulated actions use the game screen\'s rules: an action it would not offer is reported as invalid', async () => {
+  const { _actions } = await import('../tools/autoplay.mjs');
+  const { fresh, G, L, D } = await import('./harness.mjs');
+  const A = await import('../js/engine/actions.js');
+  fresh('Strict'); G.s.chars.wren.met = true; G.s.location = 'home';
+  const absent = captureIssues(() => _actions.interact('wren', 'talk', Math.random));
+  assert.equal(absent.result, false);
+  assert.ok(absent.issues.some(i => i.kind === 'invalid-action' && /isn't here/.test(i.msg)), JSON.stringify(absent.issues));
+  const wrongPlace = captureIssues(() => _actions.doActivity('home_workout_does_not_exist'));
+  assert.ok(wrongPlace.issues.some(i => i.kind === 'invalid-action'));
+  // the same rule the game screen uses
+  assert.equal(A.canInteract('wren', 'talk').ok, false);
+  const loc = D.locations.find(l => L.isOpen(l) && L.charsAt(l.id).includes('wren'));
+  if (loc) { G.s.location = loc.id; assert.equal(A.canInteract('wren', 'talk').ok, true); }
+});

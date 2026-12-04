@@ -7,6 +7,7 @@
 //   node tools/autoplay.mjs --char rox --runs 30 --days 120 --style romance|career|casual|friend|neglect
 //   friend: never flirts, asks out or dates.  neglect: plays normally for ten days (neglectFrom), then mostly stays away.
 import { D, G, L, R, DL, ST, seeded, quiet, report, where } from '../tests/harness.mjs';
+import * as A from '../js/engine/actions.js';
 
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 
@@ -49,33 +50,65 @@ function afterAction(rng) {
     DL.markStoryPlayed(p.sc); playSceneHeadless(p.sc, p.ctx, rng);
   }
 }
-function approach(id, rng) {
-  const s = G.s, ch = D.chars[id], c = s.chars[id];
-  if (!c.met && ch.approach && !L.check({ stat: ch.approach.stat })) return 'blocked';
-  if (!c.met) { R.markInteract(id); playSceneHeadless(DL.pickScene(id, 'intro', { char: id }), { char: id }, rng); return 'intro'; }
-  const q = DL.takeQueued(id);
-  if (q) { const ctx = { char: id, vars: q.vars || {} }; const sc = DL.resolveScene(q.scene, id, ctx); if (sc) { playSceneHeadless(sc, ctx, rng); return 'queued'; } }
-  const ev = DL.pickEvent(id);
-  if (ev) { R.markInteract(id); playSceneHeadless(ev, { char: id }, rng); return 'event'; }
-  return 'menu';
+// ---------- actions: only what the game screen would offer, checked at the moment they happen ----------
+// Every action goes through js/engine/actions.js, the same rules the game screen uses. The bot decides with those
+// checks against the *current* state (after automatic scenes, dates and anything else that moved the clock); the
+// check runs again when the action executes, and a failure there is reported as 'invalid-action' (a test failure).
+function act(kind, check, fn) {
+  if (!check.ok) { report('invalid-action', `${kind}: ${check.why}`); return null; }
+  return fn();
 }
-const opt = (id, o) => R.interactions(id).find(x => x.id === o && x.ok);
+const can = (check) => check.ok;
+/** Go somewhere (free on the map), then let any automatic story scene play, as the game does after travel. */
+function travel(loc, rng) {
+  if (G.s.location === loc) return true;
+  act(`travel ${loc}`, A.canTravel(loc), () => { G.s.location = loc; });
+  afterAction(rng);
+  return !G.s.pendingEnding;
+}
+function doActivity(id) { return act(`activity ${id}`, A.canDoActivity(id), () => L.doActivity(id)); }
+/** Idle at home the way a player can: nap during the day, go to bed at night. */
+function idleAtHome(rng) {
+  if (!travel('home', rng)) return;
+  if (G.s.slot < 3 && can(A.canDoActivity('nap'))) return doActivity('nap');
+  playSceneHeadless(DL.pickScene('_story', 'bedtime', {}), {}, rng);
+  if (!G.s.pendingEnding) doActivity('sleep');
+}
+
+function approach(id, rng) {
+  return act(`approach ${id}`, A.canApproach(id), () => {
+    const s = G.s, ch = D.chars[id], c = s.chars[id];
+    if (!c.met && ch.approach && !L.check({ stat: ch.approach.stat })) return 'blocked';
+    if (!c.met) { R.markInteract(id); playSceneHeadless(DL.pickScene(id, 'intro', { char: id }), { char: id }, rng); return 'intro'; }
+    const q = DL.takeQueued(id);
+    if (q) { const ctx = { char: id, vars: q.vars || {} }; const sc = DL.resolveScene(q.scene, id, ctx); if (sc) { playSceneHeadless(sc, ctx, rng); return 'queued'; } }
+    const ev = DL.pickEvent(id);
+    if (ev) { R.markInteract(id); playSceneHeadless(ev, { char: id }, rng); return 'event'; }
+    return 'menu';
+  }) || 'invalid';
+}
+/** Is a menu option available right now (they're here, met, and the menu would enable it)? */
+const opt = (id, o) => can(A.canInteract(id, o));
 function interact(id, o, rng, extra) {
-  const ctx = { char: id };
-  switch (o) {
-    case 'talk': if (!R.doTalk(id)) return false; playSceneHeadless(DL.pickScene(id, 'talk', ctx), ctx, rng); R.witness(id); break;
-    case 'flirt': { const r = R.doFlirt(id); playSceneHeadless(DL.pickScene(id, 'flirt_' + r, ctx), ctx, rng); R.witness(id); break; }
-    case 'gift': { const r = R.doGift(id, extra); const c2 = { char: id, vars: { item: extra } }; playSceneHeadless(DL.pickScene(id, 'gift_' + r, c2), c2, rng); break; }
-    case 'askout': { const r = R.doAskOut(id); playSceneHeadless(DL.pickScene(id, 'askout_' + r, ctx), ctx, rng); break; }
-    case 'poly': R.markInteract(id); playSceneHeadless(DL.pickScene(id, 'poly_talk', ctx), ctx, rng); break;
-    case 'date': {
-      const r = R.doDate(id, extra); if (!r.ok) return false;
-      const c2 = { char: id, venue: extra, result: r.result, vars: { venue: extra } };
-      try { playSceneHeadless(DL.pickScene(id, 'date', c2), c2, rng); R.witness(id, r.present); } finally { R.finishDate(); }
-      break;
+  return act(`${o} with ${id}`, A.canInteract(id, o), () => {
+    const ctx = { char: id };
+    switch (o) {
+      case 'talk': if (!R.doTalk(id)) return report('invalid-action', `talk with ${id} refused after the menu allowed it`), false; playSceneHeadless(DL.pickScene(id, 'talk', ctx), ctx, rng); R.witness(id); break;
+      case 'flirt': { const r = R.doFlirt(id); if (!r) return report('invalid-action', `flirt with ${id} refused`), false; playSceneHeadless(DL.pickScene(id, 'flirt_' + r, ctx), ctx, rng); R.witness(id); break; }
+      case 'gift': { const r = R.doGift(id, extra); if (!r) return report('invalid-action', `gift ${extra} to ${id} refused`), false; const c2 = { char: id, vars: { item: extra } }; playSceneHeadless(DL.pickScene(id, 'gift_' + r, c2), c2, rng); break; }
+      case 'askout': { const r = R.doAskOut(id); playSceneHeadless(DL.pickScene(id, 'askout_' + r, ctx), ctx, rng); break; }
+      case 'poly': R.markInteract(id); playSceneHeadless(DL.pickScene(id, 'poly_talk', ctx), ctx, rng); break;
+      case 'disclose': R.disclose(id); break;
+      case 'date': {
+        const r = R.doDate(id, extra); if (!r.ok) return report('invalid-action', `date with ${id} at ${extra} refused: ${r.why}`), false;
+        const c2 = { char: id, venue: extra, result: r.result, vars: { venue: extra } };
+        try { playSceneHeadless(DL.pickScene(id, 'date', c2), c2, rng); R.witness(id, r.present); } finally { R.finishDate(); }
+        break;
+      }
     }
-  }
-  return true;
+    afterAction(rng); // dates and scenes can move the clock: story scenes due now play before anything else
+    return true;
+  }) || false;
 }
 
 // ---------- the bot's habits ----------
@@ -119,55 +152,72 @@ export function playRun({ target, partner = null, seed = 1, days = 90, style = '
     afterAction(rng);
     let guard = 0;
     while (G.s.day <= days && !G.s.pendingEnding && guard++ < days * 30) {
-      const s = G.s, slot = s.slot;
-      // jobs
-      if (!Object.keys(s.jobs).length) { const j = pickJob(style); if (j) { s.location = j.location; const r = L.applyJob(j.id); if (r.ok) playSceneHeadless(DL.pickScene('_generic', 'hired', { vars: r.vars }), { vars: r.vars }, rng); } }
+      const s = G.s;
+      if (onDay && s.slot === 0) onDay();
+      const before = [s.day, s.slot];
+      // jobs: walk in and apply where they're hiring
+      if (!Object.keys(s.jobs).length) {
+        const j = pickJob(style);
+        if (j && travel(j.location, rng) && can(A.canApplyHere(j.id))) {
+          const r = act(`apply ${j.id}`, A.canApplyHere(j.id), () => L.applyJob(j.id));
+          if (r?.ok) playSceneHeadless(DL.pickScene('_generic', 'hired', { vars: r.vars }), { vars: r.vars }, rng);
+        }
+        if (G.s.pendingEnding) break;
+      }
       const needMoney = s.money < rentAmt() * (style === 'career' ? 3 : 1.3) || (daysToRent() <= 2 && s.money < rentAmt() + 60);
       const shift = Object.keys(s.jobs).find(j => L.shiftAvailability(j).ok);
-      const before = [s.day, s.slot];
       // with partners, days rotate through everyone (target first)
-      const cast = [target, ...partners], who = cast[G.s.day % cast.length];
-      if (onDay && G.s.slot === 0) onDay();
-      const where = L.charLocation(who);
+      const cast = [target, ...partners], who = cast[s.day % cast.length];
       let acted = false;
       if (shift && (needMoney || style === 'career')) {
-        s.location = D.job[shift].location; afterAction(rng);
-        if (!G.s.pendingEnding) { const r = L.workShift(shift); if (r.ok) { log.shifts++; acted = true; if (r.promotion) log.promotions++; } }
-      } else if (style === 'neglect' && (neglectAfterFlag ? G.s.flags[neglectAfterFlag] : s.day > neglectFrom) && rng() < neglectRate) {
-        if (slot < 3) { s.location = 'home'; L.advance(1); } else { s.location = 'home'; playSceneHeadless(DL.pickScene('_story', 'bedtime', {}), {}, rng); L.doActivity('sleep'); }
-        acted = true;
-      } else if (where && L.isOpen(D.loc[where]) && style !== 'casual' || (where && style === 'casual' && rng() < 0.5)) {
-        s.location = where; afterAction(rng);
-        if (!G.s.pendingEnding) {
-          // say hi to anyone new here too
-          for (const o of L.charsAt(where)) if (o !== who && !s.chars[o].met && rng() < 0.5) approach(o, rng);
-          const target_ = target; { const target = who;
-          const a = approach(target, rng);
-          if (a === 'menu' || a === 'event' || a === 'queued' || a === 'intro') {
-            if (opt(target, 'talk')) interact(target, 'talk', rng);
-            const romantic = style !== 'friend';
-            if (romantic && opt(target, 'flirt')) interact(target, 'flirt', rng);
-            const loved = R.giftables().find(i => R.giftReaction(target, i) === 'love');
-            if (loved && opt(target, 'gift')) interact(target, 'gift', rng, loved);
-            if (romantic && opt(target, 'askout') && s.chars[target].status !== 'dating') interact(target, 'askout', rng);
-            if (s.chars[target].status === 'dating' && !log.dating) { log.dating = true; log.datingDay = s.day; }
-            const v = bestVenue(target);
-            if (romantic && v && opt(target, 'date') && rng() < 0.6) acted = interact(target, 'date', rng, v.id);
-            if (partners.length && opt(target, 'poly') && rng() < 0.3) interact(target, 'poly', rng);
-            const dis = R.interactions(target).find(x => x.id === 'disclose');
-            if (dis && rng() < 0.5) R.disclose(target);
-          }
+        if (travel(D.job[shift].location, rng) && can(A.canWork(shift))) { // the trip may have triggered a scene that moved the clock
+          const r = act(`work ${shift}`, A.canWork(shift), () => L.workShift(shift));
+          if (r?.ok) { log.shifts++; acted = true; if (r.promotion) log.promotions++; }
+        }
+      } else if (style === 'neglect' && (neglectAfterFlag ? s.flags[neglectAfterFlag] : s.day > neglectFrom) && rng() < neglectRate) {
+        idleAtHome(rng); acted = true;
+      } else {
+        const where = L.charLocation(who);
+        if (where && L.isOpen(D.loc[where]) && (style !== 'casual' || rng() < 0.5) && travel(where, rng)) {
+          // say hi to anyone new here too (only people the screen actually shows)
+          for (const o of A.peopleHere()) if (o !== who && !G.s.chars[o].met && rng() < 0.5 && !G.s.pendingEnding && can(A.canApproach(o))) approach(o, rng);
+          // arriving can trigger scenes that move the clock: only approach if they're still here
+          if (!G.s.pendingEnding && can(A.canApproach(who))) {
+            const a = approach(who, rng);
+            afterAction(rng);
+            if (['menu', 'event', 'queued', 'intro'].includes(a) && !G.s.pendingEnding) {
+              const romantic = style !== 'friend';
+              if (opt(who, 'talk')) interact(who, 'talk', rng);
+              if (romantic && opt(who, 'flirt')) interact(who, 'flirt', rng);
+              const loved = R.giftables().find(i => R.giftReaction(who, i) === 'love');
+              if (loved && opt(who, 'gift')) interact(who, 'gift', rng, loved);
+              if (romantic && G.s.chars[who].status !== 'dating' && opt(who, 'askout')) interact(who, 'askout', rng);
+              if (G.s.chars[target].status === 'dating' && !log.dating) { log.dating = true; log.datingDay = G.s.day; }
+              const v = bestVenue(who);
+              if (romantic && v && opt(who, 'date') && rng() < 0.6) acted = interact(who, 'date', rng, v.id);
+              if (partners.length && opt(who, 'poly') && rng() < 0.3) interact(who, 'poly', rng);
+              if (opt(who, 'disclose') && rng() < 0.5) interact(who, 'disclose', rng);
+            }
           }
         }
       }
       if (!acted && G.s.day === before[0] && G.s.slot === before[1] && !G.s.pendingEnding) {
         // route activity, then a gift run, then a stat activity, then rest
-        const ra = D.activities.find(a => activityHelps(a, target) && (!a.showIf || L.check(a.showIf, {})) && L.activityAvailability(a).ok && D.locations.some(l => l.activities?.includes(a.id) && L.isOpen(l)));
+        const offers = id => D.locations.find(l => l.activities?.includes(id) && L.isOpen(l));
+        const ra = D.activities.find(a => activityHelps(a, target) && (!a.showIf || L.check(a.showIf, {})) && L.activityAvailability(a).ok && offers(a.id));
         const gift = lovedGift(target);
-        if (ra) { s.location = D.locations.find(l => l.activities?.includes(ra.id) && L.isOpen(l)).id; afterAction(rng); if (!G.s.pendingEnding) L.doActivity(ra.id); }
-        else if (gift && s.money > rentAmt() + gift.it.price + 50 && !R.giftables().some(i => R.giftReaction(target, i) === 'love') && L.isOpen(gift.loc)) { s.location = gift.loc.id; L.buy(gift.it.id); }
-        else if (slot < 3) { const a = statActivity(target); if (a && s.energy > 35) { s.location = D.locations.find(l => l.activities?.includes(a.id) && L.isOpen(l)).id; L.doActivity(a.id); } else if (s.energy < 30 && slot < 3) { s.location = 'home'; L.doActivity('nap'); } else L.advance(1); }
-        else { s.location = 'home'; playSceneHeadless(DL.pickScene('_story', 'bedtime', {}), {}, rng); L.doActivity('sleep'); }
+        if (ra) { if (travel(offers(ra.id).id, rng) && can(A.canDoActivity(ra.id))) doActivity(ra.id); }
+        else if (gift && s.money > rentAmt() + gift.it.price + 50 && !R.giftables().some(i => R.giftReaction(target, i) === 'love') && L.isOpen(gift.loc)) {
+          if (travel(gift.loc.id, rng) && can(A.canBuy(gift.it.id))) act(`buy ${gift.it.id}`, A.canBuy(gift.it.id), () => L.buy(gift.it.id));
+        }
+        else if (s.slot < 3) {
+          const a = statActivity(target);
+          if (a && s.energy > 35) { if (travel(offers(a.id).id, rng) && can(A.canDoActivity(a.id))) doActivity(a.id); }
+          else idleAtHome(rng);
+        }
+        else idleAtHome(rng);
+        // nothing at all happened this turn (e.g. a trip whose scene ended the slot is fine; a no-op is not)
+        if (G.s.day === before[0] && G.s.slot === before[1] && !G.s.pendingEnding) idleAtHome(rng);
       }
       afterAction(rng);
       if (process.env.TRACE) console.error(`D${G.s.day}.${G.s.slot} @${G.s.location} aff=${G.s.chars[target].aff} ${G.s.chars[target].status} $${G.s.money} e${G.s.energy} seen=${Object.keys(G.s.seen).filter(k=>k.startsWith(target)).slice(-3).join(',')}`);
@@ -201,3 +251,6 @@ if (process.argv[1]?.endsWith('autoplay.mjs')) {
   }
   if (process.argv.includes('--json')) console.log(JSON.stringify(all));
 }
+
+/** For tests: the bot's action layer (each call is checked with js/engine/actions.js and reports failures). */
+export const _actions = { approach, interact, doActivity, travel };
