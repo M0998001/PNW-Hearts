@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.1
+
+- **Hide the text box.** A Hide button (or the H key) during scenes tucks the text box away so you can see the characters and backgrounds. Tap anywhere, or press any key, to bring it back. Doing that never advances a line or makes a choice. Hiding also pauses Skip.
+- **Hannah's outfit matches her art.** Her first meeting described her in scrubs while her portrait shows a sundress and cardigan. The text now matches the picture. One "just got off shift" line now uses her scrubs portrait. A test keeps the two in step.
+
 ## v1.0.0, Round 3 release corrections (same branch)
 
 Final stability pass. Each issue was reproduced before it was fixed; see `docs/qa/ROUND3_REPORT.md`.

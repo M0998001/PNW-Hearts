@@ -4,7 +4,7 @@
   "scenes": [
     {"id": "hannah_ev_hallway", "pool": "event", "priority": 3, "once": true, "when": {"tierMin": "acquaintance", "location": "driftwood", "slot": "Evening"}, "script": [
       {"bg": "driftwood"},
-      {"say": "Late. The hallway light is buzzing. Hannah is sitting on the floor with her back against her own door, still in scrubs, her shoes beside her. She's crying very quietly, the way people do when they've had a lot of practice not being heard.", "who": "narr"},
+      {"say": "Late. The hallway light is buzzing. Hannah is sitting on the floor with her back against her own door, still in her cardigan, her clinical bag and her shoes beside her. She's crying very quietly, the way people do when they've had a lot of practice not being heard.", "who": "narr"},
       {"say": "Oh. Hi. Sorry. I'm fine. I'm just... I'll move. I'm in the way.", "pose": "sad"},
       { "choice": [
         {"text": "Sit down on the floor next to her.", "fx": {"aff": 4, "add": {"hannah.self": 3}}, "go": "sit"},
@@ -165,7 +165,7 @@
 
     {"id": "hannah_ev_collapse", "pool": "auto", "priority": 7, "repeat": true, "when": [{"flag": "hannah.diane_moved", "notFlag": ["hannah.decided", "hannah.gone"]}, {"var": {"hannah.strain": 100}}], "script": [
       {"say": "Your phone. Rox. 'Han passed out at clinicals. Hit her head on a med cart. She's okay. She's NOT okay. Coastal General. Come.'", "who": "narr"},
-      {"say": "Hannah is in a hospital bed in her own scrubs, an IV in her arm. Dehydration, exhaustion, a lump on her forehead. She looks very small.", "who": "narr"},
+      {"say": "Hannah is in a hospital bed with her cardigan around her shoulders, an IV in her arm. Dehydration, exhaustion, a lump on her forehead. She looks very small.", "who": "narr"},
       {"say": "I'm fine. I'm so embarrassed. My clinical instructor had to catch me. Who's with Mom? Is someone with Mom? I have to—", "pose": "worried"},
       {"say": "She tries to sit up. The nurse, who she trained with, pushes her gently back down and gives you a look that says: you. Make her stay.", "who": "narr"},
       { "choice": [

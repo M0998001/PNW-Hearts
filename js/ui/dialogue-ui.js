@@ -37,13 +37,14 @@ export function playScene(scene, ctx = {}) {
         <div class="dlg-bg" aria-hidden="true"></div>
         <div class="dlg-cg hidden" role="img" aria-label="Illustration"></div>
         <div class="dlg-stage" aria-hidden="true"></div>
-        <div class="dlg-tools"><button class="dlg-skip-btn" aria-pressed="false" aria-label="Skip lines you've already read">Skip ⏩</button><button class="dlg-log-btn" aria-label="Show recent lines">Log</button></div>
+        <div class="dlg-tools"><button class="dlg-hide-btn" aria-pressed="false" aria-label="Hide the text box to see the scene">Hide</button><button class="dlg-skip-btn" aria-pressed="false" aria-label="Skip lines you've already read">Skip ⏩</button><button class="dlg-log-btn" aria-label="Show recent lines">Log</button></div>
         <div class="dlg-box">
           <div class="dlg-name hidden"></div>
           <div class="dlg-text" aria-live="polite"></div>
           <div class="dlg-choices" role="group" aria-label="Choices"></div>
           <button class="dlg-next" aria-label="Next line">Next ▼</button>
         </div>
+        <p class="dlg-hidden-hint" aria-live="polite"></p>
         <div class="dlg-log hidden" role="region" aria-label="Recent lines"><div class="dlg-log-inner"></div><button class="btn small ghost dlg-log-close">Close log</button></div>
       </div>`);
     document.getElementById('app').appendChild(ov);
@@ -186,6 +187,7 @@ export function playScene(scene, ctx = {}) {
       choosing = false;
     }
     function openLog() {
+      setHidden(false);
       if (skipping) setSkip(false);
       logInner.innerHTML = history.map(h => `<p class="log-${h.kind}">${h.name ? `<b>${esc(h.name)}:</b> ` : ''}${esc(h.text)}</p>`).join('') || '<p class="muted">Nothing yet.</p>';
       logEl.classList.remove('hidden');
@@ -195,9 +197,28 @@ export function playScene(scene, ctx = {}) {
     }
     function closeLog() { logEl.classList.add('hidden'); unisolateLog?.(); unisolateLog = null; (waiting ? nextEl : choicesEl.querySelector('.choice:not([disabled])'))?.focus(); }
 
+    // Hide the text box to look at the scene (background, characters, illustration). While hidden, any tap or key
+    // only brings it back; nothing advances or gets chosen by accident.
+    let uiHidden = false;
+    const hideBtn = ov.querySelector('.dlg-hide-btn'), hintEl = ov.querySelector('.dlg-hidden-hint');
+    function setHidden(on) {
+      if (on === uiHidden) return;
+      uiHidden = on;
+      if (on && skipping) setSkip(false);
+      ov.classList.toggle('ui-hidden', on);
+      hideBtn.setAttribute('aria-pressed', String(on));
+      hideBtn.textContent = on ? 'Show text' : 'Hide';
+      hideBtn.setAttribute('aria-label', on ? 'Show the text box again' : 'Hide the text box to see the scene');
+      hintEl.textContent = on ? 'Text hidden. Tap anywhere to show it again.' : '';
+      if (on) hideBtn.focus({ preventScroll: true });
+      else (waiting ? nextEl : choicesEl.querySelector('.choice:not([disabled])'))?.focus({ preventScroll: true });
+    }
+
     function onKey(e) {
       if (done || e.repeat) return; // holding a key down must not race through lines or choices
       if (!logEl.classList.contains('hidden')) { if (e.key === 'Escape') { e.preventDefault(); closeLog(); } return; }
+      if (e.key === 'h' || e.key === 'H') { e.preventDefault(); setHidden(!uiHidden); return; }
+      if (uiHidden) { if (!['Tab', 'Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) { e.preventDefault(); setHidden(false); } return; }
       if (e.key === 's' || e.key === 'S') { e.preventDefault(); setSkip(!skipping); return; }
       if (skipping && e.key === 'Escape') { e.preventDefault(); setSkip(false); return; }
       if (waiting && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight')) {
@@ -211,6 +232,8 @@ export function playScene(scene, ctx = {}) {
     document.addEventListener('keydown', onKey, true);
 
     ov.addEventListener('click', e => {
+      if (e.target.closest('.dlg-hide-btn')) { e.stopPropagation(); return setHidden(!uiHidden); }
+      if (uiHidden) { e.stopPropagation(); return setHidden(false); } // a tap while hidden only brings the text back
       if (e.target.closest('.dlg-log-btn')) { e.stopPropagation(); return openLog(); }
       if (e.target.closest('.dlg-skip-btn')) { e.stopPropagation(); return setSkip(!skipping); }
       if (e.target.closest('.dlg-log-close')) { e.stopPropagation(); return closeLog(); }

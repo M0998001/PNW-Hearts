@@ -275,3 +275,14 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
 .plan-group { display: flex; gap: 8px; align-items: baseline; margin-top: 4px; } .plan-label { flex: 0 0 52px; font-size: 12px; color: var(--muted, #8a9a94); text-transform: uppercase; letter-spacing: .04em; }
 .cg-view img { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; object-fit: contain; }
 .action[disabled] { opacity: .5; cursor: not-allowed; }
+
+/* Hide the text box to look at the scene */
+.dlg-hide-btn { min-height: 44px; padding: 0 12px; border-radius: 999px; background: rgba(0,0,0,.45); border: 1px solid var(--panel-border); color: var(--text); font-size: 13px; }
+.dlg-hide-btn[aria-pressed="true"] { background: rgba(0,0,0,.6); }
+.dlg.ui-hidden .dlg-box, .dlg.ui-hidden .dlg-skip-btn, .dlg.ui-hidden .dlg-log-btn { opacity: 0; visibility: hidden; pointer-events: none; }
+.dlg .dlg-box, .dlg .dlg-skip-btn, .dlg .dlg-log-btn { transition: opacity .18s ease, visibility .18s; }
+.dlg.ui-hidden .dlg-cg[data-label]::after { opacity: 0; }
+.dlg-hidden-hint { position: absolute; z-index: 4; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 20px); transform: translateX(-50%); margin: 0; padding: 6px 12px; border-radius: 999px; background: rgba(0,0,0,.45); color: var(--text); font-size: 13px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .3s; }
+.dlg.ui-hidden .dlg-hidden-hint { opacity: 1; animation: hint-fade 3s forwards; }
+@keyframes hint-fade { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .dlg .dlg-box, .dlg .dlg-skip-btn, .dlg .dlg-log-btn { transition: none; } .dlg.ui-hidden .dlg-hidden-hint { animation: none; } }

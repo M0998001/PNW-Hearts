@@ -57,6 +57,7 @@
       "lines": [
         "in a scene: tap or press space/enter to continue, number keys pick choices",
         "Log shows what's been said this playthrough. Skip fast-forwards lines u've read before and stops at anything new",
+        "want a better look at someone (or the view)? Hide tucks the text box away. tap anywhere to bring it back",
         "text size, reduce motion, skip settings and content notes are in Phone → System"
       ]
     }
